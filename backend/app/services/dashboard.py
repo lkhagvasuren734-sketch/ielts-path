@@ -5,9 +5,9 @@ from sqlalchemy.orm import Session
 from app.core.errors import AppError
 from app.models import LearningActivity, StudentVocabulary, User
 from app.models.enums import VocabStatus
-from app.services import curriculum
+from app.services import ai_feedback, curriculum
 from app.services.access import get_access_state
-from app.services import learning_engine
+from app.services import learning_engine, reports
 from app.services.activity import current_streak, local_today
 
 
@@ -38,6 +38,8 @@ def build_dashboard(db: Session, user: User) -> dict:
     measured = {k: v for k, v in scores.items() if v is not None}
     weakest = min(measured, key=measured.get) if measured else None
     p = user.profile
+    reports.notify_weekly(db, user)
+    db.commit()
     return {
         "current_level": (p.current_level or p.self_reported_level) if p else None,
         "target_band": p.target_band if p else None,
@@ -57,4 +59,5 @@ def build_dashboard(db: Session, user: User) -> dict:
         "vocabulary": {"learning": sum(v for k, v in vocab.items() if k != VocabStatus.mastered),
                        "mastered": vocab.get(VocabStatus.mastered, 0)},
         "access": get_access_state(db, user).__dict__,
+        "ai_feedback": ai_feedback.status_for_user(db, user),
     }

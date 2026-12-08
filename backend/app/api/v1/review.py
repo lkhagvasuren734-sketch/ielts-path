@@ -1,7 +1,7 @@
 """Mistake revision and writing/speaking history."""
 import uuid
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, BackgroundTasks, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
@@ -9,7 +9,7 @@ from app.api.deps import DB, CurrentUser, PremiumUser
 from app.core.errors import AppError, not_found
 from app.models import AIFeedback, Answer, Question, SpeakingAttempt, WritingSubmission
 from app.models.enums import AIFeedbackTarget
-from app.services import grading, learning_engine
+from app.services import ai_feedback, grading, learning_engine
 from app.services.activity import record_activity
 
 router = APIRouter(tags=["review"])
@@ -53,8 +53,23 @@ def retry_mistake(answer_id: uuid.UUID, data: RetryIn, user: PremiumUser, db: DB
 def _feedback(db, target_type, ids):
     rows = db.scalars(select(AIFeedback).where(AIFeedback.target_type == target_type, AIFeedback.target_id.in_(ids))
                       .order_by(AIFeedback.created_at))
-    return {r.target_id: {"provider": r.provider, "status": r.status, "feedback": r.feedback,
-                          "estimated_band": r.estimated_band} for r in rows}
+    out: dict = {}
+    for r in rows:  # oldest first: the latest AI result wins, the rubric is kept alongside it
+        entry = out.setdefault(r.target_id, {"provider": None, "status": None, "feedback": None,
+                                             "estimated_band": None, "rubric": None, "ai": None, "ai_error": None})
+        if r.provider == "rubric":
+            entry["rubric"] = r.feedback
+        elif r.status == "ready":
+            entry["ai"], entry["ai_error"] = r.feedback, None
+        else:
+            entry["ai_error"] = r.error
+        entry.update(provider=r.provider, status=r.status, feedback=r.feedback, estimated_band=r.estimated_band)
+    for e in out.values():  # prefer showing the AI result if there is one
+        if e["ai"]:
+            e.update(provider="ai", status="ready", feedback=e["ai"])
+        elif e["rubric"]:
+            e.update(provider="rubric", status="ready", feedback=e["rubric"])
+    return out
 
 
 @router.get("/writing/submissions")
@@ -77,3 +92,23 @@ def speaking_history(user: CurrentUser, db: DB, limit: int = Query(30, le=100)) 
              "duration_seconds": s.duration_seconds, "feedback_status": s.feedback_status, "score": s.score,
              "estimated_band": s.estimated_band, "created_at": s.created_at, "lesson_id": s.lesson_id,
              "feedback": fb.get(s.id)} for s in rows]
+
+
+@router.get("/ai/status")
+def ai_status(user: CurrentUser, db: DB) -> dict:
+    """Whether AI feedback is switched on and how many requests the student has left today."""
+    return ai_feedback.status_for_user(db, user)
+
+
+@router.post("/writing/submissions/{submission_id}/ai-feedback", status_code=202)
+def request_writing_feedback(submission_id: uuid.UUID, user: PremiumUser, db: DB, background: BackgroundTasks) -> dict:
+    job = ai_feedback.request_again(db, user, AIFeedbackTarget.writing_submission, submission_id)
+    background.add_task(ai_feedback.run_job, *job)
+    return {"status": "pending"}
+
+
+@router.post("/speaking/attempts/{attempt_id}/ai-feedback", status_code=202)
+def request_speaking_feedback(attempt_id: uuid.UUID, user: PremiumUser, db: DB, background: BackgroundTasks) -> dict:
+    job = ai_feedback.request_again(db, user, AIFeedbackTarget.speaking_attempt, attempt_id)
+    background.add_task(ai_feedback.run_job, *job)
+    return {"status": "pending"}

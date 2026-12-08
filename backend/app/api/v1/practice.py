@@ -1,18 +1,24 @@
 import uuid
 
-from fastapi import APIRouter
+from fastapi import APIRouter, BackgroundTasks
 
 from app.api.deps import DB, CurrentUser
 from app.schemas.practice import ExerciseResult, ExerciseSubmitIn
+from app.services import ai_feedback
 from app.services.practice import submit_exercise
 
 router = APIRouter(tags=["practice"])
 
 
 @router.post("/exercises/{exercise_id}/submit", response_model=ExerciseResult)
-def submit(exercise_id: uuid.UUID, data: ExerciseSubmitIn, user: CurrentUser, db: DB):
-    """Grade a lesson exercise and return immediate feedback with explanations for wrong answers."""
-    return submit_exercise(db, user, exercise_id, data)
+def submit(exercise_id: uuid.UUID, data: ExerciseSubmitIn, user: CurrentUser, db: DB, background: BackgroundTasks):
+    """Grade a lesson exercise and return immediate feedback with explanations for wrong answers.
+
+    Writing and speaking answers also get AI feedback in the background when it is configured."""
+    result = submit_exercise(db, user, exercise_id, data)
+    for target_type, target_id in result.pop("ai_jobs"):
+        background.add_task(ai_feedback.run_job, target_type, target_id)
+    return result
 
 
 @router.get("/exercises/{exercise_id}/audio-script")

@@ -11,14 +11,14 @@ from app.models import (
 )
 from app.models.enums import AIFeedbackTarget, FeedbackStatus, ProgressStatus, QuestionType
 from app.schemas.practice import ExerciseSubmitIn
-from app.services import curriculum, grading
+from app.services import ai_feedback, curriculum, grading
 from app.services.access import utcnow
 from app.services.activity import record_activity
 from app.services.writing_rubric import score_writing
 
 from app.services.learning_engine import on_exercise_graded
 
-HOOKS: list = [on_exercise_graded]  # post-submission hooks (adaptive engine; AI feedback added in Phase 4)
+HOOKS: list = [on_exercise_graded]  # post-submission hooks (adaptive engine)
 
 
 def _pct(correct: int, total: int) -> Decimal | None:
@@ -32,6 +32,7 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
     lesson, nav = curriculum.open_lesson(db, user, ex.lesson_id)  # enforces access + locks
     questions = {q.id: q for q in ex.questions}
     results, correct, objective_total = [], 0, 0
+    ai_jobs: list[ai_feedback.Job] = []
     seen: set[uuid.UUID] = set()
     for a in data.answers:
         q = questions.get(a.question_id)
@@ -63,6 +64,8 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
             db.add(AIFeedback(user_id=user.id, target_type=AIFeedbackTarget.writing_submission, target_id=ws.id,
                               status=FeedbackStatus.ready, provider="rubric", feedback=rub))
             item["rubric"] = rub
+            if job := ai_feedback.queue_writing(db, user, ws):
+                ai_jobs.append(job)
             item.update(submission_id=ws.id, feedback_status=ws.feedback_status.value)
         elif q.question_type == QuestionType.open_speaking:
             sa = SpeakingAttempt(user_id=user.id, lesson_id=lesson.id, question_id=q.id, part="lesson", prompt=q.prompt,
@@ -70,6 +73,8 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
                                  feedback_status=FeedbackStatus.pending)
             db.add(sa)
             db.flush()
+            if job := ai_feedback.queue_speaking(db, user, sa):
+                ai_jobs.append(job)
             item.update(submission_id=sa.id, feedback_status=sa.feedback_status.value)
         db.add(Answer(user_id=user.id, question_id=q.id, lesson_id=lesson.id, response=response, is_correct=is_correct,
                       score=None if is_correct is None else float(is_correct), grammar_tag=q.grammar_tag))
@@ -91,6 +96,7 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
         "score": _pct(correct, objective_total), "results": results, "lesson_status": progress.status,
         "lesson_score": progress.last_score, "lesson_completed_now": completed_now,
         "needs_extra_practice": progress.needs_extra_practice, "next_lesson_id": nav["next"],
+        "ai_jobs": ai_jobs,
     }
 
 

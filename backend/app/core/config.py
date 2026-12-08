@@ -46,7 +46,10 @@ class Settings(BaseSettings):
     # AI
     ai_provider: Literal["anthropic", "disabled"] = "disabled"
     anthropic_api_key: SecretStr | None = None
-    anthropic_model: str = "claude-sonnet-5-5"
+    anthropic_model: str = "claude-opus-5-5"
+    ai_effort: Literal["low", "medium", "high"] = "medium"
+    ai_daily_limit_per_user: int = 15  # AI feedback requests per student per day (cost control)
+    ai_timeout_seconds: float = 120.0
 
     # Storage
     storage_dir: str = "./storage"
