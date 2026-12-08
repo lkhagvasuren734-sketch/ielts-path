@@ -89,7 +89,7 @@ export interface ExerciseResult {
   needs_extra_practice: boolean; next_lesson_id: string | null;
 }
 
-export interface ExamSection { score: number; correct?: number; total?: number; words?: number; min_words?: number | null; passed: boolean; strong: boolean }
+export interface ExamSection { score: number; correct?: number; total?: number; words?: number; min_words?: number | null; flags?: string[]; passed: boolean; strong: boolean }
 export interface ExamPlanItem {
   key: string; week: number; lesson_id: string; title: string; title_mn: string; skill: Skill; minutes: number;
   reason_en: string; reason_mn: string; link: string; retake?: boolean; completed: boolean;

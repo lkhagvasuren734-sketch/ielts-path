@@ -56,7 +56,7 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
             words = len(text.split())
             if words == 0:
                 raise AppError("empty_writing", "Please write your answer first", 422, "Эхлээд хариултаа бичнэ үү")
-            rub = score_writing(text, q.min_words)
+            rub = score_writing(text, q.min_words, prompt=q.prompt)
             ws = WritingSubmission(user_id=user.id, lesson_id=lesson.id, question_id=q.id, task_type=_writing_task_type(lesson, q),
                                    prompt=q.prompt, text=text, word_count=words, feedback_status=FeedbackStatus.ready,
                                    score=Decimal(str(rub["score"])))

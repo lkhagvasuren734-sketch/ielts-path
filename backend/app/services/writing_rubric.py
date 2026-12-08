@@ -22,7 +22,93 @@ def _sentences(text: str) -> list[str]:
     return [p for p in parts if p.strip()]
 
 
-def score_writing(text: str, min_words: int | None = None, required: str | None = None) -> dict:
+# Words that describe the task rather than its topic: they don't count when checking relevance.
+TASK_WORDS = {
+    "write", "writing", "written", "words", "word", "least", "paragraph", "paragraphs", "sentence", "sentences", "essay", "letter",
+    "email", "using", "use", "used", "describe", "description", "explain", "give", "reasons", "reason", "examples", "example",
+    "relevant", "discuss", "views", "view", "opinion", "agree", "disagree", "extent", "short", "part", "task", "about", "your",
+    "this", "that", "these", "those", "with", "from", "into", "what", "which", "when", "where", "why", "how", "who", "whom", "whose",
+    "they", "them", "their", "there", "here", "have", "has", "had", "been", "being", "were", "will", "would", "should", "could",
+    "some", "other", "others", "more", "most", "many", "much", "very", "also", "than", "then", "each", "every", "both", "either",
+    "include", "including", "following", "statement", "respond", "responding", "consider", "evaluate", "argument", "arguments",
+    "conclusion", "clear", "well", "supported", "reach", "different", "least", "four", "five", "three", "two", "six", "one",
+    "first", "next", "last", "make", "made", "does", "doing", "formal", "informal", "structure", "structures", "grammar", "tense",
+    "form", "forms", "unit", "answer", "question", "questions", "imagined", "real", "someone", "something", "plus", "carefully",
+    "correctly", "least", "minimum", "summarise", "summarize", "report", "main", "features", "comparisons", "shown", "showing",
+    # grammar terms used in task instructions
+    "cleft", "participle", "clause", "clauses", "continuous", "simple", "present", "past", "future", "perfect", "verb", "verbs",
+    "passive", "conditional", "conditionals", "subjunctive", "noun", "nouns", "plural", "preposition", "prepositions",
+    "frequency", "expression", "expressions", "modal", "modals", "relative", "reporting", "adverb", "adverbs", "adjective",
+    "adjectives", "advanced", "nuanced", "argumentative", "academic", "construction", "pattern", "patterns", "marker", "markers",
+}
+# Everyday words that appear in almost any answer, so they say nothing about the topic.
+GENERIC_WORDS = {
+    "people", "person", "time", "times", "thing", "things", "went", "going", "goes", "happen", "happened", "happens", "good",
+    "better", "best", "like", "life", "think", "know", "want", "need", "really", "always", "never", "often", "usually", "today",
+    "year", "years", "days", "week", "weeks", "last", "important", "just", "said", "says", "come", "came", "take", "took", "get",
+    "gets", "great", "nice", "important", "long", "lot", "lots", "way", "ways", "feel", "felt", "help", "even", "still", "because",
+}
+_SUFFIXES = ("ations", "ation", "ings", "ing", "ies", "ied", "ers", "er", "est", "ed", "es", "ly", "s")
+
+
+def _stem(w: str) -> str:
+    w = w.lower().strip("'")
+    for suf in _SUFFIXES:
+        if len(w) - len(suf) >= 4 and w.endswith(suf):
+            return w[: -len(suf)]
+    return w
+
+
+def _keywords(prompt: str) -> set[str]:
+    return {_stem(w) for w in re.findall(r"[A-Za-z][A-Za-z'-]+", prompt) if len(w) >= 4 and w.lower() not in TASK_WORDS and w.lower() not in GENERIC_WORDS}
+
+
+def _ngrams(words: list[str], n: int) -> list[tuple]:
+    return [tuple(words[i:i + n]) for i in range(len(words) - n + 1)]
+
+
+def check_relevance(text: str, prompt: str | None) -> dict | None:
+    """Share of the prompt's topic words that the answer uses. None when the prompt has too few topic words to judge."""
+    kw = _keywords(prompt or "")
+    if len(kw) < 3:
+        return None
+    used = {_stem(w) for w in re.findall(r"[A-Za-z][A-Za-z'-]+", text)}
+    hits = sorted(k for k in kw if k in used or any(u.startswith(k) or k.startswith(u) for u in used if len(u) >= 5))
+    needed = min(4, max(2, round(len(kw) * 0.2)))
+    return {"score": min(1.0, len(hits) / needed), "hits": hits, "keywords": len(kw)}
+
+
+def check_repetition(text: str, prompt: str | None) -> dict:
+    """Repeated sentences, repeated phrases and text copied from the task. Returns the words that really count."""
+    words = [w.lower() for w in re.findall(r"[A-Za-z']+", text)]
+    n = len(words)
+    seen, dup_words = set(), 0
+    for s in _sentences(text):
+        key = " ".join(re.findall(r"[a-z']+", s.lower()))
+        if not key:
+            continue
+        if key in seen:
+            dup_words += len(key.split())
+        seen.add(key)
+    grams = _ngrams(words, 4)
+    counts: dict[tuple, int] = {}
+    for g in grams:
+        counts[g] = counts.get(g, 0) + 1
+    repeated = sum(c - 1 for c in counts.values() if c > 1)
+    phrase_ratio = repeated / len(grams) if grams else 0.0
+    pwords = [w.lower() for w in re.findall(r"[A-Za-z']+", prompt or "")]
+    pgrams = set(_ngrams(pwords, 5))
+    copied_idx: set[int] = set()
+    for i, g in enumerate(_ngrams(words, 5)):
+        if g in pgrams:
+            copied_idx.update(range(i, i + 5))
+    copied = len(copied_idx)
+    effective = max(0, n - dup_words - copied)
+    return {"phrase_ratio": round(phrase_ratio, 3), "duplicate_sentence_words": dup_words, "copied_words": copied,
+            "effective_words": effective}
+
+
+def score_writing(text: str, min_words: int | None = None, required: str | None = None, prompt: str | None = None) -> dict:
     words = re.findall(r"[A-Za-z']+", text)
     n = len(words)
     lower = [w.lower() for w in words]
@@ -30,8 +116,11 @@ def score_writing(text: str, min_words: int | None = None, required: str | None 
     target = max(min_words or 40, 8)
     text_l = " " + text.lower() + " "
 
-    # Task completion: proportion of the required length (capped), plus required item.
-    task = min(1.0, n / target)
+    rep = check_repetition(text, prompt)
+    rel = check_relevance(text, prompt)
+    # Task completion: proportion of the required length (capped), plus required item. Repeated sentences and text
+    # copied from the task don't count towards the length.
+    task = min(1.0, rep["effective_words"] / target)
     if required and required.lower() not in text_l:
         task *= 0.6
 
@@ -63,6 +152,22 @@ def score_writing(text: str, min_words: int | None = None, required: str | None 
     weights = {"task": 0.25, "grammar": 0.3, "vocabulary": 0.25, "cohesion": 0.2}
     criteria = {"task": task, "grammar": grammar, "vocabulary": vocab, "cohesion": cohesion}
     total = sum(criteria[k] * w for k, w in weights.items())
+    flags: list[str] = []
+    # Off-topic answers: scale down by how little of the task's topic the answer covers.
+    if rel is not None:
+        criteria["relevance"] = rel["score"]
+        if rel["score"] < 0.5:
+            flags.append("off_topic")
+        total *= 0.35 + 0.65 * rel["score"]
+        if not rel["hits"]:
+            total = min(total, 0.3)
+    # Repetition: the same phrases again and again, repeated sentences, or the task copied out.
+    rep_share = rep["phrase_ratio"] + (rep["duplicate_sentence_words"] / n if n else 0)
+    if rep_share > 0.15:
+        flags.append("repetitive")
+        total *= max(0.4, 1 - rep_share)
+    if n and rep["copied_words"] / n > 0.2:
+        flags.append("copied_prompt")
     if n < 5:
         total = min(total, 0.1)
     return {
@@ -72,5 +177,8 @@ def score_writing(text: str, min_words: int | None = None, required: str | None 
         "word_count": n,
         "sentence_count": len(sentences),
         "linkers_used": [l for lvl in found.values() for l in lvl],
+        "flags": flags,
+        "effective_words": rep["effective_words"],
+        "topic_words_used": rel["hits"] if rel else None,
         "method": "automatic_rubric",
     }

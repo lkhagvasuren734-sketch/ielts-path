@@ -11,7 +11,13 @@ export type AIFeedbackData = {
   strengths_en: string[]; strengths_mn: string[]; corrections: Correction[]; next_steps_en: string[]; next_steps_mn: string[];
   improved_version?: string; useful_phrases?: string[]; disclaimer_en: string; disclaimer_mn: string;
 };
-type Rubric = { score: number; criteria: Record<string, number>; linkers_used?: string[] };
+type Rubric = { score: number; criteria: Record<string, number>; linkers_used?: string[]; flags?: string[] };
+
+export const RUBRIC_FLAGS: Record<string, [string, string]> = {
+  off_topic: ["Your answer doesn't seem to address the task topic, so the score was lowered.", "Хариулт даалгаврын сэдэвтэй холбоо багатай байгаа тул оноог бууруулсан."],
+  repetitive: ["The same sentences or phrases are repeated a lot, so the score was lowered.", "Ижил өгүүлбэр, хэллэг олон давтагдсан тул оноог бууруулсан."],
+  copied_prompt: ["Text copied from the task doesn't count towards your word count.", "Даалгавраас хуулсан хэсэг үгийн тоонд орохгүй."],
+};
 export type Submission = {
   id: string; prompt: string; text?: string; transcript?: string | null; task_type?: string; part?: string;
   score: string | null; estimated_band: string | null; feedback_status: "pending" | "ready" | "failed" | "unavailable";
@@ -22,6 +28,7 @@ export type Submission = {
 const CRIT: Record<string, [string, string]> = {
   task: ["Task completion", "Даалгаврын гүйцэтгэл"], grammar: ["Sentence control", "Өгүүлбэрийн бүтэц"],
   vocabulary: ["Vocabulary range", "Үгсийн баялаг"], cohesion: ["Linking & cohesion", "Уялдаа холбоо"],
+  relevance: ["Relevance to the task", "Сэдэвт хамаарах байдал"],
   task_response: ["Task response", "Даалгаврын хариулт"], coherence_cohesion: ["Coherence & cohesion", "Уялдаа холбоо"],
   lexical_resource: ["Lexical resource", "Үгсийн баялаг"], grammatical_range_accuracy: ["Grammar range & accuracy", "Дүрмийн хүрээ ба нарийвчлал"],
   fluency_coherence: ["Fluency & coherence", "Чөлөөтэй байдал ба уялдаа"], pronunciation: ["Pronunciation", "Дуудлага"],
@@ -142,6 +149,9 @@ export function FeedbackPanel({ kind, id, initial }: { kind: "writing" | "speaki
               </div>
             ))}
           </div>
+          {(rubric.flags || []).filter((f) => RUBRIC_FLAGS[f]).map((f) => (
+            <p key={f} className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">⚠ {mn ? RUBRIC_FLAGS[f][1] : RUBRIC_FLAGS[f][0]}</p>
+          ))}
           <p className="text-xs text-slate-500">{mn ? "Автомат шалгуураар үнэлсэн ойролцоо дүн." : "Automatic rubric estimate."}</p>
         </>
       ) : null}

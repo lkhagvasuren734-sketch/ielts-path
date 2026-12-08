@@ -7,6 +7,7 @@ import { ErrorNote, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import type { ExamResult, ExamSection } from "@/lib/types";
+import { RUBRIC_FLAGS } from "@/components/FeedbackPanel";
 
 const SECTION_LABEL: Record<string, [string, string]> = {
   grammar: ["Grammar", "Дүрэм"], listening: ["Listening", "Сонсгол"], writing: ["Writing", "Бичих"],
@@ -28,6 +29,9 @@ function SectionCard({ name, s, min }: { name: string; s: ExamSection; min: numb
         {s.total != null && (lang === "mn" ? `${s.total} асуултаас ${s.correct} зөв` : `${s.correct} of ${s.total} correct`)}
         {s.words != null && (lang === "mn" ? `${s.words} үг (доод тал нь ${s.min_words}) · автомат үнэлгээ` : `${s.words} words (min ${s.min_words}) · automatic score`)}
       </p>
+      {(s.flags || []).filter((f) => RUBRIC_FLAGS[f]).map((f) => (
+        <p key={f} className="mt-1 text-xs font-medium text-amber-800">⚠ {lang === "mn" ? RUBRIC_FLAGS[f][1] : RUBRIC_FLAGS[f][0]}</p>
+      ))}
       {min != null && !s.passed && (
         <p className="mt-1 text-xs font-medium text-rose-700">{lang === "mn" ? `${min}%-иас доош: энэ хэсгийг сайжруулах шаардлагатай` : `Below ${min}%: this part needs work`}</p>
       )}

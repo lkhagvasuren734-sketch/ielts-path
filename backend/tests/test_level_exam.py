@@ -7,14 +7,19 @@ from app.services.access import utcnow
 from tests.conftest import auth_headers, register
 from tests.test_levels import _correct
 
-ESSAY = ("Many people believe that working from home is better than going to an office, and I partly agree with this view. "
-         "Firstly, people who work at home save a great deal of time because they do not need to travel. For example, my sister "
-         "used to spend two hours on the bus every day, but now she uses that time to exercise and cook healthy meals. "
-         "Moreover, many employees find that they can concentrate better in a quiet room. However, there are also clear "
-         "disadvantages. Although technology allows us to talk online, it cannot completely replace the informal conversations "
-         "which happen in an office. Young workers, in particular, learn a lot from experienced colleagues. In addition, some "
-         "people feel lonely when they work alone for a long time. In conclusion, I believe that a mixture of home and office "
-         "work is the best solution, since it combines flexibility with real contact between colleagues.")
+ESSAY = ("Dear Tom, I want to tell you about the State Department Store area in Ulaanbaatar, a place where many people go in their "
+         "free time at the weekend. There are shops, cafes and a small cinema, so you can spend the whole day there. Last Saturday I "
+         "went there with my cousin because she wanted to buy a winter coat. We looked in many shops, but the coats were very "
+         "expensive. After that we had lunch in a Korean cafe and watched a funny film. Although it was crowded, we had a great "
+         "time. I think you would enjoy it because you love films and trying new food. Moreover, it is easy to get there by bus "
+         "from the city centre. When you visit Mongolia next summer, we can go together. Write back soon and tell me about your "
+         "plans. Best wishes, Saraa")
+OFF_TOPIC = ("Many people believe that working from home is better than going to an office, and I partly agree with this view. "
+             "Firstly, employees save a great deal of time because they do not need to commute. Moreover, many workers find that "
+             "they can concentrate better in a quiet room. However, technology cannot completely replace the informal "
+             "conversations which happen in an office, and young workers learn a lot from experienced colleagues. In addition, "
+             "some employees feel lonely when they work alone for a long time. In conclusion, I believe that a mixture of home "
+             "and office work is the best solution, since it combines flexibility with real contact between colleagues.")
 
 
 def _setup(client, db, level="B1"):
@@ -119,3 +124,15 @@ def test_a_new_attempt_needs_every_part_again(client, db, seeded):
     assert r["exam_result_id"] and r["level_up"] == "B2"
     assert db.scalar(select(LevelExamResult.id).where(LevelExamResult.user_id == user.id).limit(1))
     assert len(client.get("/api/v1/level-exams/results", headers=h).json()) == 2
+
+
+def test_off_topic_writing_fails_the_writing_part(client, db, seeded):
+    h, user, exam = _setup(client, db)
+    g, li, w = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"]
+    _submit(client, h, g, [_correct(db, q) for q in g["questions"]])
+    _submit(client, h, li, [_correct(db, q) for q in li["questions"]])
+    r = _submit(client, h, w, [{"question_id": w["questions"][0]["id"], "text": OFF_TOPIC}])
+    res = client.get(f"/api/v1/level-exams/results/{r['exam_result_id']}", headers=h).json()
+    # A well-written essay on the wrong topic: grammar and listening are perfect, but the exam is not passed.
+    assert res["sections"]["writing"]["score"] < 50 and "off_topic" in res["sections"]["writing"]["flags"]
+    assert res["passed"] is False and r["level_up"] is None

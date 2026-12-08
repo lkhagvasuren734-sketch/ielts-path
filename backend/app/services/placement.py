@@ -111,7 +111,7 @@ def submit_attempt(db: Session, user: User, attempt_id: uuid.UUID, answers: list
             response = {k: v for k, v in {"key": getattr(x, "key", None), "text": getattr(x, "text", None)}.items() if v}
             if q.question_type == QuestionType.open_writing:
                 text = (response.get("text") or "").strip()
-                rub = score_writing(text, q.min_words, _required_word(q.prompt))
+                rub = score_writing(text, q.min_words, _required_word(q.prompt), prompt=q.prompt)
                 st["earned"] += rub["score"] / 100 * q.points
                 st["possible"] += q.points
                 st["answered"] += int(bool(text))

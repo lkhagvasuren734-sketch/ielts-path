@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import not_found
 from app.models import (
-    Answer, Course, Exercise, Lesson, LessonProgress, LevelExamResult, Module, StudentSkillScore, User, WritingSubmission,
+    AIFeedback, Answer, Course, Exercise, Lesson, LessonProgress, LevelExamResult, Module, StudentSkillScore, User, WritingSubmission,
 )
 from app.models.enums import CEFR_ORDER, LessonType, NotificationType, QuestionType, Skill
 from app.services import grading
@@ -73,8 +73,10 @@ def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
                 WritingSubmission.user_id == user.id, WritingSubmission.question_id == wq.id)
                 .order_by(WritingSubmission.created_at.desc()).limit(1))
             raw = float(ws.score or 0) if ws else 0.0
+            rub = ws and db.scalar(select(AIFeedback.feedback).where(AIFeedback.target_id == ws.id, AIFeedback.provider == "rubric").limit(1))
             sections["writing"] = {"score": round(min(100.0, raw * 100 / WRITING_RUBRIC_MAX), 1), "words": ws.word_count if ws else 0,
-                                   "min_words": wq.min_words if wq else None, "submission_id": str(ws.id) if ws else None}
+                                   "min_words": wq.min_words if wq else None, "submission_id": str(ws.id) if ws else None,
+                                   "flags": (rub or {}).get("flags", [])}
             continue
         objective = [q for q in ex.questions if grading.is_objective(q)]
         correct = sum(1 for q in objective if latest[q.id].is_correct)
@@ -214,10 +216,11 @@ def build_plan(db: Session, user: User, course: Course, exam: Lesson, sections: 
         s_mn = f"Та {level} түвшинд тэнцлээ." + (f" {nxt} түвшнээ эхлүүлж, дараах хэсгээ сайжруулна: {', '.join(SECTION_MN[k] for k in weak_sections)}."
                                                  if weak_sections and nxt else f" {nxt} түвшнээ эхлүүлээрэй." if nxt else " Ерөнхий англи хэлний бүх түвшнийг дүүргэлээ.")
     else:
-        s_en = f"Revise {len(units)} grammar unit(s)" + (f" and practise {', '.join(k for k in weak_sections if k != 'grammar')}"
-                                                       if any(k != "grammar" for k in weak_sections) else "") + f", then retake the {level} exam."
-        s_mn = f"{len(units)} дүрмийн нэгжээ давтаж" + (f", {', '.join(SECTION_MN[k] for k in weak_sections if k != 'grammar')} хэсгээ сайжруулаад"
-                                                     if any(k != "grammar" for k in weak_sections) else "") + f" {level} шалгалтаа дахин өгнө."
+        others = [k for k in weak_sections if k != "grammar"]
+        parts_en = ([f"revise {len(units)} grammar unit(s)"] if units else []) + ([f"practise {', '.join(others)}"] if others else [])
+        parts_mn = ([f"{len(units)} дүрмийн нэгжээ давтаж"] if units else []) + ([f"{', '.join(SECTION_MN[k] for k in others)} хэсгээ сайжруулаад"] if others else [])
+        s_en = (" and ".join(parts_en).capitalize() + ", then retake" if parts_en else "Retake") + f" the {level} exam."
+        s_mn = (", ".join(parts_mn) + " " if parts_mn else "") + f"{level} шалгалтаа дахин өгнө."
     return {"kind": kind, "level": level, "next_level": nxt if passed else None, "daily_minutes": daily, "weeks": weeks,
             "total_minutes": used, "summary_en": s_en, "summary_mn": s_mn, "items": items}
 
