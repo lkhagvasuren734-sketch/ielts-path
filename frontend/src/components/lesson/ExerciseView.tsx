@@ -15,7 +15,7 @@ function wordCount(s: string) {
   return s.trim() ? s.trim().split(/\s+/).length : 0;
 }
 
-function QuestionInput({ q, a, set, result, disabled }: {
+export function QuestionInput({ q, a, set, result, disabled }: {
   q: QuestionPublic; a: Ans; set: (a: Ans) => void; result?: QuestionResult; disabled: boolean;
 }) {
   const { t, lang } = useI18n();

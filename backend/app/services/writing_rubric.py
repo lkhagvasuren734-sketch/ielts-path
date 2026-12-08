@@ -66,7 +66,8 @@ def score_writing(text: str, min_words: int | None = None, required: str | None 
     if n < 5:
         total = min(total, 0.1)
     return {
-        "score": round(total * 100, 1),
+        # Capped at 90: an automatic rubric cannot confirm top-level accuracy; AI feedback can refine it.
+        "score": round(total * 90, 1),
         "criteria": {k: round(v * 100) for k, v in criteria.items()},
         "word_count": n,
         "sentence_count": len(sentences),
