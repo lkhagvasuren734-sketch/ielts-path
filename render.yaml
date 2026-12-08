@@ -1,0 +1,46 @@
+# Render Blueprint: test deployment (sandbox mode, payments and AI disabled until credentials are added).
+databases:
+  - name: ielts-path-db
+    plan: free
+    databaseName: ielts_path
+    user: ielts
+
+services:
+  - type: web
+    name: ielts-path-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && python -m app.seed.run && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: DATABASE_URL
+        fromDatabase: { name: ielts-path-db, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENVIRONMENT
+        value: staging
+      - key: PAYMENT_PROVIDER
+        value: disabled
+      - key: AI_PROVIDER
+        value: disabled
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+  - type: web
+    name: ielts-path-web
+    runtime: node
+    rootDir: frontend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start -- -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: BACKEND_URL
+        fromService: { type: web, name: ielts-path-api, property: host }

@@ -2,7 +2,13 @@ import "server-only";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
-export const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:8000/api/v1";
+function backendUrl(raw = process.env.BACKEND_URL ?? "http://localhost:8000/api/v1") {
+  let u = raw.trim().replace(/\/+$/, "");
+  if (!/^https?:\/\//.test(u)) u = `https://${u}`; // a bare host name (e.g. from a hosting provider)
+  if (!u.endsWith("/api/v1")) u = `${u}/api/v1`;
+  return u;
+}
+export const BACKEND_URL = backendUrl();
 const ACCESS = "ip_at";
 const REFRESH = "ip_rt";
 const secure = process.env.NODE_ENV === "production";

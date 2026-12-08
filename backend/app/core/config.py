@@ -55,6 +55,16 @@ class Settings(BaseSettings):
     # Rate limiting (requests per minute per IP for sensitive routes)
     auth_rate_limit_per_minute: int = 10
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def sqlalchemy_driver(cls, v: str) -> str:
+        # Hosting providers give postgres:// or postgresql:// URLs; use the psycopg 3 driver.
+        if isinstance(v, str):
+            for prefix in ("postgres://", "postgresql://"):
+                if v.startswith(prefix):
+                    return "postgresql+psycopg://" + v[len(prefix):]
+        return v
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def split_origins(cls, v):
