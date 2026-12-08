@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { Checkout } from "@/components/Checkout";
 import { PageHeader, Spinner } from "@/components/ui";
 import { formatDuration } from "@/components/TrialBanner";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { useMe } from "@/lib/me";
 
 type Plan = { id: string; code: string; name_en: string; name_mn: string; price_mnt: number; duration_days: number; trial_hours: number };
+type Pay = { id: string; status: string; amount_mnt: number; created_at: string; paid_at: string | null; sandbox: boolean; receipt_id: string | null };
 type Status = {
   access: { state: string; trial_seconds_left: number; subscription_expires_at: string | null; trial_ends_at: string | null };
-  payments_enabled: boolean; sandbox: boolean;
+  payments_enabled: boolean; sandbox: boolean; pending_payment_id: string | null;
   subscriptions: { id: string; status: string; starts_at: string | null; expires_at: string | null; price_paid_mnt: number | null }[];
 };
 
@@ -18,10 +22,14 @@ export default function MembershipPage() {
   const mn = lang === "mn";
   const [plans, setPlans] = useState<Plan[] | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
-  useEffect(() => {
-    api.get<Plan[]>("/billing/plans").then(setPlans);
+  const [history, setHistory] = useState<Pay[]>([]);
+  const { reload } = useMe();
+  const load = useCallback(() => {
     api.get<Status>("/billing/status").then(setStatus);
+    api.get<Pay[]>("/billing/payments").then(setHistory).catch(() => undefined);
   }, []);
+  useEffect(() => { api.get<Plan[]>("/billing/plans").then(setPlans); load(); }, [load]);
+  const onPaid = useCallback(() => { load(); void reload(); }, [load, reload]);
   if (!plans || !status) return <Spinner />;
   const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(mn ? "mn-MN" : "en-GB", { dateStyle: "medium" }) : "—");
   const a = status.access;
@@ -54,7 +62,12 @@ export default function MembershipPage() {
           </dl>
           <div className="border-t border-slate-100 p-6">
             {status.payments_enabled ? (
-              <p className="text-sm text-slate-600">{mn ? "Төлбөрийн хэсэг удахгүй нээгдэнэ." : "Checkout is coming in the next release."}</p>
+              <>
+                {a.state === "subscribed" && (
+                  <p className="mb-3 text-sm text-slate-600">{mn ? `Одоо сунгавал ${fmt(a.subscription_expires_at)}-с хойш 30 хоног нэмэгдэнэ.` : `Renewing now adds 30 days after ${fmt(a.subscription_expires_at)}.`}</p>
+                )}
+                <Checkout planCode={p.code} resumeId={status.pending_payment_id} onPaid={onPaid} />
+              </>
             ) : (
               <div className="rounded-xl bg-amber-soft px-4 py-3 text-sm text-amber-900">
                 {mn ? "Онлайн төлбөр (QPay) нь худалдаачийн гэрээ баталгаажсаны дараа нээгдэнэ. Таны данснаас хэзээ ч автоматаар төлбөр хасагдахгүй."
@@ -65,12 +78,32 @@ export default function MembershipPage() {
         </section>
       ))}
 
+      {history.length > 0 && (
+        <section className="card mt-6 p-5">
+          <h3 className="mb-3 font-semibold text-navy-900">{mn ? "Төлбөрийн түүх" : "Payment history"}</h3>
+          <ul className="divide-y divide-slate-100 text-sm">
+            {history.map((h) => (
+              <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <span>{fmt(h.created_at)} · {h.amount_mnt.toLocaleString("en-US")} ₮{h.sandbox && <span className="ml-2 text-xs text-amber-700">sandbox</span>}</span>
+                <span className="flex items-center gap-3">
+                  <span className={h.status === "paid" ? "font-semibold text-sage-700" : "text-slate-500"}>{({ paid: mn ? "Төлсөн" : "Paid", pending: mn ? "Хүлээгдэж буй" : "Pending",
+                    failed: mn ? "Амжилтгүй" : "Failed", expired: mn ? "Хугацаа дууссан" : "Expired", cancelled: mn ? "Цуцалсан" : "Cancelled",
+                    refunded: mn ? "Буцаасан" : "Refunded" } as Record<string, string>)[h.status] ?? h.status}</span>
+                  {h.receipt_id && <Link href={`/membership/receipt/${h.receipt_id}`} className="text-navy-700 underline">{mn ? "Баримт" : "Receipt"}</Link>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {status.subscriptions.length > 0 && (
         <section className="card mt-6 p-5">
           <h3 className="mb-3 font-semibold text-navy-900">{mn ? "Гишүүнчлэлийн түүх" : "Membership history"}</h3>
           <ul className="divide-y divide-slate-100 text-sm">
             {status.subscriptions.map((s) => (
-              <li key={s.id} className="flex justify-between py-2"><span>{fmt(s.starts_at)} – {fmt(s.expires_at)}</span><span className="capitalize">{s.status}</span></li>
+              <li key={s.id} className="flex justify-between py-2"><span>{fmt(s.starts_at)} – {fmt(s.expires_at)}</span><span>{({ active: mn ? "Идэвхтэй" : "Active", expired: mn ? "Дууссан" : "Expired", pending: mn ? "Хүлээгдэж буй" : "Pending",
+                  cancelled: mn ? "Цуцалсан" : "Cancelled" } as Record<string, string>)[s.status] ?? s.status}</span></li>
             ))}
           </ul>
         </section>

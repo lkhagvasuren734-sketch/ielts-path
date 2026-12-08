@@ -20,8 +20,8 @@ const mutateHeaders = { "content-type": "application/json", "x-ielts-csrf": "1" 
 
 export const api = {
   get: <T>(path: string) => fetch(`/api/backend${path}`, { cache: "no-store" }).then((r) => parse<T>(r)),
-  post: <T>(path: string, body?: unknown) =>
-    fetch(`/api/backend${path}`, { method: "POST", headers: mutateHeaders, body: JSON.stringify(body ?? {}) }).then((r) => parse<T>(r)),
+  post: <T>(path: string, body?: unknown, headers?: Record<string, string>) =>
+    fetch(`/api/backend${path}`, { method: "POST", headers: { ...mutateHeaders, ...headers }, body: JSON.stringify(body ?? {}) }).then((r) => parse<T>(r)),
   put: <T>(path: string, body?: unknown) =>
     fetch(`/api/backend${path}`, { method: "PUT", headers: mutateHeaders, body: JSON.stringify(body ?? {}) }).then((r) => parse<T>(r)),
   patch: <T>(path: string, body?: unknown) =>

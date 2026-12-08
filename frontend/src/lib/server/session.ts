@@ -52,6 +52,8 @@ export function clientHeaders(req: NextRequest): Record<string, string> {
   if (ua) h["user-agent"] = ua;
   const fwd = req.headers.get("x-forwarded-for");
   if (fwd) h["x-forwarded-for"] = fwd;
+  const idem = req.headers.get("idempotency-key");
+  if (idem) h["idempotency-key"] = idem.slice(0, 80);
   return h;
 }
 
