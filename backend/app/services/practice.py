@@ -9,7 +9,7 @@ from app.core.errors import AppError, not_found
 from app.models import (
     AIFeedback, Answer, Exercise, Lesson, LessonProgress, ListeningAttempt, SpeakingAttempt, User, WritingSubmission,
 )
-from app.models.enums import AIFeedbackTarget, FeedbackStatus, ProgressStatus, QuestionType
+from app.models.enums import AIFeedbackTarget, FeedbackStatus, ProgressStatus, QuestionType, Track
 from app.schemas.practice import ExerciseSubmitIn
 from app.services import ai_feedback, curriculum, grading
 from app.services.access import utcnow
@@ -56,7 +56,7 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
             if words == 0:
                 raise AppError("empty_writing", "Please write your answer first", 422, "Эхлээд хариултаа бичнэ үү")
             rub = score_writing(text, q.min_words)
-            ws = WritingSubmission(user_id=user.id, lesson_id=lesson.id, question_id=q.id, task_type=lesson.lesson_type.value,
+            ws = WritingSubmission(user_id=user.id, lesson_id=lesson.id, question_id=q.id, task_type=_writing_task_type(lesson, q),
                                    prompt=q.prompt, text=text, word_count=words, feedback_status=FeedbackStatus.ready,
                                    score=Decimal(str(rub["score"])))
             db.add(ws)
@@ -68,7 +68,7 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
                 ai_jobs.append(job)
             item.update(submission_id=ws.id, feedback_status=ws.feedback_status.value)
         elif q.question_type == QuestionType.open_speaking:
-            sa = SpeakingAttempt(user_id=user.id, lesson_id=lesson.id, question_id=q.id, part="lesson", prompt=q.prompt,
+            sa = SpeakingAttempt(user_id=user.id, lesson_id=lesson.id, question_id=q.id, part=_speaking_part(lesson), prompt=q.prompt,
                                  transcript=(a.transcript or "").strip() or None, duration_seconds=a.duration_seconds,
                                  feedback_status=FeedbackStatus.pending)
             db.add(sa)
@@ -98,6 +98,24 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
         "needs_extra_practice": progress.needs_extra_practice, "next_lesson_id": nav["next"],
         "ai_jobs": ai_jobs,
     }
+
+
+def _is_ielts(lesson: Lesson) -> bool:
+    return lesson.module is not None and lesson.module.course.track == Track.ielts_academic
+
+
+def _writing_task_type(lesson: Lesson, q) -> str:
+    if _is_ielts(lesson):
+        return "ielts_task2" if (q.min_words or 0) >= 250 else "ielts_task1"
+    return lesson.lesson_type.value
+
+
+def _speaking_part(lesson: Lesson) -> str:
+    if _is_ielts(lesson):
+        for part in ("part-1", "part-2", "part-3"):
+            if lesson.slug.startswith(part):
+                return part.replace("-", "")
+    return "lesson"
 
 
 def _update_lesson_progress(db: Session, user: User, lesson: Lesson, seconds: int) -> tuple[LessonProgress, bool]:

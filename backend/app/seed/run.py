@@ -13,6 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.logging import log_extra
 from app.core.security import hash_password
 from app.db.session import SessionLocal
 from app.models import (
@@ -77,17 +78,28 @@ def seed_general(db: Session) -> None:
 
 
 def seed_ielts(db: Session) -> None:
-    if db.scalar(select(Course.id).where(Course.slug == "ielts-academic")):
-        return
-    c = Course(slug="ielts-academic", title="IELTS Academic preparation", title_mn="IELTS Академик бэлтгэл",
-               description="Structured preparation for all four IELTS Academic skills. Recommended from B1 upwards.",
-               description_mn="IELTS Академик шалгалтын дөрвөн чадварын системтэй бэлтгэл. B1 болон түүнээс дээш түвшинд зөвлөнө.",
-               track=Track.ielts_academic, cefr_level=CEFRLevel.B1, order_index=0, is_published=True)
-    db.add(c)
+    """Idempotent and additive: new modules/lessons (matched by slug) are added to an existing course."""
+    from app.seed.content_ielts_extra import EXTRA_LESSONS
+    c = db.scalar(select(Course).where(Course.slug == "ielts-academic"))
+    if c is None:
+        c = Course(slug="ielts-academic", title="IELTS Academic preparation", title_mn="IELTS Академик бэлтгэл",
+                   description="Structured preparation for all four IELTS Academic skills. Recommended from B1 upwards.",
+                   description_mn="IELTS Академик шалгалтын дөрвөн чадварын системтэй бэлтгэл. B1 болон түүнээс дээш түвшинд зөвлөнө.",
+                   track=Track.ielts_academic, cefr_level=CEFRLevel.B1, order_index=0, is_published=True)
+        db.add(c)
+        db.flush()
+    added = 0
     for mi, md in enumerate(IELTS_MODULES):
-        m = Module(course=c, slug=md["slug"], title=md["title"], title_mn=md["title_mn"], description=md["summary"],
-                   description_mn=md["summary_mn"], grammar_topic=md["topic"], order_index=mi, is_published=True)
-        for li, ld in enumerate(md["lessons"]):
+        m = db.scalar(select(Module).where(Module.course_id == c.id, Module.slug == md["slug"]))
+        if m is None:
+            m = Module(course=c, slug=md["slug"], title=md["title"], title_mn=md["title_mn"], description=md["summary"],
+                       description_mn=md["summary_mn"], grammar_topic=md["topic"], order_index=mi, is_published=True)
+            db.add(m)
+            db.flush()
+        existing = {l.slug for l in m.lessons}
+        for li, ld in enumerate(md["lessons"] + EXTRA_LESSONS.get(md["slug"], [])):
+            if ld["slug"] in existing:
+                continue
             l = Lesson(slug=ld["slug"], title=ld["title"], title_mn=ld["title_mn"], lesson_type=ld["type"], skill=ld["skill"],
                        order_index=li, estimated_minutes=ld["minutes"], is_published=True)
             for bi, (btype, heading, en, mn, data) in enumerate(ld["blocks"]):
@@ -99,8 +111,8 @@ def seed_ielts(db: Session) -> None:
                 _add_questions(ex, ed["questions"])
                 l.exercises.append(ex)
             m.lessons.append(l)
-        db.add(m)
-    log.info("seeded IELTS course")
+            added += 1
+    log.info("seeded IELTS course", extra=log_extra(lessons_added=added))
 
 
 def seed_placement(db: Session) -> None:

@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import AppError, not_found, subscription_required
 from app.models import Course, Exercise, Lesson, LessonProgress, Module, User
-from app.models.enums import ProgressStatus, Role
+from app.models.enums import ProgressStatus, Role, Track
 from app.services.access import get_access_state
 
 
@@ -37,6 +37,16 @@ def ordered_lessons(course: Course, include_unpublished: bool = False) -> list[L
     return out
 
 
+def required_previous(course: Course, lessons: list[Lesson], idx: int) -> Lesson | None:
+    """General English is one sequence. IELTS skills are independent: lessons unlock in order within a module."""
+    if idx <= 0:
+        return None
+    prev = lessons[idx - 1]
+    if course.track == Track.ielts_academic and prev.module_id != lessons[idx].module_id:
+        return None
+    return prev
+
+
 def lesson_lock(user: User, lesson: Lesson, prev: Lesson | None, progress: dict, has_premium: bool,
                 placement_required: bool) -> str | None:
     """Return a lock reason, or None when the lesson can be opened."""
@@ -61,7 +71,7 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
     progress = progress_map(db, user.id, [l.id for l in lessons])
     access = get_access_state(db, user)
     placement_required = bool(user.profile and user.profile.placement_required)
-    prev_of = {l.id: (lessons[i - 1] if i > 0 else None) for i, l in enumerate(lessons)}
+    prev_of = {l.id: required_previous(course, lessons, i) for i, l in enumerate(lessons)}
     modules = []
     total_done = 0
     for m in sorted(course.modules, key=lambda m: m.order_index):
@@ -118,7 +128,8 @@ def open_lesson(db: Session, user: User, lesson_id: uuid.UUID) -> tuple[Lesson, 
         raise not_found("Lesson")
     lessons = ordered_lessons(lesson.module.course)
     idx = next((i for i, l in enumerate(lessons) if l.id == lesson.id), None)
-    prev = lessons[idx - 1] if idx else None
+    prev = required_previous(lesson.module.course, lessons, idx) if idx is not None else None
+    nav_prev = lessons[idx - 1] if idx else None
     nxt = lessons[idx + 1] if idx is not None and idx + 1 < len(lessons) else None
     progress = progress_map(db, user.id, [lesson.id] + ([prev.id] if prev else []))
     access = get_access_state(db, user)
@@ -129,6 +140,6 @@ def open_lesson(db: Session, user: User, lesson_id: uuid.UUID) -> tuple[Lesson, 
     if reason:
         raise LOCK_ERRORS[reason]
     p = progress.get(lesson.id)
-    return lesson, {"prev": prev.id if prev else None, "next": nxt.id if nxt else None,
+    return lesson, {"prev": nav_prev.id if nav_prev else None, "next": nxt.id if nxt else None,
                     "status": p.status if p else ProgressStatus.not_started,
                     "best_score": p.best_score if p else None}

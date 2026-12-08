@@ -22,6 +22,8 @@ export const api = {
   get: <T>(path: string) => fetch(`/api/backend${path}`, { cache: "no-store" }).then((r) => parse<T>(r)),
   post: <T>(path: string, body?: unknown) =>
     fetch(`/api/backend${path}`, { method: "POST", headers: mutateHeaders, body: JSON.stringify(body ?? {}) }).then((r) => parse<T>(r)),
+  put: <T>(path: string, body?: unknown) =>
+    fetch(`/api/backend${path}`, { method: "PUT", headers: mutateHeaders, body: JSON.stringify(body ?? {}) }).then((r) => parse<T>(r)),
   patch: <T>(path: string, body?: unknown) =>
     fetch(`/api/backend${path}`, { method: "PATCH", headers: mutateHeaders, body: JSON.stringify(body ?? {}) }).then((r) => parse<T>(r)),
   del: <T>(path: string) => fetch(`/api/backend${path}`, { method: "DELETE", headers: mutateHeaders }).then((r) => parse<T>(r)),

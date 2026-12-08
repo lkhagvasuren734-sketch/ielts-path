@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { PageHeader, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
+import { WeeklyReport } from "@/components/WeeklyReport";
 
 type D = { skill_scores: Record<string, number | null>; weakest_skill: string | null; streak: number; longest_streak: number;
            completed_lessons: number; total_lessons: number };
@@ -27,7 +28,9 @@ export default function ProgressPage() {
         <Link href="/review" className="btn-outline">{mn ? "Алдаагаа засах" : "Review my mistakes"}</Link>
         <Link href="/placement" className="btn-outline">{mn ? "Дахин үнэлгээ өгөх" : "Retake assessment"}</Link>
       </div>
+      <WeeklyReport />
       <section className="card space-y-4 p-5">
+        <h2 className="text-lg font-semibold text-navy-900">{mn ? "Одоогийн чадварууд" : "Current skill levels"}</h2>
         {Object.entries(d.skill_scores).map(([s, v]) => (
           <div key={s}>
             <div className="mb-1 flex justify-between text-sm"><span className={`font-medium ${SKILL_STYLE[s]?.color}`}>{t(`nav.${s}` as DictKey)}</span><span>{v === null ? "—" : `${Math.round(v)}%`}</span></div>

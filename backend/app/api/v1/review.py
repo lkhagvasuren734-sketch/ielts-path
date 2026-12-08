@@ -72,15 +72,34 @@ def _feedback(db, target_type, ids):
     return out
 
 
+def _writing_out(s: WritingSubmission, fb: dict) -> dict:
+    return {"id": s.id, "task_type": s.task_type, "prompt": s.prompt, "text": s.text, "word_count": s.word_count,
+            "score": s.score, "estimated_band": s.estimated_band, "feedback_status": s.feedback_status,
+            "created_at": s.created_at, "lesson_id": s.lesson_id, "feedback": fb.get(s.id)}
+
+
+def _speaking_out(s: SpeakingAttempt, fb: dict) -> dict:
+    return {"id": s.id, "part": s.part, "prompt": s.prompt, "transcript": s.transcript,
+            "duration_seconds": s.duration_seconds, "feedback_status": s.feedback_status, "score": s.score,
+            "estimated_band": s.estimated_band, "created_at": s.created_at, "lesson_id": s.lesson_id,
+            "feedback": fb.get(s.id)}
+
+
 @router.get("/writing/submissions")
 def writing_history(user: CurrentUser, db: DB, limit: int = Query(30, le=100)) -> list[dict]:
     """Writing history stays visible even after access ends (it's the student's own work)."""
     subs = db.scalars(select(WritingSubmission).where(WritingSubmission.user_id == user.id)
                       .order_by(WritingSubmission.created_at.desc()).limit(limit)).all()
     fb = _feedback(db, AIFeedbackTarget.writing_submission, [s.id for s in subs])
-    return [{"id": s.id, "task_type": s.task_type, "prompt": s.prompt, "text": s.text, "word_count": s.word_count,
-             "score": s.score, "estimated_band": s.estimated_band, "feedback_status": s.feedback_status,
-             "created_at": s.created_at, "lesson_id": s.lesson_id, "feedback": fb.get(s.id)} for s in subs]
+    return [_writing_out(s, fb) for s in subs]
+
+
+@router.get("/writing/submissions/{submission_id}")
+def writing_submission(submission_id: uuid.UUID, user: CurrentUser, db: DB) -> dict:
+    s = db.get(WritingSubmission, submission_id)
+    if s is None or s.user_id != user.id:
+        raise not_found("Submission")
+    return _writing_out(s, _feedback(db, AIFeedbackTarget.writing_submission, [s.id]))
 
 
 @router.get("/speaking/attempts")
@@ -88,10 +107,15 @@ def speaking_history(user: CurrentUser, db: DB, limit: int = Query(30, le=100)) 
     rows = db.scalars(select(SpeakingAttempt).where(SpeakingAttempt.user_id == user.id)
                       .order_by(SpeakingAttempt.created_at.desc()).limit(limit)).all()
     fb = _feedback(db, AIFeedbackTarget.speaking_attempt, [s.id for s in rows])
-    return [{"id": s.id, "part": s.part, "prompt": s.prompt, "transcript": s.transcript,
-             "duration_seconds": s.duration_seconds, "feedback_status": s.feedback_status, "score": s.score,
-             "estimated_band": s.estimated_band, "created_at": s.created_at, "lesson_id": s.lesson_id,
-             "feedback": fb.get(s.id)} for s in rows]
+    return [_speaking_out(s, fb) for s in rows]
+
+
+@router.get("/speaking/attempts/{attempt_id}")
+def speaking_attempt(attempt_id: uuid.UUID, user: CurrentUser, db: DB) -> dict:
+    s = db.get(SpeakingAttempt, attempt_id)
+    if s is None or s.user_id != user.id:
+        raise not_found("Attempt")
+    return _speaking_out(s, _feedback(db, AIFeedbackTarget.speaking_attempt, [s.id]))
 
 
 @router.get("/ai/status")

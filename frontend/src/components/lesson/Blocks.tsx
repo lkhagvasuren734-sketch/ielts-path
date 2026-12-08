@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { ContentBlock } from "@/lib/types";
 import { useI18n } from "@/lib/i18n";
-import { LineChart } from "./LineChart";
+import { BarChart, LineChart, ProcessDiagram } from "./LineChart";
 
 function MnToggle({ en, mn }: { en?: string | null; mn?: string | null }) {
   const { lang } = useI18n();
@@ -91,12 +91,17 @@ export function BlockView({ b }: { b: ContentBlock }) {
       );
     }
     case "image": {
-      const chart = b.data?.chart as { years: number[]; series: Record<string, number[]> } | undefined;
+      const chart = b.data?.chart as { type?: string; years?: number[]; categories?: string[]; series: Record<string, number[]> } | undefined;
+      const process = b.data?.process as { steps: string[] } | undefined;
       return (
         <section className="card p-5">
           <h3 className="mb-2 text-lg font-semibold text-navy-900">{b.heading}</h3>
-          {chart ? (
+          {chart?.type === "bar" && chart.categories ? (
+            <BarChart categories={chart.categories} series={chart.series} title={b.body_en ?? ""} />
+          ) : chart?.years ? (
             <LineChart years={chart.years} series={chart.series} title={b.body_en ?? ""} />
+          ) : process ? (
+            <ProcessDiagram steps={process.steps} />
           ) : (
             b.media_url && (
               // eslint-disable-next-line @next/next/no-img-element

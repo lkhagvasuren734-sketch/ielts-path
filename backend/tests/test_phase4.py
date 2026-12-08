@@ -224,3 +224,39 @@ def test_reminder_job(client, db, seeded):
     assert run(db)["reminders"] == 1
     assert run(db)["reminders"] == 0  # once per day
     assert db.scalar(select(Notification).where(Notification.type == "daily_reminder")).link == "/dashboard"
+
+
+def test_ielts_seed_is_additive_and_idempotent(db, seeded):
+    from sqlalchemy import func
+    from app.models import Course, Lesson, Module
+    from app.seed import run as seed_run
+    from app.seed.content_ielts import IELTS_MODULES
+    from app.seed.content_ielts_extra import EXTRA_LESSONS
+    expected = sum(len(m["lessons"]) for m in IELTS_MODULES) + sum(len(v) for v in EXTRA_LESSONS.values())
+    count = lambda: db.scalar(select(func.count()).select_from(Lesson).join(Module).join(Course)
+                              .where(Course.slug == "ielts-academic"))
+    assert count() == expected
+    # Delete one new lesson and re-run: only that one comes back.
+    l = db.scalar(select(Lesson).where(Lesson.slug == "task-1-process"))
+    db.delete(l)
+    db.commit()
+    seed_run.seed_ielts(db)
+    db.commit()
+    assert count() == expected
+
+
+def test_ielts_writing_is_tagged_as_ielts_task(client, db, seeded, fake_ai):
+    from app.models import Lesson
+    h = _onboard(client, "B2")
+    l = db.scalar(select(Lesson).where(Lesson.slug == "task-2-opinion"))
+    u = db.scalar(select(User))
+    db.scalar(select(UserProfile)).placement_required = False
+    for other in l.module.lessons:  # IELTS modules unlock independently: only this module's earlier lessons
+        if other.order_index < l.order_index:
+            db.add(LessonProgress(user_id=u.id, lesson_id=other.id, status="completed"))
+    db.commit()
+    ex = client.get(f"/api/v1/lessons/{l.id}", headers=h).json()["exercises"][0]
+    essay = " ".join(["Children who start early often find pronunciation easier, and this matters."] * 30)
+    client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h,
+                json={"answers": [{"question_id": q["id"], "text": essay} for q in ex["questions"]]})
+    assert fake_ai.calls[-1].task_type == "ielts_task2" and fake_ai.calls[-1].min_words == 250

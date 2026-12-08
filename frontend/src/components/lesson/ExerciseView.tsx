@@ -7,6 +7,7 @@ import type { ExercisePublic, ExerciseResult, QuestionPublic, QuestionResult } f
 import { ErrorNote } from "../ui";
 import { AudioPlayer } from "./AudioPlayer";
 import { SpeakingInput } from "./SpeakingInput";
+import { FeedbackPanel } from "../FeedbackPanel";
 
 type Ans = { key?: string; text?: string; transcript?: string; duration_seconds?: number };
 const KEYED = new Set(["mcq", "true_false_not_given", "yes_no_not_given", "matching"]);
@@ -146,7 +147,14 @@ export function ExerciseView({ ex, onResult }: { ex: ExercisePublic; onResult: (
                   )}
                 </div>
               )}
-              {r && isOpen(q) && <p className="mt-2 rounded-xl bg-navy-50 px-4 py-3 text-sm text-navy-800">{t("lesson.submitted")}</p>}
+              {r && isOpen(q) && (
+                <div className="mt-3">
+                  <p className="mb-3 rounded-xl bg-navy-50 px-4 py-3 text-sm text-navy-800">{t("lesson.submitted")}</p>
+                  {r.submission_id && (
+                    <FeedbackPanel kind={q.question_type === "open_writing" ? "writing" : "speaking"} id={r.submission_id} />
+                  )}
+                </div>
+              )}
             </li>
           );
         })}

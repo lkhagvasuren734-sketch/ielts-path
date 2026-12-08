@@ -42,18 +42,29 @@ def _practice_item(key: str, skill: str, minutes: int, title: str, title_mn: str
 
 
 def _scale(items: list[dict], total: int) -> list[dict]:
-    """Give each item its weighted share of the student's minutes, in 5-minute steps (at least 5)."""
+    """Split the student's minutes by weight in 5-minute units (largest remainder, at least one unit each)."""
     weights = [i.pop("_w") for i in items]
+    units = max(len(items), total // 5)
     weight_sum = sum(weights) or 1
-    for i, w in zip(items, weights):
-        i["minutes"] = max(5, int(round(total * w / weight_sum / 5.0)) * 5)
-    diff = total - sum(i["minutes"] for i in items)
-    for i in sorted(items, key=lambda x: -x["minutes"]):  # absorb rounding in the biggest items
-        if diff == 0:
-            break
-        step = max(-(i["minutes"] - 5), diff)
-        i["minutes"] += step
-        diff -= step
+    exact = [units * w / weight_sum for w in weights]
+    alloc = [max(1, int(e)) for e in exact]
+    by_remainder = sorted(range(len(items)), key=lambda k: exact[k] - alloc[k], reverse=True)
+    k = 0
+    while sum(alloc) < units:
+        alloc[by_remainder[k % len(items)]] += 1
+        k += 1
+    by_weight = sorted(range(len(items)), key=lambda k: weights[k])
+    k = 0
+    while sum(alloc) > units:  # only when the minimum of one unit each pushed us over
+        j = by_weight[k % len(items)]
+        if alloc[j] > 1:
+            alloc[j] -= 1
+        k += 1
+    for i, a in zip(items, alloc):
+        i["minutes"] = a * 5
+    extra = total - sum(i["minutes"] for i in items)  # totals that aren't a multiple of 5
+    if items and extra:
+        items[max(range(len(items)), key=lambda k: weights[k])]["minutes"] += extra
     return items
 
 
@@ -82,6 +93,9 @@ def generate_items(db: Session, user: User, total: int) -> tuple[list[dict], lis
         items.append({**_lesson_item("main_lesson", main, 0, *why), "_w": 15})
     # One lesson for each focus (weakest) skill, if a lesson for it is available.
     for n, skill in enumerate(focus):
+        if skill == "vocabulary":  # the vocabulary review already covers it: give it more time instead
+            items[0]["_w"] += 5
+            continue
         l = next((r for r in recs if _skill(r) == skill and str(r["id"]) not in used), None)
         why_en = f"{skill.capitalize()} is one of your weakest skills right now."
         why_mn = f"{SKILL_MN[skill]} одоогоор таны сул чадваруудын нэг."

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { DailyPlan } from "@/components/DailyPlan";
 import { Icon } from "@/components/icons";
 import { ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -73,6 +74,8 @@ export default function DashboardPage() {
           </div>
         </section>
       )}
+
+      <DailyPlan />
 
       {(d.repeated_mistakes.length > 0 || d.reassessment_due) && (
         <div className="grid gap-4 sm:grid-cols-2">
