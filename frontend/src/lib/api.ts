@@ -11,7 +11,8 @@ async function parse<T>(r: Response): Promise<T> {
   const data = await r.json().catch(() => ({}));
   if (!r.ok) {
     const e = (data as { error?: { code?: string; message?: string; message_mn?: string; details?: unknown } }).error ?? {};
-    throw new ApiError(r.status, e.code ?? "error", e.message ?? "Request failed", e.message_mn, e.details);
+    throw new ApiError(r.status, e.code ?? "error", e.message ?? `Request failed (${r.status})`,
+      e.message_mn ?? `Алдаа гарлаа (${r.status}). Дахин оролдоно уу.`, e.details);
   }
   return data as T;
 }

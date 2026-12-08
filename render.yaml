@@ -58,5 +58,7 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      # Public URL of the API service (shown at the top of its Render page). Free Render services can't
+      # receive private-network traffic, so the website must call the API's public https address.
       - key: BACKEND_URL
-        fromService: { type: web, name: ielts-path-api, property: host }
+        value: https://ielts-path-api.onrender.com

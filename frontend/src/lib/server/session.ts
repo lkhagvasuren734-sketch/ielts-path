@@ -9,6 +9,20 @@ function backendUrl(raw = process.env.BACKEND_URL ?? "http://localhost:8000/api/
   return u;
 }
 export const BACKEND_URL = backendUrl();
+
+/** Fetch the API; if it can't be reached, answer with a clear JSON error instead of crashing the route. */
+export async function backendFetch(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (e) {
+    console.error(`API unreachable at ${BACKEND_URL}:`, e);
+    return Response.json({ error: {
+      code: "api_unreachable",
+      message: "Can't reach the server right now. If the site was asleep, wait a minute and try again.",
+      message_mn: "Сервертэй холбогдож чадсангүй. Сайт унтаа байсан бол 1 минут хүлээгээд дахин оролдоно уу.",
+    } }, { status: 502 });
+  }
+}
 const ACCESS = "ip_at";
 const REFRESH = "ip_rt";
 const secure = process.env.NODE_ENV === "production";
@@ -58,7 +72,7 @@ export function clientHeaders(req: NextRequest): Record<string, string> {
 }
 
 export async function refreshTokens(refresh: string, req: NextRequest): Promise<Tokens | null> {
-  const r = await fetch(`${BACKEND_URL}/auth/refresh`, {
+  const r = await backendFetch(`${BACKEND_URL}/auth/refresh`, {
     method: "POST",
     headers: { "content-type": "application/json", ...clientHeaders(req) },
     body: JSON.stringify({ refresh_token: refresh }),

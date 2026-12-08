@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  BACKEND_URL, clearTokenCookies, clientHeaders, isSameOriginMutation, readTokens, refreshTokens, setTokenCookies,
+  BACKEND_URL, backendFetch, clearTokenCookies, clientHeaders, isSameOriginMutation, readTokens, refreshTokens, setTokenCookies,
   type Tokens,
 } from "@/lib/server/session";
 
@@ -10,7 +10,7 @@ async function handle(req: NextRequest, { params }: { params: Promise<{ path: st
   if (!path.every((p) => /^[A-Za-z0-9_.\-]+$/.test(p)) || path.includes("..")) {
     return NextResponse.json({ error: { code: "bad_path" } }, { status: 400 });
   }
-  if (!isSameOriginMutation(req)) return NextResponse.json({ error: { code: "csrf" } }, { status: 403 });
+  if (!isSameOriginMutation(req)) return NextResponse.json({ error: { code: "csrf", message: "Security check failed. Reload the page and try again.", message_mn: "Аюулгүй байдлын шалгалт амжилтгүй. Хуудсаа дахин ачаалаад оролдоно уу." } }, { status: 403 });
 
   const url = `${BACKEND_URL}/${path.join("/")}${req.nextUrl.search}`;
   const hasBody = !["GET", "HEAD"].includes(req.method);
@@ -18,7 +18,7 @@ async function handle(req: NextRequest, { params }: { params: Promise<{ path: st
   const ct = req.headers.get("content-type");
 
   const send = (access?: string) =>
-    fetch(url, {
+    backendFetch(url, {
       method: req.method,
       headers: {
         ...(ct ? { "content-type": ct } : {}),
