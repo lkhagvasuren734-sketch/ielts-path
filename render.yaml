@@ -25,8 +25,13 @@ services:
         value: staging
       - key: PAYMENT_PROVIDER
         value: disabled
+      # AI feedback: set AI_PROVIDER to "anthropic" and paste a key in the Render dashboard to switch it on
       - key: AI_PROVIDER
         value: disabled
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AI_DAILY_LIMIT_PER_USER
+        value: "15"
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
