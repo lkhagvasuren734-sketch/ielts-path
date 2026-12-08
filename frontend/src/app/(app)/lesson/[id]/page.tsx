@@ -1,0 +1,80 @@
+"use client";
+
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { BlockView } from "@/components/lesson/Blocks";
+import { ExerciseView } from "@/components/lesson/ExerciseView";
+import { ErrorNote, SKILL_STYLE, Spinner } from "@/components/ui";
+import { api, ApiError } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
+import type { ExerciseResult, LessonDetail } from "@/lib/types";
+
+export default function LessonPage() {
+  const { id } = useParams<{ id: string }>();
+  const router = useRouter();
+  const { t, pick, lang } = useI18n();
+  const [lesson, setLesson] = useState<LessonDetail | null>(null);
+  const [error, setError] = useState<ApiError | null>(null);
+  const [last, setLast] = useState<ExerciseResult | null>(null);
+
+  const load = useCallback(() => {
+    setError(null);
+    api.get<LessonDetail>(`/lessons/${id}`).then(setLesson).catch((e) => setError(e));
+  }, [id]);
+  useEffect(load, [load]);
+
+  if (error) {
+    const msg = (lang === "mn" && error.messageMn) || error.message;
+    return (
+      <div className="mx-auto max-w-xl space-y-4 py-10 text-center">
+        <ErrorNote message={msg} />
+        {error.code === "subscription_required" && <Link href="/membership" className="btn-accent">{t("trial.subscribe")}</Link>}
+        {error.code === "placement_required" && <Link href="/placement" className="btn-primary">{lang === "mn" ? "Шалгалт эхлүүлэх" : "Start placement test"}</Link>}
+        <button className="btn-ghost" onClick={() => router.back()}>{t("common.back")}</button>
+      </div>
+    );
+  }
+  if (!lesson) return <Spinner />;
+  const style = SKILL_STYLE[lesson.skill];
+  const completed = lesson.status === "completed" || last?.lesson_status === "completed";
+
+  return (
+    <div className="mx-auto max-w-3xl">
+      <Link href={`/learning/${lesson.course_slug}`} className="text-sm font-medium text-slate-500 hover:text-navy-800">← {lesson.module_title}</Link>
+      <header className="mt-3 mb-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`chip ${style.bg} ${style.color} capitalize`}>{lesson.skill}</span>
+          <span className="text-xs text-slate-500">{lesson.estimated_minutes} {t("common.minutes")}</span>
+          {completed && <span className="chip bg-sage-100 text-sage-700">✓ {lang === "mn" ? "Дууссан" : "Completed"}</span>}
+        </div>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">{lesson.title}</h1>
+        {lang === "mn" && lesson.title_mn && <p className="text-slate-500">{lesson.title_mn}</p>}
+        {(lesson.summary || lesson.summary_mn) && <p className="mt-2 text-slate-600">{pick(lesson.summary, lesson.summary_mn)}</p>}
+      </header>
+
+      <div className="space-y-4">
+        {lesson.content_blocks.map((b) => <BlockView key={b.id} b={b} />)}
+        {lesson.exercises.map((ex) => <ExerciseView key={ex.id} ex={ex} onResult={setLast} />)}
+      </div>
+
+      {last && (
+        <div className={`sticky bottom-20 mt-6 rounded-2xl p-4 shadow-lg lg:bottom-4 ${last.lesson_status === "completed" ? "bg-sage-600 text-white" : "bg-white border border-amber-200"}`}>
+          {last.lesson_status === "completed" ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="font-semibold">🎉 {t("lesson.completed")} {last.lesson_score && `${Math.round(Number(last.lesson_score))}%`}</p>
+              {last.next_lesson_id && <Link href={`/lesson/${last.next_lesson_id}`} className="btn bg-white text-sage-700">{t("lesson.nextLesson")} →</Link>}
+            </div>
+          ) : last.needs_extra_practice ? (
+            <p className="text-sm text-amber-900">{t("lesson.extraPractice", { p: lesson.pass_score })}</p>
+          ) : null}
+        </div>
+      )}
+
+      <nav className="mt-10 flex justify-between border-t border-slate-200 pt-5">
+        {lesson.previous_lesson_id ? <Link href={`/lesson/${lesson.previous_lesson_id}`} className="btn-ghost">← {t("common.back")}</Link> : <span />}
+        {lesson.next_lesson_id && completed && <Link href={`/lesson/${lesson.next_lesson_id}`} className="btn-primary">{t("lesson.nextLesson")} →</Link>}
+      </nav>
+    </div>
+  );
+}

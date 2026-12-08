@@ -1,0 +1,95 @@
+import uuid
+
+from fastapi import APIRouter
+from sqlalchemy import func, select
+
+from app.api.deps import DB, CurrentUser
+from app.core.errors import AppError
+from app.models import Course, Lesson, LessonProgress, Module
+from app.models.enums import CEFRLevel, ProgressStatus, Skill, Track
+from app.schemas.content import CourseDetail, CourseSummary, LessonDetail
+from app.services import curriculum
+
+router = APIRouter(tags=["courses"])
+
+
+@router.get("/courses", response_model=list[CourseSummary])
+def list_courses(user: CurrentUser, db: DB, track: Track | None = None, level: CEFRLevel | None = None):
+    q = select(Course).where(Course.is_published.is_(True))
+    if track:
+        q = q.where(Course.track == track)
+    if level:
+        q = q.where(Course.cefr_level == level)
+    courses = db.scalars(q.order_by(Course.track, Course.order_index)).all()
+    ids = [c.id for c in courses]
+    counts = dict(db.execute(
+        select(Module.course_id, func.count(Lesson.id)).join(Lesson, Lesson.module_id == Module.id)
+        .where(Module.course_id.in_(ids), Module.is_published.is_(True), Lesson.is_published.is_(True))
+        .group_by(Module.course_id)).all()) if ids else {}
+    mods = dict(db.execute(select(Module.course_id, func.count(Module.id)).where(
+        Module.course_id.in_(ids), Module.is_published.is_(True)).group_by(Module.course_id)).all()) if ids else {}
+    done = dict(db.execute(
+        select(Module.course_id, func.count(LessonProgress.id))
+        .join(Lesson, Lesson.module_id == Module.id).join(LessonProgress, LessonProgress.lesson_id == Lesson.id)
+        .where(LessonProgress.user_id == user.id, LessonProgress.status == ProgressStatus.completed,
+               Module.course_id.in_(ids)).group_by(Module.course_id)).all()) if ids else {}
+    out = []
+    for c in courses:
+        item = CourseSummary.model_validate(c)
+        item.lesson_count, item.module_count, item.completed_lessons = counts.get(c.id, 0), mods.get(c.id, 0), done.get(c.id, 0)
+        out.append(item)
+    return out
+
+
+@router.get("/courses/{slug}", response_model=CourseDetail)
+def course_detail(slug: str, user: CurrentUser, db: DB):
+    return curriculum.course_tree(db, user, curriculum.load_course(db, slug))
+
+
+@router.get("/lessons/{lesson_id}", response_model=LessonDetail)
+def lesson_detail(lesson_id: uuid.UUID, user: CurrentUser, db: DB):
+    lesson, nav = curriculum.open_lesson(db, user, lesson_id)
+    exercises = []
+    for e in lesson.exercises:
+        exercises.append({
+            "id": e.id, "title": e.title, "instructions_en": e.instructions_en, "instructions_mn": e.instructions_mn,
+            "exercise_type": e.exercise_type, "skill": e.skill, "order_index": e.order_index,
+            "audio_url": e.audio_url, "passage": e.passage, "max_plays": e.max_plays,
+            "has_audio_transcript": bool(e.audio_transcript), "data": e.data, "questions": e.questions,
+        })
+    return {
+        "id": lesson.id, "slug": lesson.slug, "title": lesson.title, "title_mn": lesson.title_mn,
+        "summary": lesson.summary, "summary_mn": lesson.summary_mn, "lesson_type": lesson.lesson_type,
+        "skill": lesson.skill, "estimated_minutes": lesson.estimated_minutes, "pass_score": lesson.pass_score,
+        "module_id": lesson.module_id, "module_title": lesson.module.title,
+        "course_slug": lesson.module.course.slug, "content_blocks": lesson.content_blocks, "exercises": exercises,
+        "status": nav["status"], "best_score": nav["best_score"], "previous_lesson_id": nav["prev"],
+        "next_lesson_id": nav["next"],
+    }
+
+
+def _student_course_slugs(user) -> list[str]:
+    p = user.profile
+    level = (p.current_level or p.self_reported_level) if p else None
+    slugs = [f"general-{(level or 'A1').lower()}"]
+    if level in ("B1", "B2", "C1", "C2") or (p and p.main_objective and str(p.main_objective).startswith("ielts")):
+        slugs.append("ielts-academic")
+    return slugs
+
+
+@router.get("/skills/{skill}/lessons")
+def lessons_by_skill(skill: Skill, user: CurrentUser, db: DB) -> dict:
+    """All lessons for one skill in the student's current level course (and IELTS course where relevant)."""
+    items = []
+    for slug in _student_course_slugs(user):
+        try:
+            tree = curriculum.course_tree(db, user, curriculum.load_course(db, slug))
+        except AppError:  # course not published yet
+            continue
+        for m in tree["modules"]:
+            for l in m["lessons"]:
+                if l["skill"] == skill:
+                    items.append({**l, "course_slug": tree["slug"], "course_title": tree["title"],
+                                  "course_title_mn": tree["title_mn"], "track": tree["track"],
+                                  "module_title": m["title"], "module_title_mn": m["title_mn"]})
+    return {"skill": skill, "courses": _student_course_slugs(user), "lessons": items}

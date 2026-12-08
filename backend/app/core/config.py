@@ -1,0 +1,76 @@
+"""Application settings. Every secret comes from the environment, never from code."""
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    # General
+    app_name: str = "IELTS Path API"
+    environment: Literal["development", "test", "staging", "production"] = "development"
+    debug: bool = False
+    api_prefix: str = "/api/v1"
+    frontend_url: str = "http://localhost:3000"
+    cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
+
+    # Database
+    database_url: str = "postgresql+psycopg://ielts:ielts@localhost:5432/ielts_path"
+
+    # Auth / tokens
+    jwt_secret: SecretStr = SecretStr("")
+    jwt_algorithm: str = "HS256"
+    access_token_minutes: int = 15
+    refresh_token_days: int = 30
+
+    # Google OAuth (ID-token verification on the backend)
+    google_client_id: str | None = None
+
+    # Trial and membership defaults (admin can override in the DB)
+    trial_hours: int = 24
+    membership_price_mnt: int = 70000
+    membership_days: int = 30
+
+    # Payments
+    payment_provider: Literal["qpay", "disabled"] = "disabled"
+    payment_sandbox: bool = True
+    qpay_base_url: str = "https://merchant-sandbox.qpay.mn"
+    qpay_username: str | None = None
+    qpay_password: SecretStr | None = None
+    qpay_invoice_code: str | None = None
+    payment_callback_base_url: str = "http://localhost:8000"
+
+    # AI
+    ai_provider: Literal["anthropic", "disabled"] = "disabled"
+    anthropic_api_key: SecretStr | None = None
+    anthropic_model: str = "claude-sonnet-5-5"
+
+    # Storage
+    storage_dir: str = "./storage"
+    max_upload_mb: int = 20
+
+    # Rate limiting (requests per minute per IP for sensitive routes)
+    auth_rate_limit_per_minute: int = 10
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def split_origins(cls, v):
+        if isinstance(v, str):
+            return [o.strip() for o in v.split(",") if o.strip()]
+        return v
+
+    def validate_for_runtime(self) -> None:
+        secret = self.jwt_secret.get_secret_value()
+        if len(secret) < 32:
+            raise RuntimeError(
+                "JWT_SECRET must be set to a random string of at least 32 characters "
+                "(generate one with: python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+            )
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

@@ -1,0 +1,171 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { api, ApiError } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
+import type { ExercisePublic, ExerciseResult, QuestionPublic, QuestionResult } from "@/lib/types";
+import { ErrorNote } from "../ui";
+import { AudioPlayer } from "./AudioPlayer";
+import { SpeakingInput } from "./SpeakingInput";
+
+type Ans = { key?: string; text?: string; transcript?: string; duration_seconds?: number };
+const KEYED = new Set(["mcq", "true_false_not_given", "yes_no_not_given", "matching"]);
+
+function wordCount(s: string) {
+  return s.trim() ? s.trim().split(/\s+/).length : 0;
+}
+
+function QuestionInput({ q, a, set, result, disabled }: {
+  q: QuestionPublic; a: Ans; set: (a: Ans) => void; result?: QuestionResult; disabled: boolean;
+}) {
+  const { t, lang } = useI18n();
+  if (KEYED.has(q.question_type) && q.options) {
+    return (
+      <div className="grid gap-2 sm:grid-cols-2">
+        {q.options.map((o) => {
+          const chosen = a.key === o.key;
+          const state = result
+            ? chosen ? (result.is_correct ? "border-sage-500 bg-sage-50 text-sage-700" : "border-red-400 bg-red-50 text-red-800")
+              : result.correct_answer === o.text && !result.is_correct ? "border-sage-400 border-dashed" : "border-slate-200"
+            : chosen ? "border-navy-700 bg-navy-50 text-navy-900 ring-2 ring-navy-100" : "border-slate-200 hover:border-navy-300";
+          return (
+            <button key={o.key} type="button" disabled={disabled} onClick={() => set({ key: o.key })} aria-pressed={chosen}
+              className={`rounded-xl border bg-white px-4 py-3 text-left text-sm font-medium transition ${state}`}>
+              {o.text}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+  if (q.question_type === "open_writing") {
+    const wc = wordCount(a.text ?? "");
+    return (
+      <div>
+        <textarea className="input min-h-44 leading-relaxed" value={a.text ?? ""} disabled={disabled}
+          onChange={(e) => set({ text: e.target.value })} spellCheck={false} />
+        <div className="mt-1 flex justify-between text-xs text-slate-500">
+          <span>{q.min_words ? t("lesson.minWords", { n: q.min_words }) : ""}</span>
+          <span className={q.min_words && wc < q.min_words ? "text-amber-700" : "text-sage-700"}>{wc} {t("lesson.words")}</span>
+        </div>
+      </div>
+    );
+  }
+  if (q.question_type === "open_speaking") {
+    return <SpeakingInput value={a.transcript ?? ""} disabled={disabled} onChange={(v) => set({ ...a, transcript: v })}
+      onDuration={(s) => set({ ...a, duration_seconds: (a.duration_seconds ?? 0) + s })} />;
+  }
+  return (
+    <input className={`input ${result ? (result.is_correct ? "border-sage-500" : "border-red-400") : ""}`} value={a.text ?? ""}
+      disabled={disabled} onChange={(e) => set({ text: e.target.value })} autoCapitalize="off" autoComplete="off"
+      placeholder={lang === "mn" ? "Хариултаа бичнэ үү" : "Type your answer"} />
+  );
+}
+
+export function ExerciseView({ ex, onResult }: { ex: ExercisePublic; onResult: (r: ExerciseResult) => void }) {
+  const { t, pick, lang } = useI18n();
+  const [answers, setAnswers] = useState<Record<string, Ans>>({});
+  const [result, setResult] = useState<ExerciseResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const started = useRef(Date.now());
+  const plays = useRef(0);
+
+  const isOpen = (q: QuestionPublic) => q.question_type === "open_writing" || q.question_type === "open_speaking";
+  const ready = ex.questions.every((q) => {
+    const a = answers[q.id];
+    if (!a) return false;
+    if (q.question_type === "open_speaking") return Boolean(a.transcript?.trim());
+    return Boolean(a.key || a.text?.trim());
+  });
+
+  async function submit() {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await api.post<ExerciseResult>(`/exercises/${ex.id}/submit`, {
+        answers: ex.questions.map((q) => ({ question_id: q.id, ...answers[q.id] })),
+        time_spent_seconds: Math.min(7200, Math.round((Date.now() - started.current) / 1000)),
+        plays_used: plays.current || null,
+      });
+      setResult(r);
+      onResult(r);
+    } catch (e) {
+      setError(e instanceof ApiError ? (lang === "mn" && e.messageMn) || e.message : t("common.error"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function retry() {
+    setResult(null);
+    setAnswers((prev) => Object.fromEntries(Object.entries(prev).filter(([id]) => {
+      const r = result?.results.find((x) => x.question_id === id);
+      return r?.is_correct; // keep correct answers, clear the wrong ones
+    })));
+    started.current = Date.now();
+  }
+
+  const byId = Object.fromEntries((result?.results ?? []).map((r) => [r.question_id, r]));
+  return (
+    <section className="card p-5 sm:p-6">
+      <div className="mb-4">
+        <h3 className="text-lg font-semibold text-navy-900">{ex.title}</h3>
+        {(ex.instructions_en || ex.instructions_mn) && (
+          <p className="mt-1 text-sm text-slate-600">{pick(ex.instructions_en, ex.instructions_mn)}</p>
+        )}
+      </div>
+      {(ex.audio_url || ex.has_audio_transcript) && (
+        <div className="mb-5">
+          <AudioPlayer exerciseId={ex.id} audioUrl={ex.audio_url} hasScript={ex.has_audio_transcript} maxPlays={ex.max_plays}
+            onPlay={(n) => { plays.current = n; }} />
+        </div>
+      )}
+      {ex.passage && (
+        <article className="mb-6 max-h-[28rem] overflow-y-auto whitespace-pre-line rounded-2xl bg-slate-50 p-5 text-[15px] leading-7 text-slate-800">
+          {ex.passage}
+        </article>
+      )}
+      <ol className="space-y-6">
+        {ex.questions.map((q, i) => {
+          const r = byId[q.id];
+          return (
+            <li key={q.id}>
+              <p className="mb-2 font-medium text-slate-900">
+                <span className="mr-2 text-slate-400">{i + 1}.</span>{q.prompt}
+              </p>
+              {q.prompt_mn && <p className="-mt-1 mb-2 text-sm text-slate-500" lang="mn">{q.prompt_mn}</p>}
+              <QuestionInput q={q} a={answers[q.id] ?? {}} set={(a) => setAnswers({ ...answers, [q.id]: a })} result={r}
+                disabled={Boolean(result) || busy} />
+              {r && r.is_correct !== null && (
+                <div className={`mt-2 rounded-xl px-4 py-3 text-sm ${r.is_correct ? "bg-sage-50 text-sage-700" : "bg-red-50 text-red-800"}`}>
+                  <p className="font-semibold">{r.is_correct ? `✓ ${t("lesson.correct")}` : `✗ ${t("lesson.incorrect")}`}</p>
+                  {!r.is_correct && r.correct_answer && <p className="mt-0.5">{t("lesson.answer")}: <strong>{r.correct_answer}</strong></p>}
+                  {(r.explanation_en || r.explanation_mn) && !r.is_correct && (
+                    <p className="mt-1 text-slate-700">{r.explanation_en}{r.explanation_mn && <span className="block text-slate-500" lang="mn">{r.explanation_mn}</span>}</p>
+                  )}
+                </div>
+              )}
+              {r && isOpen(q) && <p className="mt-2 rounded-xl bg-navy-50 px-4 py-3 text-sm text-navy-800">{t("lesson.submitted")}</p>}
+            </li>
+          );
+        })}
+      </ol>
+      {error && <div className="mt-4"><ErrorNote message={error} /></div>}
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        {!result ? (
+          <button className="btn-primary" onClick={submit} disabled={!ready || busy}>{busy ? t("common.loading") : t("lesson.check")}</button>
+        ) : (
+          <>
+            {result.total_objective > 0 && (
+              <span className="text-sm font-semibold text-navy-900">{result.correct} / {result.total_objective}</span>
+            )}
+            {result.results.some((r) => r.is_correct === false) && (
+              <button className="btn-outline" onClick={retry}>{t("lesson.tryAgain")}</button>
+            )}
+          </>
+        )}
+      </div>
+    </section>
+  );
+}

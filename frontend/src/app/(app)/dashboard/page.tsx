@@ -1,0 +1,132 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Icon } from "@/components/icons";
+import { ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
+import { api } from "@/lib/api";
+import { useI18n, type DictKey } from "@/lib/i18n";
+import { levelName } from "@/lib/levels";
+import { useMe } from "@/lib/me";
+import type { LessonSummary } from "@/lib/types";
+
+type Dashboard = {
+  current_level: string | null; target_band: string | null; target_exam_date: string | null; placement_required: boolean;
+  daily_goal_minutes: number; today_minutes: number; streak: number; longest_streak: number;
+  course: { slug: string; title: string | null; title_mn: string | null };
+  completed_lessons: number; remaining_lessons: number; total_lessons: number;
+  skill_scores: Record<string, number | null>; weakest_skill: string | null;
+  next_lesson: (LessonSummary & { module_title: string; module_title_mn: string | null }) | null;
+  vocabulary: { learning: number; mastered: number };
+  access: { state: string; subscription_expires_at: string | null; trial_ends_at: string | null };
+};
+
+const SKILLS = ["grammar", "writing", "listening", "speaking", "reading", "vocabulary"] as const;
+
+export default function DashboardPage() {
+  const { t, pick, lang } = useI18n();
+  const { me } = useMe();
+  const [d, setD] = useState<Dashboard | null>(null);
+  useEffect(() => { api.get<Dashboard>("/dashboard").then(setD); }, []);
+  if (!d || !me) return <Spinner />;
+  const mn = lang === "mn";
+  const firstName = me.user.full_name.split(" ")[0];
+  const goalPct = (d.today_minutes / d.daily_goal_minutes) * 100;
+  const accessLabel = { subscribed: mn ? "Идэвхтэй гишүүн" : "Active member", trial: mn ? "Үнэгүй туршилт" : "Free trial",
+    expired: mn ? "Гишүүнчлэлгүй" : "No membership", admin: "Admin" }[d.access.state];
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <p className="text-sm text-slate-500">{mn ? "Сайн байна уу" : "Welcome back"},</p>
+        <h1 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">{firstName} 👋</h1>
+      </div>
+
+      {d.placement_required && (
+        <div className="card flex flex-col gap-3 border-navy-200 bg-navy-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-semibold text-navy-900">{mn ? "Түвшин тогтоох шалгалтаа өгнө үү" : "Take your placement test"}</p>
+            <p className="text-sm text-navy-700">{mn ? "Дүрэм, бичих, сонсох — ~30 минут. Үр дүнгээр таны хувийн суралцах зам гарна." : "Grammar, writing, listening — about 30 minutes. Your personal learning path is built from the results."}</p>
+          </div>
+          <Link href="/placement" className="btn-primary shrink-0">{mn ? "Эхлүүлэх" : "Start"}</Link>
+        </div>
+      )}
+
+      {/* Next recommended lesson */}
+      {d.next_lesson && (
+        <section className="card overflow-hidden">
+          <div className="flex flex-col gap-4 bg-gradient-to-br from-navy-800 to-navy-950 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-sage-300">{mn ? "Таны дараагийн санал болгож буй хичээл" : "Your next recommended lesson"}</p>
+              <h2 className="mt-1 text-xl font-bold">{pick(d.next_lesson.title, d.next_lesson.title_mn)}</h2>
+              <p className="text-sm text-navy-200">{pick(d.next_lesson.module_title, d.next_lesson.module_title_mn)} · {d.next_lesson.estimated_minutes} {t("common.minutes")}</p>
+            </div>
+            <Link href={`/lesson/${d.next_lesson.id}`} className="btn shrink-0 bg-sage-500 text-white hover:bg-sage-400">{t("common.continue")} →</Link>
+          </div>
+        </section>
+      )}
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat label={mn ? "Одоогийн түвшин" : "Current level"} value={levelName(d.current_level, lang)} />
+        <Stat label={mn ? "Зорилтот IELTS" : "Target IELTS band"} value={d.target_band ?? "—"} />
+        <Stat label={mn ? "Суралцсан өдөр дараалан" : "Learning streak"} value={`${d.streak} ${mn ? "өдөр" : d.streak === 1 ? "day" : "days"}`} icon="flame" />
+        <Stat label={mn ? "Гишүүнчлэл" : "Membership"} value={accessLabel ?? ""} href="/membership" />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <section className="card p-5">
+          <h3 className="font-semibold text-navy-900">{mn ? "Өнөөдрийн зорилго" : "Today's goal"}</h3>
+          <p className="mt-3 text-3xl font-bold text-navy-900">{d.today_minutes}<span className="text-base font-medium text-slate-500"> / {d.daily_goal_minutes} {t("common.minutes")}</span></p>
+          <div className="mt-3"><ProgressBar value={goalPct} /></div>
+        </section>
+        <section className="card p-5">
+          <h3 className="font-semibold text-navy-900">{pick(d.course.title, d.course.title_mn)}</h3>
+          <p className="mt-3 text-3xl font-bold text-navy-900">{d.completed_lessons}<span className="text-base font-medium text-slate-500"> / {d.total_lessons} {mn ? "хичээл" : "lessons"}</span></p>
+          <div className="mt-3"><ProgressBar value={d.total_lessons ? (d.completed_lessons / d.total_lessons) * 100 : 0} color="bg-navy-600" /></div>
+          <p className="mt-2 text-xs text-slate-500">{d.remaining_lessons} {mn ? "хичээл үлдсэн" : "lessons remaining"}</p>
+        </section>
+        <section className="card p-5">
+          <h3 className="font-semibold text-navy-900">{t("nav.vocabulary")}</h3>
+          <p className="mt-3 text-3xl font-bold text-navy-900">{d.vocabulary.mastered}<span className="text-base font-medium text-slate-500"> {mn ? "эзэмшсэн" : "mastered"}</span></p>
+          <p className="mt-2 text-xs text-slate-500">{d.vocabulary.learning} {mn ? "үг сурч байна" : "words in progress"}</p>
+        </section>
+      </div>
+
+      <section className="card p-5">
+        <div className="mb-4 flex items-center justify-between">
+          <h3 className="font-semibold text-navy-900">{mn ? "Чадварын түвшин" : "Skill profile"}</h3>
+          {d.weakest_skill && <span className="chip bg-amber-soft text-amber-800">{mn ? "Сул тал" : "Focus"}: {t(`nav.${d.weakest_skill}` as DictKey)}</span>}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SKILLS.map((s) => {
+            const v = d.skill_scores[s];
+            return (
+              <div key={s} className={`rounded-xl p-3 ${d.weakest_skill === s ? "bg-amber-soft" : "bg-slate-50"}`}>
+                <div className="mb-2 flex items-center justify-between text-sm">
+                  <span className={`font-medium ${SKILL_STYLE[s].color}`}>{t(`nav.${s}` as DictKey)}</span>
+                  <span className="font-semibold text-slate-700">{v === null ? "—" : `${Math.round(v)}%`}</span>
+                </div>
+                <ProgressBar value={v ?? 0} color={d.weakest_skill === s ? "bg-amber-500" : "bg-sage-500"} />
+              </div>
+            );
+          })}
+        </div>
+        {Object.values(d.skill_scores).every((v) => v === null) && (
+          <p className="mt-4 text-sm text-slate-500">{mn ? "Хичээл, шалгалт өгөх тусам чадварын оноо тань энд харагдана." : "Your skill scores appear here as you complete lessons and assessments."}</p>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function Stat({ label, value, icon, href }: { label: string; value: string; icon?: string; href?: string }) {
+  const body = (
+    <>
+      <p className="text-xs font-medium text-slate-500">{label}</p>
+      <p className="mt-1 flex items-center gap-1.5 text-lg font-bold text-navy-900">
+        {icon && <Icon name={icon} className="h-5 w-5 text-orange-500" />}{value}
+      </p>
+    </>
+  );
+  return href ? <Link href={href} className="card p-4 hover:shadow-md">{body}</Link> : <div className="card p-4">{body}</div>;
+}

@@ -1,0 +1,159 @@
+"""Seed reference data and sample content. Idempotent: existing courses/assessments are skipped.
+
+Usage:
+    python -m app.seed.run                    # plans, settings, curriculum, placement test, vocabulary
+    ADMIN_EMAIL=... ADMIN_PASSWORD=... python -m app.seed.run --admin   # also create/upgrade an admin account
+"""
+import argparse
+import logging
+import os
+import uuid
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.core.config import get_settings
+from app.core.security import hash_password
+from app.db.session import SessionLocal
+from app.models import (
+    AppSetting, Assessment, Course, Exercise, Lesson, LessonContent, Module, SubscriptionPlan, User,
+)
+from app.models.enums import AssessmentKind, CEFRLevel, Role, Track
+from app.seed.builder import _add_questions, add_vocab, build_module
+from app.seed.content_a import A1_PRESENT_CONTINUOUS, A1_PRESENT_SIMPLE, A1_SENTENCES, A2_COMPARATIVES, A2_PAST_SIMPLE
+from app.seed.content_b import B1_CONDITIONALS, B1_PRESENT_PERFECT, B2_COMPLEX_SENTENCES, C1_ADVANCED, C2_NUANCE
+from app.seed.content_ielts import ACADEMIC_VOCAB, IELTS_MODULES, PLACEMENT
+from app.services.auth import _bootstrap_user, find_user_by_email
+from app.services.settings_store import set_setting
+
+log = logging.getLogger("seed")
+
+GENERAL_COURSES = [
+    (CEFRLevel.A1, "general-a1", "A1 Beginner: English foundations", "A1 Анхан шат: Англи хэлний суурь",
+     "Basic sentence structures, Present Simple, Present Continuous, basic vocabulary and everyday conversations.",
+     "Энгийн өгүүлбэрийн бүтэц, одоо цаг, үндсэн үгсийн сан, өдөр тутмын харилцан яриа.",
+     [A1_SENTENCES, A1_PRESENT_SIMPLE, A1_PRESENT_CONTINUOUS]),
+    (CEFRLevel.A2, "general-a2", "A2 Elementary", "A2 Анхан дунд шат",
+     "Past Simple, future forms, comparatives and superlatives, modal verbs and everyday writing.",
+     "Өнгөрсөн цаг, ирээдүй цаг, харьцуулах зэрэг, модаль үйл үг, өдөр тутмын бичвэр.", [A2_PAST_SIMPLE, A2_COMPARATIVES]),
+    (CEFRLevel.B1, "general-b1", "B1 Intermediate", "B1 Дунд шат",
+     "Present Perfect, passive voice, conditionals, relative clauses, complex sentences and paragraph writing.",
+     "Одоо төгссөн цаг, үйлдэгдэхүүн хэв, нөхцөлт өгүүлбэр, тодотгол өгүүлбэр, догол мөр бичих.",
+     [B1_PRESENT_PERFECT, B1_CONDITIONALS]),
+    (CEFRLevel.B2, "general-b2", "B2 Upper Intermediate", "B2 Дунд дээд шат",
+     "Advanced grammar, complex sentence structures, academic vocabulary, essay writing and argument development.",
+     "Ахисан түвшний дүрэм, нийлмэл өгүүлбэр, академик үгсийн сан, эссэ бичих, аргумент хөгжүүлэх.", [B2_COMPLEX_SENTENCES]),
+    (CEFRLevel.C1, "general-c1", "C1 Advanced", "C1 Ахисан шат",
+     "Advanced academic vocabulary, complex grammatical structures, critical reading, advanced essays and academic discussion.",
+     "Ахисан академик үгсийн сан, нарийн бүтэцтэй дүрэм, шүүмжлэлт унших, эссэ, академик хэлэлцүүлэг.", [C1_ADVANCED]),
+    (CEFRLevel.C2, "general-c2", "C2 Proficient", "C2 Төгс эзэмшсэн шат",
+     "Nuanced vocabulary, advanced writing and speaking, idiomatic language and sophisticated argumentation.",
+     "Нарийн утгатай үгс, ахисан бичих ба ярих, хэлц үг, боловсронгуй аргументчилал.", [C2_NUANCE]),
+]
+
+
+def seed_plans_and_settings(db: Session) -> None:
+    s = get_settings()
+    if not db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == "monthly")):
+        db.add(SubscriptionPlan(code="monthly", name_en="IELTS PATH Monthly Membership", name_mn="IELTS PATH сарын гишүүнчлэл",
+                                price_mnt=s.membership_price_mnt, duration_days=s.membership_days, is_active=True))
+    if db.get(AppSetting, "trial_hours") is None:
+        set_setting(db, "trial_hours", s.trial_hours, description="Length of the free trial for new users, in hours")
+        set_setting(db, "trial_enabled", True, description="Give new users a free trial on registration")
+
+
+def seed_general(db: Session) -> None:
+    for order, (level, slug, title, title_mn, desc, desc_mn, modules) in enumerate(GENERAL_COURSES):
+        if db.scalar(select(Course.id).where(Course.slug == slug)):
+            continue
+        c = Course(slug=slug, title=title, title_mn=title_mn, description=desc, description_mn=desc_mn,
+                   track=Track.general_english, cefr_level=level, order_index=order, is_published=True)
+        db.add(c)
+        for i, m in enumerate(modules):
+            # First lesson of the very first A1 module is free forever (taster after the trial ends).
+            build_module(db, c, i, m, free_first_lesson=(order == 0 and i == 0))
+        db.flush()
+        log.info("seeded course %s", slug)
+
+
+def seed_ielts(db: Session) -> None:
+    if db.scalar(select(Course.id).where(Course.slug == "ielts-academic")):
+        return
+    c = Course(slug="ielts-academic", title="IELTS Academic preparation", title_mn="IELTS Академик бэлтгэл",
+               description="Structured preparation for all four IELTS Academic skills. Recommended from B1 upwards.",
+               description_mn="IELTS Академик шалгалтын дөрвөн чадварын системтэй бэлтгэл. B1 болон түүнээс дээш түвшинд зөвлөнө.",
+               track=Track.ielts_academic, cefr_level=CEFRLevel.B1, order_index=0, is_published=True)
+    db.add(c)
+    for mi, md in enumerate(IELTS_MODULES):
+        m = Module(course=c, slug=md["slug"], title=md["title"], title_mn=md["title_mn"], description=md["summary"],
+                   description_mn=md["summary_mn"], grammar_topic=md["topic"], order_index=mi, is_published=True)
+        for li, ld in enumerate(md["lessons"]):
+            l = Lesson(slug=ld["slug"], title=ld["title"], title_mn=ld["title_mn"], lesson_type=ld["type"], skill=ld["skill"],
+                       order_index=li, estimated_minutes=ld["minutes"], is_published=True)
+            for bi, (btype, heading, en, mn, data) in enumerate(ld["blocks"]):
+                l.content_blocks.append(LessonContent(block_type=btype, order_index=bi, heading=heading, body_en=en, body_mn=mn, data=data))
+            for ei, ed in enumerate(ld["exercises"]):
+                ex = Exercise(title=ed["title"], exercise_type=ed["type"], skill=ed["skill"], instructions_en=ed["instr"],
+                              instructions_mn=ed.get("instr_mn"), order_index=ei, audio_transcript=ed.get("transcript"),
+                              passage=ed.get("passage"), data=ed.get("data"), max_plays=2 if ed.get("transcript") else None)
+                _add_questions(ex, ed["questions"])
+                l.exercises.append(ex)
+            m.lessons.append(l)
+        db.add(m)
+    log.info("seeded IELTS course")
+
+
+def seed_placement(db: Session) -> None:
+    if db.scalar(select(Assessment.id).where(Assessment.slug == PLACEMENT["slug"])):
+        return
+    a = Assessment(slug=PLACEMENT["slug"], title=PLACEMENT["title"], title_mn=PLACEMENT["title_mn"],
+                   description=PLACEMENT["description"], description_mn=PLACEMENT["description_mn"],
+                   kind=AssessmentKind.placement, time_limit_minutes=PLACEMENT["time_limit"], is_published=True)
+    for i, sec in enumerate(PLACEMENT["sections"]):
+        ex = Exercise(title=sec["title"], exercise_type=sec["type"], skill=sec["skill"], instructions_en=sec["instr"],
+                      instructions_mn=sec["instr_mn"], order_index=i, audio_transcript=sec.get("transcript"),
+                      max_plays=2 if sec.get("transcript") else None, data={"section": sec["section"]})
+        _add_questions(ex, sec["questions"])
+        a.exercises.append(ex)
+    db.add(a)
+    log.info("seeded placement assessment")
+
+
+def seed_vocab(db: Session) -> None:
+    for v in ACADEMIC_VOCAB:
+        add_vocab(db, v, CEFRLevel.B2, topic="academic", academic=True)
+
+
+def ensure_admin(db: Session) -> None:
+    email, password = os.environ.get("ADMIN_EMAIL"), os.environ.get("ADMIN_PASSWORD")
+    if not email or not password or len(password) < 12:
+        raise SystemExit("Set ADMIN_EMAIL and ADMIN_PASSWORD (min 12 chars) in the environment to create an admin.")
+    user = find_user_by_email(db, email)
+    if user is None:
+        user = User(id=uuid.uuid4(), email=email.lower(), password_hash=hash_password(password), full_name="Administrator",
+                    role=Role.admin, email_verified=True)
+        db.add(user)
+        db.flush()
+        _bootstrap_user(db, user)
+    else:
+        user.role = Role.admin
+    log.info("admin ready: %s", email)
+
+
+def run(create_admin: bool = False) -> None:
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    with SessionLocal() as db:
+        seed_plans_and_settings(db)
+        seed_general(db)
+        seed_ielts(db)
+        seed_placement(db)
+        seed_vocab(db)
+        if create_admin:
+            ensure_admin(db)
+        db.commit()
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--admin", action="store_true", help="create or promote the admin from ADMIN_EMAIL / ADMIN_PASSWORD")
+    run(p.parse_args().admin)

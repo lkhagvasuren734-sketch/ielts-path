@@ -1,0 +1,98 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import type { Lang } from "./types";
+
+const dict = {
+  "nav.dashboard": { en: "Dashboard", mn: "Хянах самбар" },
+  "nav.learning": { en: "My Learning", mn: "Миний сургалт" },
+  "nav.grammar": { en: "Grammar", mn: "Дүрэм" },
+  "nav.vocabulary": { en: "Vocabulary", mn: "Үгсийн сан" },
+  "nav.writing": { en: "Writing", mn: "Бичих" },
+  "nav.listening": { en: "Listening", mn: "Сонсох" },
+  "nav.speaking": { en: "Speaking", mn: "Ярих" },
+  "nav.reading": { en: "Reading", mn: "Унших" },
+  "nav.ielts": { en: "IELTS Practice", mn: "IELTS дасгал" },
+  "nav.progress": { en: "Progress", mn: "Ахиц" },
+  "nav.membership": { en: "Membership", mn: "Гишүүнчлэл" },
+  "nav.profile": { en: "Profile", mn: "Профайл" },
+  "nav.admin": { en: "Admin", mn: "Админ" },
+  "nav.more": { en: "More", mn: "Бусад" },
+  "auth.login": { en: "Sign in", mn: "Нэвтрэх" },
+  "auth.register": { en: "Create account", mn: "Бүртгүүлэх" },
+  "auth.logout": { en: "Sign out", mn: "Гарах" },
+  "auth.email": { en: "Email", mn: "Имэйл" },
+  "auth.password": { en: "Password", mn: "Нууц үг" },
+  "auth.name": { en: "Full name", mn: "Овог нэр" },
+  "auth.passwordHint": { en: "At least 8 characters, with a letter and a number.", mn: "Дор хаяж 8 тэмдэгт, үсэг ба тоо агуулсан байна." },
+  "auth.noAccount": { en: "New to IELTS Path?", mn: "IELTS Path-д шинэ үү?" },
+  "auth.haveAccount": { en: "Already have an account?", mn: "Бүртгэлтэй юу?" },
+  "auth.trialNote": { en: "Includes a free 24-hour trial. No card needed, never charged automatically.",
+                      mn: "24 цагийн үнэгүй туршилттай. Карт шаардахгүй, автоматаар төлбөр хасахгүй." },
+  "auth.google": { en: "Continue with Google", mn: "Google-ээр үргэлжлүүлэх" },
+  "auth.or": { en: "or", mn: "эсвэл" },
+  "trial.left": { en: "Free trial: {t} left", mn: "Үнэгүй туршилт: {t} үлдсэн" },
+  "trial.expired": { en: "Your free trial has ended. Your progress is saved.", mn: "Үнэгүй туршилт дууссан. Таны ахиц хадгалагдсан." },
+  "trial.subscribe": { en: "View membership", mn: "Гишүүнчлэл харах" },
+  "common.loading": { en: "Loading…", mn: "Ачаалж байна…" },
+  "common.save": { en: "Save", mn: "Хадгалах" },
+  "common.continue": { en: "Continue", mn: "Үргэлжлүүлэх" },
+  "common.back": { en: "Back", mn: "Буцах" },
+  "common.next": { en: "Next", mn: "Дараах" },
+  "common.minutes": { en: "min", mn: "мин" },
+  "common.error": { en: "Something went wrong. Please try again.", mn: "Алдаа гарлаа. Дахин оролдоно уу." },
+  "common.saved": { en: "Saved", mn: "Хадгалагдлаа" },
+  "lesson.locked.complete_previous": { en: "Complete the previous lesson first", mn: "Өмнөх хичээлээ дуусгана уу" },
+  "lesson.locked.subscription_required": { en: "Membership required", mn: "Гишүүнчлэл шаардлагатай" },
+  "lesson.locked.placement_required": { en: "Take the placement test first", mn: "Эхлээд түвшин тогтоох шалгалт өгнө үү" },
+  "lesson.check": { en: "Check answers", mn: "Хариулт шалгах" },
+  "lesson.tryAgain": { en: "Try again", mn: "Дахин оролдох" },
+  "lesson.correct": { en: "Correct", mn: "Зөв" },
+  "lesson.incorrect": { en: "Not quite", mn: "Буруу" },
+  "lesson.answer": { en: "Correct answer", mn: "Зөв хариулт" },
+  "lesson.completed": { en: "Lesson completed!", mn: "Хичээл дууслаа!" },
+  "lesson.extraPractice": { en: "You need {p}% to pass. Review the explanations and try again.",
+                            mn: "Тэнцэхийн тулд {p}% авах шаардлагатай. Тайлбарыг уншаад дахин оролдоорой." },
+  "lesson.nextLesson": { en: "Next lesson", mn: "Дараагийн хичээл" },
+  "lesson.submitted": { en: "Submitted. Feedback will appear in your Writing / Speaking history.",
+                        mn: "Илгээгдлээ. Үнэлгээ Бичих / Ярих хэсгийн түүхэнд харагдана." },
+  "lesson.listen": { en: "Play recording", mn: "Бичлэг тоглуулах" },
+  "lesson.ttsNote": { en: "Preview voice (synthesised). Studio recordings will replace this.",
+                      mn: "Түр хиймэл дуу хоолой. Студийн бичлэгээр солигдоно." },
+  "lesson.playsLeft": { en: "{n} plays left", mn: "{n} удаа үлдсэн" },
+  "lesson.words": { en: "words", mn: "үг" },
+  "lesson.minWords": { en: "Minimum {n} words", mn: "Хамгийн багадаа {n} үг" },
+  "lesson.record": { en: "Start speaking", mn: "Ярьж эхлэх" },
+  "lesson.stop": { en: "Stop", mn: "Зогсоох" },
+  "lesson.transcriptPlaceholder": { en: "Your words will appear here. You can also type your answer.",
+                                    mn: "Таны хэлсэн үгс энд гарна. Мөн бичиж хариулж болно." },
+} as const;
+
+export type DictKey = keyof typeof dict;
+
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: DictKey, vars?: Record<string, string | number>) => string;
+             pick: (en?: string | null, mn?: string | null) => string };
+const I18nContext = createContext<Ctx | null>(null);
+
+export function I18nProvider({ children, initial = "mn" }: { children: ReactNode; initial?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(initial);
+  useEffect(() => {
+    const saved = window.localStorage.getItem("ip_lang");
+    if (saved === "en" || saved === "mn") setLangState(saved);
+  }, []);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  const setLang = useCallback((l: Lang) => { setLangState(l); window.localStorage.setItem("ip_lang", l); }, []);
+  const t = useCallback((k: DictKey, vars?: Record<string, string | number>) => {
+    let s: string = dict[k]?.[lang] ?? k;
+    if (vars) for (const [a, b] of Object.entries(vars)) s = s.replace(`{${a}}`, String(b));
+    return s;
+  }, [lang]);
+  const pick = useCallback((en?: string | null, mn?: string | null) => (lang === "mn" ? mn || en : en || mn) ?? "", [lang]);
+  return <I18nContext.Provider value={{ lang, setLang, t, pick }}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n() {
+  const c = useContext(I18nContext);
+  if (!c) throw new Error("useI18n outside provider");
+  return c;
+}

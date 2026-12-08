@@ -1,0 +1,125 @@
+"""Lesson exercise submission: grade, save answers, update progress, activity and streak."""
+import uuid
+from decimal import Decimal
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
+
+from app.core.errors import AppError, not_found
+from app.models import (
+    Answer, Exercise, Lesson, LessonProgress, ListeningAttempt, SpeakingAttempt, User, WritingSubmission,
+)
+from app.models.enums import FeedbackStatus, ProgressStatus, QuestionType
+from app.schemas.practice import ExerciseSubmitIn
+from app.services import curriculum, grading
+from app.services.access import utcnow
+from app.services.activity import record_activity
+
+HOOKS: list = []  # post-submission hooks (adaptive engine, AI feedback) registered in later phases
+
+
+def _pct(correct: int, total: int) -> Decimal | None:
+    return (Decimal(correct) * 100 / Decimal(total)).quantize(Decimal("0.01")) if total else None
+
+
+def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: ExerciseSubmitIn) -> dict:
+    ex = db.scalar(select(Exercise).where(Exercise.id == exercise_id).options(selectinload(Exercise.questions)))
+    if ex is None or ex.lesson_id is None:
+        raise not_found("Exercise")
+    lesson, nav = curriculum.open_lesson(db, user, ex.lesson_id)  # enforces access + locks
+    questions = {q.id: q for q in ex.questions}
+    results, correct, objective_total = [], 0, 0
+    seen: set[uuid.UUID] = set()
+    for a in data.answers:
+        q = questions.get(a.question_id)
+        if q is None or a.question_id in seen:
+            raise AppError("invalid_question", "Answer does not belong to this exercise", 422,
+                           "Хариулт энэ дасгалд хамаарахгүй байна")
+        seen.add(a.question_id)
+        response = {k: v for k, v in {"key": a.key, "text": a.text, "transcript": a.transcript}.items() if v is not None}
+        is_correct = grading.grade(q, response)
+        item = {"question_id": q.id, "is_correct": is_correct, "your_answer": a.text or a.transcript or a.key,
+                "correct_answer": None, "explanation_en": None, "explanation_mn": None}
+        if is_correct is not None:
+            objective_total += 1
+            correct += int(is_correct)
+            item.update(correct_answer=grading.display_answer(q), explanation_en=q.explanation_en, explanation_mn=q.explanation_mn)
+            if q.options and a.key:
+                item["your_answer"] = next((o["text"] for o in q.options if o["key"] == a.key), a.key)
+        elif q.question_type == QuestionType.open_writing:
+            text = (a.text or "").strip()
+            words = len(text.split())
+            if words == 0:
+                raise AppError("empty_writing", "Please write your answer first", 422, "Эхлээд хариултаа бичнэ үү")
+            ws = WritingSubmission(user_id=user.id, lesson_id=lesson.id, question_id=q.id, task_type=lesson.lesson_type.value,
+                                   prompt=q.prompt, text=text, word_count=words, feedback_status=FeedbackStatus.pending)
+            db.add(ws)
+            db.flush()
+            item.update(submission_id=ws.id, feedback_status=ws.feedback_status.value)
+        elif q.question_type == QuestionType.open_speaking:
+            sa = SpeakingAttempt(user_id=user.id, lesson_id=lesson.id, question_id=q.id, part="lesson", prompt=q.prompt,
+                                 transcript=(a.transcript or "").strip() or None, duration_seconds=a.duration_seconds,
+                                 feedback_status=FeedbackStatus.pending)
+            db.add(sa)
+            db.flush()
+            item.update(submission_id=sa.id, feedback_status=sa.feedback_status.value)
+        db.add(Answer(user_id=user.id, question_id=q.id, lesson_id=lesson.id, response=response, is_correct=is_correct,
+                      score=None if is_correct is None else float(is_correct), grammar_tag=q.grammar_tag))
+        results.append(item)
+
+    if ex.audio_transcript or ex.audio_url:
+        db.add(ListeningAttempt(user_id=user.id, exercise_id=ex.id, lesson_id=lesson.id, correct_count=correct,
+                                total_count=objective_total, score=_pct(correct, objective_total) or 0,
+                                plays_used=data.plays_used or 0, duration_seconds=data.time_spent_seconds))
+    db.flush()
+    progress, completed_now = _update_lesson_progress(db, user, lesson, data.time_spent_seconds)
+    record_activity(db, user, minutes=max(1, round(data.time_spent_seconds / 60)) if data.time_spent_seconds else 0,
+                    lessons_completed=int(completed_now), questions_answered=len(results))
+    for hook in HOOKS:
+        hook(db, user, lesson, ex, results)
+    db.commit()
+    return {
+        "exercise_id": ex.id, "correct": correct, "total_objective": objective_total,
+        "score": _pct(correct, objective_total), "results": results, "lesson_status": progress.status,
+        "lesson_score": progress.last_score, "lesson_completed_now": completed_now,
+        "needs_extra_practice": progress.needs_extra_practice, "next_lesson_id": nav["next"],
+    }
+
+
+def _update_lesson_progress(db: Session, user: User, lesson: Lesson, seconds: int) -> tuple[LessonProgress, bool]:
+    lesson = db.scalar(select(Lesson).where(Lesson.id == lesson.id).options(
+        selectinload(Lesson.exercises).selectinload(Exercise.questions)))
+    qs = [q for e in lesson.exercises for q in e.questions]
+    objective_ids = [q.id for q in qs if grading.is_objective(q)]
+    open_ids = [q.id for q in qs if not grading.is_objective(q)]
+    latest: dict[uuid.UUID, Answer] = {}
+    for ans in db.scalars(select(Answer).where(Answer.user_id == user.id, Answer.lesson_id == lesson.id,
+                                               Answer.attempt_id.is_(None)).order_by(Answer.created_at)):
+        latest[ans.question_id] = ans
+    answered_obj = [latest[i] for i in objective_ids if i in latest]
+    open_done = all(i in latest for i in open_ids)
+    score = _pct(sum(1 for a in answered_obj if a.is_correct), len(objective_ids)) if objective_ids else None
+
+    p = db.scalar(select(LessonProgress).where(LessonProgress.user_id == user.id, LessonProgress.lesson_id == lesson.id)
+                  .with_for_update())
+    now = utcnow()
+    if p is None:
+        p = LessonProgress(user_id=user.id, lesson_id=lesson.id, status=ProgressStatus.in_progress, attempts=0,
+                           time_spent_seconds=0, started_at=now)
+        db.add(p)
+    p.attempts += 1
+    p.time_spent_seconds += seconds
+    if score is not None:
+        p.last_score = score
+        p.best_score = max(p.best_score or Decimal(0), score)
+    all_obj_answered = len(answered_obj) == len(objective_ids)
+    passed = score is None or score >= lesson.pass_score
+    completed_now = False
+    if all_obj_answered and open_done:
+        if passed and p.status != ProgressStatus.completed:
+            p.status, p.completed_at, completed_now = ProgressStatus.completed, now, True
+        p.needs_extra_practice = not passed
+    elif p.status == ProgressStatus.not_started:
+        p.status = ProgressStatus.in_progress
+    db.flush()
+    return p, completed_now

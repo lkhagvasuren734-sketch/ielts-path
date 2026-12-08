@@ -1,0 +1,134 @@
+"""Course tree, lesson locking and progression rules."""
+import uuid
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
+
+from app.core.errors import AppError, not_found, subscription_required
+from app.models import Course, Exercise, Lesson, LessonProgress, Module, User
+from app.models.enums import ProgressStatus, Role
+from app.services.access import get_access_state
+
+
+def progress_map(db: Session, user_id: uuid.UUID, lesson_ids: list[uuid.UUID]) -> dict[uuid.UUID, LessonProgress]:
+    if not lesson_ids:
+        return {}
+    rows = db.scalars(select(LessonProgress).where(LessonProgress.user_id == user_id,
+                                                   LessonProgress.lesson_id.in_(lesson_ids)))
+    return {r.lesson_id: r for r in rows}
+
+
+def load_course(db: Session, slug: str, include_unpublished: bool = False) -> Course:
+    q = select(Course).where(Course.slug == slug).options(
+        selectinload(Course.modules).selectinload(Module.lessons)
+    )
+    course = db.scalar(q)
+    if course is None or (not course.is_published and not include_unpublished):
+        raise not_found("Course")
+    return course
+
+
+def ordered_lessons(course: Course, include_unpublished: bool = False) -> list[Lesson]:
+    out: list[Lesson] = []
+    for m in sorted(course.modules, key=lambda m: m.order_index):
+        if not m.is_published and not include_unpublished:
+            continue
+        out.extend(l for l in sorted(m.lessons, key=lambda l: l.order_index) if l.is_published or include_unpublished)
+    return out
+
+
+def lesson_lock(user: User, lesson: Lesson, prev: Lesson | None, progress: dict, has_premium: bool,
+                placement_required: bool) -> str | None:
+    """Return a lock reason, or None when the lesson can be opened."""
+    if user.role == Role.admin:
+        return None
+    p = progress.get(lesson.id)
+    if lesson.is_premium and not has_premium:
+        return "subscription_required"
+    if p and p.status != ProgressStatus.not_started:
+        return None  # always allow reviewing lessons already started/completed (while access lasts)
+    if placement_required:
+        return "placement_required"
+    if prev is not None:
+        pp = progress.get(prev.id)
+        if not pp or pp.status != ProgressStatus.completed:
+            return "complete_previous"
+    return None
+
+
+def course_tree(db: Session, user: User, course: Course) -> dict:
+    lessons = ordered_lessons(course)
+    progress = progress_map(db, user.id, [l.id for l in lessons])
+    access = get_access_state(db, user)
+    placement_required = bool(user.profile and user.profile.placement_required)
+    prev_of = {l.id: (lessons[i - 1] if i > 0 else None) for i, l in enumerate(lessons)}
+    modules = []
+    total_done = 0
+    for m in sorted(course.modules, key=lambda m: m.order_index):
+        if not m.is_published:
+            continue
+        items, done = [], 0
+        for l in sorted(m.lessons, key=lambda l: l.order_index):
+            if not l.is_published:
+                continue
+            p = progress.get(l.id)
+            reason = lesson_lock(user, l, prev_of[l.id], progress, access.has_premium, placement_required)
+            status = p.status if p else ProgressStatus.not_started
+            done += status == ProgressStatus.completed
+            items.append({
+                "id": l.id, "slug": l.slug, "title": l.title, "title_mn": l.title_mn, "lesson_type": l.lesson_type,
+                "skill": l.skill, "order_index": l.order_index, "estimated_minutes": l.estimated_minutes,
+                "is_premium": l.is_premium, "status": status, "best_score": p.best_score if p else None,
+                "locked": reason is not None, "lock_reason": reason,
+            })
+        total_done += done
+        modules.append({
+            "id": m.id, "slug": m.slug, "title": m.title, "title_mn": m.title_mn, "description": m.description,
+            "description_mn": m.description_mn, "grammar_topic": m.grammar_topic, "order_index": m.order_index,
+            "lessons": items, "completed_lessons": done,
+        })
+    return {
+        "id": course.id, "slug": course.slug, "title": course.title, "title_mn": course.title_mn,
+        "description": course.description, "description_mn": course.description_mn, "track": course.track,
+        "cefr_level": course.cefr_level, "order_index": course.order_index, "module_count": len(modules),
+        "lesson_count": len(lessons), "completed_lessons": total_done, "modules": modules,
+    }
+
+
+LOCK_ERRORS = {
+    "placement_required": AppError("placement_required", "Please complete the placement assessment first", 409,
+                                   "Эхлээд түвшин тогтоох шалгалтаа өгнө үү"),
+    "complete_previous": AppError("lesson_locked", "Complete the previous lesson first", 409,
+                                  "Өмнөх хичээлээ эхлээд дуусгана уу"),
+}
+
+
+def open_lesson(db: Session, user: User, lesson_id: uuid.UUID) -> tuple[Lesson, dict]:
+    lesson = db.scalar(
+        select(Lesson).where(Lesson.id == lesson_id).options(
+            selectinload(Lesson.content_blocks),
+            selectinload(Lesson.exercises).selectinload(Exercise.questions),
+            selectinload(Lesson.module).selectinload(Module.course).selectinload(Course.modules)
+            .selectinload(Module.lessons),
+        )
+    )
+    is_admin = user.role == Role.admin
+    if lesson is None or (not is_admin and not (lesson.is_published and lesson.module.is_published
+                                                 and lesson.module.course.is_published)):
+        raise not_found("Lesson")
+    lessons = ordered_lessons(lesson.module.course)
+    idx = next((i for i, l in enumerate(lessons) if l.id == lesson.id), None)
+    prev = lessons[idx - 1] if idx else None
+    nxt = lessons[idx + 1] if idx is not None and idx + 1 < len(lessons) else None
+    progress = progress_map(db, user.id, [lesson.id] + ([prev.id] if prev else []))
+    access = get_access_state(db, user)
+    reason = lesson_lock(user, lesson, prev, progress, access.has_premium,
+                         bool(user.profile and user.profile.placement_required))
+    if reason == "subscription_required":
+        raise subscription_required()
+    if reason:
+        raise LOCK_ERRORS[reason]
+    p = progress.get(lesson.id)
+    return lesson, {"prev": prev.id if prev else None, "next": nxt.id if nxt else None,
+                    "status": p.status if p else ProgressStatus.not_started,
+                    "best_score": p.best_score if p else None}

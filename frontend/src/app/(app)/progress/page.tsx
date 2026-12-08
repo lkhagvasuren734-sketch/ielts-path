@@ -1,0 +1,35 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { PageHeader, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
+import { api } from "@/lib/api";
+import { useI18n, type DictKey } from "@/lib/i18n";
+
+type D = { skill_scores: Record<string, number | null>; weakest_skill: string | null; streak: number; longest_streak: number;
+           completed_lessons: number; total_lessons: number };
+
+export default function ProgressPage() {
+  const { t, lang } = useI18n();
+  const mn = lang === "mn";
+  const [d, setD] = useState<D | null>(null);
+  useEffect(() => { api.get<D>("/dashboard").then(setD); }, []);
+  if (!d) return <Spinner />;
+  return (
+    <div className="space-y-6">
+      <PageHeader title={t("nav.progress")} subtitle={mn ? "Чадвар тус бүрийн ахиц" : "Your progress in each skill"} />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="card p-5"><p className="text-xs text-slate-500">{mn ? "Дууссан хичээл" : "Lessons completed"}</p><p className="text-2xl font-bold text-navy-900">{d.completed_lessons}/{d.total_lessons}</p></div>
+        <div className="card p-5"><p className="text-xs text-slate-500">{mn ? "Дараалсан өдөр" : "Current streak"}</p><p className="text-2xl font-bold text-navy-900">{d.streak}</p></div>
+        <div className="card p-5"><p className="text-xs text-slate-500">{mn ? "Хамгийн урт" : "Longest streak"}</p><p className="text-2xl font-bold text-navy-900">{d.longest_streak}</p></div>
+      </div>
+      <section className="card space-y-4 p-5">
+        {Object.entries(d.skill_scores).map(([s, v]) => (
+          <div key={s}>
+            <div className="mb-1 flex justify-between text-sm"><span className={`font-medium ${SKILL_STYLE[s]?.color}`}>{t(`nav.${s}` as DictKey)}</span><span>{v === null ? "—" : `${Math.round(v)}%`}</span></div>
+            <ProgressBar value={v ?? 0} color={d.weakest_skill === s ? "bg-amber-500" : "bg-sage-500"} />
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}

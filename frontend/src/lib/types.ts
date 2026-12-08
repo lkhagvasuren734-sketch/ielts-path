@@ -1,0 +1,90 @@
+export type Lang = "mn" | "en";
+export type CEFR = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+export type Skill = "grammar" | "vocabulary" | "reading" | "writing" | "listening" | "speaking";
+export type ProgressStatus = "not_started" | "in_progress" | "completed";
+
+export interface Profile {
+  self_reported_level: CEFR | null;
+  current_level: CEFR | null;
+  target_band: string | null;
+  target_exam_date: string | null;
+  daily_study_minutes: number;
+  main_objective: string | null;
+  entry_path: "foundation" | "assessment" | null;
+  placement_required: boolean;
+  placement_completed_at: string | null;
+  onboarding_completed: boolean;
+  timezone: string;
+  reminder_time: string | null;
+}
+
+export interface Access {
+  state: "admin" | "subscribed" | "trial" | "expired";
+  has_premium: boolean;
+  trial_ends_at: string | null;
+  trial_seconds_left: number;
+  subscription_expires_at: string | null;
+}
+
+export interface Me {
+  user: { id: string; email: string; full_name: string; role: "student" | "admin"; preferred_language: Lang;
+          email_verified: boolean; trial_started_at: string | null; trial_ends_at: string | null; created_at: string };
+  profile: Profile | null;
+  access: Access;
+  has_password: boolean;
+  has_google: boolean;
+}
+
+export interface LessonSummary {
+  id: string; slug: string; title: string; title_mn: string | null; lesson_type: string; skill: Skill;
+  order_index: number; estimated_minutes: number; is_premium: boolean; status: ProgressStatus;
+  best_score: string | null; locked: boolean; lock_reason: string | null;
+}
+
+export interface ModuleOut {
+  id: string; slug: string; title: string; title_mn: string | null; description: string | null;
+  description_mn: string | null; grammar_topic: string | null; order_index: number; lessons: LessonSummary[];
+  completed_lessons: number;
+}
+
+export interface CourseSummary {
+  id: string; slug: string; title: string; title_mn: string | null; description: string | null;
+  description_mn: string | null; track: "general_english" | "ielts_academic"; cefr_level: CEFR; order_index: number;
+  module_count: number; lesson_count: number; completed_lessons: number;
+}
+
+export interface CourseDetail extends CourseSummary { modules: ModuleOut[] }
+
+export interface ContentBlock {
+  id: string; block_type: string; order_index: number; heading: string | null; body_en: string | null;
+  body_mn: string | null; media_url: string | null; transcript: string | null; data: Record<string, unknown> | null;
+}
+
+export interface QuestionPublic {
+  id: string; order_index: number; question_type: string; prompt: string; prompt_mn: string | null;
+  options: { key: string; text: string }[] | null; points: number; min_words: number | null;
+}
+
+export interface ExercisePublic {
+  id: string; title: string; instructions_en: string | null; instructions_mn: string | null; exercise_type: string;
+  skill: Skill; order_index: number; audio_url: string | null; passage: string | null; max_plays: number | null;
+  has_audio_transcript: boolean; data: Record<string, unknown> | null; questions: QuestionPublic[];
+}
+
+export interface LessonDetail {
+  id: string; slug: string; title: string; title_mn: string | null; summary: string | null; summary_mn: string | null;
+  lesson_type: string; skill: Skill; estimated_minutes: number; pass_score: number; module_id: string;
+  module_title: string; course_slug: string; content_blocks: ContentBlock[]; exercises: ExercisePublic[];
+  status: ProgressStatus; best_score: string | null; previous_lesson_id: string | null; next_lesson_id: string | null;
+}
+
+export interface QuestionResult {
+  question_id: string; is_correct: boolean | null; your_answer: string | null; correct_answer: string | null;
+  explanation_en: string | null; explanation_mn: string | null; submission_id: string | null; feedback_status: string | null;
+}
+
+export interface ExerciseResult {
+  exercise_id: string; correct: number; total_objective: number; score: string | null; results: QuestionResult[];
+  lesson_status: ProgressStatus; lesson_score: string | null; lesson_completed_now: boolean;
+  needs_extra_practice: boolean; next_lesson_id: string | null;
+}
