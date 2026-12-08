@@ -45,6 +45,12 @@ class Settings(BaseSettings):
     payment_callback_base_url: str | None = None
     render_external_url: str | None = None
     payment_invoice_minutes: int = 30
+    # Manual bank transfer (no gateway fees). Admins can also edit these in the admin dashboard.
+    bank_transfer_enabled: bool = True
+    bank_name: str | None = None
+    bank_account_number: str | None = None
+    bank_account_holder: str | None = None
+    bank_transfer_days: int = 3  # how long an unpaid transfer reference stays open
 
     # AI
     ai_provider: Literal["anthropic", "disabled"] = "disabled"

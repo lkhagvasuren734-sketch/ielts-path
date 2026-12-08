@@ -12,6 +12,10 @@ def _defaults() -> dict[str, Any]:
     return {
         "trial_hours": s.trial_hours,
         "trial_enabled": True,
+        "bank_transfer_enabled": s.bank_transfer_enabled,
+        "bank_name": s.bank_name,
+        "bank_account_number": s.bank_account_number,
+        "bank_account_holder": s.bank_account_holder,
     }
 
 

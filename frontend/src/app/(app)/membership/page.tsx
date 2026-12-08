@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { BankTransfer } from "@/components/BankTransfer";
 import { Checkout } from "@/components/Checkout";
 import { PageHeader, Spinner } from "@/components/ui";
 import { formatDuration } from "@/components/TrialBanner";
@@ -13,7 +14,8 @@ type Plan = { id: string; code: string; name_en: string; name_mn: string; price_
 type Pay = { id: string; status: string; amount_mnt: number; created_at: string; paid_at: string | null; sandbox: boolean; receipt_id: string | null };
 type Status = {
   access: { state: string; trial_seconds_left: number; subscription_expires_at: string | null; trial_ends_at: string | null };
-  payments_enabled: boolean; sandbox: boolean; pending_payment_id: string | null;
+  payments_enabled: boolean; sandbox: boolean; pending_payment_id: string | null; pending_payment_method: string | null;
+  methods: { qpay: boolean; bank_transfer: boolean };
   subscriptions: { id: string; status: string; starts_at: string | null; expires_at: string | null; price_paid_mnt: number | null }[];
 };
 
@@ -24,6 +26,7 @@ export default function MembershipPage() {
   const [status, setStatus] = useState<Status | null>(null);
   const [history, setHistory] = useState<Pay[]>([]);
   const { reload } = useMe();
+  const [method, setMethod] = useState<"qpay" | "bank_transfer" | null>(null);
   const load = useCallback(() => {
     api.get<Status>("/billing/status").then(setStatus);
     api.get<Pay[]>("/billing/payments").then(setHistory).catch(() => undefined);
@@ -33,6 +36,10 @@ export default function MembershipPage() {
   if (!plans || !status) return <Spinner />;
   const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(mn ? "mn-MN" : "en-GB", { dateStyle: "medium" }) : "—");
   const a = status.access;
+  const available = (["qpay", "bank_transfer"] as const).filter((m) => status.methods[m]);
+  const chosen = method ?? (status.pending_payment_method && available.includes(status.pending_payment_method as "qpay")
+    ? (status.pending_payment_method as "qpay" | "bank_transfer") : available[0]);
+  const resume = (m: string) => (status.pending_payment_method === m ? status.pending_payment_id : null);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -66,12 +73,23 @@ export default function MembershipPage() {
                 {a.state === "subscribed" && (
                   <p className="mb-3 text-sm text-slate-600">{mn ? `Одоо сунгавал ${fmt(a.subscription_expires_at)}-с хойш 30 хоног нэмэгдэнэ.` : `Renewing now adds 30 days after ${fmt(a.subscription_expires_at)}.`}</p>
                 )}
-                <Checkout planCode={p.code} resumeId={status.pending_payment_id} onPaid={onPaid} />
+                {available.length > 1 && (
+                  <div className="mb-4 inline-flex rounded-xl bg-slate-100 p-1 text-sm">
+                    {available.map((m) => (
+                      <button key={m} onClick={() => setMethod(m)}
+                        className={`rounded-lg px-4 py-1.5 font-medium ${chosen === m ? "bg-white text-navy-900 shadow-sm" : "text-slate-600"}`}>
+                        {m === "qpay" ? "QPay" : mn ? "Банкны шилжүүлэг" : "Bank transfer"}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {chosen === "qpay" && <Checkout planCode={p.code} resumeId={resume("qpay")} onPaid={onPaid} />}
+                {chosen === "bank_transfer" && <BankTransfer planCode={p.code} resumeId={resume("bank_transfer")} onPaid={onPaid} />}
               </>
             ) : (
               <div className="rounded-xl bg-amber-soft px-4 py-3 text-sm text-amber-900">
-                {mn ? "Онлайн төлбөр (QPay) нь худалдаачийн гэрээ баталгаажсаны дараа нээгдэнэ. Таны данснаас хэзээ ч автоматаар төлбөр хасагдахгүй."
-                    : "Online payment (QPay) opens once the merchant account is approved. You will never be charged automatically."}
+                {mn ? "Төлбөр төлөх боломж удахгүй нээгдэнэ. Таны данснаас хэзээ ч автоматаар төлбөр хасагдахгүй."
+                    : "Payment opens soon. You will never be charged automatically."}
               </div>
             )}
           </div>

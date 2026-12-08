@@ -1,24 +1,35 @@
 import uuid
+from typing import Literal
 
 from fastapi import APIRouter, Depends, Header, Query
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-from app.api.deps import DB, CurrentUser
+from app.api.deps import DB, AdminUser, CurrentUser
 from app.core.config import get_settings
 from app.core.rate_limit import rate_limit
 from app.models import Payment, Receipt, Subscription, SubscriptionPlan
-from app.services import billing
+from app.services import bank_transfer, billing
 from app.services.access import get_access_state
 from app.services.payments.gateway import get_gateway
-from app.services.settings_store import get_setting
+from app.services.settings_store import get_setting, set_setting
 
 router = APIRouter(prefix="/billing", tags=["billing"])
 
 
 class CheckoutIn(BaseModel):
     plan_code: str = Field(default="monthly", max_length=40)
+    method: Literal["qpay", "bank_transfer"] = "qpay"
+
+
+class ConfirmIn(BaseModel):
+    amount_received: int = Field(gt=0, le=100_000_000)
+    note: str | None = Field(default=None, max_length=300)
+
+
+class RejectIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=255)
 
 
 @router.get("/plans")
@@ -39,10 +50,12 @@ def status(user: CurrentUser, db: DB) -> dict:
                         .order_by(Payment.created_at.desc()).limit(1))
     return {
         "access": get_access_state(db, user).__dict__,
-        "payments_enabled": gw is not None,
+        "payments_enabled": gw is not None or bank_transfer.bank_details(db) is not None,
+        "methods": {"qpay": gw is not None, "bank_transfer": bank_transfer.bank_details(db) is not None},
         "payment_provider": gw.name if gw else s.payment_provider,
         "sandbox": gw.sandbox if gw else s.payment_sandbox,
         "pending_payment_id": pending.id if pending else None,
+        "pending_payment_method": pending.provider if pending else None,
         "subscriptions": [{"id": x.id, "status": x.status, "starts_at": x.starts_at, "expires_at": x.expires_at,
                            "price_paid_mnt": x.price_paid_mnt} for x in subs],
     }
@@ -52,7 +65,7 @@ def status(user: CurrentUser, db: DB) -> dict:
 def checkout(data: CheckoutIn, user: CurrentUser, db: DB,
              idempotency_key: str = Header(..., alias="Idempotency-Key", min_length=8, max_length=80)) -> dict:
     """Create (or reuse) a QPay invoice for the plan. Send a fresh Idempotency-Key per purchase attempt."""
-    p = billing.start_checkout(db, user, data.plan_code, idempotency_key)
+    p = billing.start_checkout(db, user, data.plan_code, idempotency_key, data.method)
     return billing.payment_out(p, db.get(SubscriptionPlan, p.plan_id))
 
 
@@ -74,6 +87,53 @@ def payment(payment_id: uuid.UUID, user: CurrentUser, db: DB,
 @router.post("/payments/{payment_id}/cancel")
 def cancel(payment_id: uuid.UUID, user: CurrentUser, db: DB) -> dict:
     return billing.payment_out(billing.cancel_payment(db, user, payment_id))
+
+
+@router.post("/payments/{payment_id}/sent")
+def mark_sent(payment_id: uuid.UUID, user: CurrentUser, db: DB) -> dict:
+    """Bank transfer: the student says they've sent the money. An admin still has to confirm it."""
+    return billing.payment_out(bank_transfer.mark_sent(db, user, payment_id))
+
+
+# --- admin: manual bank transfers ------------------------------------------------------------------
+@router.get("/admin/bank-transfers")
+def admin_transfers(admin: AdminUser, db: DB, status: str | None = Query("pending", max_length=20)) -> list[dict]:
+    return [{**billing.payment_out(p), "user": {"id": u.id, "name": u.full_name, "email": u.email}}
+            for p, u in bank_transfer.admin_list(db, None if status in (None, "", "all") else status)]
+
+
+class BankSettingsIn(BaseModel):
+    enabled: bool
+    bank_name: str = Field(default="", max_length=80)
+    account_number: str = Field(default="", max_length=40, pattern=r"^[0-9A-Za-z \-]*$")
+    account_holder: str = Field(default="", max_length=120)
+
+
+@router.get("/admin/bank-settings")
+def get_bank_settings(admin: AdminUser, db: DB) -> dict:
+    return {"enabled": bool(get_setting(db, "bank_transfer_enabled")), "bank_name": get_setting(db, "bank_name") or "",
+            "account_number": get_setting(db, "bank_account_number") or "",
+            "account_holder": get_setting(db, "bank_account_holder") or ""}
+
+
+@router.put("/admin/bank-settings")
+def put_bank_settings(data: BankSettingsIn, admin: AdminUser, db: DB) -> dict:
+    set_setting(db, "bank_transfer_enabled", data.enabled, admin.id)
+    set_setting(db, "bank_name", data.bank_name.strip(), admin.id)
+    set_setting(db, "bank_account_number", data.account_number.strip(), admin.id)
+    set_setting(db, "bank_account_holder", data.account_holder.strip(), admin.id)
+    db.commit()
+    return get_bank_settings(admin, db)
+
+
+@router.post("/admin/bank-transfers/{payment_id}/confirm")
+def admin_confirm(payment_id: uuid.UUID, data: ConfirmIn, admin: AdminUser, db: DB) -> dict:
+    return billing.payment_out(bank_transfer.confirm(db, admin, payment_id, data.amount_received, data.note))
+
+
+@router.post("/admin/bank-transfers/{payment_id}/reject")
+def admin_reject(payment_id: uuid.UUID, data: RejectIn, admin: AdminUser, db: DB) -> dict:
+    return billing.payment_out(bank_transfer.reject(db, admin, payment_id, data.reason))
 
 
 @router.get("/receipts/{receipt_id}")

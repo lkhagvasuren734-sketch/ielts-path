@@ -24,6 +24,7 @@ from app.models import Payment, PaymentEvent, Receipt, Subscription, Subscriptio
 from app.models.enums import NotificationType, PaymentStatus, SubscriptionStatus
 from app.services.access import active_subscription, utcnow
 from app.services.notifications import notify
+from app.services import bank_transfer
 from app.services.payments.gateway import GatewayError, get_gateway
 
 log = logging.getLogger("app.billing")
@@ -53,7 +54,13 @@ def _plan(db: Session, code: str) -> SubscriptionPlan:
 
 
 def payment_out(p: Payment, plan: SubscriptionPlan | None = None) -> dict:
+    info = p.last_provider_response or {}
+    is_bank = p.provider == bank_transfer.PROVIDER
     return {
+        "method": p.provider,
+        "reference": p.provider_invoice_id if is_bank else None,
+        "bank": info.get("bank") if is_bank and p.status in (PaymentStatus.pending, PaymentStatus.expired) else None,
+        "marked_sent_at": info.get("marked_sent_at") if is_bank else None,
         "id": p.id, "status": p.status, "amount_mnt": p.amount_mnt, "currency": p.currency, "provider": p.provider,
         "sandbox": p.is_sandbox, "qr_text": p.qr_text if p.status == PaymentStatus.pending else None,
         "qr_image": p.qr_image if p.status == PaymentStatus.pending else None,
@@ -65,16 +72,18 @@ def payment_out(p: Payment, plan: SubscriptionPlan | None = None) -> dict:
     }
 
 
-def start_checkout(db: Session, user: User, plan_code: str, idempotency_key: str) -> Payment:
-    gw = get_gateway()
-    if gw is None:
-        raise AppError("payments_not_configured", "Online payment isn't switched on yet", 503,
-                       "Онлайн төлбөр одоогоор идэвхжээгүй байна")
+def start_checkout(db: Session, user: User, plan_code: str, idempotency_key: str, method: str = "qpay") -> Payment:
     plan = _plan(db, plan_code)
     key = _hash(f"{user.id}:{idempotency_key}")
     existing = db.scalar(select(Payment).where(Payment.idempotency_key == key))
     if existing is not None:
         return existing
+    if method == bank_transfer.PROVIDER:
+        return bank_transfer.start(db, user, plan, key)
+    gw = get_gateway()
+    if gw is None:
+        raise AppError("payments_not_configured", "Online payment isn't switched on yet", 503,
+                       "Онлайн төлбөр одоогоор идэвхжээгүй байна")
     now = utcnow()
     # Reuse an open invoice for the same plan instead of creating duplicates (double clicks, two tabs).
     open_payment = db.scalar(select(Payment).where(
@@ -215,7 +224,7 @@ def cancel_payment(db: Session, user: User, payment_id: uuid.UUID) -> Payment:
     p.status = PaymentStatus.cancelled
     _event(db, p, "cancelled_by_user", before)
     gw = get_gateway()
-    if gw and p.provider_invoice_id:
+    if gw and gw.name == p.provider and p.provider_invoice_id:
         try:
             gw.cancel_invoice(p.provider_invoice_id)
         except GatewayError:
@@ -226,11 +235,11 @@ def cancel_payment(db: Session, user: User, payment_id: uuid.UUID) -> Payment:
 
 def expire_stale(db: Session) -> int:
     """Background sweep: re-check pending invoices past their expiry so late payments still activate."""
-    ids = db.scalars(select(Payment.id).where(Payment.status == PaymentStatus.pending,
-                                              Payment.expires_at < utcnow())).all()
+    ids = db.scalars(select(Payment.id).where(Payment.status == PaymentStatus.pending, Payment.expires_at < utcnow(),
+                                              Payment.provider != bank_transfer.PROVIDER)).all()
     for pid in ids:
         verify_payment(db, pid, "sweep", force=True)
-    return len(ids)
+    return len(ids) + bank_transfer.expire_unsent(db)
 
 
 def membership_notices(db: Session, user: User) -> None:

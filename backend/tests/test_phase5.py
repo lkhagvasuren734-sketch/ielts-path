@@ -208,3 +208,99 @@ def test_qpay_client_against_mock_transport():
     with pytest.raises(GatewayError, match="qpay_error_500"):
         gw.cancel_invoice("abc")
     assert calls.count(("POST", "/v2/auth/token")) == 1  # token cached
+
+
+# --- manual bank transfer ----------------------------------------------------------------------
+def _admin(client, db):
+    from app.models.enums import Role
+    h = auth_headers(register(client, email="admin@example.com"))
+    u = db.scalar(select(User).where(User.email == "admin@example.com"))
+    u.role = Role.admin
+    db.commit()
+    return h
+
+
+def _setup_bank(client, admin_h, enabled=True):
+    return client.put("/api/v1/billing/admin/bank-settings", headers=admin_h,
+                      json={"enabled": enabled, "bank_name": "Хаан банк", "account_number": "5000 1234 5678",
+                            "account_holder": "IELTS Path ХХК"})
+
+
+def _bank_checkout(client, h, key=None):
+    return client.post("/api/v1/billing/checkout", headers={**h, "Idempotency-Key": key or uuid.uuid4().hex},
+                       json={"plan_code": "monthly", "method": "bank_transfer"})
+
+
+def test_bank_transfer_needs_account_details(client, db, seeded):
+    h = _user(client)
+    assert _bank_checkout(client, h).status_code == 503
+    assert client.get("/api/v1/billing/status", headers=h).json()["methods"] == {"qpay": False, "bank_transfer": False}
+
+
+def test_bank_transfer_flow_admin_confirms(client, db, seeded):
+    admin = _admin(client, db)
+    assert _setup_bank(client, admin).json()["account_number"] == "5000 1234 5678"
+    h = _user(client)
+    st = client.get("/api/v1/billing/status", headers=h).json()
+    assert st["payments_enabled"] and st["methods"]["bank_transfer"]
+    p = _bank_checkout(client, h).json()
+    assert p["method"] == "bank_transfer" and p["reference"].startswith("IP") and len(p["reference"]) == 8
+    assert p["bank"]["account_holder"] == "IELTS Path ХХК" and p["amount_mnt"] == 70000
+    assert _bank_checkout(client, h).json()["id"] == p["id"]      # reused
+    # Student saying "sent" does not activate anything
+    sent = client.post(f"/api/v1/billing/payments/{p['id']}/sent", headers=h).json()
+    assert sent["status"] == "pending" and sent["marked_sent_at"]
+    assert client.get("/api/v1/billing/status", headers=h).json()["access"]["state"] == "trial"
+    assert db.scalar(select(Notification).where(Notification.type == "payment_pending", Notification.link == "/admin"))
+    # Students can't use admin endpoints
+    assert client.post(f"/api/v1/billing/admin/bank-transfers/{p['id']}/confirm", headers=h,
+                       json={"amount_received": 70000}).status_code == 403
+    queue = client.get("/api/v1/billing/admin/bank-transfers", headers=admin).json()
+    assert queue[0]["reference"] == p["reference"] and queue[0]["user"]["email"] == "student@example.com"
+    assert client.post(f"/api/v1/billing/admin/bank-transfers/{p['id']}/confirm", headers=admin,
+                       json={"amount_received": 50000}).status_code == 422
+    ok = client.post(f"/api/v1/billing/admin/bank-transfers/{p['id']}/confirm", headers=admin,
+                     json={"amount_received": 70000, "note": "Statement 12/08"}).json()
+    assert ok["status"] == "paid"
+    client.post(f"/api/v1/billing/admin/bank-transfers/{p['id']}/confirm", headers=admin, json={"amount_received": 70000})
+    assert db.scalar(select(func.count()).select_from(Subscription)) == 1
+    assert client.get("/api/v1/billing/status", headers=h).json()["access"]["state"] == "subscribed"
+    ev = db.scalar(select(PaymentEvent).where(PaymentEvent.event_type == "admin_confirmed"))
+    assert ev.payload["admin_email"] == "admin@example.com"
+
+
+def test_bank_transfer_reject_and_expiry(client, db, seeded):
+    admin = _admin(client, db)
+    _setup_bank(client, admin)
+    h = _user(client)
+    p = _bank_checkout(client, h).json()
+    r = client.post(f"/api/v1/billing/admin/bank-transfers/{p['id']}/reject", headers=admin,
+                    json={"reason": "No matching transfer on the statement"}).json()
+    assert r["status"] == "failed"
+    assert db.scalar(select(Notification).where(Notification.type == "payment_failed"))
+    # unpaid reference expires after its deadline unless the student said they sent it
+    p2 = _bank_checkout(client, h).json()
+    p3_user = auth_headers(register(client, email="third@example.com"))
+    p3 = _bank_checkout(client, p3_user).json()
+    client.post(f"/api/v1/billing/payments/{p3['id']}/sent", headers=p3_user)
+    for pid in (p2["id"], p3["id"]):
+        db.get(Payment, uuid.UUID(pid)).expires_at = utcnow() - timedelta(minutes=1)
+    db.commit()
+    from app.services.billing import expire_stale
+    expire_stale(db)
+    db.expire_all()
+    assert db.get(Payment, uuid.UUID(p2["id"])).status == "expired"
+    assert db.get(Payment, uuid.UUID(p3["id"])).status == "pending"   # waiting for admin
+    # a late transfer can still be confirmed on an expired reference
+    assert client.post(f"/api/v1/billing/admin/bank-transfers/{p2['id']}/confirm", headers=admin,
+                       json={"amount_received": 70000}).json()["status"] == "paid"
+
+
+def test_bank_and_qpay_side_by_side(client, db, seeded, qpay):
+    admin = _admin(client, db)
+    _setup_bank(client, admin)
+    h = _user(client)
+    assert client.get("/api/v1/billing/status", headers=h).json()["methods"] == {"qpay": True, "bank_transfer": True}
+    b = _bank_checkout(client, h).json()
+    client.post(f"/api/v1/billing/payments/{b['id']}/cancel", headers=h)
+    assert qpay.cancelled == []  # never asks QPay to cancel a bank reference
