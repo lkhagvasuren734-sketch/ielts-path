@@ -23,8 +23,19 @@ services:
         generateValue: true
       - key: ENVIRONMENT
         value: staging
+      # Payments: set PAYMENT_PROVIDER to "qpay" and fill the QPAY_* values from your QPay merchant account
       - key: PAYMENT_PROVIDER
         value: disabled
+      - key: PAYMENT_SANDBOX
+        value: "true"
+      - key: QPAY_BASE_URL
+        value: https://merchant-sandbox.qpay.mn
+      - key: QPAY_USERNAME
+        sync: false
+      - key: QPAY_PASSWORD
+        sync: false
+      - key: QPAY_INVOICE_CODE
+        sync: false
       # AI feedback: set AI_PROVIDER to "anthropic" and paste a key in the Render dashboard to switch it on
       - key: AI_PROVIDER
         value: disabled

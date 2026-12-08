@@ -16,4 +16,6 @@ def notify(db: Session, user_id, type_: NotificationType, title_en: str, title_m
     n = Notification(user_id=user_id, type=type_, title_en=title_en, title_mn=title_mn, body_en=body_en,
                      body_mn=body_mn, link=link, data=data, dedupe_key=dedupe_key)
     db.add(n)
+    if dedupe_key:
+        db.flush()  # sessions don't autoflush: make the row visible to the next dedupe check
     return n

@@ -3,6 +3,7 @@ from sqlalchemy import text
 
 from app.api.deps import DB
 from app.core.config import get_settings
+from app.services.payments.gateway import get_gateway
 
 router = APIRouter(tags=["health"])
 
@@ -16,7 +17,7 @@ def health(db: DB) -> dict:
         "environment": s.environment,
         "integrations": {
             "google_sign_in": bool(s.google_client_id),
-            "payments": s.payment_provider if s.payment_provider != "disabled" else "not_configured",
+            "payments": gw.name if (gw := get_gateway()) else "not_configured",
             "payment_sandbox": s.payment_sandbox,
             "ai": s.ai_provider if s.ai_provider != "disabled" and s.anthropic_api_key else "not_configured",
         },

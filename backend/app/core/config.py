@@ -41,7 +41,10 @@ class Settings(BaseSettings):
     qpay_username: str | None = None
     qpay_password: SecretStr | None = None
     qpay_invoice_code: str | None = None
-    payment_callback_base_url: str = "http://localhost:8000"
+    # Public URL of this API, used in payment callbacks. On Render, RENDER_EXTERNAL_URL is used when unset.
+    payment_callback_base_url: str | None = None
+    render_external_url: str | None = None
+    payment_invoice_minutes: int = 30
 
     # AI
     ai_provider: Literal["anthropic", "disabled"] = "disabled"
@@ -87,3 +90,8 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+def callback_base_url() -> str:
+    s = get_settings()
+    return (s.payment_callback_base_url or s.render_external_url or "http://localhost:8000").rstrip("/")

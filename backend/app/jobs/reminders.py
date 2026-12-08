@@ -1,4 +1,4 @@
-"""Study reminders and weekly report notices.
+"""Study reminders, weekly report notices, membership/trial notices and stale payment checks.
 
 Run every 15 minutes from a scheduler (Render Cron Job, systemd timer, Kubernetes CronJob):
 
@@ -20,6 +20,7 @@ from app.models import LearningActivity, User, UserProfile
 from app.models.enums import NotificationType
 from app.services.access import get_access_state, utcnow
 from app.services.notifications import notify
+from app.services.billing import expire_stale, membership_notices
 from app.services.reports import notify_weekly
 
 log = logging.getLogger("app.jobs.reminders")
@@ -28,10 +29,12 @@ log = logging.getLogger("app.jobs.reminders")
 def run(db: Session, now: datetime | None = None) -> dict:
     now = now or utcnow()
     sent = weekly = 0
+    stale = expire_stale(db)
     users = db.scalars(select(User).join(UserProfile).where(User.is_active.is_(True))
                        .options(selectinload(User.profile))).all()
     for user in users:
         p = user.profile
+        membership_notices(db, user)
         if not get_access_state(db, user).has_premium:
             continue
         local = now.astimezone(ZoneInfo(p.timezone or "Asia/Ulaanbaatar"))
@@ -52,7 +55,7 @@ def run(db: Session, now: datetime | None = None) -> dict:
                   link="/dashboard", dedupe_key=f"reminder:{local.date().isoformat()}"):
             sent += 1
     db.commit()
-    return {"reminders": sent, "weekly_notices": weekly, "users_checked": len(users)}
+    return {"reminders": sent, "weekly_notices": weekly, "users_checked": len(users), "stale_payments_checked": stale}
 
 
 def main() -> None:
