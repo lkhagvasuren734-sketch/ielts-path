@@ -124,10 +124,13 @@ def seed_vocab(db: Session) -> None:
         add_vocab(db, v, CEFRLevel.B2, topic="academic", academic=True)
 
 
-def ensure_admin(db: Session) -> None:
+def ensure_admin(db: Session, strict: bool = True) -> None:
     email, password = os.environ.get("ADMIN_EMAIL"), os.environ.get("ADMIN_PASSWORD")
     if not email or not password or len(password) < 12:
-        raise SystemExit("Set ADMIN_EMAIL and ADMIN_PASSWORD (min 12 chars) in the environment to create an admin.")
+        if strict:
+            raise SystemExit("Set ADMIN_EMAIL and ADMIN_PASSWORD (min 12 chars) in the environment to create an admin.")
+        log.warning("ADMIN_EMAIL/ADMIN_PASSWORD missing or too short (min 12 chars): admin not created")
+        return
     user = find_user_by_email(db, email)
     if user is None:
         user = User(id=uuid.uuid4(), email=email.lower(), password_hash=hash_password(password), full_name="Administrator",
@@ -150,6 +153,8 @@ def run(create_admin: bool = False) -> None:
         seed_vocab(db)
         if create_admin:
             ensure_admin(db)
+        elif os.environ.get("ADMIN_EMAIL"):
+            ensure_admin(db, strict=False)  # hosted deploys: create the admin from env when provided
         db.commit()
 
 
