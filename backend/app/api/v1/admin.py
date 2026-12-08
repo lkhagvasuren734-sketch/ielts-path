@@ -1,0 +1,332 @@
+"""Admin API: statistics, users, platform settings, announcements, audit log and the content editor.
+
+Every route requires an admin account. Every change writes an entry to the admin audit log.
+"""
+import uuid
+from typing import Any, Literal
+
+from fastapi import APIRouter, Query, Response
+from pydantic import BaseModel, Field
+
+from app.api.deps import DB, AdminUser
+from app.models.enums import CEFRLevel, ContentBlockType, ExerciseType, LessonType, QuestionType, Skill
+from app.services import admin as svc
+from app.services import admin_content as cms
+
+router = APIRouter(prefix="/admin", tags=["admin"])
+
+Str = lambda n: Field(default=None, max_length=n)  # noqa: E731
+
+
+# --- overview / users ------------------------------------------------------------------------------
+@router.get("/stats")
+def stats(admin: AdminUser, db: DB) -> dict:
+    return svc.stats(db)
+
+
+@router.get("/users")
+def users(admin: AdminUser, db: DB, q: str | None = Query(None, max_length=120),
+          state: Literal["member", "trial", "no_access", "admin", "blocked"] | None = None,
+          page: int = Query(1, ge=1, le=10_000), size: int = Query(25, ge=1, le=100)) -> dict:
+    return svc.list_users(db, q, state, page, size)
+
+
+@router.get("/users/{user_id}")
+def user(user_id: uuid.UUID, admin: AdminUser, db: DB) -> dict:
+    return svc.user_detail(db, user_id)
+
+
+class GrantIn(BaseModel):
+    days: int = Field(ge=1, le=366)
+    note: str = Field(min_length=3, max_length=300)
+
+
+class NoteIn(BaseModel):
+    note: str = Field(min_length=3, max_length=300)
+
+
+class ActiveIn(NoteIn):
+    active: bool
+
+
+@router.post("/users/{user_id}/membership/grant")
+def grant(user_id: uuid.UUID, data: GrantIn, admin: AdminUser, db: DB) -> dict:
+    return svc.grant_membership(db, admin, user_id, data.days, data.note)
+
+
+@router.post("/users/{user_id}/membership/end")
+def end(user_id: uuid.UUID, data: NoteIn, admin: AdminUser, db: DB) -> dict:
+    return svc.end_membership(db, admin, user_id, data.note)
+
+
+@router.post("/users/{user_id}/active")
+def set_active(user_id: uuid.UUID, data: ActiveIn, admin: AdminUser, db: DB) -> dict:
+    return svc.set_active(db, admin, user_id, data.active, data.note)
+
+
+# --- settings, announcements, audit ----------------------------------------------------------------
+class SettingsIn(BaseModel):
+    trial_enabled: bool | None = None
+    trial_hours: int | None = Field(default=None, ge=1, le=24 * 30)
+    price_mnt: int | None = Field(default=None, ge=1000, le=10_000_000)
+    duration_days: int | None = Field(default=None, ge=1, le=366)
+
+
+@router.get("/settings")
+def get_settings(admin: AdminUser, db: DB) -> dict:
+    return svc.get_platform_settings(db)
+
+
+@router.put("/settings")
+def put_settings(data: SettingsIn, admin: AdminUser, db: DB) -> dict:
+    return svc.update_platform_settings(db, admin, data.model_dump())
+
+
+class AnnouncementIn(BaseModel):
+    audience: Literal["all", "members", "trial", "no_access"] = "all"
+    title_en: str = Field(min_length=2, max_length=200)
+    title_mn: str = Field(min_length=2, max_length=200)
+    body_en: str | None = Str(2000)
+    body_mn: str | None = Str(2000)
+    link: str | None = Field(default=None, max_length=300, pattern=r"^/[A-Za-z0-9/_\-?=&#.]*$")
+
+
+@router.post("/announcements")
+def announce(data: AnnouncementIn, admin: AdminUser, db: DB) -> dict:
+    n = svc.broadcast(db, admin, data.audience, data.title_en, data.title_mn, data.body_en, data.body_mn, data.link)
+    return {"recipients": n}
+
+
+@router.get("/audit")
+def audit(admin: AdminUser, db: DB, limit: int = Query(100, ge=1, le=500)) -> list[dict]:
+    return svc.audit_log(db, limit)
+
+
+# --- content editor --------------------------------------------------------------------------------
+class CourseIn(BaseModel):
+    title: str | None = Str(200)
+    title_mn: str | None = Str(200)
+    description: str | None = Str(4000)
+    description_mn: str | None = Str(4000)
+    order_index: int | None = Field(default=None, ge=0, le=1000)
+    is_published: bool | None = None
+
+
+class ModuleIn(BaseModel):
+    title: str | None = Str(200)
+    title_mn: str | None = Str(200)
+    description: str | None = Str(4000)
+    description_mn: str | None = Str(4000)
+    grammar_topic: str | None = Str(200)
+    order_index: int | None = Field(default=None, ge=0, le=1000)
+    is_published: bool | None = None
+
+
+class ModuleCreate(ModuleIn):
+    title: str = Field(min_length=2, max_length=200)
+
+
+class LessonIn(BaseModel):
+    title: str | None = Str(200)
+    title_mn: str | None = Str(200)
+    summary: str | None = Str(4000)
+    summary_mn: str | None = Str(4000)
+    lesson_type: LessonType | None = None
+    skill: Skill | None = None
+    order_index: int | None = Field(default=None, ge=0, le=1000)
+    estimated_minutes: int | None = Field(default=None, ge=1, le=240)
+    is_premium: bool | None = None
+    is_published: bool | None = None
+    pass_score: int | None = Field(default=None, ge=0, le=100)
+
+
+class LessonCreate(LessonIn):
+    title: str = Field(min_length=2, max_length=200)
+    lesson_type: LessonType
+    skill: Skill
+
+
+class BlockIn(BaseModel):
+    block_type: ContentBlockType
+    heading: str | None = Str(300)
+    body_en: str | None = Str(20_000)
+    body_mn: str | None = Str(20_000)
+    media_url: str | None = Field(default=None, max_length=500, pattern=r"^(https://|/)\S*$")
+    data: dict[str, Any] | None = None
+
+
+class BlocksIn(BaseModel):
+    blocks: list[BlockIn] = Field(max_length=60)
+
+
+class ExerciseIn(BaseModel):
+    title: str | None = Str(200)
+    exercise_type: ExerciseType | None = None
+    skill: Skill | None = None
+    instructions_en: str | None = Str(4000)
+    instructions_mn: str | None = Str(4000)
+    passage: str | None = Str(30_000)
+    audio_url: str | None = Field(default=None, max_length=500, pattern=r"^(https://|/)\S*$")
+    audio_transcript: str | None = Str(30_000)
+    max_plays: int | None = Field(default=None, ge=1, le=10)
+
+
+class ExerciseCreate(ExerciseIn):
+    title: str = Field(min_length=2, max_length=200)
+    exercise_type: ExerciseType
+    skill: Skill
+
+
+class OptionIn(BaseModel):
+    key: str = Field(min_length=1, max_length=20)
+    text: str = Field(min_length=1, max_length=500)
+
+
+class QuestionIn(BaseModel):
+    question_type: QuestionType | None = None
+    prompt: str | None = Field(default=None, min_length=1, max_length=4000)
+    prompt_mn: str | None = Str(4000)
+    options: list[OptionIn] | None = Field(default=None, max_length=10)
+    correct_answer: dict[str, Any] | None = None
+    explanation_en: str | None = Str(4000)
+    explanation_mn: str | None = Str(4000)
+    grammar_tag: str | None = Str(80)
+    difficulty: int | None = Field(default=None, ge=1, le=5)
+    min_words: int | None = Field(default=None, ge=0, le=1000)
+
+    def payload(self) -> dict:
+        d = self.model_dump(exclude_unset=True)
+        if self.options is not None:
+            d["options"] = [o.model_dump() for o in self.options]
+        return d
+
+
+class QuestionCreate(QuestionIn):
+    question_type: QuestionType
+    prompt: str = Field(min_length=1, max_length=4000)
+
+
+class VocabIn(BaseModel):
+    word: str | None = Field(default=None, min_length=1, max_length=120)
+    part_of_speech: str | None = Field(default=None, min_length=1, max_length=30)
+    definition_en: str | None = Field(default=None, min_length=1, max_length=2000)
+    definition_mn: str | None = Str(2000)
+    example_sentence: str | None = Str(1000)
+    example_mn: str | None = Str(1000)
+    pronunciation_ipa: str | None = Str(120)
+    cefr_level: CEFRLevel | None = None
+    topic: str | None = Str(60)
+    is_academic: bool | None = None
+
+
+class VocabCreate(VocabIn):
+    word: str = Field(min_length=1, max_length=120)
+    part_of_speech: str = Field(min_length=1, max_length=30)
+    definition_en: str = Field(min_length=1, max_length=2000)
+    cefr_level: CEFRLevel
+
+
+@router.get("/content/tree")
+def content_tree(admin: AdminUser, db: DB) -> list[dict]:
+    return cms.tree(db)
+
+
+@router.patch("/content/courses/{course_id}", status_code=204)
+def patch_course(course_id: uuid.UUID, data: CourseIn, admin: AdminUser, db: DB) -> Response:
+    cms.update_course(db, admin, course_id, data.model_dump(exclude_unset=True))
+    return Response(status_code=204)
+
+
+@router.post("/content/courses/{course_id}/modules", status_code=201)
+def add_module(course_id: uuid.UUID, data: ModuleCreate, admin: AdminUser, db: DB) -> dict:
+    return {"id": cms.create_module(db, admin, course_id, data.model_dump(exclude_unset=True)).id}
+
+
+@router.patch("/content/modules/{module_id}", status_code=204)
+def patch_module(module_id: uuid.UUID, data: ModuleIn, admin: AdminUser, db: DB) -> Response:
+    cms.update_module(db, admin, module_id, data.model_dump(exclude_unset=True))
+    return Response(status_code=204)
+
+
+@router.post("/content/modules/{module_id}/lessons", status_code=201)
+def add_lesson(module_id: uuid.UUID, data: LessonCreate, admin: AdminUser, db: DB) -> dict:
+    return {"id": cms.create_lesson(db, admin, module_id, data.model_dump(exclude_unset=True)).id}
+
+
+@router.get("/content/lessons/{lesson_id}")
+def get_lesson(lesson_id: uuid.UUID, admin: AdminUser, db: DB) -> dict:
+    return cms.lesson_detail(db, lesson_id)
+
+
+@router.patch("/content/lessons/{lesson_id}")
+def patch_lesson(lesson_id: uuid.UUID, data: LessonIn, admin: AdminUser, db: DB) -> dict:
+    cms.update_lesson(db, admin, lesson_id, data.model_dump(exclude_unset=True))
+    return cms.lesson_detail(db, lesson_id)
+
+
+@router.delete("/content/lessons/{lesson_id}", status_code=204)
+def remove_lesson(lesson_id: uuid.UUID, admin: AdminUser, db: DB) -> Response:
+    cms.delete_lesson(db, admin, lesson_id)
+    return Response(status_code=204)
+
+
+@router.put("/content/lessons/{lesson_id}/blocks")
+def put_blocks(lesson_id: uuid.UUID, data: BlocksIn, admin: AdminUser, db: DB) -> dict:
+    cms.replace_blocks(db, admin, lesson_id, [b.model_dump() for b in data.blocks])
+    return cms.lesson_detail(db, lesson_id)
+
+
+@router.post("/content/lessons/{lesson_id}/exercises", status_code=201)
+def add_exercise(lesson_id: uuid.UUID, data: ExerciseCreate, admin: AdminUser, db: DB) -> dict:
+    return {"id": cms.create_exercise(db, admin, lesson_id, data.model_dump(exclude_unset=True)).id}
+
+
+@router.patch("/content/exercises/{exercise_id}", status_code=204)
+def patch_exercise(exercise_id: uuid.UUID, data: ExerciseIn, admin: AdminUser, db: DB) -> Response:
+    cms.update_exercise(db, admin, exercise_id, data.model_dump(exclude_unset=True))
+    return Response(status_code=204)
+
+
+@router.delete("/content/exercises/{exercise_id}", status_code=204)
+def remove_exercise(exercise_id: uuid.UUID, admin: AdminUser, db: DB) -> Response:
+    cms.delete_exercise(db, admin, exercise_id)
+    return Response(status_code=204)
+
+
+@router.post("/content/exercises/{exercise_id}/questions", status_code=201)
+def add_question(exercise_id: uuid.UUID, data: QuestionCreate, admin: AdminUser, db: DB) -> dict:
+    return {"id": cms.create_question(db, admin, exercise_id, data.payload()).id}
+
+
+@router.patch("/content/questions/{question_id}", status_code=204)
+def patch_question(question_id: uuid.UUID, data: QuestionIn, admin: AdminUser, db: DB) -> Response:
+    cms.update_question(db, admin, question_id, data.payload())
+    return Response(status_code=204)
+
+
+@router.delete("/content/questions/{question_id}", status_code=204)
+def remove_question(question_id: uuid.UUID, admin: AdminUser, db: DB) -> Response:
+    cms.delete_question(db, admin, question_id)
+    return Response(status_code=204)
+
+
+@router.get("/vocabulary")
+def vocab(admin: AdminUser, db: DB, q: str | None = Query(None, max_length=120), level: CEFRLevel | None = None,
+          page: int = Query(1, ge=1), size: int = Query(50, ge=1, le=200)) -> dict:
+    return cms.list_vocab(db, q, level, page, size)
+
+
+@router.post("/vocabulary", status_code=201)
+def add_vocab(data: VocabCreate, admin: AdminUser, db: DB) -> dict:
+    return cms.save_vocab(db, admin, None, data.model_dump(exclude_unset=True))
+
+
+@router.patch("/vocabulary/{vocab_id}")
+def patch_vocab(vocab_id: uuid.UUID, data: VocabIn, admin: AdminUser, db: DB) -> dict:
+    return cms.save_vocab(db, admin, vocab_id, data.model_dump(exclude_unset=True))
+
+
+@router.delete("/vocabulary/{vocab_id}", status_code=204)
+def remove_vocab(vocab_id: uuid.UUID, admin: AdminUser, db: DB) -> Response:
+    cms.delete_vocab(db, admin, vocab_id)
+    return Response(status_code=204)

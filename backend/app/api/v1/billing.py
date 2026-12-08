@@ -122,6 +122,9 @@ def put_bank_settings(data: BankSettingsIn, admin: AdminUser, db: DB) -> dict:
     set_setting(db, "bank_name", data.bank_name.strip(), admin.id)
     set_setting(db, "bank_account_number", data.account_number.strip(), admin.id)
     set_setting(db, "bank_account_holder", data.account_holder.strip(), admin.id)
+    from app.services.admin import audit
+    audit(db, admin, "bank_settings.update", "settings", None,
+          {"enabled": data.enabled, "bank_name": data.bank_name.strip(), "account_holder": data.account_holder.strip()})
     db.commit()
     return get_bank_settings(admin, db)
 

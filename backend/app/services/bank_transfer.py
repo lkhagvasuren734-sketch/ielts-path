@@ -114,6 +114,9 @@ def confirm(db: Session, admin: User, payment_id: uuid.UUID, amount_received: in
     _activate(db, p, now)
     _event(db, p, "admin_confirmed", before, {"admin_id": str(admin.id), "admin_email": admin.email,
                                               "amount_received": amount_received, "note": (note or "")[:300]})
+    from app.services.admin import audit
+    audit(db, admin, "bank_transfer.confirm", "payment", p.id,
+          {"reference": p.provider_invoice_id, "amount_received": amount_received, "note": (note or "")[:300]})
     db.commit()
     return p
 
@@ -132,6 +135,8 @@ def reject(db: Session, admin: User, payment_id: uuid.UUID, reason: str) -> Paym
     notify(db, p.user_id, NotificationType.payment_failed, "We couldn't find your transfer", "Таны шилжүүлэг олдсонгүй",
            body_en=f"Reference {p.provider_invoice_id}: {reason}", body_mn=f"Гүйлгээний утга {p.provider_invoice_id}: {reason}",
            link="/membership", dedupe_key=f"bank-rejected:{p.id}")
+    from app.services.admin import audit
+    audit(db, admin, "bank_transfer.reject", "payment", p.id, {"reference": p.provider_invoice_id, "reason": reason[:300]})
     db.commit()
     return p
 
