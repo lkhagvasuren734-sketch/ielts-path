@@ -1,7 +1,124 @@
 "use client";
 
-import { InDevelopment } from "@/components/InDevelopment";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ErrorNote, PageHeader, ProgressBar, Spinner } from "@/components/ui";
+import { api, ApiError } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 
-export default function Page() {
-  return <InDevelopment en="Daily vocabulary lists with spaced repetition are being built in Phase 3." mn="Давтан сургах аргатай өдөр тутмын үгсийн сан 3-р үе шатанд бэлэн болно." />;
+type Card = {
+  id: string; word: string; part_of_speech: string; cefr_level: string; definition_en: string; definition_mn: string | null;
+  example_sentence: string | null; pronunciation_ipa: string | null; audio_url: string | null; status: string; repetitions: number;
+};
+
+function speak(text: string) {
+  if (typeof window === "undefined" || !window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB";
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+export default function VocabularyPage() {
+  const { t, lang } = useI18n();
+  const mn = lang === "mn";
+  const [queue, setQueue] = useState<Card[] | null>(null);
+  const [total, setTotal] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [mine, setMine] = useState<Card[]>([]);
+  const [error, setError] = useState<ApiError | null>(null);
+
+  const load = () => {
+    api.get<{ due: Card[]; new: Card[] }>("/vocabulary/today").then((d) => {
+      const q = [...d.due, ...d.new];
+      setQueue(q);
+      setTotal(q.length);
+    }).catch(setError);
+    api.get<Card[]>("/vocabulary/mine").then(setMine).catch(() => undefined);
+  };
+  useEffect(load, []);
+
+  if (error) {
+    return (
+      <div className="mx-auto max-w-lg space-y-4 text-center">
+        <ErrorNote message={(mn && error.messageMn) || error.message} />
+        {error.code === "subscription_required" && <Link href="/membership" className="btn-accent">{t("trial.subscribe")}</Link>}
+      </div>
+    );
+  }
+  if (!queue) return <Spinner />;
+  const card = queue[0];
+
+  async function grade(quality: number) {
+    if (!card) return;
+    await api.post(`/vocabulary/${card.id}/review`, { quality });
+    setFlipped(false);
+    // Forgotten words come back at the end of today's queue.
+    setQueue((q) => (q ? [...q.slice(1), ...(quality < 3 ? [{ ...q[0], status: "learning" }] : [])] : q));
+    api.get<Card[]>("/vocabulary/mine").then(setMine);
+  }
+
+  const mastered = mine.filter((w) => w.status === "mastered").length;
+  return (
+    <div className="mx-auto max-w-2xl">
+      <PageHeader title={t("nav.vocabulary")}
+        subtitle={mn ? "Өнөөдрийн шинэ үгс ба давтах үгс. Мартсан үгс дахин гарч ирнэ." : "Today's new words and reviews. Words you forget come back sooner."} />
+      <div className="mb-4 flex items-center gap-3">
+        <ProgressBar value={total ? ((total - queue.length) / total) * 100 : 100} />
+        <span className="whitespace-nowrap text-sm text-slate-600">{total - Math.min(queue.length, total)}/{total}</span>
+      </div>
+
+      {card ? (
+        <div>
+          <button type="button" onClick={() => setFlipped(!flipped)} aria-label={mn ? "Карт эргүүлэх" : "Flip card"}
+            className="card block min-h-64 w-full p-8 text-center transition hover:shadow-md">
+            <span className="chip bg-violet-50 text-violet-700">{card.cefr_level} · {card.part_of_speech}{card.status === "new" ? (mn ? " · шинэ" : " · new") : ""}</span>
+            <p className="mt-6 text-4xl font-bold text-navy-900">{card.word}</p>
+            {card.pronunciation_ipa && <p className="mt-1 text-slate-500">{card.pronunciation_ipa}</p>}
+            {flipped ? (
+              <div className="mt-6 space-y-2 text-left">
+                <p className="text-slate-800">{card.definition_en}</p>
+                {card.definition_mn && <p className="text-sage-700" lang="mn">{card.definition_mn}</p>}
+                {card.example_sentence && <p className="rounded-xl bg-slate-50 px-4 py-2 italic text-slate-700">“{card.example_sentence}”</p>}
+              </div>
+            ) : (
+              <p className="mt-8 text-sm text-slate-400">{mn ? "Утгыг санаад, карт дээр дарж шалгаарай" : "Recall the meaning, then tap to check"}</p>
+            )}
+          </button>
+          <div className="mt-3 flex justify-center">
+            <button type="button" className="btn-ghost text-sm" onClick={() => speak(card.word + ". " + (card.example_sentence ?? ""))}>🔊 {mn ? "Дуудлага сонсох" : "Hear it"}</button>
+          </div>
+          {flipped && (
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <button className="btn bg-red-50 text-red-700 hover:bg-red-100" onClick={() => grade(1)}>{mn ? "Мартсан" : "Forgot"}</button>
+              <button className="btn bg-amber-soft text-amber-800 hover:bg-amber-100" onClick={() => grade(3)}>{mn ? "Хэцүү" : "Hard"}</button>
+              <button className="btn bg-sage-50 text-sage-700 hover:bg-sage-100" onClick={() => grade(5)}>{mn ? "Мэдэж байна" : "Knew it"}</button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="card p-8 text-center">
+          <p className="text-3xl" aria-hidden>🎉</p>
+          <p className="mt-2 font-semibold text-navy-900">{mn ? "Өнөөдрийн үгс дууслаа!" : "You're done for today!"}</p>
+          <p className="text-sm text-slate-600">{mn ? "Маргааш шинэ үгс болон давтах үгс гарна." : "New words and reviews will be ready tomorrow."}</p>
+        </div>
+      )}
+
+      <section className="card mt-8 p-5">
+        <div className="mb-3 flex justify-between">
+          <h2 className="font-semibold text-navy-900">{mn ? "Миний үгс" : "My words"}</h2>
+          <span className="text-sm text-slate-500">{mastered}/{mine.length} {mn ? "эзэмшсэн" : "mastered"}</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {mine.map((w) => (
+            <span key={w.id} title={w.definition_en}
+              className={`chip ${w.status === "mastered" ? "bg-sage-100 text-sage-700" : w.status === "review" ? "bg-navy-50 text-navy-700" : "bg-amber-soft text-amber-800"}`}>
+              {w.word}
+            </span>
+          ))}
+          {!mine.length && <p className="text-sm text-slate-500">{mn ? "Одоогоор үг алга." : "No words yet."}</p>}
+        </div>
+      </section>
+    </div>
+  );
 }

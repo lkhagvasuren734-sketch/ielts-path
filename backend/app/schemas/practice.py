@@ -29,6 +29,7 @@ class QuestionResult(BaseModel):
     explanation_mn: str | None
     submission_id: uuid.UUID | None = None
     feedback_status: str | None = None
+    rubric: dict | None = None
 
 
 class ExerciseResult(BaseModel):

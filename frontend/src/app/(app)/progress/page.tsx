@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PageHeader, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -21,6 +22,10 @@ export default function ProgressPage() {
         <div className="card p-5"><p className="text-xs text-slate-500">{mn ? "Дууссан хичээл" : "Lessons completed"}</p><p className="text-2xl font-bold text-navy-900">{d.completed_lessons}/{d.total_lessons}</p></div>
         <div className="card p-5"><p className="text-xs text-slate-500">{mn ? "Дараалсан өдөр" : "Current streak"}</p><p className="text-2xl font-bold text-navy-900">{d.streak}</p></div>
         <div className="card p-5"><p className="text-xs text-slate-500">{mn ? "Хамгийн урт" : "Longest streak"}</p><p className="text-2xl font-bold text-navy-900">{d.longest_streak}</p></div>
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <Link href="/review" className="btn-outline">{mn ? "Алдаагаа засах" : "Review my mistakes"}</Link>
+        <Link href="/placement" className="btn-outline">{mn ? "Дахин үнэлгээ өгөх" : "Retake assessment"}</Link>
       </div>
       <section className="card space-y-4 p-5">
         {Object.entries(d.skill_scores).map(([s, v]) => (

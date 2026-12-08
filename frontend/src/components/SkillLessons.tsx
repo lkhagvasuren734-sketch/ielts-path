@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "./icons";
+import { SubmissionHistory } from "./SubmissionHistory";
 import { PageHeader, SKILL_STYLE, Spinner } from "./ui";
 import { api } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
@@ -46,6 +47,7 @@ export function SkillLessons({ skill, intro }: { skill: Skill; intro: { en: stri
           })}
         </ul>
       )}
+      {(skill === "writing" || skill === "speaking") && <SubmissionHistory kind={skill} />}
     </div>
   );
 }

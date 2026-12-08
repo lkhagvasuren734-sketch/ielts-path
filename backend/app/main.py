@@ -39,15 +39,15 @@ def create_app() -> FastAPI:
         start = time.perf_counter()
         try:
             response = await call_next(request)
+            ms = round((time.perf_counter() - start) * 1000, 1)
+            response.headers["X-Request-ID"] = rid
+            response.headers["X-Content-Type-Options"] = "nosniff"
+            response.headers["X-Frame-Options"] = "DENY"
+            response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+            log.info("%s %s %s %sms", request.method, request.url.path, response.status_code, ms)
+            return response
         finally:
             request_id_ctx.reset(token)
-        ms = round((time.perf_counter() - start) * 1000, 1)
-        response.headers["X-Request-ID"] = rid
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        log.info("%s %s %s %sms", request.method, request.url.path, response.status_code, ms)
-        return response
 
     register_error_handlers(app)
     app.include_router(api_router, prefix=settings.api_prefix)

@@ -7,15 +7,18 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import AppError, not_found
 from app.models import (
-    Answer, Exercise, Lesson, LessonProgress, ListeningAttempt, SpeakingAttempt, User, WritingSubmission,
+    AIFeedback, Answer, Exercise, Lesson, LessonProgress, ListeningAttempt, SpeakingAttempt, User, WritingSubmission,
 )
-from app.models.enums import FeedbackStatus, ProgressStatus, QuestionType
+from app.models.enums import AIFeedbackTarget, FeedbackStatus, ProgressStatus, QuestionType
 from app.schemas.practice import ExerciseSubmitIn
 from app.services import curriculum, grading
 from app.services.access import utcnow
 from app.services.activity import record_activity
+from app.services.writing_rubric import score_writing
 
-HOOKS: list = []  # post-submission hooks (adaptive engine, AI feedback) registered in later phases
+from app.services.learning_engine import on_exercise_graded
+
+HOOKS: list = [on_exercise_graded]  # post-submission hooks (adaptive engine; AI feedback added in Phase 4)
 
 
 def _pct(correct: int, total: int) -> Decimal | None:
@@ -51,10 +54,15 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
             words = len(text.split())
             if words == 0:
                 raise AppError("empty_writing", "Please write your answer first", 422, "Эхлээд хариултаа бичнэ үү")
+            rub = score_writing(text, q.min_words)
             ws = WritingSubmission(user_id=user.id, lesson_id=lesson.id, question_id=q.id, task_type=lesson.lesson_type.value,
-                                   prompt=q.prompt, text=text, word_count=words, feedback_status=FeedbackStatus.pending)
+                                   prompt=q.prompt, text=text, word_count=words, feedback_status=FeedbackStatus.ready,
+                                   score=Decimal(str(rub["score"])))
             db.add(ws)
             db.flush()
+            db.add(AIFeedback(user_id=user.id, target_type=AIFeedbackTarget.writing_submission, target_id=ws.id,
+                              status=FeedbackStatus.ready, provider="rubric", feedback=rub))
+            item["rubric"] = rub
             item.update(submission_id=ws.id, feedback_status=ws.feedback_status.value)
         elif q.question_type == QuestionType.open_speaking:
             sa = SpeakingAttempt(user_id=user.id, lesson_id=lesson.id, question_id=q.id, part="lesson", prompt=q.prompt,

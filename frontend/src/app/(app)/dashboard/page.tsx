@@ -16,8 +16,11 @@ type Dashboard = {
   course: { slug: string; title: string | null; title_mn: string | null };
   completed_lessons: number; remaining_lessons: number; total_lessons: number;
   skill_scores: Record<string, number | null>; weakest_skill: string | null;
-  next_lesson: (LessonSummary & { module_title: string; module_title_mn: string | null }) | null;
+  next_lesson: (LessonSummary & { module_title: string; module_title_mn: string | null; reason: string }) | null;
   vocabulary: { learning: number; mastered: number };
+  also_recommended: (LessonSummary & { reason: string })[];
+  repeated_mistakes: { tag: string; count: number }[];
+  reassessment_due: boolean;
   access: { state: string; subscription_expires_at: string | null; trial_ends_at: string | null };
 };
 
@@ -60,10 +63,34 @@ export default function DashboardPage() {
               <p className="text-xs font-semibold uppercase tracking-wider text-sage-300">{mn ? "Таны дараагийн санал болгож буй хичээл" : "Your next recommended lesson"}</p>
               <h2 className="mt-1 text-xl font-bold">{pick(d.next_lesson.title, d.next_lesson.title_mn)}</h2>
               <p className="text-sm text-navy-200">{pick(d.next_lesson.module_title, d.next_lesson.module_title_mn)} · {d.next_lesson.estimated_minutes} {t("common.minutes")}</p>
+              <p className="mt-2 text-xs text-sage-200">{{
+                extra_practice: mn ? "Энэ хичээлийг дахин давтах шаардлагатай" : "Extra practice: you didn't pass this one yet",
+                weak_skill: mn ? "Таны сул чадварыг хөгжүүлнэ" : "Chosen to strengthen your weakest skill",
+                next_in_course: mn ? "Сургалтын дараагийн алхам" : "Next step in your course",
+              }[d.next_lesson.reason] ?? ""}</p>
             </div>
             <Link href={`/lesson/${d.next_lesson.id}`} className="btn shrink-0 bg-sage-500 text-white hover:bg-sage-400">{t("common.continue")} →</Link>
           </div>
         </section>
+      )}
+
+      {(d.repeated_mistakes.length > 0 || d.reassessment_due) && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {d.repeated_mistakes.length > 0 && (
+            <Link href="/review" className="card flex items-center justify-between gap-3 border-amber-200 bg-amber-soft p-4">
+              <span><span className="block font-semibold text-amber-900">{mn ? "Давтагдсан алдаагаа засах" : "Fix your repeated mistakes"}</span>
+                <span className="text-sm text-amber-800">{d.repeated_mistakes.map((m) => m.tag.replace(/_/g, " ")).join(", ")}</span></span>
+              <span className="text-amber-900">→</span>
+            </Link>
+          )}
+          {d.reassessment_due && (
+            <Link href="/placement" className="card flex items-center justify-between gap-3 p-4">
+              <span><span className="block font-semibold text-navy-900">{mn ? "Дахин үнэлгээ өгөх цаг боллоо" : "Time to reassess"}</span>
+                <span className="text-sm text-slate-600">{mn ? "Шинэ үр дүнгээр таны зам шинэчлэгдэнэ." : "Your path updates with the new results."}</span></span>
+              <span>→</span>
+            </Link>
+          )}
+        </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
