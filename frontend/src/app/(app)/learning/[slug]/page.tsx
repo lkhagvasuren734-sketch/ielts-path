@@ -8,12 +8,16 @@ import { ErrorNote, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import type { CourseDetail } from "@/lib/types";
+import { studyWeeks } from "@/lib/levels";
+import { useMe } from "@/lib/me";
 
 export default function CoursePage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, pick, lang } = useI18n();
   const [course, setCourse] = useState<CourseDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { me } = useMe();
+  const daily = me?.profile?.daily_study_minutes || 30;
   useEffect(() => {
     api.get<CourseDetail>(`/courses/${slug}`).then(setCourse).catch((e) => setError(e instanceof ApiError ? e.message : "Error"));
   }, [slug]);
@@ -34,14 +38,26 @@ export default function CoursePage() {
           <ProgressBar value={pct} />
           <span className="whitespace-nowrap text-sm font-semibold text-navy-900">{course.completed_lessons}/{course.lesson_count}</span>
         </div>
+        {course.track === "general_english" && (
+          <p className="border-t border-slate-100 px-5 py-3 text-sm text-slate-600">
+            {lang === "mn"
+              ? `Цаг, дүрэм бүр тусдаа нэгж: дүрэм → дасгал → хэрэглээ → нэгжийн шалгалт. Өдөрт ${daily} минут суралцвал ≈ ${studyWeeks(course.estimated_minutes, daily)} долоо хоног. Төгсгөлд нь түвшний шалгалт өгч, 70%-иас дээш авбал дараагийн түвшин нээгдэнэ.`
+              : `Every tense and grammar point is its own unit: rule → practice → use it → unit check. At ${daily} minutes a day ≈ ${studyWeeks(course.estimated_minutes, daily)} weeks. Finish with the level exam — 70% or more opens the next level.`}
+          </p>
+        )}
       </div>
+      {course.level_locked && (
+        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+          {lang === "mn" ? "🔒 Энэ түвшин одоогоор хаалттай. Өмнөх түвшний шалгалтад тэнцэх эсвэл түвшин тогтоох шалгалт өгснөөр нээгдэнэ." : "🔒 This level is locked. It opens when you pass the previous level exam or the placement test."}
+        </div>
+      )}
 
       <div className="mt-6 space-y-5">
         {course.modules.map((m, mi) => (
-          <section key={m.id} className="card p-5">
+          <section key={m.id} className={`card p-5 ${m.slug === "level-exam" ? "ring-2 ring-sage-400" : ""}`}>
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-sage-600">{lang === "mn" ? "Модуль" : "Module"} {mi + 1}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-sage-600">{m.slug === "level-exam" ? (lang === "mn" ? "Түвшний шалгалт" : "Level exam") : `${lang === "mn" ? "Нэгж" : "Unit"} ${mi + 1}`}</p>
                 <h2 className="text-lg font-semibold text-navy-900">{pick(m.title, m.title_mn)}</h2>
                 <p className="mt-0.5 text-sm text-slate-600">{pick(m.description, m.description_mn)}</p>
               </div>

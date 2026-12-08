@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.core.errors import AppError, not_found, subscription_required
 from app.models import Course, Exercise, Lesson, LessonProgress, Module, User
 from app.models.enums import ProgressStatus, Role, Track
+from app.services.levels import course_level_locked
 from app.services.access import get_access_state
 
 
@@ -48,7 +49,7 @@ def required_previous(course: Course, lessons: list[Lesson], idx: int) -> Lesson
 
 
 def lesson_lock(user: User, lesson: Lesson, prev: Lesson | None, progress: dict, has_premium: bool,
-                placement_required: bool) -> str | None:
+                placement_required: bool, level_locked: bool = False) -> str | None:
     """Return a lock reason, or None when the lesson can be opened."""
     if user.role == Role.admin:
         return None
@@ -59,6 +60,8 @@ def lesson_lock(user: User, lesson: Lesson, prev: Lesson | None, progress: dict,
         return None  # always allow reviewing lessons already started/completed (while access lasts)
     if placement_required:
         return "placement_required"
+    if level_locked:
+        return "level_locked"
     if prev is not None:
         pp = progress.get(prev.id)
         if not pp or pp.status != ProgressStatus.completed:
@@ -72,6 +75,7 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
     access = get_access_state(db, user)
     placement_required = bool(user.profile and user.profile.placement_required)
     prev_of = {l.id: required_previous(course, lessons, i) for i, l in enumerate(lessons)}
+    level_locked = course_level_locked(user, course)
     modules = []
     total_done = 0
     for m in sorted(course.modules, key=lambda m: m.order_index):
@@ -82,7 +86,7 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
             if not l.is_published:
                 continue
             p = progress.get(l.id)
-            reason = lesson_lock(user, l, prev_of[l.id], progress, access.has_premium, placement_required)
+            reason = lesson_lock(user, l, prev_of[l.id], progress, access.has_premium, placement_required, level_locked)
             status = p.status if p else ProgressStatus.not_started
             done += status == ProgressStatus.completed
             items.append({
@@ -102,12 +106,15 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
         "description": course.description, "description_mn": course.description_mn, "track": course.track,
         "cefr_level": course.cefr_level, "order_index": course.order_index, "module_count": len(modules),
         "lesson_count": len(lessons), "completed_lessons": total_done, "modules": modules,
+        "level_locked": level_locked, "estimated_minutes": sum(l.estimated_minutes or 0 for l in lessons),
     }
 
 
 LOCK_ERRORS = {
     "placement_required": AppError("placement_required", "Please complete the placement assessment first", 409,
                                    "Эхлээд түвшин тогтоох шалгалтаа өгнө үү"),
+    "level_locked": AppError("level_locked", "Pass the previous level exam to open this level", 409,
+                             "Энэ түвшинг нээхийн тулд өмнөх түвшний шалгалтад тэнцэнэ үү"),
     "complete_previous": AppError("lesson_locked", "Complete the previous lesson first", 409,
                                   "Өмнөх хичээлээ эхлээд дуусгана уу"),
 }
@@ -134,7 +141,8 @@ def open_lesson(db: Session, user: User, lesson_id: uuid.UUID) -> tuple[Lesson, 
     progress = progress_map(db, user.id, [lesson.id] + ([prev.id] if prev else []))
     access = get_access_state(db, user)
     reason = lesson_lock(user, lesson, prev, progress, access.has_premium,
-                         bool(user.profile and user.profile.placement_required))
+                         bool(user.profile and user.profile.placement_required),
+                         course_level_locked(user, lesson.module.course))
     if reason == "subscription_required":
         raise subscription_required()
     if reason:

@@ -42,6 +42,8 @@ def seeded():
     with SessionLocal() as db:
         seed_run.seed_plans_and_settings(db)
         seed_run.seed_general(db)
+        db.flush()
+        seed_run.seed_levels(db)
         seed_run.seed_ielts(db)
         seed_run.seed_placement(db)
         seed_run.seed_vocab(db)

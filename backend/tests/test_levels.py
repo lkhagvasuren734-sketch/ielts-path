@@ -1,0 +1,112 @@
+"""Level path: units per grammar point, locked levels, and the level exam that moves a student up."""
+from sqlalchemy import func, select
+
+from app.models import Course, Lesson, LessonProgress, Module, Notification, Question, User
+from app.models.enums import ProgressStatus
+from app.services.access import utcnow
+from tests.conftest import auth_headers, register
+
+
+def _onboard(client, level="A1"):
+    h = auth_headers(register(client))
+    client.post("/api/v1/profile/onboarding", headers=h, json={"self_reported_level": level, "target_band": "6.5",
+                                                              "daily_study_minutes": 30, "main_objective": "general_english"})
+    return h
+
+
+def _course(db, slug):
+    return db.scalar(select(Course).where(Course.slug == slug))
+
+
+def _correct(db, q):
+    dq = db.get(Question, q["id"])
+    if dq.correct_answer and "key" in dq.correct_answer:
+        return {"question_id": q["id"], "key": dq.correct_answer["key"]}
+    return {"question_id": q["id"], "text": dq.correct_answer["accepted"][0]}
+
+
+def test_a1_has_one_unit_per_grammar_point_and_ends_with_exam(client, db, seeded):
+    h = _onboard(client)
+    c = client.get("/api/v1/courses/general-a1", headers=h).json()
+    slugs = [m["slug"] for m in c["modules"]]
+    assert slugs[0] == "be-and-basic-sentences" and slugs[-1] == "level-exam"
+    assert {"a1-was-were", "a1-can", "a1-simple-vs-continuous", "present-simple", "present-continuous"} <= set(slugs)
+    unit = next(m for m in c["modules"] if m["slug"] == "a1-can")
+    assert [l["slug"] for l in unit["lessons"]] == ["rule", "practice", "use-it", "unit-check"]
+    # Lesson time alone ≈ 10–30 hours; with vocabulary and mistake review that is 1–2 months at 30 min a day.
+    assert 600 <= c["estimated_minutes"] <= 1800
+    assert c["level_locked"] is False
+
+
+def test_next_level_is_locked_until_exam_passed(client, db, seeded):
+    h = _onboard(client)
+    a2 = client.get("/api/v1/courses/general-a2", headers=h).json()
+    assert a2["level_locked"] is True
+    first = a2["modules"][0]["lessons"][0]
+    assert first["lock_reason"] == "level_locked"
+    r = client.get(f"/api/v1/lessons/{first['id']}", headers=h)
+    assert r.status_code == 409 and r.json()["error"]["code"] == "level_locked"
+    listed = {c["slug"]: c["level_locked"] for c in client.get("/api/v1/courses", headers=h).json()}
+    assert listed["general-a1"] is False and listed["general-a2"] is True and listed["ielts-academic"] is False
+
+
+def test_passing_level_exam_moves_student_up(client, db, seeded):
+    h = _onboard(client)
+    user = db.scalar(select(User).where(User.email == "student@example.com"))
+    a1 = _course(db, "general-a1")
+    exam = None
+    for m in a1.modules:
+        for l in m.lessons:
+            if l.slug == "level-exam":
+                exam = l
+                continue
+            db.add(LessonProgress(user_id=user.id, lesson_id=l.id, status=ProgressStatus.completed, attempts=1,
+                                  time_spent_seconds=60, started_at=utcnow(), completed_at=utcnow()))
+    db.commit()
+    lesson = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()
+    ex = lesson["exercises"][0]
+    assert len(ex["questions"]) >= 30
+    # Fail first: only half right.
+    answers = [_correct(db, q) if i % 2 else {"question_id": q["id"], "key": "zz", "text": "zz"} for i, q in enumerate(ex["questions"])]
+    r = client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h, json={"answers": answers}).json()
+    assert r["lesson_completed_now"] is False
+    assert client.get("/api/v1/courses/general-a2", headers=h).json()["level_locked"] is True
+    # Retake and pass.
+    r = client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h,
+                    json={"answers": [_correct(db, q) for q in ex["questions"]]}).json()
+    assert r["lesson_completed_now"] is True and r["level_up"] == "A2"
+    a2 = client.get("/api/v1/courses/general-a2", headers=h).json()
+    assert a2["level_locked"] is False and a2["modules"][0]["lessons"][0]["locked"] is False
+    db.expire_all()
+    assert db.get(User, user.id).profile.current_level == "A2"
+    assert db.scalar(select(Notification).where(Notification.user_id == user.id, Notification.title_en.like("Level up%")))
+
+
+def test_placed_students_start_at_their_level(client, db, seeded):
+    h = _onboard(client, level="A2")
+    assert client.get("/api/v1/courses/general-a2", headers=h).json()["level_locked"] is False
+    assert client.get("/api/v1/courses/general-a1", headers=h).json()["level_locked"] is False  # can always review lower levels
+
+
+def test_every_level_ends_with_an_exam(db, seeded):
+    for level in ("a1", "a2", "b1", "b2", "c1", "c2"):
+        c = _course(db, f"general-{level}")
+        mods = sorted(c.modules, key=lambda m: m.order_index)
+        assert mods[-1].slug == "level-exam"
+        assert db.scalar(select(Lesson).join(Module).where(Module.id == mods[-1].id)).pass_score == 70
+
+
+def test_every_tense_has_its_own_unit(db, seeded):
+    slugs = set(db.scalars(select(Module.slug)))
+    tenses = ["present-simple", "present-continuous", "past-simple", "a2-past-continuous", "a2-will-future", "present-perfect",
+              "b1-present-perfect-continuous", "b1-past-perfect", "b1-future-continuous", "b2-past-perfect-continuous",
+              "b2-future-perfect", "b2-future-perfect-continuous"]
+    assert len(tenses) == 12 and set(tenses) <= slugs
+
+
+def test_seed_is_idempotent(db, seeded):
+    from app.seed.units import seed_levels
+    before = db.scalar(select(func.count()).select_from(Module))
+    seed_levels(db)
+    db.commit()
+    assert db.scalar(select(func.count()).select_from(Module)) == before

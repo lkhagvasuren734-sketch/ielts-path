@@ -8,6 +8,7 @@ from app.core.errors import AppError
 from app.models import Course, Lesson, LessonProgress, Module
 from app.models.enums import CEFRLevel, ProgressStatus, Skill, Track
 from app.schemas.content import CourseDetail, CourseSummary, LessonDetail
+from app.services.levels import course_level_locked
 from app.services import curriculum
 
 router = APIRouter(tags=["courses"])
@@ -33,9 +34,14 @@ def list_courses(user: CurrentUser, db: DB, track: Track | None = None, level: C
         .join(Lesson, Lesson.module_id == Module.id).join(LessonProgress, LessonProgress.lesson_id == Lesson.id)
         .where(LessonProgress.user_id == user.id, LessonProgress.status == ProgressStatus.completed,
                Module.course_id.in_(ids)).group_by(Module.course_id)).all()) if ids else {}
+    minutes = dict(db.execute(
+        select(Module.course_id, func.sum(Lesson.estimated_minutes)).join(Lesson, Lesson.module_id == Module.id)
+        .where(Module.course_id.in_(ids), Module.is_published.is_(True), Lesson.is_published.is_(True))
+        .group_by(Module.course_id)).all()) if ids else {}
     out = []
     for c in courses:
         item = CourseSummary.model_validate(c)
+        item.level_locked, item.estimated_minutes = course_level_locked(user, c), int(minutes.get(c.id) or 0)
         item.lesson_count, item.module_count, item.completed_lessons = counts.get(c.id, 0), mods.get(c.id, 0), done.get(c.id, 0)
         out.append(item)
     return out

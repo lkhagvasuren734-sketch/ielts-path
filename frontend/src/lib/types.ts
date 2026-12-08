@@ -50,7 +50,7 @@ export interface ModuleOut {
 export interface CourseSummary {
   id: string; slug: string; title: string; title_mn: string | null; description: string | null;
   description_mn: string | null; track: "general_english" | "ielts_academic"; cefr_level: CEFR; order_index: number;
-  module_count: number; lesson_count: number; completed_lessons: number;
+  module_count: number; lesson_count: number; completed_lessons: number; level_locked: boolean; estimated_minutes: number;
 }
 
 export interface CourseDetail extends CourseSummary { modules: ModuleOut[] }
@@ -85,6 +85,6 @@ export interface QuestionResult {
 
 export interface ExerciseResult {
   exercise_id: string; correct: number; total_objective: number; score: string | null; results: QuestionResult[];
-  lesson_status: ProgressStatus; lesson_score: string | null; lesson_completed_now: boolean;
+  lesson_status: ProgressStatus; lesson_score: string | null; lesson_completed_now: boolean; level_up?: string | null;
   needs_extra_practice: boolean; next_lesson_id: string | null;
 }

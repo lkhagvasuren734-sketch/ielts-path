@@ -83,7 +83,7 @@ def test_course_catalog(client, seeded):
     assert {c["cefr_level"] for c in courses} >= {"A1", "A2", "B1", "B2", "C1", "C2"}
     assert any(c["track"] == "ielts_academic" for c in courses)
     a1 = next(c for c in courses if c["slug"] == "general-a1")
-    assert a1["module_count"] == 3 and a1["lesson_count"] == 18
+    assert a1["module_count"] == 14 and a1["lesson_count"] == 3 * 6 + 10 * 4 + 1
 
 
 def test_health(client):
@@ -132,7 +132,7 @@ def test_dashboard_summary(client, seeded):
     onboard(client, h, "A2")
     d = client.get("/api/v1/dashboard", headers=h).json()
     assert d["current_level"] == "A2" and d["course"]["slug"] == "general-a2"
-    assert d["next_lesson"]["order_index"] == 0 and d["total_lessons"] == 12
+    assert d["next_lesson"]["order_index"] == 0 and d["total_lessons"] == 2 * 6 + 10 * 4 + 1
     assert d["streak"] == 0 and set(d["skill_scores"]) >= {"grammar", "writing", "listening"}
     r = client.get("/api/v1/skills/grammar/lessons", headers=h).json()
     assert r["lessons"] and all(l["skill"] == "grammar" for l in r["lessons"])

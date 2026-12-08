@@ -6,6 +6,7 @@ off from real progress; practice items can also be ticked off by the student.
 """
 import uuid
 
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -186,7 +187,11 @@ def today(db: Session, user: User) -> dict:
         plan = DailyLearningPlan(user_id=user.id, plan_date=local_today(user), total_minutes=minutes, items=items,
                                  focus_skills=focus)
         db.add(plan)
-        db.commit()
+        try:
+            db.commit()
+        except IntegrityError:  # two tabs/requests created today's plan at the same moment: use the one that won
+            db.rollback()
+            plan = _get(db, user)
     elif _refresh_completion(db, user, plan):
         db.commit()
     return _out(plan)

@@ -11,6 +11,7 @@ from app.models import (
 )
 from app.models.enums import AIFeedbackTarget, FeedbackStatus, ProgressStatus, QuestionType, Track
 from app.schemas.practice import ExerciseSubmitIn
+from app.services.levels import is_level_exam, promote_after_exam
 from app.services import ai_feedback, curriculum, grading
 from app.services.access import utcnow
 from app.services.activity import record_activity
@@ -96,6 +97,7 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
         "score": _pct(correct, objective_total), "results": results, "lesson_status": progress.status,
         "lesson_score": progress.last_score, "lesson_completed_now": completed_now,
         "needs_extra_practice": progress.needs_extra_practice, "next_lesson_id": nav["next"],
+        "level_up": (user.profile.current_level if completed_now and is_level_exam(lesson) and user.profile else None),
         "ai_jobs": ai_jobs,
     }
 
@@ -150,6 +152,8 @@ def _update_lesson_progress(db: Session, user: User, lesson: Lesson, seconds: in
     if all_obj_answered and open_done:
         if passed and p.status != ProgressStatus.completed:
             p.status, p.completed_at, completed_now = ProgressStatus.completed, now, True
+            if is_level_exam(lesson):
+                promote_after_exam(db, user, lesson, score)
         p.needs_extra_practice = not passed
     elif p.status == ProgressStatus.not_started:
         p.status = ProgressStatus.in_progress

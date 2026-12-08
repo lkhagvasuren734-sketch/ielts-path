@@ -21,6 +21,7 @@ from app.models import (
 )
 from app.models.enums import AssessmentKind, CEFRLevel, Role, Track
 from app.seed.builder import _add_questions, add_vocab, build_module
+from app.seed.units import seed_levels
 from app.seed.content_a import A1_PRESENT_CONTINUOUS, A1_PRESENT_SIMPLE, A1_SENTENCES, A2_COMPARATIVES, A2_PAST_SIMPLE
 from app.seed.content_b import B1_CONDITIONALS, B1_PRESENT_PERFECT, B2_COMPLEX_SENTENCES, C1_ADVANCED, C2_NUANCE
 from app.seed.content_ielts import ACADEMIC_VOCAB, IELTS_MODULES, PLACEMENT
@@ -160,6 +161,8 @@ def run(create_admin: bool = False) -> None:
     with SessionLocal() as db:
         seed_plans_and_settings(db)
         seed_general(db)
+        db.flush()
+        seed_levels(db)
         seed_ielts(db)
         seed_placement(db)
         seed_vocab(db)

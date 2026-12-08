@@ -22,3 +22,8 @@ export const levelName = (code: string | null | undefined, lang: "mn" | "en") =>
   const l = LEVELS.find((x) => x.code === code);
   return l ? `${l.code} · ${lang === "mn" ? l.mn : l.en}` : "—";
 };
+
+/** Lesson time plus ~50% for vocabulary, mistake review and feedback, studying 6 days a week. */
+export function studyWeeks(lessonMinutes: number, dailyMinutes: number) {
+  return Math.max(1, Math.ceil((lessonMinutes * 1.5) / (dailyMinutes * 6)));
+}

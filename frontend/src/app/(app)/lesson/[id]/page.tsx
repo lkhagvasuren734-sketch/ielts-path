@@ -30,6 +30,7 @@ export default function LessonPage() {
       <div className="mx-auto max-w-xl space-y-4 py-10 text-center">
         <ErrorNote message={msg} />
         {error.code === "subscription_required" && <Link href="/membership" className="btn-accent">{t("trial.subscribe")}</Link>}
+        {error.code === "level_locked" && <Link href="/learning" className="btn-primary">{lang === "mn" ? "Сургалт руу буцах" : "Back to courses"}</Link>}
         {error.code === "placement_required" && <Link href="/placement" className="btn-primary">{lang === "mn" ? "Шалгалт эхлүүлэх" : "Start placement test"}</Link>}
         <button className="btn-ghost" onClick={() => router.back()}>{t("common.back")}</button>
       </div>
@@ -64,6 +65,12 @@ export default function LessonPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="font-semibold">🎉 {t("lesson.completed")} {last.lesson_score && `${Math.round(Number(last.lesson_score))}%`}</p>
               {last.next_lesson_id && <Link href={`/lesson/${last.next_lesson_id}`} className="btn bg-white text-sage-700">{t("lesson.nextLesson")} →</Link>}
+              {last.level_up && (
+                <div className="flex w-full flex-wrap items-center justify-between gap-3 border-t border-white/30 pt-3">
+                  <p className="font-semibold">{lang === "mn" ? `Түвшин ахилаа! Та одоо ${last.level_up} түвшинд.` : `Level up! You are now ${last.level_up}.`}</p>
+                  <Link href={`/learning/general-${last.level_up.toLowerCase()}`} className="btn bg-white text-sage-700">{lang === "mn" ? `${last.level_up} эхлэх` : `Start ${last.level_up}`} →</Link>
+                </div>
+              )}
             </div>
           ) : last.needs_extra_practice ? (
             <p className="text-sm text-amber-900">{t("lesson.extraPractice", { p: lesson.pass_score })}</p>
