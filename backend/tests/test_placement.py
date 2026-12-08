@@ -74,3 +74,23 @@ def test_rubric_and_cefr():
     assert estimate_cefr(10) == "A1" and estimate_cefr(60) == "B2" and estimate_cefr(95) == "C2"
     w = focus_weights({"grammar": 40, "writing": 35, "listening": 75})
     assert w["writing"] > w["listening"] and abs(sum(w.values()) - 1) < 0.01
+
+
+def test_failing_the_b1_entry_test_sends_the_student_to_a2_or_a1(client, db, seeded):
+    h = auth_headers(register(client))
+    client.post("/api/v1/profile/onboarding", headers=h, json={"self_reported_level": "B1", "target_band": "6.0",
+                                                              "daily_study_minutes": 30, "main_objective": "general_english"})
+    b1 = client.get("/api/v1/courses/general-b1", headers=h).json()
+    assert b1["modules"][0]["lessons"][0]["lock_reason"] == "placement_required"  # no B1 lessons before the test
+    data = client.get("/api/v1/placement", headers=h).json()
+    att = client.post("/api/v1/placement/start", headers=h).json()
+    answers = [{"question_id": q["id"], "text": "no idea"} if q["question_type"] == "open_writing" else {"question_id": q["id"], "key": "zz", "text": "zz"}
+               for s in data["assessment"]["sections"] for q in s["questions"]]
+    res = client.post(f"/api/v1/placement/attempts/{att['id']}/submit", headers=h, json={"answers": answers}).json()
+    entry = res["report"]["entry"]
+    assert res["estimated_cefr"] in ("A1", "A2") and entry["passed"] is False and entry["target_level"] == "B1"
+    assert set(entry["recommended_levels"]) == {"A1", "A2"} and entry["recommended_levels"][0] == res["estimated_cefr"]
+    assert "A2 эсвэл A1 түвшинд суралцана уу" in res["report"]["recommendations"][0]["mn"]
+    b1 = client.get("/api/v1/courses/general-b1", headers=h).json()
+    assert b1["level_locked"] is True and b1["modules"][0]["lessons"][0]["lock_reason"] == "level_locked"
+    assert client.get(f"/api/v1/courses/general-{res['estimated_cefr'].lower()}", headers=h).json()["level_locked"] is False

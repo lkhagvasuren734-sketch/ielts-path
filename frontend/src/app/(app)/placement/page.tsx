@@ -79,6 +79,10 @@ export default function PlacementPage() {
         <PageHeader title={pick(a.title, a.title_mn)} />
         <section className="card p-6">
           <p className="text-slate-700">{pick(a.description, a.description_mn)}</p>
+          <p className="mt-2 rounded-xl bg-sage-50 px-4 py-2.5 text-sm text-sage-900">
+            {mn ? "Энэ бол B1 болон түүнээс дээш түвшинд нэвтрэх шалгалт. B1-д хүрэхгүй бол A2 эсвэл A1 түвшнээс суралцаж эхэлнэ."
+                : "This is the entry test for B1 and above. If you don't reach B1, you start at A2 or A1."}
+          </p>
           <ol className="mt-5 grid gap-3 sm:grid-cols-3">
             {a.sections.map((s, i) => (
               <li key={s.id} className="rounded-2xl bg-slate-50 p-4">

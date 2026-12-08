@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ErrorNote, ProgressBar, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
@@ -14,6 +14,7 @@ type Result = {
     sections: Record<string, { score: number; answered: number; total: number }>;
     grammar_topics_to_review: string[]; focus_weights: Record<string, number>;
     recommendations: { en: string; mn: string }[]; disclaimer_en: string; disclaimer_mn: string; writing_method: string;
+    entry?: { target_level: string; passed: boolean; placed_level: string; recommended_levels: string[] };
   };
 };
 
@@ -21,7 +22,15 @@ export default function PlacementResult() {
   const { id } = useParams<{ id: string }>();
   const { t, pick, lang } = useI18n();
   const mn = lang === "mn";
+  const router = useRouter();
   const [r, setR] = useState<Result | null>(null);
+  async function studyAt(lv: string) {
+    // The placed level is already open; choosing the other foundation level (A1/A2) switches the learning level first.
+    if (r && lv !== r.report.entry?.placed_level) {
+      try { await api.post("/profile/level", { level: lv }); } catch { /* the course page explains any lock */ }
+    }
+    router.push(`/learning/general-${lv.toLowerCase()}`);
+  }
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     api.get<Result>(`/placement/results/${id}`).then(setR).catch((e) => setError(e instanceof ApiError ? e.message : "Error"));
@@ -54,6 +63,25 @@ export default function PlacementResult() {
           )}
         </div>
       </section>
+
+      {r.report.entry && !r.report.entry.passed && (
+        <section className="rounded-2xl border border-amber-300 bg-amber-50 p-6" role="status">
+          <h2 className="text-lg font-semibold text-amber-900">
+            {mn ? "Та B1 түвшинд нэвтрэх шалгалтад тэнцсэнгүй" : "You did not pass the B1 entry test"}
+          </h2>
+          <p className="mt-1 text-sm text-amber-900">
+            {mn ? "A2 эсвэл A1 түвшинд суралцана уу. Суурь мэдлэгээ бэхжүүлээд A2 түвшний шалгалтад тэнцэх эсвэл энэ шалгалтыг дахин өгснөөр B1 түвшинд нэвтэрнэ."
+                : "Please study at A2 or A1. Build your foundation, then pass the A2 level exam or retake this test to enter B1."}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {r.report.entry.recommended_levels.map((lv, i) => (
+              <button key={lv} type="button" onClick={() => studyAt(lv)} className={i === 0 ? "btn-primary" : "btn-ghost"}>
+                {mn ? `${lv} түвшинд суралцах` : `Study ${lv}`}{i === 0 ? (mn ? " (санал болгож буй)" : " (recommended)") : ""} →
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="card p-6">
         <h2 className="font-semibold text-navy-900">{mn ? "Таны суралцах зам" : "Your learning path"}</h2>

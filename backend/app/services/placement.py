@@ -12,13 +12,14 @@ from app.models import (
     Answer, Assessment, AssessmentAttempt, AssessmentResult, Exercise, ListeningAttempt, StudentSkillScore, User,
     WritingSubmission,
 )
-from app.models.enums import AssessmentKind, AttemptStatus, FeedbackStatus, NotificationType, QuestionType, Skill
+from app.models.enums import CEFR_ORDER, AssessmentKind, AttemptStatus, FeedbackStatus, NotificationType, QuestionType, Skill
 from app.services import adaptive, grading
 from app.services.access import utcnow
 from app.services.notifications import notify
 from app.services.profile import get_or_create_profile
 from app.services.writing_rubric import score_writing
 
+B1_PLUS = ("B1", "B2", "C1", "C2")
 SECTION_WEIGHTS = {"grammar": 0.4, "writing": 0.3, "listening": 0.3}
 GRACE_MINUTES = 5
 DISCLAIMER_EN = ("This short placement test estimates your CEFR level to build your learning path. "
@@ -156,6 +157,22 @@ def submit_attempt(db: Session, user: User, attempt_id: uuid.UUID, answers: list
         "recommendations": _recommendations(pct, weakest_skill, cefr.value, top_mistakes),
         "disclaimer_en": DISCLAIMER_EN, "disclaimer_mn": DISCLAIMER_MN,
     }
+    # Entry to B1 and above goes through this test: below B1, the student studies A2 or A1 first.
+    prof = get_or_create_profile(db, user)
+    wanted = prof.self_reported_level.value if prof.self_reported_level else None
+    reached_b1 = CEFR_ORDER.index(cefr.value) >= CEFR_ORDER.index("B1")
+    report["entry"] = {
+        "target_level": wanted if wanted in B1_PLUS else "B1",
+        "passed": reached_b1,
+        "placed_level": cefr.value,
+        "recommended_levels": [] if reached_b1 else (["A2", "A1"] if cefr.value == "A2" else ["A1", "A2"]),
+    }
+    if not reached_b1:
+        report["recommendations"].insert(0, {
+            "en": f"You did not reach B1 this time. Please study at A2 or A1 first (we recommend {cefr.value}). "
+                  "Pass the A2 level exam, or retake this test later, to enter B1.",
+            "mn": f"Та энэ удаа B1 түвшинд нэвтэрч чадсангүй. A2 эсвэл A1 түвшинд суралцана уу (танд {cefr.value} түвшинг санал болгож байна). "
+                  "A2 түвшний шалгалтад тэнцэх эсвэл энэ шалгалтыг дахин өгч B1 түвшинд нэвтэрнэ."})
     result = AssessmentResult(
         attempt_id=attempt.id, user_id=user.id, overall_score=Decimal(str(overall)),
         grammar_score=Decimal(str(pct.get("grammar", 0))), writing_score=Decimal(str(pct.get("writing", 0))),
@@ -174,8 +191,10 @@ def submit_attempt(db: Session, user: User, attempt_id: uuid.UUID, answers: list
     p.placement_completed_at = now
     notify(db, user.id, NotificationType.assessment_ready, "Your placement report is ready",
            "Түвшин тогтоох шалгалтын тайлан бэлэн боллоо",
-           f"Estimated level: {cefr.value}. Your learning path has been updated.",
-           f"Тооцоолсон түвшин: {cefr.value}. Таны суралцах зам шинэчлэгдлээ.",
+           f"Estimated level: {cefr.value}. Your learning path has been updated." if reached_b1 else
+           f"Estimated level: {cefr.value}. You did not reach B1 this time: please study at A2 or A1.",
+           f"Тооцоолсон түвшин: {cefr.value}. Таны суралцах зам шинэчлэгдлээ." if reached_b1 else
+           f"Тооцоолсон түвшин: {cefr.value}. Та B1 түвшинд нэвтэрч чадсангүй: A2 эсвэл A1 түвшинд суралцана уу.",
            link=f"/placement/result/{attempt.id}")
     db.commit()
     db.refresh(result)
