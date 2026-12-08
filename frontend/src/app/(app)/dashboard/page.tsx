@@ -68,6 +68,7 @@ export default function DashboardPage() {
                 extra_practice: mn ? "Энэ хичээлийг дахин давтах шаардлагатай" : "Extra practice: you didn't pass this one yet",
                 weak_skill: mn ? "Таны сул чадварыг хөгжүүлнэ" : "Chosen to strengthen your weakest skill",
                 next_in_course: mn ? "Сургалтын дараагийн алхам" : "Next step in your course",
+                exam_plan: mn ? "Түвшний шалгалтын хариунаас гаргасан төлөвлөгөөний дагуу" : "From the plan built from your level exam",
               }[d.next_lesson.reason] ?? ""}</p>
             </div>
             <Link href={`/lesson/${d.next_lesson.id}`} className="btn shrink-0 bg-sage-500 text-white hover:bg-sage-400">{t("common.continue")} →</Link>

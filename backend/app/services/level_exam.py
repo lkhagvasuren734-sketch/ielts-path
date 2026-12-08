@@ -1,0 +1,277 @@
+"""Level exam results and the study plan built from them.
+
+From B1 upwards a level exam has three sections: grammar, listening and writing. A1 and A2 exams have a
+grammar section only. An attempt is finished once every section has been answered since the previous
+attempt. Then we:
+  * score each section (writing uses the automatic rubric, so the result is immediate),
+  * decide pass/fail: average of the sections >= 70 and no section below 50 (single-section exams: >= 70),
+  * find the grammar units the student got wrong,
+  * build a week-by-week study plan from real lessons: a retake plan after a fail, a next-level plan after a pass.
+The daily plan then picks its next exam-plan lesson from the latest result (see study_plan.generate_items).
+"""
+import uuid
+from collections import defaultdict
+from datetime import datetime
+from decimal import Decimal
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
+
+from app.core.errors import not_found
+from app.models import (
+    Answer, Course, Exercise, Lesson, LessonProgress, LevelExamResult, Module, StudentSkillScore, User, WritingSubmission,
+)
+from app.models.enums import CEFR_ORDER, LessonType, NotificationType, QuestionType, Skill
+from app.services import grading
+from app.services.levels import LEVEL_EXAM_SLUG
+from app.services.notifications import notify
+
+PASS_OVERALL = 70
+SECTION_MIN = 50
+SECTION_ORDER = ("grammar", "listening", "writing")
+SECTION_MN = {"grammar": "Дүрэм", "listening": "Сонсгол", "writing": "Бичих"}
+STUDY_DAYS_PER_WEEK = 5
+WRITING_RUBRIC_MAX = 90  # the automatic rubric is capped at 90
+
+
+def _skill(ex: Exercise) -> str:
+    return ex.skill.value if hasattr(ex.skill, "value") else str(ex.skill)
+
+
+def _pct(c: int, t: int) -> float:
+    return round(c * 100 / t, 1) if t else 0.0
+
+
+def _latest(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
+    return db.scalar(select(LevelExamResult).where(LevelExamResult.user_id == user.id, LevelExamResult.lesson_id == lesson.id)
+                     .order_by(LevelExamResult.created_at.desc()).limit(1))
+
+
+def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
+    """Record a result if this submission finished an attempt (every section answered since the last result)."""
+    lesson = db.scalar(select(Lesson).where(Lesson.id == lesson.id).options(
+        selectinload(Lesson.exercises).selectinload(Exercise.questions), selectinload(Lesson.module)))
+    last = _latest(db, user, lesson)
+    since = last.created_at if last else None
+    q = select(Answer).where(Answer.user_id == user.id, Answer.lesson_id == lesson.id, Answer.attempt_id.is_(None))
+    if since is not None:
+        q = q.where(Answer.created_at > since)
+    latest: dict[uuid.UUID, Answer] = {}
+    for a in db.scalars(q.order_by(Answer.created_at)):
+        latest[a.question_id] = a
+    questions = [q for e in lesson.exercises for q in e.questions]
+    if not questions or any(q.id not in latest for q in questions):
+        return None
+
+    sections: dict[str, dict] = {}
+    by_tag: dict[str, list[int]] = defaultdict(lambda: [0, 0])  # tag -> [missed, total]
+    for ex in sorted(lesson.exercises, key=lambda e: e.order_index):
+        skill = _skill(ex)
+        if skill == "writing":
+            wq = next((q for q in ex.questions if q.question_type == QuestionType.open_writing), None)
+            ws = wq and db.scalar(select(WritingSubmission).where(
+                WritingSubmission.user_id == user.id, WritingSubmission.question_id == wq.id)
+                .order_by(WritingSubmission.created_at.desc()).limit(1))
+            raw = float(ws.score or 0) if ws else 0.0
+            sections["writing"] = {"score": round(min(100.0, raw * 100 / WRITING_RUBRIC_MAX), 1), "words": ws.word_count if ws else 0,
+                                   "min_words": wq.min_words if wq else None, "submission_id": str(ws.id) if ws else None}
+            continue
+        objective = [q for q in ex.questions if grading.is_objective(q)]
+        correct = sum(1 for q in objective if latest[q.id].is_correct)
+        key = "listening" if skill == "listening" else "grammar"
+        s = sections.setdefault(key, {"correct": 0, "total": 0})
+        s["correct"] += correct
+        s["total"] += len(objective)
+        s["score"] = _pct(s["correct"], s["total"])
+        if key == "grammar":
+            for q in objective:
+                if q.grammar_tag:
+                    by_tag[q.grammar_tag][1] += 1
+                    by_tag[q.grammar_tag][0] += int(not latest[q.id].is_correct)
+
+    scores = [sections[k]["score"] for k in SECTION_ORDER if k in sections]
+    overall = round(sum(scores) / len(scores), 1)
+    if len(sections) > 1:
+        passed = overall >= PASS_OVERALL and min(scores) >= SECTION_MIN
+    else:
+        passed = overall >= float(lesson.pass_score or PASS_OVERALL)
+    for k, s in sections.items():
+        s["passed"] = s["score"] >= (SECTION_MIN if len(sections) > 1 else PASS_OVERALL)
+        s["strong"] = s["score"] >= PASS_OVERALL
+
+    course = db.scalar(select(Course).where(Course.id == lesson.module.course_id).options(
+        selectinload(Course.modules).selectinload(Module.lessons)))
+    weak = _weak_topics(course, by_tag)
+    level = course.cefr_level.value if course.cefr_level else "A1"
+    result = LevelExamResult(user_id=user.id, course_id=course.id, lesson_id=lesson.id, level=level, sections=sections,
+                             overall=Decimal(str(overall)), passed=passed, weak_topics=weak, plan={})
+    result.plan = build_plan(db, user, course, lesson, sections, weak, passed)
+    db.add(result)
+    for k, s in sections.items():
+        db.add(StudentSkillScore(user_id=user.id, skill=Skill(k), score=Decimal(str(s["score"])), source="level_exam",
+                                 source_id=lesson.id))
+    db.flush()
+    if passed:
+        title_en, title_mn = f"{level} exam passed: {overall:.0f}%", f"{level} шалгалтад тэнцлээ: {overall:.0f}%"
+        body_en, body_mn = "Your plan for the next level is ready.", "Дараагийн түвшний суралцах төлөвлөгөө бэлэн боллоо."
+    else:
+        title_en, title_mn = f"{level} exam result: {overall:.0f}%", f"{level} шалгалтын дүн: {overall:.0f}%"
+        body_en, body_mn = "We made a revision plan from your answers. Follow it, then retake the exam.", \
+            "Таны хариултаар давтлагын төлөвлөгөө гаргалаа. Түүнийг дагаад шалгалтаа дахин өгөөрэй."
+    notify(db, user.id, NotificationType.assessment_ready, title_en, title_mn, body_en=body_en, body_mn=body_mn,
+           link=f"/exam-results/{result.id}", dedupe_key=f"level-exam:{result.id}")
+    return result
+
+
+def _weak_topics(course: Course, by_tag: dict[str, list[int]]) -> list[dict]:
+    modules = {m.grammar_topic: m for m in course.modules if m.grammar_topic and m.slug != LEVEL_EXAM_SLUG}
+    out = []
+    for tag, (missed, total) in by_tag.items():
+        if not missed:
+            continue
+        m = modules.get(tag)
+        out.append({"tag": tag, "missed": missed, "total": total, "module_id": str(m.id) if m else None,
+                    "title": m.title if m else tag.replace("_", " "), "title_mn": (m.title_mn if m else None) or tag.replace("_", " ")})
+    out.sort(key=lambda w: (-w["missed"] / w["total"], -w["missed"]))
+    return out
+
+
+def _lesson_item(l: Lesson, skill: str, why_en: str, why_mn: str, minutes: int | None = None) -> dict:
+    return {"lesson_id": str(l.id), "title": l.title, "title_mn": l.title_mn or l.title, "skill": skill,
+            "minutes": minutes or l.estimated_minutes or 10, "reason_en": why_en, "reason_mn": why_mn, "link": f"/lesson/{l.id}"}
+
+
+def _published(m: Module) -> list[Lesson]:
+    return sorted((l for l in m.lessons if l.is_published), key=lambda l: l.order_index)
+
+
+def build_plan(db: Session, user: User, course: Course, exam: Lesson, sections: dict, weak: list[dict], passed: bool) -> dict:
+    daily = (user.profile.daily_study_minutes if user.profile else None) or 30
+    level = course.cefr_level.value if course.cefr_level else "A1"
+    nxt = CEFR_ORDER[CEFR_ORDER.index(level) + 1] if level in CEFR_ORDER[:-1] else None
+    content = [m for m in sorted(course.modules, key=lambda m: m.order_index) if m.slug != LEVEL_EXAM_SLUG and m.is_published]
+    by_id = {str(m.id): m for m in content}
+    items: list[dict] = []
+    seen: set[str] = set()
+
+    def add(item: dict):
+        if item["lesson_id"] not in seen:
+            seen.add(item["lesson_id"])
+            items.append(item)
+
+    # 1. Grammar units missed in the exam: re-read the rule, practise, redo the check.
+    units = weak[:6] if not passed else weak[:3]
+    for w in units:
+        m = by_id.get(w["module_id"] or "")
+        if m is None:
+            continue
+        why_en = f"You missed {w['missed']} of {w['total']} exam questions on this."
+        why_mn = f"Шалгалтад энэ сэдвээр {w['total']} асуултаас {w['missed']}-д алдсан."
+        for l in _published(m):
+            if l.lesson_type in (LessonType.grammar_explanation, LessonType.revision) or \
+                    (not passed and l.lesson_type == LessonType.grammar_exercises):
+                add(_lesson_item(l, "grammar", why_en, why_mn))
+
+    # 2. Weak sections: listening and writing lessons from this level.
+    for key, ltype, limit in (("listening", LessonType.listening, 3), ("writing", LessonType.writing, 3)):
+        s = sections.get(key)
+        if not s or s["strong"]:
+            continue
+        why_en = f"Your {key} score was {s['score']:.0f}%. Aim for 70% or more."
+        why_mn = f"{SECTION_MN[key]} хэсгийн оноо {s['score']:.0f}%. 70%-иас дээш авахыг зорино."
+        weak_ids = {w["module_id"] for w in units}
+        pool = [l for m in content for l in _published(m) if l.lesson_type == ltype]
+        pool.sort(key=lambda l: (str(l.module_id) not in weak_ids, -l.module.order_index))  # weak units first, then the latest
+        for l in pool[:limit]:
+            add(_lesson_item(l, key, why_en, why_mn))
+
+    kind = "next_level" if passed else "retake"
+    if passed and nxt:
+        nc = db.scalar(select(Course).where(Course.slug == f"general-{nxt.lower()}").options(
+            selectinload(Course.modules).selectinload(Module.lessons)))
+        if nc:
+            first = [l for m in sorted(nc.modules, key=lambda m: m.order_index) if m.slug != LEVEL_EXAM_SLUG for l in _published(m)]
+            for l in first[:8]:
+                add(_lesson_item(l, l.skill.value if hasattr(l.skill, "value") else str(l.skill),
+                                 f"Start {nxt}: lessons open in order.", f"{nxt} түвшнээ эхлүүлэх: хичээлүүд дарааллаараа нээгдэнэ."))
+    elif not passed:
+        items.append(_lesson_item(exam, "grammar", "Retake the exam when you have finished the plan.",
+                                  "Төлөвлөгөөгөө дуусгаад шалгалтаа дахин өгнө.", minutes=exam.estimated_minutes or 30))
+        items[-1]["retake"] = True
+
+    # Spread the items over study weeks (5 days a week at the student's daily minutes).
+    budget = max(30, daily * STUDY_DAYS_PER_WEEK)
+    used = 0
+    for i, it in enumerate(items):
+        it["key"] = f"p{i}"
+        it["week"] = used // budget + 1
+        used += it["minutes"]
+    weeks = max([it["week"] for it in items] or [1])
+    weak_sections = [k for k in SECTION_ORDER if k in sections and not sections[k]["strong"]]
+    if passed:
+        s_en = f"You passed {level}." + (f" Start {nxt} and keep working on: {', '.join(weak_sections)}." if weak_sections and nxt
+                                          else f" Start {nxt}." if nxt else " You have finished the General English path.")
+        s_mn = f"Та {level} түвшинд тэнцлээ." + (f" {nxt} түвшнээ эхлүүлж, дараах хэсгээ сайжруулна: {', '.join(SECTION_MN[k] for k in weak_sections)}."
+                                                 if weak_sections and nxt else f" {nxt} түвшнээ эхлүүлээрэй." if nxt else " Ерөнхий англи хэлний бүх түвшнийг дүүргэлээ.")
+    else:
+        s_en = f"Revise {len(units)} grammar unit(s)" + (f" and practise {', '.join(k for k in weak_sections if k != 'grammar')}"
+                                                       if any(k != "grammar" for k in weak_sections) else "") + f", then retake the {level} exam."
+        s_mn = f"{len(units)} дүрмийн нэгжээ давтаж" + (f", {', '.join(SECTION_MN[k] for k in weak_sections if k != 'grammar')} хэсгээ сайжруулаад"
+                                                     if any(k != "grammar" for k in weak_sections) else "") + f" {level} шалгалтаа дахин өгнө."
+    return {"kind": kind, "level": level, "next_level": nxt if passed else None, "daily_minutes": daily, "weeks": weeks,
+            "total_minutes": used, "summary_en": s_en, "summary_mn": s_mn, "items": items}
+
+
+def done_ids(db: Session, user: User, lesson_ids: list[str], after: datetime) -> set[str]:
+    """Plan lessons the student has worked on since the result (answers or completion after it)."""
+    ids = [uuid.UUID(i) for i in lesson_ids]
+    if not ids:
+        return set()
+    done = {str(x) for x in db.scalars(select(Answer.lesson_id).where(
+        Answer.user_id == user.id, Answer.lesson_id.in_(ids), Answer.created_at > after).distinct())}
+    done |= {str(x) for x in db.scalars(select(LessonProgress.lesson_id).where(
+        LessonProgress.user_id == user.id, LessonProgress.lesson_id.in_(ids), LessonProgress.completed_at > after))}
+    return done
+
+
+def plan_progress(db: Session, user: User, r: LevelExamResult) -> list[dict]:
+    items = [dict(i) for i in (r.plan or {}).get("items", [])]
+    done = done_ids(db, user, [i["lesson_id"] for i in items], r.created_at)
+    for i in items:
+        i["completed"] = i["lesson_id"] in done
+    return items
+
+
+def next_plan_item(db: Session, user: User) -> tuple[LevelExamResult, dict] | None:
+    """The first unfinished item of the student's latest exam plan (used by the daily plan)."""
+    r = db.scalar(select(LevelExamResult).where(LevelExamResult.user_id == user.id)
+                  .order_by(LevelExamResult.created_at.desc()).limit(1))
+    if r is None:
+        return None
+    item = next((i for i in plan_progress(db, user, r) if not i["completed"]), None)
+    return (r, item) if item else None
+
+
+def _summary(r: LevelExamResult) -> dict:
+    return {"id": r.id, "level": r.level, "overall": float(r.overall), "passed": r.passed, "sections": r.sections,
+            "created_at": r.created_at, "lesson_id": r.lesson_id}
+
+
+def list_results(db: Session, user: User, level: str | None = None) -> list[dict]:
+    q = select(LevelExamResult).where(LevelExamResult.user_id == user.id)
+    if level:
+        q = q.where(LevelExamResult.level == level.upper())
+    return [_summary(r) for r in db.scalars(q.order_by(LevelExamResult.created_at.desc()).limit(50))]
+
+
+def get_result(db: Session, user: User, result_id: uuid.UUID) -> dict:
+    r = db.get(LevelExamResult, result_id)
+    if r is None or r.user_id != user.id:
+        raise not_found("Exam result")
+    items = plan_progress(db, user, r)
+    plan = {k: v for k, v in (r.plan or {}).items() if k != "items"}
+    done = sum(1 for i in items if i["completed"])
+    return {**_summary(r), "weak_topics": r.weak_topics, "plan": {**plan, "items": items, "completed_items": done,
+                                                                  "item_count": len(items)},
+            "pass_rule": {"overall": PASS_OVERALL, "section_min": SECTION_MIN if len(r.sections) > 1 else None}}
+

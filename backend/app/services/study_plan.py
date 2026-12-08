@@ -5,6 +5,7 @@ vocabulary, open mistakes) and the student's daily minutes. Lesson and vocabular
 off from real progress; practice items can also be ticked off by the student.
 """
 import uuid
+from datetime import datetime
 
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy import func, select
@@ -13,7 +14,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import AppError, not_found
 from app.models import DailyLearningPlan, LearningActivity, LessonProgress, StudentVocabulary, User
 from app.models.enums import ProgressStatus
-from app.services import adaptive, learning_engine
+from app.services import adaptive, learning_engine, level_exam
 from app.services.access import utcnow
 from app.services.activity import local_today
 
@@ -89,9 +90,22 @@ def generate_items(db: Session, user: User, total: int) -> tuple[list[dict], lis
     if recs:
         main = recs[0]
         used.add(str(main["id"]))
-        why = ("You need more practice on this lesson.", "Энэ хичээлийг дахин давтах хэрэгтэй.") \
-            if main["reason"] == "extra_practice" else ("Next step in your course.", "Таны хөтөлбөрийн дараагийн алхам.")
+        why = {"extra_practice": ("You need more practice on this lesson.", "Энэ хичээлийг дахин давтах хэрэгтэй."),
+               "exam_plan": ("From your level exam plan.", "Түвшний шалгалтын төлөвлөгөөнөөс.")}.get(
+            main["reason"], ("Next step in your course.", "Таны хөтөлбөрийн дараагийн алхам."))
         items.append({**_lesson_item("main_lesson", main, 0, *why), "_w": 15})
+        if main["reason"] == "exam_plan" and (nxt0 := level_exam.next_plan_item(db, user)):
+            items[-1]["after"] = nxt0[0].created_at.isoformat()
+    # The next lesson of the plan built from the student's latest level exam.
+    if (nxt := level_exam.next_plan_item(db, user)) and nxt[1]["lesson_id"] not in used:
+        r, it = nxt
+        used.add(it["lesson_id"])
+        label_en = "retake plan" if not r.passed else "next-level plan"
+        label_mn = "давтлагын төлөвлөгөө" if not r.passed else "дараагийн түвшний төлөвлөгөө"
+        items.append({"key": "exam_plan", "type": "lesson", "skill": it["skill"], "lesson_id": it["lesson_id"], "minutes": 0,
+                      "title": it["title"], "title_mn": it["title_mn"],
+                      "reason_en": f"{r.level} exam {label_en}: {it['reason_en']}", "reason_mn": f"{r.level} шалгалтын {label_mn}: {it['reason_mn']}",
+                      "link": it["link"], "auto": True, "completed": False, "after": r.created_at.isoformat(), "_w": 15})
     # One lesson for each focus (weakest) skill, if a lesson for it is available.
     for n, skill in enumerate(focus):
         if skill == "vocabulary":  # the vocabulary review already covers it: give it more time instead
@@ -129,7 +143,7 @@ def generate_items(db: Session, user: User, total: int) -> tuple[list[dict], lis
     # Short sessions keep only the highest-value items (5 min each at minimum).
     max_items = max(2, min(len(items), total // 8))
     if len(items) > max_items:
-        keep = [i for i in items if i["key"] in ("main_lesson", "vocab", "focus_0")]
+        keep = [i for i in items if i["key"] in ("main_lesson", "exam_plan", "vocab", "focus_0")]
         rest = [i for i in items if i not in keep]
         items = (keep + rest)[:max_items]
     return _scale(items, total), focus
@@ -141,7 +155,7 @@ def _get(db: Session, user: User) -> DailyLearningPlan | None:
 
 
 def _refresh_completion(db: Session, user: User, plan: DailyLearningPlan) -> bool:
-    lesson_ids = [uuid.UUID(i["lesson_id"]) for i in plan.items if i.get("lesson_id")]
+    lesson_ids = [uuid.UUID(i["lesson_id"]) for i in plan.items if i.get("lesson_id") and not i.get("after")]
     done = set()
     if lesson_ids:
         done = {str(x) for x in db.scalars(select(LessonProgress.lesson_id).where(
@@ -155,7 +169,10 @@ def _refresh_completion(db: Session, user: User, plan: DailyLearningPlan) -> boo
     for i in items:
         if i["completed"]:
             continue
-        if i["type"] == "lesson" and i["lesson_id"] in done:
+        if i.get("after"):  # exam-plan item: counts once the student works on it after the exam
+            if i["lesson_id"] in level_exam.done_ids(db, user, [i["lesson_id"]], datetime.fromisoformat(i["after"])):
+                i["completed"] = changed = True
+        elif i["type"] == "lesson" and i["lesson_id"] in done:
             i["completed"] = changed = True
         elif i["key"] == "vocab" and reviewed >= (i.get("target") or 1):
             i["completed"] = changed = True

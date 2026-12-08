@@ -1,8 +1,8 @@
 """Level progression for General English: each CEFR level ends with a level exam; passing it opens the next level."""
 from sqlalchemy.orm import Session
 
-from app.models import Course, Lesson, StudentSkillScore, User
-from app.models.enums import CEFR_ORDER, CEFRLevel, NotificationType, Role, Skill, Track
+from app.models import Course, Lesson, User
+from app.models.enums import CEFR_ORDER, CEFRLevel, NotificationType, Role, Track
 from app.services.notifications import notify
 
 LEVEL_EXAM_SLUG = "level-exam"
@@ -41,7 +41,6 @@ def promote_after_exam(db: Session, user: User, lesson: Lesson, score) -> str | 
     if CEFR_ORDER.index(user_level(user)) >= idx + 1:
         return None  # already at or above the next level
     user.profile.current_level = CEFRLevel(new)
-    db.add(StudentSkillScore(user_id=user.id, skill=Skill.grammar, score=score, source="level_exam", source_id=lesson.id))
     notify(db, user.id, NotificationType.assessment_ready, f"Level up: you are now {new}", f"Түвшин ахилаа: та одоо {new} түвшинд",
            body_en=f"You passed the {course.cefr_level.value} level exam. The {new} lessons are now open.",
            body_mn=f"Та {course.cefr_level.value} түвшний шалгалтад тэнцлээ. {new} түвшний хичээлүүд нээгдлээ.",

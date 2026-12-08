@@ -85,6 +85,24 @@ export interface QuestionResult {
 
 export interface ExerciseResult {
   exercise_id: string; correct: number; total_objective: number; score: string | null; results: QuestionResult[];
-  lesson_status: ProgressStatus; lesson_score: string | null; lesson_completed_now: boolean; level_up?: string | null;
+  lesson_status: ProgressStatus; lesson_score: string | null; lesson_completed_now: boolean; level_up?: string | null; exam_result_id?: string | null;
   needs_extra_practice: boolean; next_lesson_id: string | null;
+}
+
+export interface ExamSection { score: number; correct?: number; total?: number; words?: number; min_words?: number | null; passed: boolean; strong: boolean }
+export interface ExamPlanItem {
+  key: string; week: number; lesson_id: string; title: string; title_mn: string; skill: Skill; minutes: number;
+  reason_en: string; reason_mn: string; link: string; retake?: boolean; completed: boolean;
+}
+export interface ExamResultSummary {
+  id: string; level: string; overall: number; passed: boolean; created_at: string; lesson_id: string;
+  sections: Partial<Record<"grammar" | "listening" | "writing", ExamSection>>;
+}
+export interface ExamResult extends ExamResultSummary {
+  weak_topics: { tag: string; missed: number; total: number; module_id: string | null; title: string; title_mn: string }[];
+  pass_rule: { overall: number; section_min: number | null };
+  plan: {
+    kind: "retake" | "next_level"; level: string; next_level: string | null; daily_minutes: number; weeks: number; total_minutes: number;
+    summary_en: string; summary_mn: string; items: ExamPlanItem[]; completed_items: number; item_count: number;
+  };
 }

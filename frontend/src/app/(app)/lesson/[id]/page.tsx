@@ -8,7 +8,7 @@ import { ExerciseView } from "@/components/lesson/ExerciseView";
 import { ErrorNote, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import type { ExerciseResult, LessonDetail } from "@/lib/types";
+import type { ExamResultSummary, ExerciseResult, LessonDetail } from "@/lib/types";
 
 export default function LessonPage() {
   const { id } = useParams<{ id: string }>();
@@ -17,12 +17,18 @@ export default function LessonPage() {
   const [lesson, setLesson] = useState<LessonDetail | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [last, setLast] = useState<ExerciseResult | null>(null);
+  const [prevExam, setPrevExam] = useState<ExamResultSummary | null>(null);
 
   const load = useCallback(() => {
     setError(null);
     api.get<LessonDetail>(`/lessons/${id}`).then(setLesson).catch((e) => setError(e));
   }, [id]);
   useEffect(load, [load]);
+  const isExam = lesson?.slug === "level-exam";
+  useEffect(() => {
+    if (!isExam || !lesson) return;
+    api.get<ExamResultSummary[]>("/level-exams/results").then((rs) => setPrevExam(rs.find((r) => r.lesson_id === lesson.id) || null)).catch(() => {});
+  }, [isExam, lesson, last?.exam_result_id]);
 
   if (error) {
     const msg = (lang === "mn" && error.messageMn) || error.message;
@@ -54,6 +60,21 @@ export default function LessonPage() {
         {(lesson.summary || lesson.summary_mn) && <p className="mt-2 text-slate-600">{pick(lesson.summary, lesson.summary_mn)}</p>}
       </header>
 
+      {isExam && (
+        <div className="mb-4 rounded-2xl border border-sage-200 bg-sage-50 p-4 text-sm text-sage-900">
+          {lesson.exercises.length > 1
+            ? (lang === "mn" ? "Гурван хэсгийг бүгдийг нь илгээсний дараа дүн гарч, хариултаас тань хувийн суралцах төлөвлөгөө гарна."
+                             : "Your result appears after you submit all three parts. Your answers then build a personal study plan.")
+            : (lang === "mn" ? "Илгээсний дараа дүн гарч, хариултаас тань хувийн суралцах төлөвлөгөө гарна."
+                             : "After you submit, you get your result and a personal study plan built from your answers.")}
+          {prevExam && (
+            <Link href={`/exam-results/${prevExam.id}`} className="mt-2 block font-semibold text-sage-700 hover:underline">
+              {lang === "mn" ? `Сүүлийн дүн: ${Math.round(prevExam.overall)}% · төлөвлөгөөгөө харах →` : `Last result: ${Math.round(prevExam.overall)}% · see your plan →`}
+            </Link>
+          )}
+        </div>
+      )}
+
       <div className="space-y-4">
         {lesson.content_blocks.map((b) => <BlockView key={b.id} b={b} />)}
         {lesson.exercises.map((ex) => <ExerciseView key={ex.id} ex={ex} onResult={setLast} />)}
@@ -61,6 +82,14 @@ export default function LessonPage() {
 
       {last && (
         <div className={`sticky bottom-20 mt-6 rounded-2xl p-4 shadow-lg lg:bottom-4 ${last.lesson_status === "completed" ? "bg-sage-600 text-white" : "bg-white border border-amber-200"}`}>
+          {last.exam_result_id && (
+            <div className={`mb-3 flex flex-wrap items-center justify-between gap-3 ${last.lesson_status === "completed" ? "" : "text-navy-900"}`}>
+              <p className="font-semibold">{lang === "mn" ? "Шалгалтын дүн, суралцах төлөвлөгөө бэлэн боллоо." : "Your exam result and study plan are ready."}</p>
+              <Link href={`/exam-results/${last.exam_result_id}`} className={last.lesson_status === "completed" ? "btn bg-white text-sage-700" : "btn-primary"}>
+                {lang === "mn" ? "Дүн ба төлөвлөгөө" : "Result and plan"} →
+              </Link>
+            </div>
+          )}
           {last.lesson_status === "completed" ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="font-semibold">🎉 {t("lesson.completed")} {last.lesson_score && `${Math.round(Number(last.lesson_score))}%`}</p>
@@ -72,7 +101,9 @@ export default function LessonPage() {
                 </div>
               )}
             </div>
-          ) : last.needs_extra_practice ? (
+          ) : isExam && !last.exam_result_id ? (
+            <p className="text-sm text-navy-900">{lang === "mn" ? "Хэсэг хадгалагдлаа. Үлдсэн хэсгүүдээ илгээнэ үү." : "Part saved. Submit the remaining parts to get your result."}</p>
+          ) : last.needs_extra_practice && !last.exam_result_id ? (
             <p className="text-sm text-amber-900">{t("lesson.extraPractice", { p: lesson.pass_score })}</p>
           ) : null}
         </div>

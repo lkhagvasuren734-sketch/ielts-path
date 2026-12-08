@@ -379,9 +379,14 @@ NOUN_PHRASES = dict(
            F("The rising of temperatures is worrying.", ["The rise in temperatures is worrying."]), T("Nominalise: The city developed quickly. → the rapid ___", ["development of the city", "the rapid development of the city"])],
 )
 
-UNITS_C1 = {u["slug"]: u for u in (CLEFT, PARTICIPLE, FUTURE_IN_PAST, PAST_MODALS_CRIT, SUBJUNCTIVE, HEDGING, ELLIPSIS)}
-ORDER_C1 = ["c1-cleft-sentences", "inversion-and-nominalisation", "c1-participle-clauses", "c1-future-in-the-past", "c1-past-modals-criticism",
-            "c1-subjunctive", "c1-hedging", "c1-ellipsis-substitution"]
+from app.seed import units_c1_extra, units_c2_extra  # noqa: E402
 
-UNITS_C2 = {u["slug"]: u for u in (TENSE_DISTANCE, ADV_COND, FRONTING, NOUN_PHRASES)}
-ORDER_C2 = ["c2-tense-for-distance", "c2-advanced-conditionals", "c2-fronting-emphasis", "c2-complex-noun-phrases", "nuance-and-idiom"]
+UNITS_C1 = {u["slug"]: u for u in (CLEFT, PARTICIPLE, FUTURE_IN_PAST, PAST_MODALS_CRIT, SUBJUNCTIVE, HEDGING, ELLIPSIS)} | units_c1_extra.UNITS
+ORDER_C1 = ["c1-cleft-sentences", "c1-advanced-relative-clauses", "inversion-and-nominalisation", "c1-participle-clauses", "c1-habits-would-will",
+            "c1-future-in-the-past", "c1-formal-future", "c1-past-modals-criticism", "c1-reporting-verbs", "c1-noun-clauses",
+            "c1-subjunctive", "c1-concession-contrast", "c1-hedging", "c1-ellipsis-substitution"]
+
+UNITS_C2 = {u["slug"]: u for u in (TENSE_DISTANCE, ADV_COND, FRONTING, NOUN_PHRASES)} | units_c2_extra.UNITS
+ORDER_C2 = ["c2-tense-for-distance", "c2-unreal-past", "c2-advanced-conditionals", "c2-modal-nuance", "c2-advanced-passives", "c2-verb-patterns",
+            "c2-fronting-emphasis", "c2-focusing-adverbs", "c2-advanced-comparison", "c2-complex-noun-phrases", "c2-agreement-determiners",
+            "c2-discourse-markers", "nuance-and-idiom"]

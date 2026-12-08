@@ -361,3 +361,25 @@ class MediaFile(UUIDPk, Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     __table_args__ = (Index("ix_media_owner_kind", "owner_id", "kind"),)
+
+
+class LevelExamResult(UUIDPk, Base):
+    """One finished attempt at a General English level exam: section scores, weak points and the study plan built from them."""
+
+    __tablename__ = "level_exam_results"
+
+    user_id: Mapped[uuid.UUID] = _user_fk()
+    course_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("courses.id", ondelete="CASCADE"), nullable=False)
+    lesson_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("lessons.id", ondelete="CASCADE"), nullable=False)
+    level: Mapped[str] = mapped_column(String(2), nullable=False)
+    sections: Mapped[dict] = mapped_column(JSONB, nullable=False)  # {grammar: {score, correct, total}, listening: …, writing: …}
+    overall: Mapped[Decimal] = mapped_column(Numeric(5, 2), nullable=False)
+    passed: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    weak_topics: Mapped[list] = mapped_column(JSONB, nullable=False, default=list)
+    plan: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    __table_args__ = (
+        Index("ix_level_exam_results_user_time", "user_id", "created_at"),
+        CheckConstraint(f"overall {PCT}", name="overall_pct"),
+    )

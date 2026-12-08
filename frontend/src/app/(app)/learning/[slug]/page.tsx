@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { ErrorNote, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
-import type { CourseDetail } from "@/lib/types";
+import type { CourseDetail, ExamResultSummary } from "@/lib/types";
 import { studyWeeks } from "@/lib/levels";
 import { useMe } from "@/lib/me";
 
@@ -18,9 +18,14 @@ export default function CoursePage() {
   const [error, setError] = useState<string | null>(null);
   const { me } = useMe();
   const daily = me?.profile?.daily_study_minutes || 30;
+  const [exam, setExam] = useState<ExamResultSummary | null>(null);
   useEffect(() => {
     api.get<CourseDetail>(`/courses/${slug}`).then(setCourse).catch((e) => setError(e instanceof ApiError ? e.message : "Error"));
   }, [slug]);
+  useEffect(() => {
+    if (!course?.cefr_level || course.track !== "general_english") return;
+    api.get<ExamResultSummary[]>(`/level-exams/results?level=${course.cefr_level}`).then((rs) => setExam(rs[0] || null)).catch(() => {});
+  }, [course?.cefr_level, course?.track]);
   if (error) return <ErrorNote message={error} />;
   if (!course) return <Spinner />;
   const pct = course.lesson_count ? (course.completed_lessons / course.lesson_count) * 100 : 0;
@@ -41,8 +46,8 @@ export default function CoursePage() {
         {course.track === "general_english" && (
           <p className="border-t border-slate-100 px-5 py-3 text-sm text-slate-600">
             {lang === "mn"
-              ? `Цаг, дүрэм бүр тусдаа нэгж: дүрэм → дасгал → хэрэглээ → нэгжийн шалгалт. Өдөрт ${daily} минут суралцвал ≈ ${studyWeeks(course.estimated_minutes, daily)} долоо хоног. Төгсгөлд нь түвшний шалгалт өгч, 70%-иас дээш авбал дараагийн түвшин нээгдэнэ.`
-              : `Every tense and grammar point is its own unit: rule → practice → use it → unit check. At ${daily} minutes a day ≈ ${studyWeeks(course.estimated_minutes, daily)} weeks. Finish with the level exam — 70% or more opens the next level.`}
+              ? `Цаг, дүрэм бүр тусдаа нэгж: дүрэм → дасгал → хэрэглээ → нэгжийн шалгалт. Өдөрт ${daily} минут суралцвал ≈ ${studyWeeks(course.estimated_minutes, daily)} долоо хоног. Төгсгөлд нь түвшний шалгалт өгч${["B1", "B2", "C1", "C2"].includes(course.cefr_level || "") ? " (дүрэм, сонсгол, бичих)" : ""}, тэнцвэл дараагийн түвшин нээгдэж, хариултаас тань суралцах төлөвлөгөө гарна.`
+              : `Every tense and grammar point is its own unit: rule → practice → use it → unit check. At ${daily} minutes a day ≈ ${studyWeeks(course.estimated_minutes, daily)} weeks. Finish with the level exam${["B1", "B2", "C1", "C2"].includes(course.cefr_level || "") ? " (grammar, listening, writing)" : ""}; passing opens the next level, and your answers build a study plan.`}
           </p>
         )}
       </div>
@@ -63,6 +68,12 @@ export default function CoursePage() {
               </div>
               <span className="chip shrink-0 bg-slate-100 text-slate-600">{m.completed_lessons}/{m.lessons.length}</span>
             </div>
+            {m.slug === "level-exam" && exam && (
+              <Link href={`/exam-results/${exam.id}`} className={`mb-3 flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium ${exam.passed ? "bg-sage-50 text-sage-800" : "bg-amber-50 text-amber-900"}`}>
+                <span>{lang === "mn" ? `Сүүлийн дүн: ${Math.round(exam.overall)}% · ${exam.passed ? "тэнцсэн" : "тэнцээгүй"}` : `Last result: ${Math.round(exam.overall)}% · ${exam.passed ? "passed" : "not passed"}`}</span>
+                <span>{lang === "mn" ? "Төлөвлөгөө →" : "Plan →"}</span>
+              </Link>
+            )}
             <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {m.lessons.map((l, li) => {
                 const s = SKILL_STYLE[l.skill];

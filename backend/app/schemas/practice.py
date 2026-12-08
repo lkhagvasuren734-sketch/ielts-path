@@ -42,5 +42,6 @@ class ExerciseResult(BaseModel):
     lesson_score: Decimal | None
     lesson_completed_now: bool
     level_up: str | None = None
+    exam_result_id: uuid.UUID | None = None
     needs_extra_practice: bool
     next_lesson_id: uuid.UUID | None

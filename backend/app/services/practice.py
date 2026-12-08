@@ -12,7 +12,7 @@ from app.models import (
 from app.models.enums import AIFeedbackTarget, FeedbackStatus, ProgressStatus, QuestionType, Track
 from app.schemas.practice import ExerciseSubmitIn
 from app.services.levels import is_level_exam, promote_after_exam
-from app.services import ai_feedback, curriculum, grading
+from app.services import ai_feedback, curriculum, grading, level_exam
 from app.services.access import utcnow
 from app.services.activity import record_activity
 from app.services.writing_rubric import score_writing
@@ -86,7 +86,7 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
                                 total_count=objective_total, score=_pct(correct, objective_total) or 0,
                                 plays_used=data.plays_used or 0, duration_seconds=data.time_spent_seconds))
     db.flush()
-    progress, completed_now = _update_lesson_progress(db, user, lesson, data.time_spent_seconds)
+    progress, completed_now, exam_result = _update_lesson_progress(db, user, lesson, data.time_spent_seconds)
     record_activity(db, user, minutes=max(1, round(data.time_spent_seconds / 60)) if data.time_spent_seconds else 0,
                     lessons_completed=int(completed_now), questions_answered=len(results))
     for hook in HOOKS:
@@ -98,6 +98,7 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
         "lesson_score": progress.last_score, "lesson_completed_now": completed_now,
         "needs_extra_practice": progress.needs_extra_practice, "next_lesson_id": nav["next"],
         "level_up": (user.profile.current_level if completed_now and is_level_exam(lesson) and user.profile else None),
+        "exam_result_id": exam_result.id if exam_result else None,
         "ai_jobs": ai_jobs,
     }
 
@@ -120,7 +121,7 @@ def _speaking_part(lesson: Lesson) -> str:
     return "lesson"
 
 
-def _update_lesson_progress(db: Session, user: User, lesson: Lesson, seconds: int) -> tuple[LessonProgress, bool]:
+def _update_lesson_progress(db: Session, user: User, lesson: Lesson, seconds: int):
     lesson = db.scalar(select(Lesson).where(Lesson.id == lesson.id).options(
         selectinload(Lesson.exercises).selectinload(Exercise.questions)))
     qs = [q for e in lesson.exercises for q in e.questions]
@@ -149,13 +150,25 @@ def _update_lesson_progress(db: Session, user: User, lesson: Lesson, seconds: in
     all_obj_answered = len(answered_obj) == len(objective_ids)
     passed = score is None or score >= lesson.pass_score
     completed_now = False
+    exam_result = None
+    if is_level_exam(lesson):
+        # A level exam is scored per attempt (all sections answered since the last result), not per question.
+        exam_result = level_exam.evaluate(db, user, lesson)
+        if exam_result is None:
+            if p.status == ProgressStatus.not_started:
+                p.status = ProgressStatus.in_progress
+            db.flush()
+            return p, False, None
+        p.last_score = exam_result.overall
+        p.best_score = max(p.best_score or Decimal(0), exam_result.overall)
+        passed, all_obj_answered, open_done = exam_result.passed, True, True
     if all_obj_answered and open_done:
         if passed and p.status != ProgressStatus.completed:
             p.status, p.completed_at, completed_now = ProgressStatus.completed, now, True
             if is_level_exam(lesson):
-                promote_after_exam(db, user, lesson, score)
+                promote_after_exam(db, user, lesson, p.last_score)
         p.needs_extra_practice = not passed
     elif p.status == ProgressStatus.not_started:
         p.status = ProgressStatus.in_progress
     db.flush()
-    return p, completed_now
+    return p, completed_now, exam_result

@@ -19,7 +19,7 @@ from app.models import (
     Answer, LearningActivity, Lesson, LessonProgress, Question, StudentSkillScore, StudentVocabulary, User,
 )
 from app.models.enums import ProgressStatus, VocabStatus
-from app.services import adaptive, curriculum
+from app.services import adaptive, curriculum, level_exam
 from app.services.access import utcnow
 from app.services.skills import latest_skill_scores
 
@@ -102,9 +102,22 @@ def recommend(db: Session, user: User, limit: int = 3) -> list[dict]:
     weights = adaptive.focus_weights(scores)
     extra = set(db.scalars(select(LessonProgress.lesson_id).where(
         LessonProgress.user_id == user.id, LessonProgress.needs_extra_practice.is_(True))))
+    # After a failed level exam, its revision plan comes first and the retake waits until the plan is done.
+    plan = level_exam.next_plan_item(db, user)
+    plan_id = plan_hold = None
+    if plan:
+        plan_id = plan[1]["lesson_id"]
+        if not plan[0].passed and not plan[1].get("retake"):
+            plan_hold = plan[0].lesson_id
     ranked = []
     for i, l in enumerate(candidate_lessons(db, user)):
+        if plan_id and str(l["id"]) == plan_id and not l["locked"]:
+            ranked.append(((-1, 0, i), {**l, "reason": "exam_plan"}))
+            continue
         if l["locked"] or l["status"] == ProgressStatus.completed:
+            continue
+        if plan_hold and l["id"] == plan_hold:
+            ranked.append(((2, 0, i), {**l, "reason": "extra_practice"}))
             continue
         skill = l["skill"].value if hasattr(l["skill"], "value") else l["skill"]
         # General English foundations come before IELTS for students below B2.

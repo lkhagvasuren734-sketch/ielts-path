@@ -5,7 +5,7 @@ Every tense and every grammar point is its own unit (a module) with four lessons
   2. practice (multiple choice, completion, error correction, transformation)
   3. use it (a short writing task and a speaking task with the new grammar)
   4. unit check (70% to pass)
-Each level ends with a level exam. Passing it (70%) moves the student to the next level.
+Each level ends with a level exam (from B1 up: grammar, listening and writing parts). Passing it moves the student up.
 
 Seeding is additive and safe to run on every start: missing units are added, units are put in the order of the
 level map, and a level exam is (re)built only while no student has answered it.
@@ -22,6 +22,7 @@ from app.models.enums import ExerciseType as E
 from app.models.enums import LessonType as LT
 from app.models.enums import Skill as S
 from app.seed.builder import _add_questions, _exercise, speaking, writing
+from app.seed.exam_sections import SECTIONS
 from app.services.levels import LEVEL_EXAM_SLUG
 
 log = logging.getLogger("seed")
@@ -119,33 +120,57 @@ def sync_level(db: Session, course: Course, order: list[str], units: dict[str, d
 
     exam = by_slug.get(LEVEL_EXAM_SLUG)
     content = [by_slug[s] for s in order]
-    questions = _exam_questions(content, per_module) + exam_extra
+    grammar_qs = _exam_questions(content, per_module) + exam_extra
+    sections = SECTIONS.get(level.value)
     nxt = {"A1": "A2", "A2": "B1", "B1": "B2", "B2": "C1", "C1": "C2"}.get(level.value)
     title, title_mn = f"{level.value} level exam", f"{level.value} түвшний шалгалт"
+    if sections:
+        desc = (f"Three parts: grammar, listening and writing. Pass with an average of 70% and at least 50% in every part"
+                + (f" to move up to {nxt}." if nxt else "."))
+        desc_mn = ("Гурван хэсэгтэй: дүрэм, сонсгол, бичих. Дунджаар 70%, хэсэг бүрт 50%-иас доошгүй авбал"
+                   + (f" {nxt} түвшин нээгдэнэ." if nxt else " түвшнээ дүүргэнэ."))
+    else:
+        desc = f"Covers every unit in {level.value}. Score 70% or more to move up" + (f" to {nxt}." if nxt else ".")
+        desc_mn = f"{level.value} түвшний бүх нэгжийг хамарна. 70%-иас дээш авбал" + (f" {nxt} түвшин нээгдэнэ." if nxt else " түвшнээ дүүргэнэ.")
+    desc += " Your answers build a personal study plan."
+    desc_mn += " Таны хариултаар хувийн суралцах төлөвлөгөө гарна."
     if exam is None:
-        exam = Module(course=course, slug=LEVEL_EXAM_SLUG, title=title, title_mn=title_mn,
-                      description=f"Covers every unit in {level.value}. Score 70% or more to move up" + (f" to {nxt}." if nxt else "."),
-                      description_mn=f"{level.value} түвшний бүх нэгжийг хамарна. 70%-иас дээш авбал" + (f" {nxt} түвшин нээгдэнэ." if nxt else " түвшнээ дүүргэнэ."),
-                      grammar_topic="level_exam", order_index=len(order), is_published=True)
+        exam = Module(course=course, slug=LEVEL_EXAM_SLUG, title=title, title_mn=title_mn, grammar_topic="level_exam",
+                      order_index=len(order), is_published=True)
         exam.lessons.append(Lesson(slug=LEVEL_EXAM_SLUG, title=title, title_mn=title_mn, lesson_type=LT.revision, skill=S.grammar,
-                                   order_index=0, estimated_minutes=30, pass_score=70, is_published=True,
-                                   summary=exam.description, summary_mn=exam.description_mn))
+                                   order_index=0, estimated_minutes=30, pass_score=70, is_published=True))
         db.add(exam)
         db.flush()
     exam.order_index = len(order)
     lesson = exam.lessons[0]
+    exam.description, exam.description_mn = desc, desc_mn
+    lesson.summary, lesson.summary_mn = desc, desc_mn
+    lesson.estimated_minutes = 60 if sections else 30
+
+    exercises = [(Exercise(title="Part 1 · Grammar" if sections else title, exercise_type=E.mixed_review, skill=S.grammar, order_index=0,
+                           instructions_en="Answer every question." + ("" if sections else " You need 70% to pass. You can retake the exam."),
+                           instructions_mn="Бүх асуултад хариулна уу." + ("" if sections else " Тэнцэхийн тулд 70% авна. Дахин өгөх боломжтой.")),
+                  grammar_qs)]
+    if sections:
+        li = sections["listening"]
+        exercises.append((Exercise(title=li["title"], exercise_type=E.listening_comprehension, skill=S.listening, order_index=1,
+                                   instructions_en="Listen to the recording (you can play it twice), then answer the questions.",
+                                   instructions_mn="Бичлэгийг сонсоод (2 удаа сонсох боломжтой) асуултуудад хариулна уу.",
+                                   audio_transcript=li["transcript"], max_plays=2), li["questions"]))
+        w_en, w_mn, words = sections["writing"]
+        exercises.append((Exercise(title="Part 3 · Writing", exercise_type=E.writing_task, skill=S.writing, order_index=2,
+                                   instructions_en=w_en, instructions_mn=w_mn), [writing(w_en, w_mn, words)]))
+    expected = sum(len(qs) for _, qs in exercises)
     qids = [q.id for e in lesson.exercises for q in e.questions]
     used = qids and db.scalar(select(Answer.id).where(Answer.question_id.in_(qids)).limit(1))
-    if not used and len(qids) != len(questions):
+    if not used and (len(qids) != expected or len(lesson.exercises) != len(exercises)):
         for e in list(lesson.exercises):
             lesson.exercises.remove(e)
         db.flush()
-        ex = Exercise(title=title, exercise_type=E.mixed_review, skill=S.grammar, order_index=0,
-                      instructions_en="Answer every question. You need 70% to pass. You can retake the exam.",
-                      instructions_mn="Бүх асуултад хариулна уу. Тэнцэхийн тулд 70% авна. Дахин өгөх боломжтой.")
-        _add_questions(ex, questions)
-        lesson.exercises.append(ex)
-        log.info("built level exam %s with %d questions", level.value, len(questions))
+        for ex, qs in exercises:
+            _add_questions(ex, qs)
+            lesson.exercises.append(ex)
+        log.info("built level exam %s: %d parts, %d questions", level.value, len(exercises), expected)
     db.flush()
     return added
 
