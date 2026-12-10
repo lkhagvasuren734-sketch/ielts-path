@@ -1,18 +1,17 @@
 # Keeps the free Render services from sleeping by requesting them every 10 minutes.
 #
-# Free Render gives 750 instance hours per month for the whole workspace. Two services kept
-# awake around the clock would need about 1,490 hours, so they would be suspended mid-month.
-# The schedule below only pings from 12:00 to about 23:00 Ulaanbaatar time (04:00-14:59 UTC),
-# which keeps both services within roughly 680 hours a month. Outside that window the site
-# sleeps and wakes on the first visit as before.
+# Free Render gives 750 instance hours per month for the whole workspace. Keeping both
+# services awake around the clock needs about 1,490 hours, so the free hours run out around
+# the middle of each month and Render suspends the services until the next month starts.
+# This was chosen on purpose until the services move to a paid plan.
 #
-# To change the window, edit the hours field of the cron line (in UTC). Once the services
+# To ping only part of the day, change the hours field of the cron line (in UTC). Once the services
 # are on a paid Render plan, delete this workflow: paid instances never sleep.
 name: Keep Render awake
 
 on:
   schedule:
-    - cron: "*/10 4-14 * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions: {}
