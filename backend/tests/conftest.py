@@ -49,6 +49,7 @@ def seeded():
         seed_run.seed_vocab(db)
         db.flush()
         seed_run.seed_vocab_modules(db)
+        seed_run.seed_ielts_tests(db)
         db.commit()
 
 

@@ -193,6 +193,20 @@ def ensure_admin(db: Session, strict: bool = True) -> None:
     log.info("admin ready: %s", email)
 
 
+def seed_ielts_tests(db) -> None:
+    """Practice IELTS tests: add new ones and refresh the content of existing ones (attempts keep their own result snapshot)."""
+    from app.models import IeltsTest
+    from app.seed.ielts_tests_data import TESTS
+    for t in TESTS:
+        row = db.scalar(select(IeltsTest).where(IeltsTest.slug == t["slug"]))
+        if row is None:
+            db.add(IeltsTest(**t))
+        else:
+            for k, v in t.items():
+                setattr(row, k, v)
+    log.info("ielts tests: %d", len(TESTS))
+
+
 def run(create_admin: bool = False) -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     with SessionLocal() as db:
@@ -205,6 +219,7 @@ def run(create_admin: bool = False) -> None:
         seed_vocab(db)
         db.flush()
         seed_vocab_modules(db)
+        seed_ielts_tests(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):

@@ -1,0 +1,97 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ErrorNote, PageHeader, Spinner, SKILL_STYLE } from "@/components/ui";
+import { api, ApiError } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
+
+type TestCard = {
+  slug: string; skill: string; title: string; title_mn: string | null; description: string | null; description_mn: string | null;
+  minutes: number; question_count: number; attempts: number; best_band: number | null; last_attempt_id: string | null;
+};
+type Hist = { id: string; slug: string; skill: string; title: string; title_mn: string | null; band: number | null; raw: number | null; total: number | null; created_at: string };
+
+const SKILLS = ["listening", "reading", "writing", "speaking"] as const;
+const SKILL_NAME: Record<string, { en: string; mn: string }> = {
+  listening: { en: "Listening", mn: "Сонсох" }, reading: { en: "Reading", mn: "Унших" },
+  writing: { en: "Writing", mn: "Бичих" }, speaking: { en: "Speaking", mn: "Ярих" },
+};
+
+export default function IeltsTestsPage() {
+  const { lang } = useI18n();
+  const mn = lang === "mn";
+  const [tests, setTests] = useState<TestCard[] | null>(null);
+  const [hist, setHist] = useState<Hist[]>([]);
+  const [skill, setSkill] = useState<string>("listening");
+  const [error, setError] = useState<ApiError | null>(null);
+
+  useEffect(() => {
+    api.get<TestCard[]>("/ielts-tests").then(setTests).catch(setError);
+    api.get<Hist[]>("/ielts-tests/history").then(setHist).catch(() => undefined);
+  }, []);
+
+  if (error) return <ErrorNote message={(mn && error.messageMn) || error.message} />;
+  if (!tests) return <Spinner />;
+  const shown = tests.filter((t) => t.skill === skill);
+  const bestBySkill = (s: string) => Math.max(0, ...tests.filter((t) => t.skill === s).map((t) => t.best_band ?? 0));
+
+  return (
+    <div className="mx-auto max-w-4xl space-y-6">
+      <PageHeader title={mn ? "IELTS тест" : "IELTS Practice Tests"}
+        subtitle={mn ? "4 чадвар тус бүрээр жинхэнэ IELTS хэлбэртэй тест өгч, оноо болон алдаагаа харна." : "Take full-format practice tests for each skill, then see your estimated band and every answer."} />
+      <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        {mn ? "Эдгээр тестийг энэ платформд зориулан бичсэн (Cambridge-ийн жинхэнэ тест биш). Band оноо нь тооцоолсон дүн бөгөөд албан ёсны IELTS үр дүн биш."
+          : "These tests were written for this platform (they are not Cambridge test papers). Band scores are estimates, not official IELTS results."}
+      </p>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {SKILLS.map((s) => (
+          <button key={s} onClick={() => setSkill(s)} aria-pressed={skill === s}
+            className={`rounded-2xl border p-4 text-left transition ${skill === s ? "border-navy-800 bg-navy-800 text-white" : "border-slate-200 bg-white hover:border-navy-300"}`}>
+            <div className="text-2xl">{SKILL_STYLE[s].icon}</div>
+            <div className="mt-1 font-semibold">{mn ? SKILL_NAME[s].mn : SKILL_NAME[s].en}</div>
+            <div className={`text-xs ${skill === s ? "text-navy-100" : "text-slate-500"}`}>
+              {bestBySkill(s) ? `${mn ? "Шилдэг band" : "Best band"} ${bestBySkill(s).toFixed(1)}` : mn ? "Эхлээгүй" : "Not started"}
+            </div>
+          </button>
+        ))}
+      </div>
+      <div className="space-y-3">
+        {shown.map((t) => (
+          <div key={t.slug} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-semibold text-navy-900">{(mn && t.title_mn) || t.title}</h2>
+              <p className="text-sm text-slate-600">{(mn && t.description_mn) || t.description}</p>
+              <p className="mt-1 text-xs text-slate-500">
+                {t.minutes} {mn ? "мин" : "min"} · {t.question_count} {t.skill === "writing" || t.skill === "speaking" ? (mn ? "даалгавар" : "tasks") : (mn ? "асуулт" : "questions")}
+                {t.attempts > 0 && ` · ${t.attempts} ${mn ? "оролдлого" : "attempts"} · ${mn ? "шилдэг" : "best"} ${t.best_band?.toFixed(1)}`}
+              </p>
+            </div>
+            <div className="flex gap-2">
+              {t.last_attempt_id && <Link href={`/ielts-tests/result/${t.last_attempt_id}`} className="btn-outline">{mn ? "Сүүлийн үр дүн" : "Last result"}</Link>}
+              <Link href={`/ielts-tests/${t.slug}`} className="btn-accent">{t.attempts ? (mn ? "Дахин өгөх" : "Retake") : (mn ? "Эхлэх" : "Start")}</Link>
+            </div>
+          </div>
+        ))}
+      </div>
+      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 className="font-semibold text-navy-900">{mn ? "Миний түүх" : "My history"}</h2>
+        {hist.length === 0 ? <p className="mt-2 text-sm text-slate-500">{mn ? "Одоогоор тест өгөөгүй байна." : "No tests taken yet."}</p> : (
+          <table className="mt-3 w-full text-sm">
+            <thead><tr className="text-left text-xs uppercase text-slate-500"><th className="py-1">{mn ? "Огноо" : "Date"}</th><th>{mn ? "Тест" : "Test"}</th><th>{mn ? "Оноо" : "Score"}</th><th className="text-right">Band</th></tr></thead>
+            <tbody>
+              {hist.map((h) => (
+                <tr key={h.id} className="border-t border-slate-100">
+                  <td className="py-2">{new Date(h.created_at).toLocaleDateString()}</td>
+                  <td><Link href={`/ielts-tests/result/${h.id}`} className="text-navy-700 underline">{(mn && h.title_mn) || h.title}</Link></td>
+                  <td>{h.total ? `${h.raw}/${h.total}` : "—"}</td>
+                  <td className="text-right font-semibold">{h.band?.toFixed(1) ?? "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,255 @@
+"""Practice IELTS tests: serve a test without its answer key, grade a submission, estimate a band and keep the review."""
+import uuid
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.core.errors import AppError, not_found
+from app.models import IeltsTest, IeltsTestAttempt, User
+from app.services import grading
+from app.services.activity import record_activity
+from app.services.writing_rubric import score_writing
+
+SKILLS = ("listening", "reading", "writing", "speaking")
+KEYED = {"mcq", "tfng", "ynng", "matching"}
+TYPE_LABEL = {
+    "gap_fill": ("Form / sentence completion", "Бөглөх (маягт, өгүүлбэр)"), "short": ("Short answer", "Богино хариулт"),
+    "mcq": ("Multiple choice", "Олон сонголттой"), "tfng": ("True / False / Not Given", "Үнэн / Худал / Дурдаагүй"),
+    "ynng": ("Yes / No / Not Given", "Тийм / Үгүй / Дурдаагүй"), "matching": ("Matching", "Тааруулах"),
+}
+# Approximate raw-score -> band conversion for a 40-question test (Academic Reading / Listening). Estimates only.
+_LISTENING = [(39, 9), (37, 8.5), (35, 8), (32, 7.5), (30, 7), (26, 6.5), (23, 6), (18, 5.5), (16, 5), (13, 4.5), (10, 4), (7, 3.5), (5, 3), (3, 2.5)]
+_READING = [(39, 9), (37, 8.5), (35, 8), (33, 7.5), (30, 7), (27, 6.5), (23, 6), (19, 5.5), (15, 5), (13, 4.5), (10, 4), (7, 3.5), (5, 3), (3, 2.5)]
+
+
+def raw_to_band(skill: str, correct: int, total: int) -> float:
+    if not total:
+        return 0.0
+    scaled = round(correct * 40 / total)
+    for need, band in (_LISTENING if skill == "listening" else _READING):
+        if scaled >= need:
+            return float(band)
+    return 2.0
+
+
+def _half(x: float) -> float:
+    return max(0.0, min(9.0, round(x * 2) / 2))
+
+
+def _public(test: IeltsTest) -> dict:
+    parts = []
+    for i, p in enumerate(test.content.get("parts", [])):
+        q = [{k: v for k, v in item.items() if k not in ("answer", "explanation", "explanation_mn")} for item in p.get("questions", [])]
+        parts.append({**{k: v for k, v in p.items() if k not in ("questions", "transcript")}, "index": i, "questions": q,
+                      "has_audio": bool(p.get("transcript"))})
+    return {"slug": test.slug, "skill": test.skill, "title": test.title, "title_mn": test.title_mn, "description": test.description,
+            "description_mn": test.description_mn, "minutes": test.minutes, "parts": parts,
+            "question_count": sum(len(p["questions"]) for p in parts)}
+
+
+def list_tests(db: Session, user: User) -> list[dict]:
+    tests = db.scalars(select(IeltsTest).where(IeltsTest.is_published.is_(True)).order_by(IeltsTest.skill, IeltsTest.order_index)).all()
+    attempts = db.scalars(select(IeltsTestAttempt).where(IeltsTestAttempt.user_id == user.id).order_by(IeltsTestAttempt.created_at)).all()
+    by_test: dict[uuid.UUID, list[IeltsTestAttempt]] = {}
+    for a in attempts:
+        by_test.setdefault(a.test_id, []).append(a)
+    out = []
+    for t in tests:
+        mine = by_test.get(t.id, [])
+        bands = [a.band for a in mine if a.band is not None]
+        out.append({"slug": t.slug, "skill": t.skill, "title": t.title, "title_mn": t.title_mn, "description": t.description,
+                    "description_mn": t.description_mn, "minutes": t.minutes,
+                    "question_count": sum(len(p.get("questions", [])) for p in t.content.get("parts", [])) or len(t.content.get("parts", [])),
+                    "attempts": len(mine), "best_band": max(bands) if bands else None,
+                    "last_attempt_id": mine[-1].id if mine else None})
+    return out
+
+
+def _get(db: Session, slug: str) -> IeltsTest:
+    t = db.scalar(select(IeltsTest).where(IeltsTest.slug == slug, IeltsTest.is_published.is_(True)))
+    if t is None:
+        raise not_found("Test")
+    return t
+
+
+def get_test(db: Session, slug: str) -> dict:
+    return _public(_get(db, slug))
+
+
+def audio_script(db: Session, slug: str, part: int) -> dict:
+    t = _get(db, slug)
+    parts = t.content.get("parts", [])
+    if part < 0 or part >= len(parts) or not parts[part].get("transcript"):
+        raise not_found("Audio")
+    lines = []
+    for raw in parts[part]["transcript"].splitlines():
+        raw = raw.strip()
+        if raw:
+            speaker, sep, text = raw.partition(":") if ":" in raw[:30] else ("", "", raw)
+            lines.append({"speaker": speaker.strip() or None, "text": (text if sep else raw).strip()})
+    return {"lines": lines}
+
+
+def _check(q: dict, given: str) -> bool:
+    given = (given or "").strip()
+    if not given:
+        return False
+    ans = q.get("answer") or {}
+    if q["type"] in KEYED:
+        return given.lower() == str(ans.get("key", "")).lower()
+    return grading.normalize(given) in {grading.normalize(a) for a in ans.get("accepted", [])}
+
+
+def _shown(q: dict, value: str | None) -> str | None:
+    if not value:
+        return None
+    if q["type"] in KEYED:
+        opt = next((o for o in q.get("options", []) if str(o["key"]).lower() == value.lower()), None)
+        if opt:
+            return opt["text"]
+        return {"true": "True", "false": "False", "not given": "Not Given", "yes": "Yes", "no": "No"}.get(value.lower(), value)
+    return value
+
+
+def _grade_objective(test: IeltsTest, answers: dict[str, str]) -> dict:
+    questions, per_part, per_type = [], [], {}
+    correct_total = total = 0
+    for pi, p in enumerate(test.content["parts"]):
+        pc = pt = 0
+        for q in p.get("questions", []):
+            given = str(answers.get(str(q["n"]), "") or "")
+            ok = _check(q, given)
+            pt += 1
+            pc += int(ok)
+            t = per_type.setdefault(q["type"], [0, 0])
+            t[0] += int(ok)
+            t[1] += 1
+            ans = q.get("answer") or {}
+            correct = ans.get("key") if q["type"] in KEYED else (ans.get("accepted") or [""])[0]
+            questions.append({"n": q["n"], "part": pi, "type": q["type"], "prompt": q["prompt"], "your_answer": _shown(q, given) if given else None,
+                              "correct_answer": _shown(q, str(correct)), "is_correct": ok, "explanation": q.get("explanation"),
+                              "explanation_mn": q.get("explanation_mn")})
+        per_part.append({"title": p.get("title"), "correct": pc, "total": pt})
+        correct_total += pc
+        total += pt
+    types = [{"type": k, "label": TYPE_LABEL.get(k, (k, k))[0], "label_mn": TYPE_LABEL.get(k, (k, k))[1], "correct": v[0], "total": v[1]}
+             for k, v in per_type.items()]
+    return {"raw": correct_total, "total": total, "parts": per_part, "types": types, "questions": questions,
+            "percent": round(100 * correct_total / total) if total else 0}
+
+
+# ---------- writing and speaking: automatic estimate from the rubric ----------
+
+def _crit_band(pct: float) -> float:
+    return _half(2.5 + pct / 100 * 5.5)
+
+
+TIPS = {
+    "task": ("Cover every part of the task and reach the minimum length.", "Даалгаврын бүх хэсгийг хамааруулж, доод хэмжээний үгтэй бич."),
+    "cohesion": ("Use a wider range of linking words (however, as a result, whereas).", "Холбоос үгсийг илүү олон төрлөөр хэрэглэ (however, as a result, whereas)."),
+    "vocabulary": ("Use more precise topic words and avoid repeating the same ones.", "Сэдвийн үгсийг илүү нарийвчлалтай хэрэглэж, нэг үгийг давтахаас зайлсхий."),
+    "grammar": ("Check sentence endings, articles and verb forms; add complex sentences.", "Өгүүлбэрийн төгсгөл, артикль, үйл үгийн хэлбэрийг шалгаж, нийлмэл өгүүлбэр нэм."),
+}
+FLAG_TXT = {"off_topic": ("The answer does not address the topic enough.", "Хариулт сэдэвтэйгээ хангалттай холбогдохгүй байна."),
+            "repetitive": ("Too much repetition of phrases or sentences.", "Хэллэг, өгүүлбэр хэт давтагдсан байна."),
+            "copied_prompt": ("Too much of the task wording was copied.", "Даалгаврын үгийг хэт их хуулсан байна.")}
+
+
+def _assess_text(text: str, prompt: str, min_words: int, speaking: bool) -> dict:
+    r = score_writing(text, min_words, prompt=prompt)
+    c = r["criteria"]
+    flags = list(r.get("flags", []))
+    task_pct = c.get("task", 0) * 0.6 + c.get("relevance", c.get("task", 0)) * 0.4
+    names = ("fluency", "lexical", "grammar") if speaking else ("task", "coherence", "lexical", "grammar")
+    bands = ({"fluency": _crit_band(c["task"] * 0.5 + c["cohesion"] * 0.5), "lexical": _crit_band(c["vocabulary"]), "grammar": _crit_band(c["grammar"])}
+             if speaking else
+             {"task": _crit_band(task_pct), "coherence": _crit_band(c["cohesion"]), "lexical": _crit_band(c["vocabulary"]), "grammar": _crit_band(c["grammar"])})
+    overall = sum(bands[n] for n in names) / len(names)
+    if "off_topic" in flags:
+        overall = min(overall, 4.5)
+    if "repetitive" in flags:
+        overall -= 0.5
+    if r["word_count"] < min_words:
+        overall = min(overall, 5.0 if r["word_count"] >= min_words * 0.7 else 4.0)
+    overall = _half(overall)
+    weak = sorted(((c.get(k, 0), k) for k in ("task", "cohesion", "vocabulary", "grammar")))[:2]
+    tips = [{"en": TIPS[k][0], "mn": TIPS[k][1]} for v, k in weak if v < 70]
+    tips += [{"en": FLAG_TXT[f][0], "mn": FLAG_TXT[f][1]} for f in flags if f in FLAG_TXT]
+    return {"band": overall, "bands": bands, "words": r["word_count"], "flags": flags, "tips": tips, "linkers": r.get("linkers_used", [])}
+
+
+def _grade_writing(test: IeltsTest, answers: dict[str, str]) -> dict:
+    tasks, weights = [], []
+    for i, p in enumerate(test.content["parts"]):
+        text = str(answers.get(str(i), "") or "").strip()
+        mw = int(p.get("min_words", 150))
+        if not text:
+            a = {"band": 0.0, "bands": {}, "words": 0, "flags": [], "tips": [{"en": "No answer was written for this task.", "mn": "Энэ даалгаварт хариулт бичээгүй байна."}], "linkers": []}
+        else:
+            a = _assess_text(text, p.get("prompt", ""), mw, False)
+        tasks.append({"title": p.get("title"), "prompt": p.get("prompt"), "min_words": mw, "text": text, **a})
+        weights.append(2 if p.get("task") == 2 else 1)
+    overall = _half(sum(t["band"] * w for t, w in zip(tasks, weights)) / sum(weights)) if tasks else 0.0
+    return {"band": overall, "tasks": tasks}
+
+
+def _grade_speaking(test: IeltsTest, answers: dict[str, str]) -> dict:
+    items, bands = [], []
+    for pi, p in enumerate(test.content["parts"]):
+        for qi, prompt in enumerate(p.get("prompts", [])):
+            text = str(answers.get(f"{pi}-{qi}", "") or "").strip()
+            mw = int(p.get("min_words", 40))
+            a = _assess_text(text, prompt, mw, True) if text else {"band": 0.0, "bands": {}, "words": 0, "flags": [], "tips": [{"en": "No answer was given.", "mn": "Хариулт өгөөгүй байна."}], "linkers": []}
+            items.append({"part": p.get("part"), "title": p.get("title"), "prompt": prompt, "text": text, "min_words": mw, **a})
+            if text:
+                bands.append(a["band"])
+    answered = len(bands)
+    overall = _half(sum(bands) / answered * min(1.0, answered / max(1, len(items)) + 0.25)) if answered else 0.0
+    return {"band": overall, "tasks": items}
+
+
+def submit(db: Session, user: User, slug: str, answers: dict[str, str], seconds: int | None) -> dict:
+    test = _get(db, slug)
+    answers = {str(k): str(v)[:6000] for k, v in (answers or {}).items()}
+    if not any(v.strip() for v in answers.values()):
+        raise AppError("empty_attempt", "Answer at least one question first", 422, "Дор хаяж нэг асуултад хариулна уу")
+    if test.skill in ("listening", "reading"):
+        res = _grade_objective(test, answers)
+        res["band"] = raw_to_band(test.skill, res["raw"], res["total"])
+    elif test.skill == "writing":
+        res = _grade_writing(test, answers)
+    else:
+        res = _grade_speaking(test, answers)
+    res["skill"] = test.skill
+    res["estimate"] = True
+    attempt = IeltsTestAttempt(user_id=user.id, test_id=test.id, answers=answers, result=res, band=res["band"], seconds_used=seconds)
+    db.add(attempt)
+    db.flush()
+    record_activity(db, user, minutes=max(1, round((seconds or 60) / 60)), lessons_completed=0,
+                    questions_answered=res.get("total") or len(res.get("tasks", [])))
+    db.commit()
+    return attempt_view(db, attempt, test)
+
+
+def attempt_view(db: Session, a: IeltsTestAttempt, test: IeltsTest | None = None) -> dict:
+    test = test or db.get(IeltsTest, a.test_id)
+    return {"id": a.id, "test": {"slug": test.slug, "skill": test.skill, "title": test.title, "title_mn": test.title_mn},
+            "band": a.band, "seconds_used": a.seconds_used, "created_at": a.created_at, "result": a.result}
+
+
+def get_attempt(db: Session, user: User, attempt_id: uuid.UUID) -> dict:
+    a = db.get(IeltsTestAttempt, attempt_id)
+    if a is None or a.user_id != user.id:
+        raise not_found("Attempt")
+    return attempt_view(db, a)
+
+
+def history(db: Session, user: User) -> list[dict]:
+    rows = db.execute(select(IeltsTestAttempt, IeltsTest).join(IeltsTest, IeltsTest.id == IeltsTestAttempt.test_id)
+                      .where(IeltsTestAttempt.user_id == user.id).order_by(IeltsTestAttempt.created_at.desc()).limit(50)).all()
+    out = []
+    for a, t in rows:
+        r = a.result or {}
+        out.append({"id": a.id, "slug": t.slug, "skill": t.skill, "title": t.title, "title_mn": t.title_mn, "band": a.band,
+                    "raw": r.get("raw"), "total": r.get("total"), "created_at": a.created_at})
+    return out

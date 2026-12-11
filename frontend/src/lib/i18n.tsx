@@ -13,6 +13,7 @@ const dict = {
   "nav.speaking": { en: "Speaking", mn: "Ярих" },
   "nav.reading": { en: "Reading", mn: "Унших" },
   "nav.ielts": { en: "IELTS Practice", mn: "IELTS дасгал" },
+  "nav.ieltsTests": { en: "IELTS Tests", mn: "IELTS тест" },
   "nav.progress": { en: "Progress", mn: "Ахиц" },
   "nav.membership": { en: "Membership", mn: "Гишүүнчлэл" },
   "nav.profile": { en: "Profile", mn: "Профайл" },
