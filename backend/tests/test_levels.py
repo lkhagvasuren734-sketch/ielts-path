@@ -110,3 +110,16 @@ def test_seed_is_idempotent(db, seeded):
     seed_levels(db)
     db.commit()
     assert db.scalar(select(func.count()).select_from(Module)) == before
+
+
+def test_a1_new_grammar_units_and_themed_vocabulary(db, seeded):
+    slugs = [m.slug for m in sorted(_course(db, "general-a1").modules, key=lambda m: m.order_index)]
+    for s in ("a1-imperatives", "a1-object-pronouns", "a1-prepositions", "a1-question-words", "a1-like-want-would-like"):
+        assert s in slugs
+    assert slugs[-1] == "level-exam"
+    from app.models import Vocabulary
+    topics = {t for (t,) in db.execute(select(Vocabulary.topic).where(Vocabulary.cefr_level == "A1")).all() if t}
+    assert {"family", "jobs", "home", "food_drink", "clothes", "weather", "transport"} <= topics
+    assert db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.cefr_level == "A1")) >= 150
+    assert not db.scalar(select(Vocabulary.id).where(Vocabulary.cefr_level == "A1", Vocabulary.pronunciation_ipa.is_(None),
+                                                    Vocabulary.topic.is_not(None)).limit(1))

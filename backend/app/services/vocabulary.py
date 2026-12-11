@@ -32,7 +32,7 @@ def daily_set(db: Session, user: User) -> dict:
     if started_today < NEW_PER_DAY:
         known = select(StudentVocabulary.vocabulary_id).where(StudentVocabulary.user_id == user.id)
         new_words = db.scalars(select(Vocabulary).where(Vocabulary.cefr_level.in_(_level_set(user)), Vocabulary.id.not_in(known))
-                               .order_by(Vocabulary.cefr_level, Vocabulary.word).limit(NEW_PER_DAY - started_today)).all()
+                               .order_by(Vocabulary.cefr_level, Vocabulary.topic.nulls_first(), Vocabulary.word).limit(NEW_PER_DAY - started_today)).all()
     return {"due": [_card(sv.vocabulary, sv) for sv in due], "new": [_card(v, None) for v in new_words]}
 
 

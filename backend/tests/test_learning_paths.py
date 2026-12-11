@@ -83,7 +83,7 @@ def test_course_catalog(client, seeded):
     assert {c["cefr_level"] for c in courses} >= {"A1", "A2", "B1", "B2", "C1", "C2"}
     assert any(c["track"] == "ielts_academic" for c in courses)
     a1 = next(c for c in courses if c["slug"] == "general-a1")
-    assert a1["module_count"] == 14 and a1["lesson_count"] == 3 * 6 + 10 * 4 + 1
+    assert a1["module_count"] == 19 and a1["lesson_count"] == 3 * 6 + 15 * 4 + 1
 
 
 def test_health(client):

@@ -359,8 +359,10 @@ WAS_WERE = dict(
            F("Were he at work yesterday?", ["Was he at work yesterday?"]), M("Choose the correct answer: Were you tired?", ["Yes, I were.", "Yes, I was.", "Yes, I did."], "Yes, I was.")],
 )
 
-UNITS = {u["slug"]: u for u in (ARTICLES, THIS_THAT, POSSESSIVES, THERE_IS, HAVE_GOT, FREQUENCY, CAN, SIMPLE_VS_CONT, COUNTABLE, WAS_WERE)}
+from app.seed import units_a1_extra  # noqa: E402
 
-ORDER = ["be-and-basic-sentences", "a1-articles-plurals", "a1-this-that", "a1-possessives", "a1-there-is-are", "a1-have-got",
-         "present-simple", "a1-adverbs-frequency", "a1-can", "present-continuous", "a1-simple-vs-continuous",
-         "a1-countable-some-any", "a1-was-were"]
+UNITS = {u["slug"]: u for u in (ARTICLES, THIS_THAT, POSSESSIVES, THERE_IS, HAVE_GOT, FREQUENCY, CAN, SIMPLE_VS_CONT, COUNTABLE, WAS_WERE)} | units_a1_extra.UNITS
+
+ORDER = ["be-and-basic-sentences", "a1-articles-plurals", "a1-this-that", "a1-imperatives", "a1-possessives", "a1-object-pronouns",
+         "a1-there-is-are", "a1-have-got", "present-simple", "a1-question-words", "a1-adverbs-frequency", "a1-prepositions", "a1-can",
+         "a1-like-want-would-like", "present-continuous", "a1-simple-vs-continuous", "a1-countable-some-any", "a1-was-were"]
