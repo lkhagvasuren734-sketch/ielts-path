@@ -123,3 +123,19 @@ def test_a1_new_grammar_units_and_themed_vocabulary(db, seeded):
     assert db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.cefr_level == "A1")) >= 150
     assert not db.scalar(select(Vocabulary.id).where(Vocabulary.cefr_level == "A1", Vocabulary.pronunciation_ipa.is_(None),
                                                     Vocabulary.topic.is_not(None)).limit(1))
+
+
+def test_a2_b1_new_grammar_units_and_themed_vocabulary(db, seeded):
+    from app.models import Vocabulary
+    want = {"general-a2": ("a2-present-perfect-for-since", "a2-as-as-too-enough", "a2-adverbs-manner",
+                           "a2-indefinite-possessive-pronouns", "a2-defining-relative-clauses", "a2-first-conditional"),
+            "general-b1": ("b1-so-such", "b1-question-tags", "b1-articles-pronouns-reflexive", "b1-indirect-questions",
+                           "b1-past-ability-permission-obligation", "b1-state-activity-verbs")}
+    for course, new in want.items():
+        slugs = [m.slug for m in sorted(_course(db, course).modules, key=lambda m: m.order_index)]
+        assert all(s in slugs for s in new) and slugs[-1] == "level-exam"
+    for level in ("A2", "B1"):
+        n = db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.cefr_level == level, Vocabulary.topic.is_not(None)))
+        assert n >= 90
+        assert not db.scalar(select(Vocabulary.id).where(Vocabulary.cefr_level == level, Vocabulary.topic.is_not(None),
+                                                        Vocabulary.pronunciation_ipa.is_(None)).limit(1))

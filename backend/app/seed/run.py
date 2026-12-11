@@ -22,6 +22,8 @@ from app.models import (
 from app.models.enums import AssessmentKind, CEFRLevel, Role, Track
 from app.seed.builder import _add_questions, add_vocab, build_module
 from app.seed.vocab_a1 import A1_VOCAB
+from app.seed.vocab_a2 import A2_VOCAB
+from app.seed.vocab_b1 import B1_VOCAB
 from app.seed.units import seed_levels
 from app.seed.content_a import A1_PRESENT_CONTINUOUS, A1_PRESENT_SIMPLE, A1_SENTENCES, A2_COMPARATIVES, A2_PAST_SIMPLE
 from app.seed.content_b import B1_CONDITIONALS, B1_PRESENT_PERFECT, B2_COMPLEX_SENTENCES, C1_ADVANCED, C2_NUANCE
@@ -139,6 +141,12 @@ def seed_vocab(db: Session) -> None:
     for topic, words in A1_VOCAB.items():
         for v in words:
             add_vocab(db, v, CEFRLevel.A1, topic=topic)
+    for topic, words in A2_VOCAB.items():
+        for v in words:
+            add_vocab(db, v, CEFRLevel.A2, topic=topic)
+    for topic, words in B1_VOCAB.items():
+        for v in words:
+            add_vocab(db, v, CEFRLevel.B1, topic=topic)
 
 
 def ensure_admin(db: Session, strict: bool = True) -> None:

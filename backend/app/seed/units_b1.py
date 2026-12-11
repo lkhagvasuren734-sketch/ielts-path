@@ -391,8 +391,11 @@ DEDUCTION = dict(
            F("It mustn't be true — he never lies. (sure not)", ["It can't be true — he never lies."]), T("Rewrite with 'might': Maybe she is ill.", ["She might be ill."])],
 )
 
-UNITS = {u["slug"]: u for u in (PP_VS_PAST, PP_CONT, PAST_PERFECT, USED_TO, FUTURE_CONT, FUTURE_REVIEW, PASSIVE, REPORTED, RELATIVE, GERUND_INF, DEDUCTION)}
+from app.seed import units_b1_extra  # noqa: E402
+
+UNITS = {u["slug"]: u for u in (PP_VS_PAST, PP_CONT, PAST_PERFECT, USED_TO, FUTURE_CONT, FUTURE_REVIEW, PASSIVE, REPORTED, RELATIVE, GERUND_INF, DEDUCTION)} | units_b1_extra.UNITS
 
 ORDER = ["present-perfect", "b1-present-perfect-vs-past-simple", "b1-present-perfect-continuous", "b1-past-perfect", "b1-used-to",
+         "b1-state-activity-verbs", "b1-articles-pronouns-reflexive", "b1-so-such", "b1-past-ability-permission-obligation",
          "b1-future-continuous", "b1-future-forms-review", "conditionals", "b1-passive-present-past", "b1-reported-statements",
-         "b1-relative-clauses", "b1-gerunds-infinitives", "b1-modals-deduction"]
+         "b1-indirect-questions", "b1-question-tags", "b1-relative-clauses", "b1-gerunds-infinitives", "b1-modals-deduction"]

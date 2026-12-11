@@ -348,8 +348,11 @@ PP_EXPERIENCE = dict(
            F("I have went to Khuvsgul.", ["I have been to Khuvsgul.", "I've been to Khuvsgul."]), M("Where is Anu? — She's ___ to the shop.", ["been", "gone"], "gone")],
 )
 
-UNITS = {u["slug"]: u for u in (PAST_QUESTIONS, PAST_CONT, PAST_SIMPLE_VS_CONT, GOING_TO, WILL, PRES_CONT_FUTURE, QUANTIFIERS, MUST_HAVE_TO, SHOULD, PP_EXPERIENCE)}
+from app.seed import units_a2_extra  # noqa: E402
 
-ORDER = ["past-simple", "a2-past-simple-questions", "a2-past-continuous", "a2-past-simple-vs-continuous", "a2-going-to", "a2-will-future",
-         "a2-present-continuous-future", "comparatives-superlatives", "a2-quantifiers", "a2-must-have-to", "a2-should",
-         "a2-present-perfect-experience"]
+UNITS = {u["slug"]: u for u in (PAST_QUESTIONS, PAST_CONT, PAST_SIMPLE_VS_CONT, GOING_TO, WILL, PRES_CONT_FUTURE, QUANTIFIERS, MUST_HAVE_TO, SHOULD, PP_EXPERIENCE)} | units_a2_extra.UNITS
+
+ORDER = ["past-simple", "a2-past-simple-questions", "a2-adverbs-manner", "a2-past-continuous", "a2-past-simple-vs-continuous", "a2-going-to", "a2-will-future",
+         "a2-present-continuous-future", "comparatives-superlatives", "a2-as-as-too-enough", "a2-quantifiers", "a2-must-have-to", "a2-should",
+         "a2-indefinite-possessive-pronouns", "a2-defining-relative-clauses", "a2-first-conditional",
+         "a2-present-perfect-experience", "a2-present-perfect-for-since"]

@@ -182,5 +182,5 @@ def seed_levels(db: Session) -> None:
         course = db.scalar(select(Course).where(Course.slug == slug))
         if course is None:
             continue
-        total += sync_level(db, course, order, units, level, extra, per_module=max(3, -(-36 // len(order))))
+        total += sync_level(db, course, order, units, level, extra, per_module=max(2, round(40 / len(order))))
     log.info("grammar units added: %d", total)
