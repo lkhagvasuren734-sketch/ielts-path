@@ -166,3 +166,16 @@ def test_b2_vocabulary_modules_from_the_word_list(db, seeded):
             assert db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.module_id == m.id)) >= 12
     assert not db.scalar(select(Vocabulary.id).where(Vocabulary.cefr_level == "B2", Vocabulary.topic.is_not(None),
                                                     Vocabulary.pronunciation_ipa.is_(None)).limit(1))
+
+
+def test_a1_a2_vocabulary_modules_from_the_word_lists(db, seeded):
+    from app.models import Vocabulary
+    for slug, level in (("general-a1", "A1"), ("general-a2", "A2")):
+        course = _course(db, slug)
+        slugs = [m.slug for m in sorted(course.modules, key=lambda m: m.order_index)]
+        assert len([s for s in slugs if s.startswith("vocab-")]) == 12 and slugs[-1] == "level-exam"
+        for m in course.modules:
+            if m.slug.startswith("vocab-"):
+                assert db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.module_id == m.id)) >= 12
+        assert not db.scalar(select(Vocabulary.id).where(Vocabulary.cefr_level == level, Vocabulary.topic.is_not(None),
+                                                        Vocabulary.pronunciation_ipa.is_(None)).limit(1))

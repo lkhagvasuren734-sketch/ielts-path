@@ -21,6 +21,8 @@ from app.models.enums import Skill as S
 from app.seed.builder import _exercise
 from app.seed.builder import gap as G
 from app.seed.builder import mcq as M
+from app.seed.vocab_cambridge_a1 import TITLES as TITLES_A1
+from app.seed.vocab_cambridge_a2 import TITLES as TITLES_A2
 from app.seed.vocab_cambridge_b1 import TITLES as TITLES_B1
 from app.seed.vocab_cambridge_b2 import TITLES as TITLES_B2
 from app.services.levels import LEVEL_EXAM_SLUG
@@ -36,9 +38,14 @@ B1_THEME_MAP = {
 }
 B2_THEME_MAP = {k: [] for k in TITLES_B2}
 B2_THEME_MAP["technology_media"] = []
-TITLES = {**TITLES_B1, **TITLES_B2}
+A1_THEME_MAP = {"animals": [], "body_health": [], "family_people": ["family"], "food_drink": ["food_drink"], "home_things": ["home"],
+                "clothes_colours": ["clothes"], "school_classroom": ["classroom"], "sport_play": ["hobbies"], "places_directions": ["town_places"],
+                "transport_weather": ["transport", "weather"], "time_routine": ["months_seasons", "daily_routine"], "jobs_describing": ["jobs", "opposites"]}
+A2_THEME_MAP = {"animals_nature": ["weather_nature"], "body_health": ["health_body"], "food_kitchen": ["food_restaurant"], "home_objects": ["home_city"],
+                "school_study": [], "sport_leisure": ["free_time"], "clothes_materials": [], "places_travel": ["travel_transport"], "work_jobs": ["work_jobs"],
+                "time_dates": [], "shopping_tech_misc": ["shopping_money", "technology"], "people_describing": ["describing_people"]}
 # (course slug, level, theme key -> older theme names to include, titles)
-LEVEL_MODULES = [("general-b1", CEFRLevel.B1, B1_THEME_MAP, TITLES_B1), ("general-b2", CEFRLevel.B2, B2_THEME_MAP, TITLES_B2)]
+LEVEL_MODULES = [("general-a1", CEFRLevel.A1, A1_THEME_MAP, TITLES_A1), ("general-a2", CEFRLevel.A2, A2_THEME_MAP, TITLES_A2), ("general-b1", CEFRLevel.B1, B1_THEME_MAP, TITLES_B1), ("general-b2", CEFRLevel.B2, B2_THEME_MAP, TITLES_B2)]
 
 
 def _blank(example: str, word: str) -> str | None:

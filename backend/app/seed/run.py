@@ -24,6 +24,8 @@ from app.seed.builder import _add_questions, add_vocab, build_module
 from app.seed.vocab_a1 import A1_VOCAB
 from app.seed.vocab_a2 import A2_VOCAB
 from app.seed.vocab_b1 import B1_VOCAB
+from app.seed.vocab_cambridge_a1 import CAMBRIDGE_A1
+from app.seed.vocab_cambridge_a2 import CAMBRIDGE_A2
 from app.seed.vocab_cambridge_b1 import CAMBRIDGE_B1
 from app.seed.vocab_cambridge_b2 import CAMBRIDGE_B2
 from app.seed.units import seed_levels
@@ -150,6 +152,12 @@ def seed_vocab(db: Session) -> None:
     for topic, words in B1_VOCAB.items():
         for v in words:
             add_vocab(db, v, CEFRLevel.B1, topic=topic)
+    for topic, words in CAMBRIDGE_A1.items():
+        for v in words:
+            add_vocab(db, v, CEFRLevel.A1, topic=topic)
+    for topic, words in CAMBRIDGE_A2.items():
+        for v in words:
+            add_vocab(db, v, CEFRLevel.A2, topic=topic)
     for topic, words in CAMBRIDGE_B1.items():
         for v in words:
             add_vocab(db, v, CEFRLevel.B1, topic=topic)
