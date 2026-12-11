@@ -21,7 +21,8 @@ from app.models.enums import Skill as S
 from app.seed.builder import _exercise
 from app.seed.builder import gap as G
 from app.seed.builder import mcq as M
-from app.seed.vocab_cambridge_b1 import TITLES
+from app.seed.vocab_cambridge_b1 import TITLES as TITLES_B1
+from app.seed.vocab_cambridge_b2 import TITLES as TITLES_B2
 from app.services.levels import LEVEL_EXAM_SLUG
 
 log = logging.getLogger("seed")
@@ -33,7 +34,11 @@ B1_THEME_MAP = {
     "technology": ["technology_future"], "travel": ["travel_tourism"], "shopping_money": ["money_economy"],
     "home": [], "places": [], "sport_hobbies": [], "food_clothes": [],
 }
-LEVEL_MODULES = [("general-b1", CEFRLevel.B1, B1_THEME_MAP)]
+B2_THEME_MAP = {k: [] for k in TITLES_B2}
+B2_THEME_MAP["technology_media"] = []
+TITLES = {**TITLES_B1, **TITLES_B2}
+# (course slug, level, theme key -> older theme names to include, titles)
+LEVEL_MODULES = [("general-b1", CEFRLevel.B1, B1_THEME_MAP, TITLES_B1), ("general-b2", CEFRLevel.B2, B2_THEME_MAP, TITLES_B2)]
 
 
 def _blank(example: str, word: str) -> str | None:
@@ -55,8 +60,8 @@ def _questions(rows: list[Vocabulary], rng: random.Random):
     return meaning, gaps
 
 
-def build_vocab_module(course: Course, order: int, key: str, rows: list[Vocabulary]) -> Module:
-    title, title_mn = TITLES[key]
+def build_vocab_module(course: Course, order: int, key: str, rows: list[Vocabulary], titles: dict) -> Module:
+    title, title_mn = titles[key]
     m = Module(course=course, slug=f"vocab-{key}", title=f"Vocabulary: {title}", title_mn=f"Үгсийн сан: {title_mn}",
                description=f"{len(rows)} key words for {title.lower()}, with meanings, examples and practice.",
                description_mn=f"{title_mn}: {len(rows)} гол үг, тайлбар, жишээ, дасгал.", grammar_topic=f"vocab_{key}",
@@ -97,7 +102,7 @@ def Lesson_(slug, title, title_mn, order, minutes, lt, skill, pass_score=None):
 
 def seed_vocab_modules(db: Session) -> None:
     added = 0
-    for slug, level, themes in LEVEL_MODULES:
+    for slug, level, themes, titles in LEVEL_MODULES:
         course = db.scalar(select(Course).where(Course.slug == slug))
         if course is None:
             continue
@@ -109,7 +114,7 @@ def seed_vocab_modules(db: Session) -> None:
                                    .order_by(Vocabulary.word)))
             m = by_slug.get(f"vocab-{key}")
             if m is None and len(rows) >= 12:
-                m = build_vocab_module(course, pos, key, rows)
+                m = build_vocab_module(course, pos, key, rows, titles)
                 db.add(m)
                 by_slug[m.slug] = m
                 added += 1
