@@ -29,6 +29,7 @@ from app.seed.vocab_cambridge_a2 import CAMBRIDGE_A2
 from app.seed.vocab_cambridge_b1 import CAMBRIDGE_B1
 from app.seed.vocab_cambridge_b2 import CAMBRIDGE_B2
 from app.seed.vocab_cambridge_c1 import CAMBRIDGE_C1
+from app.seed.vocab_cambridge_c2 import CAMBRIDGE_C2
 from app.seed.units import seed_levels
 from app.seed.vocab_modules import seed_vocab_modules
 from app.seed.content_a import A1_PRESENT_CONTINUOUS, A1_PRESENT_SIMPLE, A1_SENTENCES, A2_COMPARATIVES, A2_PAST_SIMPLE
@@ -168,6 +169,9 @@ def seed_vocab(db: Session) -> None:
     for topic, words in CAMBRIDGE_C1.items():
         for v in words:
             add_vocab(db, v, CEFRLevel.C1, topic=topic)
+    for topic, words in CAMBRIDGE_C2.items():
+        for v in words:
+            add_vocab(db, v, CEFRLevel.C2, topic=topic)
 
 
 def ensure_admin(db: Session, strict: bool = True) -> None:

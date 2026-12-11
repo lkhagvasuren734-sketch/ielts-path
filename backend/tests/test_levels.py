@@ -193,3 +193,11 @@ def test_b2_c1_new_units_and_c1_vocabulary_modules(db, seeded):
     c1 = [m for m in _course(db, "general-c1").modules if m.slug.startswith("vocab-")]
     assert len(c1) == 14
     assert db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.cefr_level == "C1", Vocabulary.module_id.is_not(None))) >= 200
+
+
+def test_c2_vocabulary_modules(db, seeded):
+    from app.models import Vocabulary
+    slugs = [m.slug for m in sorted(_course(db, "general-c2").modules, key=lambda m: m.order_index)]
+    assert slugs[-1] == "level-exam"
+    assert len([s for s in slugs if s.startswith("vocab-")]) == 15
+    assert db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.cefr_level == "C2", Vocabulary.module_id.is_not(None), Vocabulary.pronunciation_ipa.is_not(None))) >= 200
