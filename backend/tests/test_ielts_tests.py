@@ -1,66 +1,90 @@
-"""Practice IELTS tests: answer keys stay hidden, grading and bands, review of each answer, history."""
-from app.seed.ielts_tests_data import TESTS
+"""Practice IELTS sets: two timed parts per skill, hidden answer keys, grading and bands, review of each answer, history."""
+from app.seed.ielts_sets import TESTS
 from tests.conftest import auth_headers, register
 
 BASE = "/api/v1/ielts-tests"
 
 
+def _test(slug):
+    return next(t for t in TESTS if t["slug"] == slug)
+
+
 def _keys(slug):
-    t = next(t for t in TESTS if t["slug"] == slug)
     out = {}
-    for p in t["content"]["parts"]:
+    for p in _test(slug)["content"]["parts"]:
         for q in p["questions"]:
             a = q["answer"]
             out[str(q["n"])] = a["key"] if "key" in a else a["accepted"][0]
     return out
 
 
+def test_ten_sets_four_skills_two_timed_parts_each():
+    assert len(TESTS) == 40
+    for t in TESTS:
+        parts = t["content"]["parts"]
+        assert len(parts) == 2 and all(p["minutes"] > 0 for p in parts) and t["minutes"] == sum(p["minutes"] for p in parts)
+    for n in range(1, 11):
+        by = {t["skill"]: t for t in TESTS if t["content"]["set"] == n}
+        assert set(by) == {"listening", "reading", "writing", "speaking"}
+        assert [p["minutes"] for p in by["reading"]["content"]["parts"]] == [20, 20]
+        assert [p["minutes"] for p in by["writing"]["content"]["parts"]] == [20, 40]
+        assert [len(p["questions"]) for p in by["listening"]["content"]["parts"]] == [10, 10]
+        assert [len(p["questions"]) for p in by["reading"]["content"]["parts"]] == [10, 10]
+
+
 def test_list_and_hidden_answer_key(client, seeded):
     h = auth_headers(register(client))
     tests = client.get(BASE, headers=h).json()
-    assert {t["skill"] for t in tests} == {"listening", "reading", "writing", "speaking"}
-    body = client.get(f"{BASE}/listening-practice-1", headers=h).json()
-    assert body["question_count"] == 10 and "transcript" not in str(body)
+    assert len(tests) == 40 and {t["skill"] for t in tests} == {"listening", "reading", "writing", "speaking"}
+    assert next(t for t in tests if t["slug"] == "set-01-reading")["part_minutes"] == [20, 20]
+    body = client.get(f"{BASE}/set-01-listening", headers=h).json()
+    assert body["question_count"] == 20 and "transcript" not in str(body) and [p["minutes"] for p in body["parts"]] == [8, 8]
     q = body["parts"][0]["questions"][0]
     assert "answer" not in q and "explanation" not in q
-    assert client.get(f"{BASE}/listening-practice-1/audio/0", headers=h).json()["lines"]
-    assert client.get(f"{BASE}/reading-practice-1/audio/0", headers=h).status_code == 404
+    assert client.get(f"{BASE}/set-01-listening/audio/0", headers=h).json()["lines"]
+    assert client.get(f"{BASE}/set-01-reading/audio/0", headers=h).status_code == 404
     assert client.get(BASE).status_code == 401
 
 
 def test_listening_all_correct_then_mixed_with_review(client, seeded):
     h = auth_headers(register(client))
-    r = client.post(f"{BASE}/listening-practice-1/submit", headers=h, json={"answers": _keys("listening-practice-1"), "seconds_used": 700}).json()
-    assert r["result"]["raw"] == 10 and r["band"] == 9.0
-    mixed = _keys("listening-practice-1")
+    r = client.post(f"{BASE}/set-03-listening/submit", headers=h, json={"answers": _keys("set-03-listening"), "seconds_used": 700}).json()
+    assert r["result"]["raw"] == 20 and r["band"] == 9.0
+    mixed = _keys("set-03-listening")
     mixed["1"] = "Smith"
-    mixed["6"] = "C"
-    mixed["10"] = ""
-    r2 = client.post(f"{BASE}/listening-practice-1/submit", headers=h, json={"answers": mixed}).json()
+    mixed["12"] = "C"
+    mixed["20"] = ""
+    r2 = client.post(f"{BASE}/set-03-listening/submit", headers=h, json={"answers": mixed}).json()
     res = r2["result"]
-    assert res["raw"] == 7 and res["total"] == 10 and r2["band"] < 9
+    assert res["raw"] == 17 and res["total"] == 20 and r2["band"] < 9
     wrong = [q for q in res["questions"] if not q["is_correct"]]
-    assert {q["n"] for q in wrong} == {1, 6, 10}
+    assert {q["n"] for q in wrong} == {1, 12, 20}
     assert all(q["correct_answer"] and q["explanation"] for q in wrong)
-    assert next(q for q in wrong if q["n"] == 10)["your_answer"] is None
-    assert sum(p["correct"] for p in res["parts"]) == 7 and sum(t["total"] for t in res["types"]) == 10
-    hist = client.get(f"{BASE}/history", headers=h).json()
-    assert len(hist) == 2
+    assert next(q for q in wrong if q["n"] == 20)["your_answer"] is None
+    assert sum(p["correct"] for p in res["parts"]) == 17 and sum(t["total"] for t in res["types"]) == 20
+    assert len(client.get(f"{BASE}/history", headers=h).json()) == 2
     one = client.get(f"{BASE}/attempts/{r2['id']}", headers=h).json()
-    assert one["result"]["raw"] == 7
+    assert one["result"]["raw"] == 17
     other = auth_headers(register(client, email="other@example.com"))
     assert client.get(f"{BASE}/attempts/{r2['id']}", headers=other).status_code == 404
-    best = next(t for t in client.get(BASE, headers=h).json() if t["slug"] == "listening-practice-1")
+    best = next(t for t in client.get(BASE, headers=h).json() if t["slug"] == "set-03-listening")
     assert best["attempts"] == 2 and best["best_band"] == 9.0
+
+
+def test_every_reading_and_listening_set_scores_full_marks_with_its_own_key(client, seeded):
+    h = auth_headers(register(client))
+    for n in range(1, 11):
+        for sk in ("listening", "reading"):
+            slug = f"set-{n:02d}-{sk}"
+            r = client.post(f"{BASE}/{slug}/submit", headers=h, json={"answers": _keys(slug)}).json()
+            assert r["result"]["raw"] == r["result"]["total"] == 20, slug
 
 
 def test_reading_types_and_empty_submit(client, seeded):
     h = auth_headers(register(client))
-    assert client.post(f"{BASE}/reading-practice-1/submit", headers=h, json={"answers": {}}).status_code == 422
-    r = client.post(f"{BASE}/reading-practice-1/submit", headers=h, json={"answers": _keys("reading-practice-1")}).json()
-    assert r["result"]["raw"] == 10
-    labels = {t["type"] for t in r["result"]["types"]}
-    assert {"tfng", "mcq", "gap_fill"} <= labels
+    assert client.post(f"{BASE}/set-02-reading/submit", headers=h, json={"answers": {}}).status_code == 422
+    r = client.post(f"{BASE}/set-02-reading/submit", headers=h, json={"answers": _keys("set-02-reading")}).json()
+    assert r["result"]["raw"] == 20 and {"tfng", "mcq", "gap_fill"} <= {t["type"] for t in r["result"]["types"]}
 
 
 def test_writing_and_speaking_estimates(client, seeded):
@@ -68,10 +92,10 @@ def test_writing_and_speaking_estimates(client, seeded):
     essay = ("University education should be available to everyone, but I believe students should contribute to the cost. "
              "On the one hand, free education would give every student an equal opportunity. However, governments have limited budgets, "
              "so universities may lose quality if they depend on taxes alone. Moreover, students who pay fees usually value their courses more. ") * 3
-    r = client.post(f"{BASE}/writing-task2-practice-3/submit", headers=h, json={"answers": {"0": essay}}).json()
-    t = r["result"]["tasks"][0]
-    assert r["result"]["estimate"] is True and 0 < r["band"] <= 9 and t["words"] > 100 and t["tips"] is not None
-    junk = client.post(f"{BASE}/writing-task2-practice-3/submit", headers=h, json={"answers": {"0": "I like cats. I like cats."}}).json()
+    r = client.post(f"{BASE}/set-01-writing/submit", headers=h, json={"answers": {"1": essay}}).json()
+    t = r["result"]["tasks"][1]
+    assert r["result"]["estimate"] is True and 0 < r["band"] <= 9 and t["words"] > 100 and r["result"]["tasks"][0]["band"] == 0
+    junk = client.post(f"{BASE}/set-01-writing/submit", headers=h, json={"answers": {"1": "I like cats. I like cats."}}).json()
     assert junk["band"] < r["band"] and junk["band"] <= 4.0
-    sp = client.post(f"{BASE}/speaking-practice-1/submit", headers=h, json={"answers": {"0-0": "My hometown is a quiet city near the mountains, and I like it because the air is clean and the people are friendly."}}).json()
+    sp = client.post(f"{BASE}/set-01-speaking/submit", headers=h, json={"answers": {"0-0": "My hometown is a quiet city near the mountains, and I like it because the air is clean and the people are friendly."}}).json()
     assert sp["result"]["skill"] == "speaking" and sp["result"]["tasks"][0]["bands"]

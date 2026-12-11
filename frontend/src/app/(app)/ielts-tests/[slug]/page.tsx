@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 
 type Q = { n: number; type: string; prompt: string; options?: { key: string; text: string }[] };
 type Part = {
-  index: number; title: string; title_mn?: string; instructions?: string; instructions_mn?: string; passage?: string; has_audio: boolean;
+  index: number; minutes?: number; title: string; title_mn?: string; instructions?: string; instructions_mn?: string; passage?: string; has_audio: boolean;
   questions: Q[]; task?: number; prompt?: string; data?: string; min_words?: number; hint?: string; hint_mn?: string; part?: number; prompts?: string[]; seconds?: number;
 };
 type Test = { slug: string; skill: string; title: string; title_mn: string | null; minutes: number; parts: Part[]; question_count: number };
@@ -27,7 +27,9 @@ export default function IeltsTestRunner() {
   const [test, setTest] = useState<Test | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [partI, setPartI] = useState(0);
-  const [left, setLeft] = useState(0);
+  const [left, setLeft] = useState<number[]>([]);
+  const [expired, setExpired] = useState<boolean[]>([]);
+  const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -38,7 +40,7 @@ export default function IeltsTestRunner() {
   const recog = useRef<Recognition | null>(null);
 
   useEffect(() => {
-    api.get<Test>(`/ielts-tests/${slug}`).then((t) => { setTest(t); setLeft(t.minutes * 60); started.current = Date.now(); }).catch(setError);
+    api.get<Test>(`/ielts-tests/${slug}`).then((t) => { setTest(t); setLeft(t.parts.map((p) => (p.minutes ?? t.minutes) * 60)); setExpired(t.parts.map(() => false)); started.current = Date.now(); }).catch(setError);
     try { const d = localStorage.getItem(`ielts-test-${slug}`); if (d) setAnswers(JSON.parse(d)); } catch { /* ignore */ }
     return () => { window.speechSynthesis?.cancel(); recog.current?.stop(); };
   }, [slug]);
@@ -59,11 +61,25 @@ export default function IeltsTestRunner() {
     } catch (e) { setError(e as ApiError); setBusy(false); setConfirm(false); }
   }, [answers, busy, router, slug, test]);
 
+  // Each part has its own clock (as in the real test). Only the part you are working on counts down.
   useEffect(() => {
     if (!test) return;
-    const id = setInterval(() => setLeft((l) => l - 1), 1000);
+    const id = setInterval(() => setLeft((l) => l.map((v, i) => (i === partI && !expired[i] ? v - 1 : v))), 1000);
     return () => clearInterval(id);
-  }, [test]);
+  }, [test, partI, expired]);
+
+  useEffect(() => {
+    if (!test || left.length === 0 || expired[partI] || left[partI] > 0) return;
+    window.speechSynthesis?.cancel(); recog.current?.stop();
+    setExpired((e) => e.map((v, i) => (i === partI ? true : v)));
+    if (partI < test.parts.length - 1) {
+      setNotice(mn ? `Хэсэг ${partI + 1}-ийн хугацаа дууслаа. Дараагийн хэсэг рүү шилжлээ.` : `Time is up for part ${partI + 1}. Moving to the next part.`);
+      setPartI(partI + 1); window.scrollTo(0, 0);
+    } else {
+      setNotice(mn ? "Хугацаа дууслаа. Хариултыг илгээж байна…" : "Time is up. Submitting your answers…");
+      void submit();
+    }
+  }, [left, partI, test, expired, mn, submit]);
 
   async function playAudio(part: Part) {
     if (speakingNow) { window.speechSynthesis.cancel(); setSpeakingNow(false); return; }
@@ -113,7 +129,10 @@ export default function IeltsTestRunner() {
           <p className="text-xs text-slate-500">{mn ? "Хариулсан" : "Answered"}: {answered}{objective ? ` / ${allQ.length}` : ""}</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className={`font-mono text-2xl font-bold ${left <= 60 ? "text-red-600" : "text-navy-800"}`} aria-label={mn ? "Үлдсэн хугацаа" : "Time left"}>{left < 0 ? "+" : ""}{fmt(left)}</span>
+          <div className="text-right leading-tight">
+            <span className={`font-mono text-2xl font-bold ${(left[partI] ?? 0) <= 60 ? "text-red-600" : "text-navy-800"}`} aria-label={mn ? "Энэ хэсгийн үлдсэн хугацаа" : "Time left in this part"}>{fmt(left[partI] ?? 0)}</span>
+            <div className="text-[11px] text-slate-500">{mn ? "Энэ хэсэг" : "This part"} · {mn ? "нийт" : "total"} {fmt(left.reduce((a, b) => a + b, 0))}</div>
+          </div>
           <button className="btn-accent" onClick={() => setConfirm(true)} disabled={busy}>{mn ? "Дуусгах" : "Finish"}</button>
         </div>
       </div>
@@ -123,13 +142,15 @@ export default function IeltsTestRunner() {
           {test.parts.map((p, i) => (
             <button key={i} onClick={() => setPartI(i)} aria-pressed={i === partI}
               className={`rounded-full border px-4 py-1.5 text-sm font-medium ${i === partI ? "border-navy-800 bg-navy-800 text-white" : "border-slate-300 bg-white text-slate-700"}`}>
-              {(mn && p.title_mn) || p.title}
+              {(mn && p.title_mn) || p.title}<span className="ml-2 text-xs opacity-70">{expired[i] ? (mn ? "дууссан" : "closed") : `${fmt(left[i] ?? 0)}`}</span>
             </button>
           ))}
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+      {notice && <p className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">{notice}</p>}
+
+      <div className={`rounded-2xl border border-slate-200 bg-white p-5 ${expired[partI] ? "pointer-events-none opacity-60" : ""}`}>
         {(part.instructions || part.prompt) && (
           <p className="mb-4 rounded-xl bg-navy-50 px-4 py-3 text-sm text-navy-900">{objective ? ((mn && part.instructions_mn) || part.instructions) : (mn && part.hint_mn) || part.hint}</p>
         )}

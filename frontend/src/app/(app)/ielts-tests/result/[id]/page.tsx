@@ -86,7 +86,7 @@ export default function ResultPage() {
                 <p className="font-medium"><span className="mr-2">{q.is_correct ? "✓" : "✗"}</span>{q.n}. {q.prompt}</p>
                 <p className="mt-1 text-sm">{mn ? "Таны хариулт" : "Your answer"}: <b>{q.your_answer ?? (mn ? "(хариулаагүй)" : "(no answer)")}</b></p>
                 {!q.is_correct && <p className="text-sm">{mn ? "Зөв хариулт" : "Correct answer"}: <b className="text-sage-700">{q.correct_answer}</b></p>}
-                {(mn ? q.explanation_mn : q.explanation) && <p className="mt-1 text-sm text-slate-600">{mn ? q.explanation_mn : q.explanation}</p>}
+                {((mn && q.explanation_mn) || q.explanation) && <p className="mt-1 text-sm text-slate-600">{(mn && q.explanation_mn) || q.explanation}</p>}
               </div>
             ))}
             {qs.length === 0 && <p className="text-sm text-slate-500">{mn ? "Энэ шүүлтүүрт асуулт алга." : "No questions in this filter."}</p>}

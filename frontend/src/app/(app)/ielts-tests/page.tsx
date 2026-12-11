@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 
 type TestCard = {
   slug: string; skill: string; title: string; title_mn: string | null; description: string | null; description_mn: string | null;
-  minutes: number; question_count: number; attempts: number; best_band: number | null; last_attempt_id: string | null;
+  minutes: number; part_minutes?: number[]; question_count: number; attempts: number; best_band: number | null; last_attempt_id: string | null;
 };
 type Hist = { id: string; slug: string; skill: string; title: string; title_mn: string | null; band: number | null; raw: number | null; total: number | null; created_at: string };
 
@@ -63,7 +63,7 @@ export default function IeltsTestsPage() {
               <h2 className="font-semibold text-navy-900">{(mn && t.title_mn) || t.title}</h2>
               <p className="text-sm text-slate-600">{(mn && t.description_mn) || t.description}</p>
               <p className="mt-1 text-xs text-slate-500">
-                {t.minutes} {mn ? "мин" : "min"} · {t.question_count} {t.skill === "writing" || t.skill === "speaking" ? (mn ? "даалгавар" : "tasks") : (mn ? "асуулт" : "questions")}
+                {t.part_minutes?.length ? `${t.part_minutes.length} ${mn ? "хэсэг" : "parts"} (${t.part_minutes.join(" + ")} ${mn ? "мин" : "min"})` : `${t.minutes} ${mn ? "мин" : "min"}`} · {t.question_count} {t.skill === "writing" || t.skill === "speaking" ? (mn ? "даалгавар" : "tasks") : (mn ? "асуулт" : "questions")}
                 {t.attempts > 0 && ` · ${t.attempts} ${mn ? "оролдлого" : "attempts"} · ${mn ? "шилдэг" : "best"} ${t.best_band?.toFixed(1)}`}
               </p>
             </div>

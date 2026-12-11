@@ -196,7 +196,10 @@ def ensure_admin(db: Session, strict: bool = True) -> None:
 def seed_ielts_tests(db) -> None:
     """Practice IELTS tests: add new ones and refresh the content of existing ones (attempts keep their own result snapshot)."""
     from app.models import IeltsTest
-    from app.seed.ielts_tests_data import TESTS
+    from app.seed.ielts_sets import TESTS
+    slugs = {t["slug"] for t in TESTS}
+    for old in db.scalars(select(IeltsTest).where(IeltsTest.slug.not_in(slugs))):
+        old.is_published = False  # replaced by the timed two-part sets
     for t in TESTS:
         row = db.scalar(select(IeltsTest).where(IeltsTest.slug == t["slug"]))
         if row is None:

@@ -60,7 +60,7 @@ def list_tests(db: Session, user: User) -> list[dict]:
         out.append({"slug": t.slug, "skill": t.skill, "title": t.title, "title_mn": t.title_mn, "description": t.description,
                     "description_mn": t.description_mn, "minutes": t.minutes,
                     "question_count": sum(len(p.get("questions", [])) for p in t.content.get("parts", [])) or len(t.content.get("parts", [])),
-                    "attempts": len(mine), "best_band": max(bands) if bands else None,
+                    "part_minutes": [p.get("minutes") for p in t.content.get("parts", [])], "attempts": len(mine), "best_band": max(bands) if bands else None,
                     "last_attempt_id": mine[-1].id if mine else None})
     return out
 
