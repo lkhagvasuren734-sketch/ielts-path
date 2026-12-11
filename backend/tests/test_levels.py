@@ -139,3 +139,17 @@ def test_a2_b1_new_grammar_units_and_themed_vocabulary(db, seeded):
         assert n >= 90
         assert not db.scalar(select(Vocabulary.id).where(Vocabulary.cefr_level == level, Vocabulary.topic.is_not(None),
                                                         Vocabulary.pronunciation_ipa.is_(None)).limit(1))
+
+
+def test_b1_cambridge_vocabulary_modules_are_linked_to_words(db, seeded):
+    from app.models import Vocabulary
+    course = _course(db, "general-b1")
+    slugs = [m.slug for m in sorted(course.modules, key=lambda m: m.order_index)]
+    vocab = [s for s in slugs if s.startswith("vocab-")]
+    assert len(vocab) == 13 and slugs[-1] == "level-exam" and slugs.index(vocab[0]) > slugs.index("b1-modals-deduction")
+    for m in course.modules:
+        if m.slug.startswith("vocab-"):
+            assert [l.slug for l in sorted(m.lessons, key=lambda l: l.order_index)] == ["words", "practice", "check"]
+            linked = db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.module_id == m.id))
+            assert linked >= 12
+    assert db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.cefr_level == "B1", Vocabulary.topic == "health")) >= 18

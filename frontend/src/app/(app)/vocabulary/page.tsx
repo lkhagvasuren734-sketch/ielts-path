@@ -9,6 +9,7 @@ import { useI18n } from "@/lib/i18n";
 type Card = {
   id: string; word: string; part_of_speech: string; cefr_level: string; definition_en: string; definition_mn: string | null;
   example_sentence: string | null; pronunciation_ipa: string | null; audio_url: string | null; status: string; repetitions: number;
+  lesson_id?: string | null; lesson_title?: string | null; lesson_title_mn?: string | null;
 };
 
 function speak(text: string) {
@@ -85,7 +86,10 @@ export default function VocabularyPage() {
               <p className="mt-8 text-sm text-slate-400">{mn ? "Утгыг санаад, карт дээр дарж шалгаарай" : "Recall the meaning, then tap to check"}</p>
             )}
           </button>
-          <div className="mt-3 flex justify-center">
+          <div className="mt-3 flex flex-wrap justify-center gap-2">
+            {card.lesson_id && (
+              <Link href={`/lesson/${card.lesson_id}`} className="btn-ghost text-sm">📘 {mn ? card.lesson_title_mn ?? card.lesson_title : card.lesson_title}</Link>
+            )}
             <button type="button" className="btn-ghost text-sm" onClick={() => speak(card.word + ". " + (card.example_sentence ?? ""))}>🔊 {mn ? "Дуудлага сонсох" : "Hear it"}</button>
           </div>
           {flipped && (

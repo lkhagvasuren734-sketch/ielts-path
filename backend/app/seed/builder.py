@@ -163,6 +163,7 @@ def build_module(db: Session, course: Course, order: int, d: dict, free_first_le
 def add_vocab(db: Session, v: tuple, level: CEFRLevel, module: Module | None = None, topic: str | None = None,
               academic: bool = False):
     word, pos, def_en, def_mn, example, ipa = v
+    db.flush()  # a word may appear in more than one list
     if db.scalar(select(Vocabulary.id).where(Vocabulary.word == word, Vocabulary.part_of_speech == pos)):
         return
     db.add(Vocabulary(word=word, part_of_speech=pos, cefr_level=level, definition_en=def_en, definition_mn=def_mn,

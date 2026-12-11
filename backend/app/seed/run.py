@@ -24,7 +24,9 @@ from app.seed.builder import _add_questions, add_vocab, build_module
 from app.seed.vocab_a1 import A1_VOCAB
 from app.seed.vocab_a2 import A2_VOCAB
 from app.seed.vocab_b1 import B1_VOCAB
+from app.seed.vocab_cambridge_b1 import CAMBRIDGE_B1
 from app.seed.units import seed_levels
+from app.seed.vocab_modules import seed_vocab_modules
 from app.seed.content_a import A1_PRESENT_CONTINUOUS, A1_PRESENT_SIMPLE, A1_SENTENCES, A2_COMPARATIVES, A2_PAST_SIMPLE
 from app.seed.content_b import B1_CONDITIONALS, B1_PRESENT_PERFECT, B2_COMPLEX_SENTENCES, C1_ADVANCED, C2_NUANCE
 from app.seed.content_ielts import ACADEMIC_VOCAB, IELTS_MODULES, PLACEMENT
@@ -147,6 +149,9 @@ def seed_vocab(db: Session) -> None:
     for topic, words in B1_VOCAB.items():
         for v in words:
             add_vocab(db, v, CEFRLevel.B1, topic=topic)
+    for topic, words in CAMBRIDGE_B1.items():
+        for v in words:
+            add_vocab(db, v, CEFRLevel.B1, topic=topic)
 
 
 def ensure_admin(db: Session, strict: bool = True) -> None:
@@ -178,6 +183,8 @@ def run(create_admin: bool = False) -> None:
         seed_ielts(db)
         seed_placement(db)
         seed_vocab(db)
+        db.flush()
+        seed_vocab_modules(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):

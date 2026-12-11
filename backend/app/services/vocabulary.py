@@ -36,8 +36,17 @@ def daily_set(db: Session, user: User) -> dict:
     return {"due": [_card(sv.vocabulary, sv) for sv in due], "new": [_card(v, None) for v in new_words]}
 
 
+def _lesson_link(v: Vocabulary) -> dict:
+    """The lesson that teaches this word's theme, when the word belongs to a vocabulary module."""
+    m = v.module
+    if m is None or not m.lessons:
+        return {"lesson_id": None, "lesson_title": None, "lesson_title_mn": None}
+    first = min(m.lessons, key=lambda l: l.order_index)
+    return {"lesson_id": first.id, "lesson_title": m.title, "lesson_title_mn": m.title_mn}
+
+
 def _card(v: Vocabulary, sv: StudentVocabulary | None) -> dict:
-    return {
+    return {**_lesson_link(v),
         "id": v.id, "word": v.word, "part_of_speech": v.part_of_speech, "cefr_level": v.cefr_level,
         "definition_en": v.definition_en, "definition_mn": v.definition_mn, "example_sentence": v.example_sentence,
         "pronunciation_ipa": v.pronunciation_ipa, "audio_url": v.audio_url, "topic": v.topic, "is_academic": v.is_academic,
