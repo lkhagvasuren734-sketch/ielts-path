@@ -179,3 +179,17 @@ def test_a1_a2_vocabulary_modules_from_the_word_lists(db, seeded):
                 assert db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.module_id == m.id)) >= 12
         assert not db.scalar(select(Vocabulary.id).where(Vocabulary.cefr_level == level, Vocabulary.topic.is_not(None),
                                                         Vocabulary.pronunciation_ipa.is_(None)).limit(1))
+
+
+def test_b2_c1_new_units_and_c1_vocabulary_modules(db, seeded):
+    from app.models import Vocabulary
+    want = {"general-b2": ("b2-question-formation", "b2-comparatives-the-more", "b2-adjective-order-nouns", "b2-adverb-position", "b2-verbs-of-the-senses",
+                           "b2-reporting-verbs", "b2-contrast-purpose", "b2-uncountable-quantifiers", "b2-articles-advanced"),
+            "general-c1": ("c1-have-get", "c1-discourse-markers", "c1-pronouns-conjunctions", "c1-permission-obligation",
+                           "c1-verb-object-patterns", "c1-compound-possessive-nouns")}
+    for course, new in want.items():
+        slugs = [m.slug for m in sorted(_course(db, course).modules, key=lambda m: m.order_index)]
+        assert all(s in slugs for s in new) and slugs[-1] == "level-exam"
+    c1 = [m for m in _course(db, "general-c1").modules if m.slug.startswith("vocab-")]
+    assert len(c1) == 14
+    assert db.scalar(select(func.count()).select_from(Vocabulary).where(Vocabulary.cefr_level == "C1", Vocabulary.module_id.is_not(None))) >= 200

@@ -460,8 +460,12 @@ USED_TO_BE = dict(
            F("She is used to speak English at work.", ["She is used to speaking English at work."]), M("Which means 'it's normal for me'?", ["I'm used to cooking.", "I used to cook."], "I'm used to cooking.")],
 )
 
-UNITS = {u["slug"]: u for u in (PAST_PERF_CONT, FUTURE_PERFECT, FUTURE_PERF_CONT, TENSES_REVIEW, THIRD_COND, MIXED_COND, WISH, PASSIVE_ADV, HAVE_DONE, REPORTED_Q, PAST_MODALS, USED_TO_BE)}
+from app.seed import units_b2_extra  # noqa: E402
 
-ORDER = ["b2-past-perfect-continuous", "b2-future-perfect", "b2-future-perfect-continuous", "b2-twelve-tenses-review",
-         "b2-third-conditional", "b2-mixed-conditionals", "b2-wish-if-only", "b2-passive-advanced", "b2-have-something-done",
-         "b2-reported-questions", "b2-past-modals-deduction", "b2-be-used-to", "complex-sentences-essay"]
+UNITS = {u["slug"]: u for u in (PAST_PERF_CONT, FUTURE_PERFECT, FUTURE_PERF_CONT, TENSES_REVIEW, THIRD_COND, MIXED_COND, WISH, PASSIVE_ADV, HAVE_DONE, REPORTED_Q, PAST_MODALS, USED_TO_BE)} | units_b2_extra.UNITS
+
+ORDER = ["b2-question-formation", "b2-comparatives-the-more", "b2-adjective-order-nouns", "b2-past-perfect-continuous", "b2-adverb-position",
+         "b2-future-perfect", "b2-future-perfect-continuous", "b2-twelve-tenses-review", "b2-reported-questions", "b2-reporting-verbs",
+         "b2-third-conditional", "b2-mixed-conditionals", "b2-wish-if-only", "b2-be-used-to", "b2-past-modals-deduction", "b2-verbs-of-the-senses",
+         "b2-passive-advanced", "b2-have-something-done", "b2-contrast-purpose", "b2-uncountable-quantifiers", "b2-articles-advanced",
+         "complex-sentences-essay"]

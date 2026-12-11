@@ -25,6 +25,7 @@ from app.seed.vocab_cambridge_a1 import TITLES as TITLES_A1
 from app.seed.vocab_cambridge_a2 import TITLES as TITLES_A2
 from app.seed.vocab_cambridge_b1 import TITLES as TITLES_B1
 from app.seed.vocab_cambridge_b2 import TITLES as TITLES_B2
+from app.seed.vocab_cambridge_c1 import TITLES as TITLES_C1
 from app.services.levels import LEVEL_EXAM_SLUG
 
 log = logging.getLogger("seed")
@@ -45,7 +46,9 @@ A2_THEME_MAP = {"animals_nature": ["weather_nature"], "body_health": ["health_bo
                 "school_study": [], "sport_leisure": ["free_time"], "clothes_materials": [], "places_travel": ["travel_transport"], "work_jobs": ["work_jobs"],
                 "time_dates": [], "shopping_tech_misc": ["shopping_money", "technology"], "people_describing": ["describing_people"]}
 # (course slug, level, theme key -> older theme names to include, titles)
-LEVEL_MODULES = [("general-a1", CEFRLevel.A1, A1_THEME_MAP, TITLES_A1), ("general-a2", CEFRLevel.A2, A2_THEME_MAP, TITLES_A2), ("general-b1", CEFRLevel.B1, B1_THEME_MAP, TITLES_B1), ("general-b2", CEFRLevel.B2, B2_THEME_MAP, TITLES_B2)]
+C1_THEME_MAP = {k: [] for k in TITLES_C1}
+LEVEL_MODULES = [("general-a1", CEFRLevel.A1, A1_THEME_MAP, TITLES_A1), ("general-a2", CEFRLevel.A2, A2_THEME_MAP, TITLES_A2), ("general-b1", CEFRLevel.B1, B1_THEME_MAP, TITLES_B1), ("general-b2", CEFRLevel.B2, B2_THEME_MAP, TITLES_B2),
+                ("general-c1", CEFRLevel.C1, C1_THEME_MAP, TITLES_C1)]
 
 
 def _blank(example: str, word: str) -> str | None:
