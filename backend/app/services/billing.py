@@ -22,7 +22,7 @@ from app.core.errors import AppError, not_found
 from app.core.logging import log_extra
 from app.models import Payment, PaymentEvent, Receipt, Subscription, SubscriptionPlan, User
 from app.models.enums import NotificationType, PaymentStatus, SubscriptionStatus
-from app.services.access import active_subscription, utcnow
+from app.services.access import LEVEL_LADDER, active_subscription, utcnow
 from app.services.notifications import notify
 from app.services import bank_transfer
 from app.services.payments.gateway import GatewayError, get_gateway
@@ -53,6 +53,38 @@ def _plan(db: Session, code: str) -> SubscriptionPlan:
     return plan
 
 
+def upgrade_offer(db: Session, user: User, target_code: str, now: datetime | None = None) -> tuple[Subscription, SubscriptionPlan, int] | None:
+    """If the student has a running single-level plan below `target_code`, return (that subscription, the target plan,
+    the price to pay = the price difference). The days left on the running plan carry over to the new level."""
+    now = now or utcnow()
+    if target_code not in LEVEL_LADDER:
+        return None
+    target = db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == target_code, SubscriptionPlan.is_active.is_(True)))
+    if target is None:
+        return None
+    best = None
+    for sub in db.scalars(select(Subscription).where(Subscription.user_id == user.id, Subscription.status == SubscriptionStatus.active,
+                                                    Subscription.starts_at <= now, Subscription.expires_at > now)):
+        code = sub.plan.code
+        if code in LEVEL_LADDER and LEVEL_LADDER.index(code) < LEVEL_LADDER.index(target_code) and (sub.price_paid_mnt or 0) > 0:
+            diff = target.price_mnt - sub.plan.price_mnt
+            if diff > 0 and (best is None or diff < best[2]):
+                best = (sub, target, diff)
+    return best
+
+
+def upgrade_options(db: Session, user: User) -> list[dict]:
+    now = utcnow()
+    out = []
+    for code in LEVEL_LADDER:
+        o = upgrade_offer(db, user, code, now)
+        if o:
+            sub, plan, diff = o
+            out.append({"plan_code": plan.code, "from_plan_code": sub.plan.code, "price_mnt": diff, "full_price_mnt": plan.price_mnt,
+                        "days_left": max(0, (sub.expires_at - now).days), "expires_at": sub.expires_at})
+    return out
+
+
 def payment_out(p: Payment, plan: SubscriptionPlan | None = None) -> dict:
     info = p.last_provider_response or {}
     is_bank = p.provider == bank_transfer.PROVIDER
@@ -72,14 +104,21 @@ def payment_out(p: Payment, plan: SubscriptionPlan | None = None) -> dict:
     }
 
 
-def start_checkout(db: Session, user: User, plan_code: str, idempotency_key: str, method: str = "qpay") -> Payment:
+def start_checkout(db: Session, user: User, plan_code: str, idempotency_key: str, method: str = "qpay", upgrade: bool = False) -> Payment:
     plan = _plan(db, plan_code)
+    amount, up_sub = plan.price_mnt, None
+    if upgrade:
+        offer = upgrade_offer(db, user, plan_code)
+        if offer is None:
+            raise AppError("upgrade_not_available", "There is no running plan to upgrade to this level", 409,
+                           "Энэ түвшин рүү ахиулах идэвхтэй багц алга")
+        up_sub, _, amount = offer
     key = _hash(f"{user.id}:{idempotency_key}")
     existing = db.scalar(select(Payment).where(Payment.idempotency_key == key))
     if existing is not None:
         return existing
     if method == bank_transfer.PROVIDER:
-        return bank_transfer.start(db, user, plan, key)
+        return bank_transfer.start(db, user, plan, key, amount, up_sub.id if up_sub else None)
     gw = get_gateway()
     if gw is None:
         raise AppError("payments_not_configured", "Online payment isn't switched on yet", 503,
@@ -88,20 +127,21 @@ def start_checkout(db: Session, user: User, plan_code: str, idempotency_key: str
     # Reuse an open invoice for the same plan instead of creating duplicates (double clicks, two tabs).
     open_payment = db.scalar(select(Payment).where(
         Payment.user_id == user.id, Payment.plan_id == plan.id, Payment.status == PaymentStatus.pending,
-        Payment.expires_at > now + timedelta(minutes=2)).order_by(Payment.created_at.desc()).limit(1))
+        Payment.amount_mnt == amount, Payment.expires_at > now + timedelta(minutes=2)).order_by(Payment.created_at.desc()).limit(1))
     if open_payment is not None:
         return open_payment
 
     token = secrets.token_urlsafe(32)
-    p = Payment(user_id=user.id, plan_id=plan.id, provider=gw.name, is_sandbox=gw.sandbox, amount_mnt=plan.price_mnt,
+    p = Payment(user_id=user.id, plan_id=plan.id, provider=gw.name, is_sandbox=gw.sandbox, amount_mnt=amount,
+                upgrade_from_subscription_id=up_sub.id if up_sub else None,
                 currency="MNT", status=PaymentStatus.pending, idempotency_key=key, callback_token_hash=_hash(token),
                 expires_at=now + timedelta(minutes=get_settings().payment_invoice_minutes))
     db.add(p)
     db.flush()
-    _event(db, p, "created", None, {"plan": plan.code, "amount": plan.price_mnt})
+    _event(db, p, "created", None, {"plan": plan.code, "amount": amount, "upgrade": bool(up_sub)})
     reference = f"IP{p.id.hex[:16].upper()}"
     try:
-        inv = gw.create_invoice(reference=reference, amount_mnt=plan.price_mnt,
+        inv = gw.create_invoice(reference=reference, amount_mnt=amount,
                                 description=f"IELTS PATH {plan.duration_days} days membership",
                                 callback_url=f"{callback_base_url()}/api/v1/billing/{gw.name}/callback/{token}",
                                 customer_code=str(user.id))
@@ -128,17 +168,27 @@ def start_checkout(db: Session, user: User, plan_code: str, idempotency_key: str
 def _activate(db: Session, p: Payment, now: datetime) -> Subscription:
     """Extend from the end of the current membership (early renewal never loses days)."""
     plan = db.get(SubscriptionPlan, p.plan_id)
-    current = active_subscription(db, p.user_id, now)
-    start = current.expires_at if current and current.expires_at > now else now
+    old = db.get(Subscription, p.upgrade_from_subscription_id) if p.upgrade_from_subscription_id else None
+    if old is not None:
+        # Upgrade: the new level takes over the days left on the old plan (at least one day), the old plan ends.
+        start, end = now, max(old.expires_at, now + timedelta(days=1))
+        if old.status == SubscriptionStatus.active:
+            old.status, old.cancelled_at = SubscriptionStatus.cancelled, now
+    else:
+        # Renewal: extend from the end of the current membership of the SAME plan (early renewal never loses days).
+        current = db.scalar(select(Subscription).where(
+            Subscription.user_id == p.user_id, Subscription.plan_id == plan.id, Subscription.status == SubscriptionStatus.active,
+            Subscription.expires_at > now).order_by(Subscription.expires_at.desc()).limit(1))
+        start = current.expires_at if current else now
+        end = start + timedelta(days=plan.duration_days)
     sub = Subscription(user_id=p.user_id, plan_id=plan.id, status=SubscriptionStatus.active, starts_at=start,
-                       expires_at=start + timedelta(days=plan.duration_days), auto_renew=False,
-                       price_paid_mnt=p.amount_mnt)
+                       expires_at=end, auto_renew=False, price_paid_mnt=p.amount_mnt)
     db.add(sub)
     db.flush()
     p.subscription_id = sub.id
     db.add(Receipt(payment_id=p.id, user_id=p.user_id, amount_mnt=p.amount_mnt,
                    receipt_number=f"IP-{now:%Y%m%d}-{p.id.hex[:8].upper()}",
-                   description=f"{plan.name_en} ({plan.duration_days} days)", period_start=sub.starts_at,
+                   description=(f"Upgrade to {plan.name_en}" if old is not None else f"{plan.name_en} ({plan.duration_days} days)"), period_start=sub.starts_at,
                    period_end=sub.expires_at))
     notify(db, p.user_id, NotificationType.payment_success, "Payment received. Membership active",
            "Төлбөр амжилттай. Гишүүнчлэл идэвхжлээ",

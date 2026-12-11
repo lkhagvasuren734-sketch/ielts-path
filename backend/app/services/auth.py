@@ -13,7 +13,7 @@ from app.core.security import (
     create_access_token, hash_password, needs_rehash, new_opaque_token, sha256_hex, verify_password,
 )
 from app.models import LearningStreak, RefreshToken, User, UserProfile
-from app.models.enums import Language, NotificationType
+from app.models.enums import Language, NotificationType, Role
 from app.services.access import utcnow
 from app.services.notifications import notify
 from app.services.settings_store import get_setting
@@ -74,12 +74,22 @@ def authenticate(db: Session, email: str, password: str) -> User:
     return user
 
 
+SESSION_REPLACED = AppError("session_replaced", "This account was signed in on another device. Please sign in again.", 401,
+                           "Таны хаягаар өөр төхөөрөмж дээр нэвтэрсэн тул энэ холболт хаагдлаа. Дахин нэвтэрнэ үү.")
+
+
 def issue_tokens(db: Session, user: User, user_agent: str | None = None,
                  family_id: uuid.UUID | None = None) -> dict:
     s = get_settings()
-    access, expires_in = create_access_token(user.id, user.role.value)
+    new_login = family_id is None
+    family_id = family_id or uuid.uuid4()
+    if new_login and user.role != Role.admin:
+        # One device at a time: a new sign-in signs every other session out.
+        db.execute(update(RefreshToken).where(RefreshToken.user_id == user.id, RefreshToken.revoked_at.is_(None)).values(revoked_at=utcnow()))
+        user.active_session_id = family_id
+    access, expires_in = create_access_token(user.id, user.role.value, family_id)
     raw_refresh = new_opaque_token()
-    db.add(RefreshToken(user_id=user.id, token_hash=sha256_hex(raw_refresh), family_id=family_id or uuid.uuid4(),
+    db.add(RefreshToken(user_id=user.id, token_hash=sha256_hex(raw_refresh), family_id=family_id,
                         expires_at=utcnow() + timedelta(days=s.refresh_token_days),
                         user_agent=(user_agent or "")[:255]))
     user.last_login_at = utcnow()
@@ -96,6 +106,9 @@ def rotate_refresh(db: Session, raw_refresh: str, user_agent: str | None) -> dic
         raise invalid
     now = utcnow()
     if token.revoked_at is not None:
+        owner = db.get(User, token.user_id)
+        if owner is not None and owner.active_session_id is not None and owner.active_session_id != token.family_id:
+            raise SESSION_REPLACED  # signed out because the account signed in somewhere else
         db.execute(update(RefreshToken).where(RefreshToken.family_id == token.family_id,
                                               RefreshToken.revoked_at.is_(None)).values(revoked_at=now))
         db.commit()

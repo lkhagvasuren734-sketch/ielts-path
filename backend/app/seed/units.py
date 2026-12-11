@@ -24,6 +24,11 @@ from app.models.enums import Skill as S
 from app.seed.builder import _add_questions, _exercise, speaking, writing
 from app.seed.exam_sections import SECTIONS
 from app.services.levels import LEVEL_EXAM_SLUG
+from app.seed import exam_variants_b1, exam_variants_b2, exam_variants_c1, exam_variants_c2
+
+EXAM_VERSIONS = 10
+VARIANTS = {lv: dict(listen=m.LISTEN, write=m.WRITE) for lv, m in
+            (('B1', exam_variants_b1), ('B2', exam_variants_b2), ('C1', exam_variants_c1), ('C2', exam_variants_c2))}
 
 log = logging.getLogger("seed")
 
@@ -89,15 +94,22 @@ def _strip(q: Question) -> dict:
                 grammar_tag=q.grammar_tag, difficulty=q.difficulty)
 
 
-def _exam_questions(modules: list[Module], per_module: int) -> list[dict]:
-    """Take objective questions from each unit's final check (or a legacy module's revision lesson)."""
+def _exam_questions(modules: list[Module], per_module: int, offset: int = 0) -> list[dict]:
+    """Take objective questions from each unit's final check (or a legacy module's revision lesson).
+    `offset` shifts the picks so every exam version asks a different mix of questions."""
     out = []
     for m in modules:
         last = max(m.lessons, key=lambda l: l.order_index)
         qs = [q for e in last.exercises for q in e.questions if q.question_type not in ("open_writing", "open_speaking")]
         # Spread the picks across the check instead of always taking the first ones.
         step = max(1, len(qs) // per_module)
-        out.extend(_strip(q) for q in qs[::step][:per_module])
+        if offset and qs:
+            import random
+            rng = random.Random(f"{m.slug}:{offset}")  # deterministic, so reseeding never changes an exam version
+            picks = [qs[i] for i in sorted(rng.sample(range(len(qs)), min(per_module, len(qs))))]
+            out.extend(_strip(q) for q in picks)
+        else:
+            out.extend(_strip(q) for q in qs[::step][:per_module])
     return out
 
 
@@ -147,30 +159,57 @@ def sync_level(db: Session, course: Course, order: list[str], units: dict[str, d
     lesson.summary, lesson.summary_mn = desc, desc_mn
     lesson.estimated_minutes = 60 if sections else 30
 
-    exercises = [(Exercise(title="Part 1 · Grammar" if sections else title, exercise_type=E.mixed_review, skill=S.grammar, order_index=0,
-                           instructions_en="Answer every question." + ("" if sections else " You need 70% to pass. You can retake the exam."),
-                           instructions_mn="Бүх асуултад хариулна уу." + ("" if sections else " Тэнцэхийн тулд 70% авна. Дахин өгөх боломжтой.")),
-                  grammar_qs)]
-    if sections:
-        li = sections["listening"]
-        exercises.append((Exercise(title=li["title"], exercise_type=E.listening_comprehension, skill=S.listening, order_index=1,
-                                   instructions_en="Listen to the recording (you can play it twice), then answer the questions.",
-                                   instructions_mn="Бичлэгийг сонсоод (2 удаа сонсох боломжтой) асуултуудад хариулна уу.",
-                                   audio_transcript=li["transcript"], max_plays=2), li["questions"]))
-        w_en, w_mn, words = sections["writing"]
-        exercises.append((Exercise(title="Part 3 · Writing", exercise_type=E.writing_task, skill=S.writing, order_index=2,
-                                   instructions_en=w_en, instructions_mn=w_mn), [writing(w_en, w_mn, words)]))
-    expected = sum(len(qs) for _, qs in exercises)
+    def build_variant(v: int):
+        """The exercises of exam version v. Version 1 is the original exam; 2-10 use other questions and recordings."""
+        gq = grammar_qs if v == 1 else _exam_questions(content, per_module, offset=v - 1)
+        ex_list = [(Exercise(title="Part 1 · Grammar" if sections else title, exercise_type=E.mixed_review, skill=S.grammar, order_index=0,
+                             instructions_en="Answer every question." + ("" if sections else " You need 70% to pass. You can retake the exam."),
+                             instructions_mn="Бүх асуултад хариулна уу." + ("" if sections else " Тэнцэхийн тулд 70% авна. Дахин өгөх боломжтой.")),
+                    gq)]
+        if sections:
+            if v == 1:
+                li = sections["listening"]
+                w_en, w_mn, words = sections["writing"]
+            else:
+                topic, topic_mn, script, lqs = VARIANTS[level.value]["listen"][v - 2]
+                li = dict(title=f"Part 2 · Listening: {topic}", title_mn=f"2-р хэсэг · Сонсгол: {topic_mn}", transcript=script, questions=lqs)
+                w_en, w_mn, words = VARIANTS[level.value]["write"][v - 2]
+            ex_list.append((Exercise(title=li["title"], exercise_type=E.listening_comprehension, skill=S.listening, order_index=1,
+                                     instructions_en="Listen to the recording (you can play it twice), then answer the questions.",
+                                     instructions_mn="Бичлэгийг сонсоод (2 удаа сонсох боломжтой) асуултуудад хариулна уу.",
+                                     audio_transcript=li["transcript"], max_plays=2), li["questions"]))
+            ex_list.append((Exercise(title="Part 3 · Writing", exercise_type=E.writing_task, skill=S.writing, order_index=2,
+                                     instructions_en=w_en, instructions_mn=w_mn), [writing(w_en, w_mn, words)]))
+        return ex_list
+
+    # Exercises that existed before versions were introduced are version 1.
+    for e in lesson.exercises:
+        if e.variant is None:
+            e.variant = 1
     qids = [q.id for e in lesson.exercises for q in e.questions]
     used = qids and db.scalar(select(Answer.id).where(Answer.question_id.in_(qids)).limit(1))
-    if not used and (len(qids) != expected or len(lesson.exercises) != len(exercises)):
-        for e in list(lesson.exercises):
+    v1 = build_variant(1)
+    expected = sum(len(qs) for _, qs in v1)
+    have_v1 = [e for e in lesson.exercises if e.variant == 1]
+    if not used and (sum(len(e.questions) for e in have_v1) != expected or len(have_v1) != len(v1)):
+        for e in have_v1:
             lesson.exercises.remove(e)
         db.flush()
-        for ex, qs in exercises:
+        for ex, qs in v1:
+            ex.variant = 1
             _add_questions(ex, qs)
             lesson.exercises.append(ex)
-        log.info("built level exam %s: %d parts, %d questions", level.value, len(exercises), expected)
+        log.info("built level exam %s version 1: %d parts, %d questions", level.value, len(v1), expected)
+    # Versions 2-10 are added only when missing, so existing students' attempts are never touched.
+    present = {e.variant for e in lesson.exercises}
+    for v in range(2, EXAM_VERSIONS + 1):
+        if v in present or (sections and level.value not in VARIANTS):
+            continue
+        for ex, qs in build_variant(v):
+            ex.variant = v
+            _add_questions(ex, qs)
+            lesson.exercises.append(ex)
+        log.info("built level exam %s version %d", level.value, v)
     db.flush()
     return added
 

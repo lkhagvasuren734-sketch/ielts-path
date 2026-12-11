@@ -25,7 +25,7 @@ function useCountdown(until: string | null) {
   return left;
 }
 
-export function Checkout({ planCode, resumeId, onPaid }: { planCode: string; resumeId: string | null; onPaid: () => void }) {
+export function Checkout({ planCode, upgrade = false, resumeId, onPaid }: { planCode: string; upgrade?: boolean; resumeId: string | null; onPaid: () => void }) {
   const { lang } = useI18n();
   const mn = lang === "mn";
   const [p, setP] = useState<PaymentView | null>(null);
@@ -55,7 +55,7 @@ export function Checkout({ planCode, resumeId, onPaid }: { planCode: string; res
     setBusy(true); setErr(null);
     attemptKey.current ??= crypto.randomUUID();
     try {
-      setP(await api.post<PaymentView>("/billing/checkout", { plan_code: planCode }, { "Idempotency-Key": attemptKey.current }));
+      setP(await api.post<PaymentView>("/billing/checkout", { plan_code: planCode, upgrade }, { "Idempotency-Key": attemptKey.current }));
     } catch (e) {
       setErr(e instanceof ApiError ? (mn && e.messageMn ? e.messageMn : e.message) : String(e));
       attemptKey.current = null;

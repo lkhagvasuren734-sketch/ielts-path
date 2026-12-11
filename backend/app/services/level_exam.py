@@ -23,7 +23,7 @@ from app.models import (
 )
 from app.models.enums import CEFR_ORDER, LessonType, NotificationType, QuestionType, Skill
 from app.services import grading
-from app.services.levels import LEVEL_EXAM_SLUG
+from app.services.levels import LEVEL_EXAM_SLUG, exam_variant
 from app.services.notifications import notify
 
 PASS_OVERALL = 70
@@ -59,13 +59,15 @@ def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
     latest: dict[uuid.UUID, Answer] = {}
     for a in db.scalars(q.order_by(Answer.created_at)):
         latest[a.question_id] = a
-    questions = [q for e in lesson.exercises for q in e.questions]
+    variant = exam_variant(db, user, lesson)
+    exercises = [e for e in lesson.exercises if (e.variant or 1) == variant]
+    questions = [q for e in exercises for q in e.questions]
     if not questions or any(q.id not in latest for q in questions):
         return None
 
     sections: dict[str, dict] = {}
     by_tag: dict[str, list[int]] = defaultdict(lambda: [0, 0])  # tag -> [missed, total]
-    for ex in sorted(lesson.exercises, key=lambda e: e.order_index):
+    for ex in sorted(exercises, key=lambda e: e.order_index):
         skill = _skill(ex)
         if skill == "writing":
             wq = next((q for q in ex.questions if q.question_type == QuestionType.open_writing), None)
@@ -108,6 +110,8 @@ def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
     result = LevelExamResult(user_id=user.id, course_id=course.id, lesson_id=lesson.id, level=level, sections=sections,
                              overall=Decimal(str(overall)), passed=passed, weak_topics=weak, plan={})
     result.plan = build_plan(db, user, course, lesson, sections, weak, passed)
+    result.plan["advice"] = _advice(sections, weak)
+    result.plan["variant"] = variant
     db.add(result)
     for k, s in sections.items():
         db.add(StudentSkillScore(user_id=user.id, skill=Skill(k), score=Decimal(str(s["score"])), source="level_exam",
@@ -123,6 +127,44 @@ def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
     notify(db, user.id, NotificationType.assessment_ready, title_en, title_mn, body_en=body_en, body_mn=body_mn,
            link=f"/exam-results/{result.id}", dedupe_key=f"level-exam:{result.id}")
     return result
+
+
+ADVICE = {  # how to improve a weak section (our own study tips)
+    "grammar": [
+        ("Re-read the rule of each unit you missed, then do its exercises again without looking at the answers.",
+         "Алдсан нэгж бүрийнхээ дүрмийг дахин уншаад, дасгалыг хариуг харахгүйгээр дахин хийнэ."),
+        ("Keep a mistake notebook: write the wrong sentence, the correct one and the rule in one line. Review it twice a week.",
+         "Алдааны дэвтэр хөтөл: буруу өгүүлбэр, зөв өгүүлбэр, дүрмийг нэг мөрөнд бич. Долоо хоногт хоёр удаа давт."),
+        ("Write five new sentences of your own with each weak structure; real use fixes habits faster than reading.",
+         "Сул бүтэц бүрээр өөрийн 5 шинэ өгүүлбэр бич. Бодитоор хэрэглэх нь уншихаас хурдан зуршил засна."),
+    ],
+    "listening": [
+        ("Listen to the same short recording three times: first for the general idea, then for details, then with the transcript.",
+         "Нэг богино бичлэгийг гурвантаа сонс: эхлээд ерөнхий санаа, дараа нь нарийн мэдээлэл, эцэст нь бичвэрийг харж."),
+        ("Before the recording starts, read the questions and underline what kind of answer is needed (a number, a place, a reason).",
+         "Бичлэг эхлэхээс өмнө асуултыг уншаад ямар хариулт (тоо, газар, шалтгаан) хэрэгтэйг тэмдэглэ."),
+        ("Practise a little every day: 10 minutes of listening is worth more than one long session a week.",
+         "Өдөр бүр бага багаар сонс: өдөрт 10 минут нь долоо хоногт нэг удаагийн урт хичээлээс илүү үр дүнтэй."),
+    ],
+    "writing": [
+        ("Plan before you write: two minutes to list your main points, then an introduction, two body paragraphs and a conclusion.",
+         "Бичихийн өмнө 2 минут төлөвлө: гол санаагаа жагсааж, оршил, 2 үндсэн догол мөр, дүгнэлттэй бич."),
+        ("Reach the minimum word count and answer every part of the task; then check spelling, verb endings and linking words.",
+         "Доод хэмжээний үгийн тоонд хүрч, даалгаврын бүх хэсэгт хариулсны дараа үсэг, үйл үгийн төгсгөл, холбоос үгээ шалга."),
+        ("Use a wider range of linkers (however, therefore, for example) and replace repeated words with synonyms.",
+         "Холбоос үгийг (however, therefore, for example) илүү олон төрлөөр хэрэглэж, давтагдсан үгийг ойролцоо утгатайгаар соль."),
+    ],
+}
+
+
+def _advice(sections: dict, weak: list[dict]) -> list[dict]:
+    out = []
+    for key in SECTION_ORDER:
+        s = sections.get(key)
+        if not s or s["strong"]:
+            continue
+        out.append({"section": key, "score": s["score"], "tips": [{"en": en, "mn": mn} for en, mn in ADVICE[key]]})
+    return out
 
 
 def _weak_topics(course: Course, by_tag: dict[str, list[int]]) -> list[dict]:

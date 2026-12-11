@@ -38,26 +38,27 @@ def _reference(db: Session) -> str:
     raise AppError("reference_failed", "Please try again", 500, "Дахин оролдоно уу")
 
 
-def start(db: Session, user: User, plan: SubscriptionPlan, idem_hash: str) -> Payment:
+def start(db: Session, user: User, plan: SubscriptionPlan, idem_hash: str, amount: int | None = None, upgrade_from=None) -> Payment:
+    amount = amount or plan.price_mnt
     bank = bank_details(db)
     if bank is None:
         raise AppError("bank_transfer_unavailable", "Bank transfer isn't set up yet", 503,
                        "Банкны шилжүүлэг одоогоор тохируулагдаагүй байна")
     now = utcnow()
     open_payment = db.scalar(select(Payment).where(
-        Payment.user_id == user.id, Payment.plan_id == plan.id, Payment.provider == PROVIDER,
+        Payment.user_id == user.id, Payment.plan_id == plan.id, Payment.provider == PROVIDER, Payment.amount_mnt == amount,
         Payment.status == PaymentStatus.pending, Payment.expires_at > now).order_by(Payment.created_at.desc()).limit(1))
     if open_payment is not None:
         return open_payment
     from app.services.billing import _event  # local import: billing imports this module
-    p = Payment(user_id=user.id, plan_id=plan.id, provider=PROVIDER, is_sandbox=False, amount_mnt=plan.price_mnt,
+    p = Payment(user_id=user.id, plan_id=plan.id, provider=PROVIDER, is_sandbox=False, amount_mnt=amount, upgrade_from_subscription_id=upgrade_from,
                 currency="MNT", status=PaymentStatus.pending, idempotency_key=idem_hash,
                 callback_token_hash=hashlib.sha256(secrets.token_bytes(32)).hexdigest(),
                 provider_invoice_id=_reference(db), expires_at=now + timedelta(days=get_settings().bank_transfer_days),
                 last_provider_response={"bank": bank})
     db.add(p)
     db.flush()
-    _event(db, p, "created", None, {"plan": plan.code, "amount": plan.price_mnt, "reference": p.provider_invoice_id})
+    _event(db, p, "created", None, {"plan": plan.code, "amount": amount, "reference": p.provider_invoice_id})
     db.commit()
     return p
 

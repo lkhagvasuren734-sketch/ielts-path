@@ -30,6 +30,8 @@ class User(UUIDPk, Timestamps, Base):
     trial_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     trial_ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # One device at a time: the refresh-token family of the newest sign-in. Older sessions are signed out.
+    active_session_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
 
     profile: Mapped["UserProfile | None"] = relationship(back_populates="user", uselist=False)
 

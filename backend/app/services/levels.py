@@ -42,6 +42,25 @@ def course_level_locked(user: User, course: Course) -> bool:
     return CEFR_ORDER.index(course.cefr_level.value) > CEFR_ORDER.index(user_level(user))
 
 
+def exam_variants(lesson: Lesson) -> list[int]:
+    return sorted({e.variant or 1 for e in lesson.exercises}) or [1]
+
+
+def exam_variant(db: Session, user: User, lesson: Lesson) -> int:
+    """Which version of the level exam this student gets now. It looks random, but stays the same until the attempt is
+    finished (so a reload never changes the questions) and every version is used once before any repeats."""
+    import random
+    from sqlalchemy import func, select
+    from app.models import LevelExamResult
+    variants = exam_variants(lesson)
+    if len(variants) == 1:
+        return variants[0]
+    taken = db.scalar(select(func.count()).select_from(LevelExamResult).where(LevelExamResult.user_id == user.id,
+                                                                                 LevelExamResult.lesson_id == lesson.id)) or 0
+    order = random.Random(f"{user.id}:{lesson.id}").sample(variants, len(variants))
+    return order[taken % len(order)]
+
+
 def is_level_exam(lesson: Lesson) -> bool:
     return lesson.slug == LEVEL_EXAM_SLUG
 

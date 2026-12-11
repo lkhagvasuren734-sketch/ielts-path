@@ -27,7 +27,7 @@ function CopyRow({ label, value, strong }: { label: string; value: string; stron
   );
 }
 
-export function BankTransfer({ planCode, resumeId, onPaid }: { planCode: string; resumeId: string | null; onPaid: () => void }) {
+export function BankTransfer({ planCode, upgrade = false, resumeId, onPaid }: { planCode: string; upgrade?: boolean; resumeId: string | null; onPaid: () => void }) {
   const { lang } = useI18n();
   const mn = lang === "mn";
   const [p, setP] = useState<BankPayment | null>(null);
@@ -50,7 +50,7 @@ export function BankTransfer({ planCode, resumeId, onPaid }: { planCode: string;
     setBusy(true); setErr(null);
     key.current ??= crypto.randomUUID();
     try {
-      setP(await api.post<BankPayment>("/billing/checkout", { plan_code: planCode, method: "bank_transfer" }, { "Idempotency-Key": key.current }));
+      setP(await api.post<BankPayment>("/billing/checkout", { plan_code: planCode, method: "bank_transfer", upgrade }, { "Idempotency-Key": key.current }));
     } catch (e) {
       setErr(e instanceof ApiError ? (mn && e.messageMn ? e.messageMn : e.message) : String(e)); key.current = null;
     } finally { setBusy(false); }

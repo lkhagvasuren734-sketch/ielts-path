@@ -210,7 +210,7 @@ def update_platform_settings(db: Session, admin: User, data: dict) -> dict:
     if data.get("price_mnt") is not None:
         plan.price_mnt = data["price_mnt"]
     if data.get("duration_days") is not None:
-        for p in db.scalars(select(SubscriptionPlan)):
+        for p in db.scalars(select(SubscriptionPlan).where(SubscriptionPlan.code.not_like("%_6m"))):
             p.duration_days = data["duration_days"]
     after = get_platform_settings(db)
     audit(db, admin, "settings.update", "settings", None, {"before": before, "after": after})

@@ -11,7 +11,9 @@ import { useI18n } from "@/lib/i18n";
 function LoginForm() {
   const { t, lang } = useI18n();
   const router = useRouter();
-  const next = useSearchParams().get("next");
+  const params = useSearchParams();
+  const next = params.get("next");
+  const replaced = params.get("reason") === "session";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -39,6 +41,7 @@ function LoginForm() {
         {t("auth.noAccount")} <Link href="/register" className="font-semibold text-sage-700 hover:underline">{t("auth.register")}</Link>
       </p>
       <form onSubmit={submit} className="mt-8 space-y-4">
+        {replaced && !error && <p role="status" className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{lang === "mn" ? "Холболт хаагдсан байна. Нэг хаягаар зэрэг зөвхөн нэг төхөөрөмж дээр нэвтэрч болно. Дахин нэвтэрнэ үү." : "Your session ended. An account can be signed in on one device at a time. Please sign in again."}</p>}
         {error && <ErrorNote message={error} />}
         <div>
           <label className="label" htmlFor="email">{t("auth.email")}</label>

@@ -32,6 +32,10 @@ def get_current_user(db: DB, creds: Annotated[HTTPAuthorizationCredentials | Non
     user = db.get(User, user_id)
     if not user or not user.is_active:
         raise _unauthorized("Account not found or disabled")
+    sid = payload.get("sid")
+    if sid and user.active_session_id and str(user.active_session_id) != sid and user.role != Role.admin:
+        raise AppError("session_replaced", "This account was signed in on another device. Please sign in again.", 401,
+                       "Таны хаягаар өөр төхөөрөмж дээр нэвтэрсэн тул энэ холболт хаагдлаа. Дахин нэвтэрнэ үү.")
     return user
 
 

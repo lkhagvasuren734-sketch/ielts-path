@@ -87,6 +87,8 @@ class Payment(UUIDPk, Timestamps, Base):
     paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     failure_reason: Mapped[str | None] = mapped_column(String(255))
+    # Set when this payment upgrades a running plan: only the price difference is paid and the days left are kept.
+    upgrade_from_subscription_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("subscriptions.id", ondelete="SET NULL"))
     last_provider_response: Mapped[dict | None] = mapped_column(JSONB)
 
     __table_args__ = (

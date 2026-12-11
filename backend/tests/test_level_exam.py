@@ -1,7 +1,7 @@
 """Three-part level exams (B1 and up) and the study plan built from the result."""
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
-from app.models import Course, LessonProgress, LevelExamResult, User
+from app.models import Course, Exercise, LessonProgress, LevelExamResult, User
 from app.models.enums import ProgressStatus
 from app.services.access import utcnow
 from tests.conftest import auth_headers, register
@@ -30,6 +30,11 @@ def _setup(client, db, level="B1"):
     user.profile.placement_required, user.profile.current_level = False, level  # as if placed by the placement test
     course = db.scalar(select(Course).where(Course.slug == f"general-{level.lower()}"))
     exam = None
+    for m in course.modules:  # these tests are written for exam version 1 (versions are tested in test_exam_versions.py)
+        for l in m.lessons:
+            if l.slug == "level-exam":
+                db.execute(delete(Exercise).where(Exercise.lesson_id == l.id, Exercise.variant > 1))
+    db.flush()
     for m in course.modules:
         for l in m.lessons:
             if l.slug == "level-exam":
@@ -55,7 +60,7 @@ def test_b1_exam_has_grammar_listening_and_writing(client, db, seeded):
     assert lesson["exercises"][1]["has_audio_transcript"] and lesson["exercises"][1]["max_plays"] == 2
     a1 = db.scalar(select(Course).where(Course.slug == "general-a1"))
     a1_exam = next(l for m in a1.modules for l in m.lessons if l.slug == "level-exam")
-    assert [e.skill for e in a1_exam.exercises] == ["grammar"]
+    assert [e.skill for e in a1_exam.exercises if e.variant == 1] == ["grammar"]
 
 
 def test_passing_all_three_parts_moves_up_and_plans_next_level(client, db, seeded):

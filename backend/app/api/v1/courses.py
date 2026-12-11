@@ -57,6 +57,8 @@ def lesson_detail(lesson_id: uuid.UUID, user: CurrentUser, db: DB):
     lesson, nav = curriculum.open_lesson(db, user, lesson_id)
     exercises = []
     for e in lesson.exercises:
+        if nav.get("variant") is not None and (e.variant or 1) != nav["variant"]:
+            continue  # level exam: show only this student's version
         exercises.append({
             "id": e.id, "title": e.title, "instructions_en": e.instructions_en, "instructions_mn": e.instructions_mn,
             "exercise_type": e.exercise_type, "skill": e.skill, "order_index": e.order_index,

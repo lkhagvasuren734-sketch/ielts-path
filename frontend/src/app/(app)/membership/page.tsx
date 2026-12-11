@@ -10,7 +10,8 @@ import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
 
-type Plan = { scopes?: string[]; id: string; code: string; name_en: string; name_mn: string; price_mnt: number; duration_days: number; trial_hours: number };
+type Upgrade = { plan_code: string; from_plan_code: string; price_mnt: number; full_price_mnt: number; days_left: number };
+type Plan = { months?: number; list_price_mnt?: number | null; discount_percent?: number; scopes?: string[]; id: string; code: string; name_en: string; name_mn: string; price_mnt: number; duration_days: number; trial_hours: number };
 type Pay = { id: string; status: string; amount_mnt: number; created_at: string; paid_at: string | null; sandbox: boolean; receipt_id: string | null };
 type Status = {
   access: { state: string; trial_seconds_left: number; subscription_expires_at: string | null; trial_ends_at: string | null };
@@ -24,6 +25,8 @@ export default function MembershipPage() {
   const mn = lang === "mn";
   const [plans, setPlans] = useState<Plan[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [upgrades, setUpgrades] = useState<Upgrade[]>([]);
+  const [useUpgrade, setUseUpgrade] = useState(false);
   const [status, setStatus] = useState<Status | null>(null);
   const [history, setHistory] = useState<Pay[]>([]);
   const { reload } = useMe();
@@ -32,7 +35,7 @@ export default function MembershipPage() {
     api.get<Status>("/billing/status").then(setStatus);
     api.get<Pay[]>("/billing/payments").then(setHistory).catch(() => undefined);
   }, []);
-  useEffect(() => { api.get<Plan[]>("/billing/plans").then(setPlans); load(); }, [load]);
+  useEffect(() => { api.get<Plan[]>("/billing/plans").then(setPlans); api.get<Upgrade[]>("/billing/upgrades").then(setUpgrades).catch(() => undefined); load(); }, [load]);
   const onPaid = useCallback(() => { load(); void reload(); }, [load, reload]);
   if (!plans || !status) return <Spinner />;
   const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(mn ? "mn-MN" : "en-GB", { dateStyle: "medium" }) : "—");
@@ -56,14 +59,30 @@ export default function MembershipPage() {
         {a.state === "expired" && <p className="mt-1 text-sm text-slate-600">{t("trial.expired")}</p>}
       </section>
 
+      {upgrades.length > 0 && (
+        <section className="mb-6 rounded-2xl border border-sage-200 bg-sage-50 p-5">
+          <h2 className="font-semibold text-sage-800">{mn ? "Түвшин ахиулах" : "Move up a level"}</h2>
+          <p className="mt-1 text-sm text-sage-800">{mn ? "Идэвхтэй багцаа дараагийн түвшин рүү ахиулахдаа зөвхөн үнийн зөрүүг төлнө. Үлдсэн хоног шинэ түвшин дээр хэвээр үргэлжилнэ." : "Pay only the price difference. The days you have left carry over to the new level."}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {upgrades.map((u) => (
+              <button key={u.plan_code} onClick={() => { setSelected(u.plan_code); setUseUpgrade(true); }}
+                className="rounded-xl border border-sage-300 bg-white px-4 py-2 text-left text-sm">
+                <b>{u.from_plan_code.toUpperCase()} → {u.plan_code.toUpperCase()}</b> · {u.price_mnt.toLocaleString("en-US")} ₮
+                <span className="ml-2 text-xs text-slate-500">{mn ? `${u.days_left} хоног үлдсэн` : `${u.days_left} days left`}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       <h2 className="mb-3 text-lg font-semibold text-navy-900">{mn ? "Багцаа сонгох" : "Choose a plan"}</h2>
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {plans.map((p) => (
-          <button key={p.id} onClick={() => setSelected(p.code)} aria-pressed={(selected ?? plans[0].code) === p.code}
+          <button key={p.id} onClick={() => { setSelected(p.code); setUseUpgrade(false); }} aria-pressed={(selected ?? plans[0].code) === p.code}
             className={`rounded-2xl border p-4 text-left transition ${(selected ?? plans[0].code) === p.code ? "border-navy-800 bg-navy-800 text-white" : "border-slate-200 bg-white hover:border-navy-300"}`}>
             <div className="font-semibold">{pick(p.name_en, p.name_mn)}</div>
+            {p.list_price_mnt && <div className="text-xs line-through opacity-70">{p.list_price_mnt.toLocaleString("en-US")} ₮ · −{p.discount_percent}%</div>}
             <div className="mt-1 text-lg font-bold">{p.price_mnt.toLocaleString("en-US")} ₮</div>
-            <div className="text-xs opacity-70">{mn ? `${p.duration_days} хоног` : `${p.duration_days} days`}</div>
+            <div className="text-xs opacity-70">{p.months && p.months > 1 ? (mn ? `${p.months} сар` : `${p.months} months`) : mn ? `${p.duration_days} хоног` : `${p.duration_days} days`}</div>
           </button>
         ))}
       </div>
@@ -71,8 +90,14 @@ export default function MembershipPage() {
         <section key={p.id} className="card overflow-hidden">
           <div className="bg-navy-900 p-6 text-white">
             <h2 className="text-lg font-semibold">{pick(p.name_en, p.name_mn)}</h2>
-            <p className="mt-2 text-4xl font-bold">{p.price_mnt.toLocaleString("en-US")} <span className="text-lg font-medium text-navy-200">MNT</span></p>
+            {(() => { const up = useUpgrade ? upgrades.find((u) => u.plan_code === p.code) : null; return (<>
+              {up && <p className="mt-1 text-sm text-navy-200">{mn ? `Ахиулалт: ${up.from_plan_code.toUpperCase()} → ${p.code.toUpperCase()} · ${up.days_left} хоног үлдсэн` : `Upgrade ${up.from_plan_code.toUpperCase()} → ${p.code.toUpperCase()} · ${up.days_left} days left`}</p>}
+              {p.list_price_mnt && <p className="mt-1 text-sm text-navy-200">{mn ? `${p.months} сар × үнэ = ${p.list_price_mnt.toLocaleString("en-US")} ₮, ${p.discount_percent}% хөнгөлөлт` : `${p.months} months = ${p.list_price_mnt.toLocaleString("en-US")} MNT, ${p.discount_percent}% off`}</p>}
+              <p className="mt-2 text-4xl font-bold">{(up ? up.price_mnt : p.price_mnt).toLocaleString("en-US")} <span className="text-lg font-medium text-navy-200">MNT</span></p></>); })()}
           </div>
+          {p.months && p.months > 1 && (
+            <p className="mx-6 mt-5 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{mn ? "6 сараар төлсөн ч бүх түвшин нэг дор нээгдэхгүй. Түвшин бүрийн шалгалтад тэнцсэнээр дараагийн түвшин нээгдэнэ." : "Paying for 6 months does not open every level at once. Each next level opens when you pass the previous level's exam."}</p>
+          )}
           <dl className="grid grid-cols-2 gap-4 p-6 sm:grid-cols-4">
             {[[mn ? "Үнэ" : "Price", `${p.price_mnt.toLocaleString("en-US")} ₮`], [mn ? "Хугацаа" : "Duration", mn ? `${p.duration_days} хоног` : `${p.duration_days} days`],
               [mn ? "Сунгалт" : "Renewal", mn ? "Сар бүр (гараар)" : "Monthly (manual)"], [mn ? "Туршилт" : "Trial", mn ? `${p.trial_hours} цаг` : `${p.trial_hours} hours`]].map(([k, v]) => (
@@ -95,8 +120,8 @@ export default function MembershipPage() {
                     ))}
                   </div>
                 )}
-                {chosen === "qpay" && <Checkout planCode={p.code} resumeId={resume("qpay")} onPaid={onPaid} />}
-                {chosen === "bank_transfer" && <BankTransfer planCode={p.code} resumeId={resume("bank_transfer")} onPaid={onPaid} />}
+                {chosen === "qpay" && <Checkout planCode={p.code} upgrade={useUpgrade} resumeId={resume("qpay")} onPaid={onPaid} />}
+                {chosen === "bank_transfer" && <BankTransfer planCode={p.code} upgrade={useUpgrade} resumeId={resume("bank_transfer")} onPaid={onPaid} />}
               </>
             ) : (
               <div className="rounded-xl bg-amber-soft px-4 py-3 text-sm text-amber-900">

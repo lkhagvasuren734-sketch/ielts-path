@@ -24,7 +24,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
         setMe(null);
-        router.replace(`/login?next=${encodeURIComponent(window.location.pathname)}`);
+        router.replace(`/login?reason=session&next=${encodeURIComponent(window.location.pathname)}`);
       }
       return null;
     } finally {

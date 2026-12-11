@@ -11,7 +11,7 @@ from app.core.config import get_settings
 from app.core.rate_limit import rate_limit
 from app.models import Payment, Receipt, Subscription, SubscriptionPlan
 from app.services import bank_transfer, billing
-from app.services.access import PLAN_SCOPES, get_access_state
+from app.services.access import PLAN_SCOPES, SIX_MONTH_DISCOUNT_PERCENT, SIX_MONTH_PLANS, get_access_state
 from app.services.payments.gateway import get_gateway
 from app.services.settings_store import get_setting, set_setting
 
@@ -21,6 +21,7 @@ router = APIRouter(prefix="/billing", tags=["billing"])
 class CheckoutIn(BaseModel):
     plan_code: str = Field(max_length=40)
     method: Literal["qpay", "bank_transfer"] = "qpay"
+    upgrade: bool = False  # pay only the difference to move up from a running lower level, keeping the days left
 
 
 class ConfirmIn(BaseModel):
@@ -32,13 +33,26 @@ class RejectIn(BaseModel):
     reason: str = Field(min_length=3, max_length=255)
 
 
+def _six(p: SubscriptionPlan) -> dict:
+    if p.code not in SIX_MONTH_PLANS:
+        return {"months": 1, "list_price_mnt": None, "discount_percent": 0}
+    months, monthly = SIX_MONTH_PLANS[p.code]
+    return {"months": months, "list_price_mnt": months * monthly, "discount_percent": SIX_MONTH_DISCOUNT_PERCENT}
+
+
 @router.get("/plans")
 def plans(db: DB) -> list[dict]:
     rows = db.scalars(select(SubscriptionPlan).where(SubscriptionPlan.is_active.is_(True),
                                                  SubscriptionPlan.code != "monthly").order_by(SubscriptionPlan.price_mnt, SubscriptionPlan.code))
     trial = get_setting(db, "trial_hours")
     return [{"id": p.id, "code": p.code, "name_en": p.name_en, "name_mn": p.name_mn, "price_mnt": p.price_mnt,
-             "duration_days": p.duration_days, "scopes": list(PLAN_SCOPES.get(p.code, ())), "renewal": "manual", "trial_hours": trial} for p in rows]
+             "duration_days": p.duration_days, "scopes": list(PLAN_SCOPES.get(p.code, ())), **_six(p), "renewal": "manual", "trial_hours": trial} for p in rows]
+
+
+@router.get("/upgrades")
+def upgrades(user: CurrentUser, db: DB) -> list[dict]:
+    """Levels the student can move up to inside a running plan, with the price difference."""
+    return billing.upgrade_options(db, user)
 
 
 @router.get("/status")
@@ -66,7 +80,7 @@ def status(user: CurrentUser, db: DB) -> dict:
 def checkout(data: CheckoutIn, user: CurrentUser, db: DB,
              idempotency_key: str = Header(..., alias="Idempotency-Key", min_length=8, max_length=80)) -> dict:
     """Create (or reuse) a QPay invoice for the plan. Send a fresh Idempotency-Key per purchase attempt."""
-    p = billing.start_checkout(db, user, data.plan_code, idempotency_key, data.method)
+    p = billing.start_checkout(db, user, data.plan_code, idempotency_key, data.method, data.upgrade)
     return billing.payment_out(p, db.get(SubscriptionPlan, p.plan_id))
 
 

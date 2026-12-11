@@ -1,0 +1,75 @@
+"""Level upgrade inside a running plan (pay the price difference, keep the days left) and the 6-month plans."""
+import uuid
+from datetime import timedelta
+
+from sqlalchemy import select
+
+from app.models import Subscription, SubscriptionPlan, User
+from app.models.enums import SubscriptionStatus
+from app.services.access import get_access_state, utcnow
+from tests.conftest import auth_headers, register
+from tests.test_phase5 import _admin, _setup_bank
+
+BILL = "/api/v1/billing"
+
+
+def _checkout(client, h, code, upgrade=False):
+    return client.post(f"{BILL}/checkout", headers={**h, "Idempotency-Key": uuid.uuid4().hex},
+                       json={"plan_code": code, "method": "bank_transfer", "upgrade": upgrade})
+
+
+def _grant(db, user, code, days_left, paid=29900):
+    plan = db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == code))
+    now = utcnow()
+    sub = Subscription(user_id=user.id, plan_id=plan.id, status=SubscriptionStatus.active, starts_at=now - timedelta(days=max(1, 30 - days_left)),
+                       expires_at=now + timedelta(days=days_left), price_paid_mnt=paid)
+    user.trial_ends_at = now - timedelta(days=1)
+    db.add(sub)
+    db.commit()
+    return sub
+
+
+def test_six_month_plans_show_list_price_and_discount(client, seeded):
+    plans = {p["code"]: p for p in client.get(f"{BILL}/plans").json()}
+    a, b = plans["a1b1_6m"], plans["b1c2_6m"]
+    assert a["price_mnt"] == 143520 and a["list_price_mnt"] == 179400 and a["discount_percent"] == 20 and a["duration_days"] == 180
+    assert b["price_mnt"] == 191520 and b["list_price_mnt"] == 239400 and b["scopes"] == ["B1", "B2", "C1", "C2"]
+    assert plans["b1"]["months"] == 1 and plans["b1"]["list_price_mnt"] is None
+
+
+def test_six_month_plan_does_not_open_levels_early(client, seeded, db):
+    h = auth_headers(register(client))
+    user = db.scalar(select(User).where(User.email == "student@example.com"))
+    _grant(db, user, "a1b1_6m", 170, paid=143520)
+    a = get_access_state(db, user)
+    assert a.covers("B1") and not a.covers("B2")
+    # Paid for B1, but the student is still level A1: B1 stays locked until the A2 exam is passed.
+    assert client.get("/api/v1/courses/general-b1", headers=h).json()["level_locked"] is True
+
+
+def test_upgrade_b1_to_b2_pays_difference_and_keeps_days(client, seeded, db):
+    admin = _admin(client, db)
+    _setup_bank(client, admin)
+    h = auth_headers(register(client))
+    user = db.scalar(select(User).where(User.email == "student@example.com"))
+    old = _grant(db, user, "b1", 20)
+    ups = client.get(f"{BILL}/upgrades", headers=h).json()
+    assert [(u["plan_code"], u["price_mnt"], u["days_left"]) for u in ups] == [("b2", 10000, 19)] or ups[0]["price_mnt"] == 10000
+    assert _checkout(client, h, "b2").json()["amount_mnt"] == 39900          # a normal purchase costs the full price
+    p = _checkout(client, h, "b2", upgrade=True).json()
+    assert p["amount_mnt"] == 10000
+    assert client.post(f"{BILL}/admin/bank-transfers/{p['id']}/confirm", headers=admin, json={"amount_received": 10000}).status_code == 200
+    db.expire_all()
+    a = get_access_state(db, user)
+    assert a.covers("B2") and not a.covers("B1")
+    new = db.scalar(select(Subscription).where(Subscription.user_id == user.id, Subscription.status == SubscriptionStatus.active))
+    assert abs((new.expires_at - old.expires_at).total_seconds()) < 5
+    assert db.get(Subscription, old.id).status == SubscriptionStatus.cancelled
+    assert client.get(f"{BILL}/upgrades", headers=h).json() == []
+
+
+def test_upgrade_needs_a_running_lower_plan(client, seeded, db):
+    admin = _admin(client, db)
+    _setup_bank(client, admin)
+    h = auth_headers(register(client))
+    assert _checkout(client, h, "b2", upgrade=True).status_code == 409

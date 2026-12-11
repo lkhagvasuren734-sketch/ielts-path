@@ -156,6 +156,8 @@ class Exercise(UUIDPk, Timestamps, Base):
     passage: Mapped[str | None] = mapped_column(Text)
     max_plays: Mapped[int | None] = mapped_column(Integer)
     data: Mapped[dict | None] = mapped_column(JSONB)
+    # Level exams come in several versions; each exercise belongs to one version (None = not versioned).
+    variant: Mapped[int | None] = mapped_column(Integer)
 
     lesson: Mapped[Lesson | None] = relationship(back_populates="exercises")
     assessment: Mapped[Assessment | None] = relationship(back_populates="exercises")

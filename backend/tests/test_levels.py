@@ -1,7 +1,7 @@
 """Level path: units per grammar point, locked levels, and the level exam that moves a student up."""
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 
-from app.models import Course, Lesson, LessonProgress, Module, Notification, Question, User
+from app.models import Course, Exercise, Lesson, LessonProgress, Module, Notification, Question, User
 from app.models.enums import ProgressStatus
 from app.services.access import utcnow
 from tests.conftest import auth_headers, register
@@ -60,6 +60,7 @@ def test_passing_level_exam_moves_student_up(client, db, seeded):
         for l in m.lessons:
             if l.slug == "level-exam":
                 exam = l
+                db.execute(delete(Exercise).where(Exercise.lesson_id == l.id, Exercise.variant > 1))  # version 1 only here
                 continue
             db.add(LessonProgress(user_id=user.id, lesson_id=l.id, status=ProgressStatus.completed, attempts=1,
                                   time_spent_seconds=60, started_at=utcnow(), completed_at=utcnow()))

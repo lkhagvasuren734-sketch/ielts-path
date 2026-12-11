@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.logging import log_extra
 from app.core.security import hash_password
+from app.services.access import SIX_MONTH_PLANS, six_month_price
 from app.db.session import SessionLocal
 from app.models import (
     AppSetting, Assessment, Course, Exercise, Lesson, LessonContent, Module, SubscriptionPlan, User,
@@ -68,6 +69,8 @@ PLAN_ROWS = [
     ("a1a2", "A1-A2 levels", "A1-A2 түвшин", 29900), ("b1", "B1 level", "B1 түвшин", 29900),
     ("b2", "B2 level", "B2 түвшин", 39900), ("c1", "C1 level", "C1 түвшин", 39900), ("c2", "C2 level", "C2 түвшин", 39900),
     ("ielts", "IELTS", "IELTS", 49900), ("b2plus", "B2+ bundle (B2, C1, C2, IELTS)", "B2+ багц (B2, C1, C2, IELTS)", 69900),
+    ("a1b1_6m", "A1-B1 · 6 months", "A1-B1 · 6 сар", six_month_price("a1b1_6m")),
+    ("b1c2_6m", "B1-C2 · 6 months", "B1-C2 · 6 сар", six_month_price("b1c2_6m")),
 ]
 
 
@@ -78,7 +81,7 @@ def seed_plans_and_settings(db: Session) -> None:
                                 price_mnt=s.membership_price_mnt, duration_days=s.membership_days, is_active=True))
     for code, en, mn, price in PLAN_ROWS:
         if not db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == code)):
-            db.add(SubscriptionPlan(code=code, name_en=en, name_mn=mn, price_mnt=price, duration_days=s.membership_days, is_active=True))
+            db.add(SubscriptionPlan(code=code, name_en=en, name_mn=mn, price_mnt=price, duration_days=180 if code in SIX_MONTH_PLANS else s.membership_days, is_active=True))
     if db.get(AppSetting, "trial_hours") is None:
         set_setting(db, "trial_hours", s.trial_hours, description="Length of the free trial for new users, in hours")
         set_setting(db, "trial_enabled", True, description="Give new users a free trial on registration")

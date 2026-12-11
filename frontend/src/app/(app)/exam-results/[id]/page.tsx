@@ -82,6 +82,15 @@ export default function ExamResultPage() {
         {sections.map((k) => <SectionCard key={k} name={k} s={r.sections[k]!} min={r.pass_rule.section_min} />)}
       </div>
 
+      {((r.plan as unknown as { advice?: { section: string; score: number; tips: { en: string; mn: string }[] }[] }).advice ?? []).map((a) => (
+        <section key={a.section} className="card border-amber-200 p-5">
+          <h2 className="font-semibold text-navy-900">
+            {mn ? `${SECTION_LABEL[a.section][1]} хэсгийг хөгжүүлэх зөвлөмж (${Math.round(a.score)}%)` : `How to improve ${SECTION_LABEL[a.section][0].toLowerCase()} (${Math.round(a.score)}%)`}
+          </h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700">{a.tips.map((t) => <li key={t.en}>{mn ? t.mn : t.en}</li>)}</ul>
+        </section>
+      ))}
+
       {r.weak_topics.length > 0 && (
         <section className="card p-5">
           <h2 className="font-semibold text-navy-900">{mn ? "Алдаа гаргасан дүрмүүд" : "Grammar you missed"}</h2>

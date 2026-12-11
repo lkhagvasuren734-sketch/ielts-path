@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.core.errors import AppError, not_found, subscription_required
 from app.models import Course, Exercise, Lesson, LessonProgress, Module, User
 from app.models.enums import ProgressStatus, Role, Track
-from app.services.levels import course_level_locked, course_scope
+from app.services.levels import course_level_locked, course_scope, exam_variant, is_level_exam
 from app.services.access import get_access_state
 
 
@@ -62,7 +62,7 @@ def lesson_lock(user: User, lesson: Lesson, prev: Lesson | None, progress: dict,
         return "placement_required"
     if level_locked:
         return "level_locked"
-    if prev is not None:
+    if prev is not None and not is_level_exam(lesson):  # level exams can be taken whenever the student wants
         pp = progress.get(prev.id)
         if not pp or pp.status != ProgressStatus.completed:
             return "complete_previous"
@@ -148,6 +148,7 @@ def open_lesson(db: Session, user: User, lesson_id: uuid.UUID) -> tuple[Lesson, 
     if reason:
         raise LOCK_ERRORS[reason]
     p = progress.get(lesson.id)
-    return lesson, {"prev": nav_prev.id if nav_prev else None, "next": nxt.id if nxt else None,
+    variant = exam_variant(db, user, lesson) if is_level_exam(lesson) else None
+    return lesson, {"variant": variant, "prev": nav_prev.id if nav_prev else None, "next": nxt.id if nxt else None,
                     "status": p.status if p else ProgressStatus.not_started,
                     "best_score": p.best_score if p else None}

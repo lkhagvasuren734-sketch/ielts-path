@@ -31,12 +31,14 @@ def needs_rehash(password_hash: str) -> bool:
     return _hasher.check_needs_rehash(password_hash)
 
 
-def create_access_token(user_id: uuid.UUID, role: str) -> tuple[str, int]:
+def create_access_token(user_id: uuid.UUID, role: str, session_id: uuid.UUID | None = None) -> tuple[str, int]:
     s = get_settings()
     now = datetime.now(UTC)
     expires = now + timedelta(minutes=s.access_token_minutes)
     payload = {"sub": str(user_id), "role": role, "type": "access", "iat": now, "exp": expires,
                "jti": secrets.token_hex(8)}
+    if session_id is not None:
+        payload["sid"] = str(session_id)
     token = jwt.encode(payload, s.jwt_secret.get_secret_value(), algorithm=s.jwt_algorithm)
     return token, s.access_token_minutes * 60
 
