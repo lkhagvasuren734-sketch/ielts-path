@@ -46,7 +46,7 @@ export default function CoursePage() {
         {course.track === "general_english" && (
           <p className="border-t border-slate-100 px-5 py-3 text-sm text-slate-600">
             {lang === "mn"
-              ? `Цаг, дүрэм бүр тусдаа нэгж: дүрэм → дасгал → хэрэглээ → нэгжийн шалгалт. Өдөрт ${daily} минут суралцвал ≈ ${studyWeeks(course.estimated_minutes, daily)} долоо хоног. Төгсгөлд нь түвшний шалгалт өгч${["B1", "B2", "C1", "C2"].includes(course.cefr_level || "") ? " (дүрэм, сонсгол, бичих)" : ""}, тэнцвэл дараагийн түвшин нээгдэж, хариултаас тань суралцах төлөвлөгөө гарна.`
+              ? `Цаг, дүрэм бүр тусдаа Unit: дүрэм → дасгал → хэрэглээ → Unit шалгалт. Өдөрт ${daily} минут суралцвал ≈ ${studyWeeks(course.estimated_minutes, daily)} долоо хоног. Төгсгөлд нь түвшний шалгалт өгч${["B1", "B2", "C1", "C2"].includes(course.cefr_level || "") ? " (дүрэм, сонсгол, бичих)" : ""}, тэнцвэл дараагийн түвшин нээгдэж, хариултаас тань суралцах төлөвлөгөө гарна.`
               : `Every tense and grammar point is its own unit: rule → practice → use it → unit check. At ${daily} minutes a day ≈ ${studyWeeks(course.estimated_minutes, daily)} weeks. Finish with the level exam${["B1", "B2", "C1", "C2"].includes(course.cefr_level || "") ? " (grammar, listening, writing)" : ""}; passing opens the next level, and your answers build a study plan.`}
           </p>
         )}
@@ -62,7 +62,7 @@ export default function CoursePage() {
           <section key={m.id} className={`card p-5 ${m.slug === "level-exam" ? "ring-2 ring-sage-400" : ""}`}>
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-sage-600">{m.slug === "level-exam" ? (lang === "mn" ? "Түвшний шалгалт" : "Level exam") : `${lang === "mn" ? "Нэгж" : "Unit"} ${mi + 1}`}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-sage-600">{m.slug === "level-exam" ? (lang === "mn" ? "Түвшний шалгалт" : "Level exam") : `Unit ${mi + 1}`}</p>
                 <h2 className="text-lg font-semibold text-navy-900">{pick(m.title, m.title_mn)}</h2>
                 <p className="mt-0.5 text-sm text-slate-600">{pick(m.description, m.description_mn)}</p>
               </div>
