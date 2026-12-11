@@ -14,6 +14,7 @@ export default function RegisterPage() {
   const [form, setForm] = useState({ full_name: "", email: "", password: "" });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [agree, setAgree] = useState(false);
   const go = useCallback(() => router.replace("/onboarding"), [router]);
 
   async function submit(e: React.FormEvent) {
@@ -57,7 +58,12 @@ export default function RegisterPage() {
           <input id="password" type="password" required minLength={8} autoComplete="new-password" className="input" value={form.password} onChange={set("password")} />
           <p className="mt-1 text-xs text-slate-500">{t("auth.passwordHint")}</p>
         </div>
-        <button className="btn-accent w-full py-3" disabled={busy}>{busy ? t("common.loading") : t("auth.register")}</button>
+        <label className="flex items-start gap-2 text-sm text-slate-600">
+          <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1" />
+          <span>{lang === "mn" ? <>Би <Link href="/terms" target="_blank" className="font-semibold text-sage-700 hover:underline">үйлчилгээний нөхцөл</Link> болон <Link href="/privacy" target="_blank" className="font-semibold text-sage-700 hover:underline">нууцлалын бодлого</Link>-той танилцаж, зөвшөөрч байна.</>
+            : <>I have read and agree to the <Link href="/terms" target="_blank" className="font-semibold text-sage-700 hover:underline">Terms of Service</Link> and <Link href="/privacy" target="_blank" className="font-semibold text-sage-700 hover:underline">Privacy Policy</Link>.</>}</span>
+        </label>
+        <button className="btn-accent w-full py-3" disabled={busy || !agree}>{busy ? t("common.loading") : t("auth.register")}</button>
       </form>
       {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && (
         <>

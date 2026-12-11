@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { LanguageToggle, Logo } from "./ui";
 import { useI18n } from "@/lib/i18n";
@@ -14,6 +15,10 @@ export function AuthFrame({ children }: { children: ReactNode }) {
           <LanguageToggle />
         </div>
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">{children}</div>
+        <p className="flex gap-4 text-xs text-slate-500">
+          <Link href="/terms" className="hover:underline">{lang === "mn" ? "Үйлчилгээний нөхцөл" : "Terms"}</Link>
+          <Link href="/privacy" className="hover:underline">{lang === "mn" ? "Нууцлал" : "Privacy"}</Link>
+        </p>
       </div>
       <div className="relative hidden overflow-hidden bg-navy-900 lg:block">
         <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sage-500/20 blur-3xl" />

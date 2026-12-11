@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 
 from app.models import User
+from app.core.config import get_settings
 from app.services.access import get_access_state
 
 
@@ -11,5 +12,6 @@ def build_me(db: Session, user: User) -> dict:
         "profile": user.profile,
         "access": a.__dict__,
         "has_password": user.password_hash is not None,
+        "email_enabled": get_settings().email_enabled,
         "has_google": user.google_sub is not None,
     }

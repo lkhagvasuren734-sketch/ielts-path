@@ -37,6 +37,7 @@ export interface Me {
   access: Access;
   has_password: boolean;
   has_google: boolean;
+  email_enabled?: boolean;
 }
 
 export interface LessonSummary {

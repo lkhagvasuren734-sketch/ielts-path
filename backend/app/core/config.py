@@ -52,6 +52,16 @@ class Settings(BaseSettings):
     bank_account_holder: str | None = None
     bank_transfer_days: int = 3  # how long an unpaid transfer reference stays open
 
+    # Email (SMTP). Leave smtp_host empty to disable email features (password reset, verification).
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_user: str | None = None
+    smtp_password: SecretStr | None = None
+    smtp_from: str | None = None  # e.g. "IELTS PATH <no-reply@yourdomain.mn>"
+    smtp_ssl: bool = False  # True = implicit TLS (port 465); False = STARTTLS
+    reset_token_minutes: int = 60
+    verify_token_hours: int = 48
+
     # AI
     ai_provider: Literal["anthropic", "disabled"] = "disabled"
     anthropic_api_key: SecretStr | None = None
@@ -66,6 +76,10 @@ class Settings(BaseSettings):
 
     # Rate limiting (requests per minute per IP for sensitive routes)
     auth_rate_limit_per_minute: int = 10
+
+    @property
+    def email_enabled(self) -> bool:
+        return bool(self.smtp_host and self.smtp_from)
 
     @field_validator("database_url", mode="before")
     @classmethod

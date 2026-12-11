@@ -43,10 +43,16 @@ def _start_trial(db: Session, user: User) -> None:
            link="/onboarding", dedupe_key="trial_started")
 
 
-def _bootstrap_user(db: Session, user: User) -> None:
+def start_trial_if_needed(db: Session, user: User) -> None:
+    if user.trial_started_at is None:
+        _start_trial(db, user)
+
+
+def _bootstrap_user(db: Session, user: User, defer_trial: bool = False) -> None:
     db.add(UserProfile(user_id=user.id))
     db.add(LearningStreak(user_id=user.id))
-    _start_trial(db, user)
+    if not defer_trial:
+        _start_trial(db, user)
 
 
 def register(db: Session, email: str, password: str, full_name: str, language: Language) -> User:
@@ -57,7 +63,8 @@ def register(db: Session, email: str, password: str, full_name: str, language: L
                 full_name=full_name, preferred_language=language)
     db.add(user)
     db.flush()
-    _bootstrap_user(db, user)
+    # With email enabled, the free trial starts once the address is verified (stops trial farming).
+    _bootstrap_user(db, user, defer_trial=get_settings().email_enabled)
     db.commit()
     log.info("user registered", extra=log_extra(user_id=str(user.id)))
     return user

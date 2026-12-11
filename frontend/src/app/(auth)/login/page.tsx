@@ -52,6 +52,7 @@ function LoginForm() {
           <input id="password" type="password" autoComplete="current-password" required className="input" value={password}
             onChange={(e) => setPassword(e.target.value)} />
         </div>
+        <div className="text-right text-sm"><Link href="/forgot-password" className="font-semibold text-sage-700 hover:underline">{lang === "mn" ? "Нууц үгээ мартсан уу?" : "Forgot password?"}</Link></div>
         <button className="btn-primary w-full py-3" disabled={busy}>{busy ? t("common.loading") : t("auth.login")}</button>
       </form>
       {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && (

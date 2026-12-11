@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
 
@@ -25,6 +26,19 @@ export function TrialBanner() {
     return () => window.clearInterval(id);
   }, [me?.access.trial_ends_at]);
 
+  const [sent, setSent] = useState(false);
+  if (me && me.email_enabled && !me.user.email_verified && me.access.state !== "admin" && me.access.state !== "subscribed") {
+    const mn = lang === "mn";
+    return (
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-amber-soft px-4 py-2 text-center text-sm text-amber-900">
+        <span className="font-medium">{mn ? `${me.user.email} хаяг руу баталгаажуулах холбоос илгээсэн. Имэйлээ баталгаажуулснаар үнэгүй туршилт эхэлнэ.` : `We sent a verification link to ${me.user.email}. Your free trial starts once you verify.`}</span>
+        <button className="font-semibold underline underline-offset-2 disabled:opacity-60" disabled={sent}
+          onClick={() => { api.post("/auth/resend-verification").then(() => setSent(true)).catch(() => setSent(false)); }}>
+          {sent ? (mn ? "Илгээгдлээ" : "Sent") : mn ? "Дахин илгээх" : "Resend"}
+        </button>
+      </div>
+    );
+  }
   if (!me || me.access.state === "subscribed" || me.access.state === "admin") return null;
   const expired = me.access.state === "expired" || left === 0;
   return (
