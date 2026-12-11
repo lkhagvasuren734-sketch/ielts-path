@@ -34,3 +34,15 @@ def test_each_plan_opens_only_its_levels(client, seeded, db):
     _grant(db, user, "b2plus")
     a = get_access_state(db, user)
     assert all(a.covers(x) for x in ("B1", "B2", "C1", "C2", "IELTS")) and not a.covers("A1")
+
+
+def test_seed_renames_the_old_b1_c2_plan_without_crashing(client, seeded, db):
+    """Production had the plan under its first name (b1c2_6m); the next deploy must rename it, not insert a duplicate."""
+    from app.seed import run as seed_run
+    p = db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == "b2c2_6m"))
+    p.code, p.name_en = "b1c2_6m", "B1-C2 · 6 months"
+    db.commit()
+    seed_run.seed_plans_and_settings(db)
+    db.commit()
+    codes = [x.code for x in db.scalars(select(SubscriptionPlan))]
+    assert "b2c2_6m" in codes and "b1c2_6m" not in codes and codes.count("b2c2_6m") == 1

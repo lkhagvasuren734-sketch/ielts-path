@@ -81,7 +81,10 @@ def seed_plans_and_settings(db: Session) -> None:
                                 price_mnt=s.membership_price_mnt, duration_days=s.membership_days, is_active=True))
     old = db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == "b1c2_6m"))
     if old is not None and not db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == "b2c2_6m")):
-        old.code = "b2c2_6m"  # the second 6-month plan covers B2-C2 (renamed before launch)
+        # The second 6-month plan covers B2-C2 (it was first called B1-C2).
+        old.code, old.name_en, old.name_mn = "b2c2_6m", "B2-C2 · 6 months", "B2-C2 · 6 сар"
+        old.price_mnt = six_month_price("b2c2_6m")
+        db.flush()  # sessions here don't autoflush: make the new code visible to the lookups below
     for code, en, mn, price in PLAN_ROWS:
         if not db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == code)):
             db.add(SubscriptionPlan(code=code, name_en=en, name_mn=mn, price_mnt=price, duration_days=180 if code in SIX_MONTH_PLANS else s.membership_days, is_active=True))
