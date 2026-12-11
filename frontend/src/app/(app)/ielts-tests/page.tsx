@@ -33,7 +33,9 @@ export default function IeltsTestsPage() {
 
   if (error) return <ErrorNote message={(mn && error.messageMn) || error.message} />;
   if (!tests) return <Spinner />;
-  const shown = tests.filter((t) => t.skill === skill);
+  const isPart = (t: TestCard) => /-part-\d+$/.test(t.slug);
+  const shown = tests.filter((t) => t.skill === skill && !isPart(t));
+  const partsOf = (t: TestCard) => tests.filter((x) => isPart(x) && x.slug.startsWith(`${t.slug}-part-`)).sort((a, b) => a.slug.localeCompare(b.slug));
   const bestBySkill = (s: string) => Math.max(0, ...tests.filter((t) => t.skill === s).map((t) => t.best_band ?? 0));
 
   return (
@@ -58,7 +60,8 @@ export default function IeltsTestsPage() {
       </div>
       <div className="space-y-3">
         {shown.map((t) => (
-          <div key={t.slug} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div key={t.slug} className="rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-semibold text-navy-900">{(mn && t.title_mn) || t.title}</h2>
               <p className="text-sm text-slate-600">{(mn && t.description_mn) || t.description}</p>
@@ -67,10 +70,20 @@ export default function IeltsTestsPage() {
                 {t.attempts > 0 && ` · ${t.attempts} ${mn ? "оролдлого" : "attempts"} · ${mn ? "шилдэг" : "best"} ${t.best_band?.toFixed(1)}`}
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2 sm:justify-end">
               {t.last_attempt_id && <Link href={`/ielts-tests/result/${t.last_attempt_id}`} className="btn-outline">{mn ? "Сүүлийн үр дүн" : "Last result"}</Link>}
-              <Link href={`/ielts-tests/${t.slug}`} className="btn-accent">{t.attempts ? (mn ? "Дахин өгөх" : "Retake") : (mn ? "Эхлэх" : "Start")}</Link>
+              <Link href={`/ielts-tests/${t.slug}`} className="btn-accent">{t.attempts ? (mn ? "Дахин өгөх" : "Retake") : (mn ? "Бүтнээр нь эхлэх" : "Full test")}</Link>
             </div>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+            {partsOf(t).map((p, i) => (
+              <Link key={p.slug} href={`/ielts-tests/${p.slug}`}
+                className="rounded-xl border border-slate-200 px-3 py-2 text-sm hover:border-navy-300">
+                <span className="font-semibold text-navy-900">{SKILL_NAME[t.skill][mn ? "mn" : "en"]} Part {i + 1}</span>
+                <span className="ml-2 text-xs text-slate-500">{p.minutes} {mn ? "мин" : "min"} · {p.question_count} {t.skill === "writing" || t.skill === "speaking" ? (mn ? "даалгавар" : "tasks") : (mn ? "асуулт" : "q")}{p.best_band ? ` · ${p.best_band.toFixed(1)}` : ""}</span>
+              </Link>
+            ))}
+          </div>
           </div>
         ))}
       </div>

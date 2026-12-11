@@ -11,6 +11,17 @@ for m in (ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_
 EXT = [ielts_ext_1, ielts_ext_2]
 
 
+def _split(full):
+    """One stand-alone test per part (e.g. Writing Part 1), graded on its own."""
+    out = []
+    for i, p in enumerate(full["content"]["parts"]):
+        label = f"Part {i + 1}"
+        out.append({**full, "slug": f"{full['slug']}-part-{i + 1}", "title": f"{full['title']} · {label}",
+                    "title_mn": f"{full['title_mn']} · {label}", "minutes": p["minutes"],
+                    "content": {"set": full["content"]["set"], "part_of": full["slug"], "parts": [p]}})
+    return out
+
+
 def _build():
     tests = []
     for n in sorted(SETS):
@@ -22,7 +33,9 @@ def _build():
         rd.append(ext.R3[n])
         s["listening"].extend(ext.L[n])
         for sk, parts in s.items():
-            tests.append(make_test(n, sk, parts))
+            full = make_test(n, sk, parts)
+            tests.append(full)
+            tests.extend(_split(full))
     return tests
 
 

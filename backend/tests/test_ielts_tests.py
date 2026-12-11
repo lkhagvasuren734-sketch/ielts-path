@@ -19,13 +19,15 @@ def _keys(slug):
 
 
 def test_ten_sets_four_skills_two_timed_parts_each():
-    assert len(TESTS) == 40
-    for t in TESTS:
+    assert len(TESTS) == 150
+    split = [t for t in TESTS if "-part-" in t["slug"]]
+    assert len(split) == 110 and all(len(t["content"]["parts"]) == 1 for t in split)
+    for t in [t for t in TESTS if "-part-" not in t["slug"]]:
         parts = t["content"]["parts"]
         want = {"listening": 4, "reading": 3, "writing": 2, "speaking": 2}[t["skill"]]
         assert len(parts) == want and all(p["minutes"] > 0 for p in parts) and t["minutes"] == sum(p["minutes"] for p in parts)
     for n in range(1, 11):
-        by = {t["skill"]: t for t in TESTS if t["content"]["set"] == n}
+        by = {t["skill"]: t for t in TESTS if t["content"]["set"] == n and "-part-" not in t["slug"]}
         assert set(by) == {"listening", "reading", "writing", "speaking"}
         assert [p["minutes"] for p in by["reading"]["content"]["parts"]] == [20, 20, 20]
         assert [p["minutes"] for p in by["writing"]["content"]["parts"]] == [20, 40]
@@ -37,7 +39,7 @@ def test_ten_sets_four_skills_two_timed_parts_each():
 def test_list_and_hidden_answer_key(client, seeded):
     h = auth_headers(register(client))
     tests = client.get(BASE, headers=h).json()
-    assert len(tests) == 40 and {t["skill"] for t in tests} == {"listening", "reading", "writing", "speaking"}
+    assert len(tests) == 150 and {t["skill"] for t in tests} == {"listening", "reading", "writing", "speaking"}
     assert next(t for t in tests if t["slug"] == "set-01-reading")["part_minutes"] == [20, 20, 20]
     body = client.get(f"{BASE}/set-01-listening", headers=h).json()
     assert body["question_count"] == 40 and "transcript" not in str(body) and [p["minutes"] for p in body["parts"]] == [8, 8, 7, 7]
@@ -101,3 +103,12 @@ def test_writing_and_speaking_estimates(client, seeded):
     assert junk["band"] < r["band"] and junk["band"] <= 4.0
     sp = client.post(f"{BASE}/set-01-speaking/submit", headers=h, json={"answers": {"0-0": "My hometown is a quiet city near the mountains, and I like it because the air is clean and the people are friendly."}}).json()
     assert sp["result"]["skill"] == "speaking" and sp["result"]["tasks"][0]["bands"]
+
+
+def test_each_part_is_its_own_test(client, seeded):
+    h = auth_headers(register(client))
+    body = client.get(f"{BASE}/set-01-writing-part-2", headers=h).json()
+    assert len(body["parts"]) == 1 and body["minutes"] == 40
+    r = client.post(f"{BASE}/set-01-reading-part-3/submit", headers=h, json={"answers": _keys("set-01-reading-part-3")}).json()
+    assert r["result"]["raw"] == r["result"]["total"] == 14
+    assert client.get(f"{BASE}/set-01-listening-part-4/audio/0", headers=h).json()["lines"]
