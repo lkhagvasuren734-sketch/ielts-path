@@ -55,6 +55,13 @@ def upgrades(user: CurrentUser, db: DB) -> list[dict]:
     return billing.upgrade_options(db, user)
 
 
+@router.post("/upgrades/{plan_code}/free")
+def free_upgrade(plan_code: str, user: CurrentUser, db: DB) -> dict:
+    """Same-price level change inside a running plan: no payment, the days left carry over."""
+    sub = billing.apply_free_upgrade(db, user, plan_code)
+    return {"subscription_id": sub.id, "plan_code": plan_code, "expires_at": sub.expires_at}
+
+
 @router.get("/status")
 def status(user: CurrentUser, db: DB) -> dict:
     s = get_settings()

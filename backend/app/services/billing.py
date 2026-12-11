@@ -68,9 +68,30 @@ def upgrade_offer(db: Session, user: User, target_code: str, now: datetime | Non
         code = sub.plan.code
         if code in LEVEL_LADDER and LEVEL_LADDER.index(code) < LEVEL_LADDER.index(target_code) and (sub.price_paid_mnt or 0) > 0:
             diff = target.price_mnt - sub.plan.price_mnt
-            if diff > 0 and (best is None or diff < best[2]):
+            if diff >= 0 and (best is None or diff < best[2]):
                 best = (sub, target, diff)
     return best
+
+
+def apply_free_upgrade(db: Session, user: User, target_code: str) -> Subscription:
+    """Moving up to a level that costs the same as the running one: nothing to pay, so no payment is made. The new level takes
+    over the days left, and the old plan ends. Never used when there is a price difference."""
+    offer = upgrade_offer(db, user, target_code)
+    if offer is None or offer[2] != 0:
+        raise AppError("upgrade_not_free", "This upgrade needs a payment", 409, "Энэ ахиулалт төлбөр шаардана")
+    old, plan, _ = offer
+    now = utcnow()
+    old.status, old.cancelled_at = SubscriptionStatus.cancelled, now
+    sub = Subscription(user_id=user.id, plan_id=plan.id, status=SubscriptionStatus.active, starts_at=now, expires_at=old.expires_at,
+                       auto_renew=False, price_paid_mnt=old.price_paid_mnt)
+    db.add(sub)
+    db.flush()
+    notify(db, user.id, NotificationType.payment_success, f"You moved up to {plan.name_en}", f"Та {plan.name_mn} рүү шилжлээ",
+           body_en=f"Active until {sub.expires_at:%Y-%m-%d}. Nothing to pay: the price is the same.",
+           body_mn=f"{sub.expires_at:%Y-%m-%d} хүртэл идэвхтэй. Үнэ ижил тул төлбөр шаардлагагүй.", link="/membership",
+           dedupe_key=f"free-upgrade:{sub.id}")
+    db.commit()
+    return sub
 
 
 def upgrade_options(db: Session, user: User) -> list[dict]:
@@ -113,6 +134,8 @@ def start_checkout(db: Session, user: User, plan_code: str, idempotency_key: str
             raise AppError("upgrade_not_available", "There is no running plan to upgrade to this level", 409,
                            "Энэ түвшин рүү ахиулах идэвхтэй багц алга")
         up_sub, _, amount = offer
+        if amount == 0:
+            raise AppError("upgrade_is_free", "This upgrade is free. Use the free upgrade.", 409, "Энэ ахиулалт үнэгүй. Үнэгүй шилжих товчийг ашиглана уу.")
     key = _hash(f"{user.id}:{idempotency_key}")
     existing = db.scalar(select(Payment).where(Payment.idempotency_key == key))
     if existing is not None:

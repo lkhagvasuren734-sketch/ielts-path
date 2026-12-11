@@ -27,6 +27,11 @@ export default function MembershipPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const [upgrades, setUpgrades] = useState<Upgrade[]>([]);
   const [useUpgrade, setUseUpgrade] = useState(false);
+  async function freeUpgrade(code: string) {
+    await api.post(`/billing/upgrades/${code}/free`, {});
+    setUpgrades(await api.get<Upgrade[]>("/billing/upgrades"));
+    load();
+  }
   const [status, setStatus] = useState<Status | null>(null);
   const [history, setHistory] = useState<Pay[]>([]);
   const { reload } = useMe();
@@ -65,9 +70,9 @@ export default function MembershipPage() {
           <p className="mt-1 text-sm text-sage-800">{mn ? "Идэвхтэй багцаа дараагийн түвшин рүү ахиулахдаа зөвхөн үнийн зөрүүг төлнө. Үлдсэн хоног шинэ түвшин дээр хэвээр үргэлжилнэ." : "Pay only the price difference. The days you have left carry over to the new level."}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {upgrades.map((u) => (
-              <button key={u.plan_code} onClick={() => { setSelected(u.plan_code); setUseUpgrade(true); }}
+              <button key={u.plan_code} onClick={() => (u.price_mnt === 0 ? freeUpgrade(u.plan_code) : (setSelected(u.plan_code), setUseUpgrade(true)))}
                 className="rounded-xl border border-sage-300 bg-white px-4 py-2 text-left text-sm">
-                <b>{u.from_plan_code.toUpperCase()} → {u.plan_code.toUpperCase()}</b> · {u.price_mnt.toLocaleString("en-US")} ₮
+                <b>{u.from_plan_code.toUpperCase()} → {u.plan_code.toUpperCase()}</b> · {u.price_mnt === 0 ? (mn ? "Үнэгүй шилжих" : "Free switch") : `${u.price_mnt.toLocaleString("en-US")} ₮`}
                 <span className="ml-2 text-xs text-slate-500">{mn ? `${u.days_left} хоног үлдсэн` : `${u.days_left} days left`}</span>
               </button>
             ))}

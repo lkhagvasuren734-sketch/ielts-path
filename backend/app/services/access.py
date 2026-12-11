@@ -14,11 +14,11 @@ PLAN_SCOPES: dict[str, tuple[str, ...]] = {
     "a1a2": ("A1", "A2"), "b1": ("B1",), "b2": ("B2",), "c1": ("C1",), "c2": ("C2",), "ielts": ("IELTS",),
     "b2plus": ("B2", "C1", "C2", "IELTS"), "monthly": ("*",),
     # 6-month plans: pay for six months at a discount. They open nothing early: higher levels still open only by passing the exams.
-    "a1b1_6m": ("A1", "A2", "B1"), "b1c2_6m": ("B1", "B2", "C1", "C2"),
+    "a1b1_6m": ("A1", "A2", "B1"), "b2c2_6m": ("B2", "C1", "C2"),
 }
 SIX_MONTH_DISCOUNT_PERCENT = 20
 # code -> (months, monthly list price). The plan price is list price * months, minus the discount.
-SIX_MONTH_PLANS: dict[str, tuple[int, int]] = {"a1b1_6m": (6, 29900), "b1c2_6m": (6, 39900)}
+SIX_MONTH_PLANS: dict[str, tuple[int, int]] = {"a1b1_6m": (6, 29900), "b2c2_6m": (6, 39900)}
 # The level ladder for upgrades inside a running 30-day plan (pay only the price difference, keep the days left).
 LEVEL_LADDER = ["a1a2", "b1", "b2", "c1", "c2"]
 

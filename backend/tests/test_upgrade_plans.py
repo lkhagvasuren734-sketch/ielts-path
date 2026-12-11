@@ -31,9 +31,9 @@ def _grant(db, user, code, days_left, paid=29900):
 
 def test_six_month_plans_show_list_price_and_discount(client, seeded):
     plans = {p["code"]: p for p in client.get(f"{BILL}/plans").json()}
-    a, b = plans["a1b1_6m"], plans["b1c2_6m"]
+    a, b = plans["a1b1_6m"], plans["b2c2_6m"]
     assert a["price_mnt"] == 143520 and a["list_price_mnt"] == 179400 and a["discount_percent"] == 20 and a["duration_days"] == 180
-    assert b["price_mnt"] == 191520 and b["list_price_mnt"] == 239400 and b["scopes"] == ["B1", "B2", "C1", "C2"]
+    assert b["price_mnt"] == 191520 and b["list_price_mnt"] == 239400 and b["scopes"] == ["B2", "C1", "C2"]
     assert plans["b1"]["months"] == 1 and plans["b1"]["list_price_mnt"] is None
 
 
@@ -54,7 +54,7 @@ def test_upgrade_b1_to_b2_pays_difference_and_keeps_days(client, seeded, db):
     user = db.scalar(select(User).where(User.email == "student@example.com"))
     old = _grant(db, user, "b1", 20)
     ups = client.get(f"{BILL}/upgrades", headers=h).json()
-    assert [(u["plan_code"], u["price_mnt"], u["days_left"]) for u in ups] == [("b2", 10000, 19)] or ups[0]["price_mnt"] == 10000
+    assert {u["plan_code"]: u["price_mnt"] for u in ups}["b2"] == 10000
     assert _checkout(client, h, "b2").json()["amount_mnt"] == 39900          # a normal purchase costs the full price
     p = _checkout(client, h, "b2", upgrade=True).json()
     assert p["amount_mnt"] == 10000
@@ -65,7 +65,7 @@ def test_upgrade_b1_to_b2_pays_difference_and_keeps_days(client, seeded, db):
     new = db.scalar(select(Subscription).where(Subscription.user_id == user.id, Subscription.status == SubscriptionStatus.active))
     assert abs((new.expires_at - old.expires_at).total_seconds()) < 5
     assert db.get(Subscription, old.id).status == SubscriptionStatus.cancelled
-    assert client.get(f"{BILL}/upgrades", headers=h).json() == []
+    assert {u["plan_code"]: u["price_mnt"] for u in client.get(f"{BILL}/upgrades", headers=h).json()} == {"c1": 0, "c2": 0}
 
 
 def test_upgrade_needs_a_running_lower_plan(client, seeded, db):
@@ -73,3 +73,30 @@ def test_upgrade_needs_a_running_lower_plan(client, seeded, db):
     _setup_bank(client, admin)
     h = auth_headers(register(client))
     assert _checkout(client, h, "b2", upgrade=True).status_code == 409
+
+
+def test_same_price_upgrade_is_free_and_keeps_days(client, seeded, db):
+    h = auth_headers(register(client))
+    user = db.scalar(select(User).where(User.email == "student@example.com"))
+    old = _grant(db, user, "b2", 12, paid=39900)
+    ups = {u["plan_code"]: u for u in client.get(f"{BILL}/upgrades", headers=h).json()}
+    assert ups["c1"]["price_mnt"] == 0 and ups["c2"]["price_mnt"] == 0
+    assert _checkout(client, h, "c1", upgrade=True).status_code == 409           # a free move never creates a payment
+    assert client.post(f"{BILL}/upgrades/b2/free", headers=h).status_code == 409   # not an upgrade target
+    assert client.post(f"{BILL}/upgrades/c1/free", headers=h).status_code == 200
+    db.expire_all()
+    a = get_access_state(db, user)
+    assert a.covers("C1") and not a.covers("B2")
+    new = db.scalar(select(Subscription).where(Subscription.user_id == user.id, Subscription.status == SubscriptionStatus.active))
+    assert abs((new.expires_at - old.expires_at).total_seconds()) < 5
+    from app.models import Payment
+    assert db.scalar(select(Payment.id).where(Payment.user_id == user.id).limit(1)) is None
+
+
+def test_b1_to_b2_still_costs_the_difference(client, seeded, db):
+    h = auth_headers(register(client))
+    user = db.scalar(select(User).where(User.email == "student@example.com"))
+    _grant(db, user, "b1", 20)
+    ups = {u["plan_code"]: u["price_mnt"] for u in client.get(f"{BILL}/upgrades", headers=h).json()}
+    assert ups["b2"] == 10000 and ups["c1"] == 10000
+    assert client.post(f"{BILL}/upgrades/b2/free", headers=h).status_code == 409
