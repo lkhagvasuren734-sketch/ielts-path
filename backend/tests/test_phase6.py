@@ -79,9 +79,13 @@ def test_settings_change_price_and_trial(client, db, seeded):
     assert client.put(A + "/settings", headers=admin, json={"price_mnt": 10}).status_code == 422
     s = client.put(A + "/settings", headers=admin, json={"price_mnt": 65000, "trial_hours": 48}).json()
     assert s["price_mnt"] == 65000 and s["trial_hours"] == 48
-    assert client.get("/api/v1/billing/plans").json()[0]["price_mnt"] == 65000
+    plans = client.put(A + "/plans/b1", headers=admin, json={"price_mnt": 31900}).json()
+    assert next(p for p in plans if p["code"] == "b1")["price_mnt"] == 31900
+    assert next(p for p in client.get("/api/v1/billing/plans").json() if p["code"] == "b1")["price_mnt"] == 31900
+    assert client.put(A + "/plans/monthly", headers=admin, json={"price_mnt": 5000}).status_code == 404
     log = client.get(A + "/audit", headers=admin).json()
-    assert log[0]["action"] == "settings.update" and log[0]["details"]["before"]["price_mnt"] == 70000
+    st = next(x for x in log if x["action"] == "settings.update")
+    assert st["details"]["before"]["price_mnt"] == 70000 and log[0]["action"] == "plan.price"
 
 
 def test_announcement_targets_audience(client, db, seeded):

@@ -76,12 +76,16 @@ class UserProfile(UUIDPk, Timestamps, Base):
     timezone: Mapped[str] = mapped_column(String(64), nullable=False, default="Asia/Ulaanbaatar")
     reminder_time: Mapped[str | None] = mapped_column(String(5))  # "HH:MM" local time
     bio: Mapped[str | None] = mapped_column(Text)
+    age: Mapped[int | None] = mapped_column(Integer)
+    referral_source: Mapped[str | None] = mapped_column(String(20))  # facebook, instagram, internet, friend, ads, other
+    target_level: Mapped[str | None] = mapped_column(String(2))  # CEFR level the student wants to reach (general English)
 
     user: Mapped[User] = relationship(back_populates="profile")
 
     __table_args__ = (
         CheckConstraint("target_band IS NULL OR (target_band >= 1 AND target_band <= 9)", name="target_band_range"),
         CheckConstraint("daily_study_minutes BETWEEN 10 AND 300", name="daily_minutes_range"),
+        CheckConstraint("age IS NULL OR age BETWEEN 5 AND 99", name="age_range"),
         CheckConstraint("reminder_time IS NULL OR reminder_time ~ '^[0-2][0-9]:[0-5][0-9]$'", name="reminder_time_fmt"),
     )
 

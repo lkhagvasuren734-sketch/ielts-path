@@ -16,6 +16,9 @@ export interface Profile {
   onboarding_completed: boolean;
   timezone: string;
   reminder_time: string | null;
+  age?: number | null;
+  referral_source?: string | null;
+  target_level?: string | null;
 }
 
 export interface Access {
@@ -24,6 +27,7 @@ export interface Access {
   trial_ends_at: string | null;
   trial_seconds_left: number;
   subscription_expires_at: string | null;
+  scopes?: string[];
 }
 
 export interface Me {

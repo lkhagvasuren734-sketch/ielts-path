@@ -24,6 +24,10 @@ def complete_onboarding(db: Session, user: User, data: OnboardingIn) -> UserProf
     p.target_exam_date = data.target_exam_date
     p.daily_study_minutes = data.daily_study_minutes
     p.main_objective = data.main_objective
+    p.age, p.referral_source = data.age, data.referral_source
+    p.target_level = data.target_level.value if data.target_level else None
+    if data.full_name:
+        user.full_name = data.full_name.strip()
     if data.self_reported_level in FOUNDATION_LEVELS:
         # Path A: start learning immediately, placement test optional.
         p.entry_path = EntryPath.foundation

@@ -1,8 +1,27 @@
 """Practice IELTS sets: timed parts per skill (3 reading passages, 4 listening sections), hidden answer keys, grading and bands, review of each answer, history."""
 from app.seed.ielts_sets import TESTS
-from tests.conftest import auth_headers, register
+from sqlalchemy import select
+
+from app.models import User
+from app.models.enums import CEFRLevel
+from tests.conftest import auth_headers, register as _register
 
 BASE = "/api/v1/ielts-tests"
+
+
+def register(client, email="student@example.com", **kw):
+    """A student who already passed the B1 exam (level B2), so IELTS is open."""
+    tokens = _register(client, email=email, **kw)
+    from app.db.session import SessionLocal
+    with SessionLocal() as db:
+        u = db.scalar(select(User).where(User.email == email))
+        from app.models import UserProfile
+        if u.profile is None:
+            db.add(UserProfile(user_id=u.id, current_level=CEFRLevel.B2))
+        else:
+            u.profile.current_level = CEFRLevel.B2
+        db.commit()
+    return tokens
 
 
 def _test(slug):
@@ -112,3 +131,10 @@ def test_each_part_is_its_own_test(client, seeded):
     r = client.post(f"{BASE}/set-01-reading-part-3/submit", headers=h, json={"answers": _keys("set-01-reading-part-3")}).json()
     assert r["result"]["raw"] == r["result"]["total"] == 14
     assert client.get(f"{BASE}/set-01-listening-part-4/audio/0", headers=h).json()["lines"]
+
+
+def test_ielts_needs_b1_exam_and_ielts_plan(client, seeded, db):
+    tokens = _register(client, email="low@example.com")
+    h = auth_headers(tokens)
+    assert client.get(f"{BASE}/set-01-reading", headers=h).status_code == 409
+    assert client.get(BASE, headers=h).json()[0]["locked"] == "level_locked"

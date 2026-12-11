@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Literal
 from decimal import Decimal
 
 from pydantic import BaseModel, Field, field_validator
@@ -20,6 +21,10 @@ class OnboardingIn(BaseModel):
     target_exam_date: date | None = None
     daily_study_minutes: int = Field(ge=10, le=300)
     main_objective: LearningObjective
+    full_name: str | None = Field(default=None, min_length=1, max_length=120)
+    age: int | None = Field(default=None, ge=5, le=99)
+    referral_source: Literal["facebook", "instagram", "internet", "friend", "ads", "other"] | None = None
+    target_level: CEFRLevel | None = None  # general English: the level the student wants to reach
 
     @field_validator("target_band")
     @classmethod

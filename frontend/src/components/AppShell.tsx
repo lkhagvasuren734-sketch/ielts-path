@@ -20,6 +20,9 @@ const NAV: { href: string; key: DictKey; icon: string }[] = [
   { href: "/ielts", key: "nav.ielts", icon: "ielts" },
   { href: "/ielts-tests", key: "nav.ieltsTests", icon: "ielts" },
   { href: "/progress", key: "nav.progress", icon: "progress" },
+  { href: "/goal-plan", key: "nav.goalPlan", icon: "dashboard" },
+  { href: "/levels", key: "nav.levels", icon: "learning" },
+  { href: "/feedback", key: "nav.feedback", icon: "bell" },
   { href: "/membership", key: "nav.membership", icon: "membership" },
   { href: "/profile", key: "nav.profile", icon: "profile" },
 ];

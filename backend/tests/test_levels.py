@@ -40,14 +40,15 @@ def test_a1_has_one_unit_per_grammar_point_and_ends_with_exam(client, db, seeded
 
 def test_next_level_is_locked_until_exam_passed(client, db, seeded):
     h = _onboard(client)
-    a2 = client.get("/api/v1/courses/general-a2", headers=h).json()
+    assert client.get("/api/v1/courses/general-a2", headers=h).json()["level_locked"] is False  # A1-A2 are open to everyone
+    a2 = client.get("/api/v1/courses/general-b1", headers=h).json()
     assert a2["level_locked"] is True
     first = a2["modules"][0]["lessons"][0]
     assert first["lock_reason"] == "level_locked"
     r = client.get(f"/api/v1/lessons/{first['id']}", headers=h)
     assert r.status_code == 409 and r.json()["error"]["code"] == "level_locked"
     listed = {c["slug"]: c["level_locked"] for c in client.get("/api/v1/courses", headers=h).json()}
-    assert listed["general-a1"] is False and listed["general-a2"] is True and listed["ielts-academic"] is False
+    assert listed["general-a1"] is False and listed["general-a2"] is False and listed["general-b1"] is True and listed["ielts-academic"] is True
 
 
 def test_passing_level_exam_moves_student_up(client, db, seeded):
@@ -70,7 +71,7 @@ def test_passing_level_exam_moves_student_up(client, db, seeded):
     answers = [_correct(db, q) if i % 2 else {"question_id": q["id"], "key": "zz", "text": "zz"} for i, q in enumerate(ex["questions"])]
     r = client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h, json={"answers": answers}).json()
     assert r["lesson_completed_now"] is False
-    assert client.get("/api/v1/courses/general-a2", headers=h).json()["level_locked"] is True
+    assert client.get("/api/v1/courses/general-a2", headers=h).json()["level_locked"] is False
     # Retake and pass.
     r = client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h,
                     json={"answers": [_correct(db, q) for q in ex["questions"]]}).json()

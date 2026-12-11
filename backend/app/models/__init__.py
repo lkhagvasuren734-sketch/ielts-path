@@ -1,6 +1,7 @@
 from app.models.admin import AdminAuditLog
 from app.models.billing import Payment, PaymentEvent, Receipt, Subscription, SubscriptionPlan
 from app.models.content import Assessment, Course, Exercise, Lesson, LessonContent, Module, Question
+from app.models.feedback import FeedbackMessage
 from app.models.ielts_test import IeltsTest, IeltsTestAttempt
 from app.models.learning import (
     AIFeedback, Answer, AssessmentAttempt, AssessmentResult, DailyLearningPlan, LearningActivity, LearningStreak,
@@ -11,7 +12,7 @@ from app.models.user import AppSetting, RefreshToken, User, UserProfile
 
 __all__ = [
     "AdminAuditLog", "AIFeedback", "Answer", "AppSetting", "Assessment", "AssessmentAttempt", "AssessmentResult", "Course",
-    "DailyLearningPlan", "Exercise", "IeltsTest", "IeltsTestAttempt", "LearningActivity", "LearningStreak", "Lesson", "LessonContent",
+    "DailyLearningPlan", "Exercise", "FeedbackMessage", "IeltsTest", "IeltsTestAttempt", "LearningActivity", "LearningStreak", "Lesson", "LessonContent",
     "LessonProgress", "LevelExamResult", "ListeningAttempt", "MediaFile", "Module", "Notification", "Payment", "PaymentEvent",
     "Question", "Receipt", "RefreshToken", "SpeakingAttempt", "StudentSkillScore", "StudentVocabulary",
     "Subscription", "SubscriptionPlan", "User", "UserProfile", "Vocabulary", "WritingSubmission",

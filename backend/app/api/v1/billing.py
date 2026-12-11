@@ -11,7 +11,7 @@ from app.core.config import get_settings
 from app.core.rate_limit import rate_limit
 from app.models import Payment, Receipt, Subscription, SubscriptionPlan
 from app.services import bank_transfer, billing
-from app.services.access import get_access_state
+from app.services.access import PLAN_SCOPES, get_access_state
 from app.services.payments.gateway import get_gateway
 from app.services.settings_store import get_setting, set_setting
 
@@ -19,7 +19,7 @@ router = APIRouter(prefix="/billing", tags=["billing"])
 
 
 class CheckoutIn(BaseModel):
-    plan_code: str = Field(default="monthly", max_length=40)
+    plan_code: str = Field(max_length=40)
     method: Literal["qpay", "bank_transfer"] = "qpay"
 
 
@@ -34,10 +34,11 @@ class RejectIn(BaseModel):
 
 @router.get("/plans")
 def plans(db: DB) -> list[dict]:
-    rows = db.scalars(select(SubscriptionPlan).where(SubscriptionPlan.is_active.is_(True)).order_by(SubscriptionPlan.price_mnt))
+    rows = db.scalars(select(SubscriptionPlan).where(SubscriptionPlan.is_active.is_(True),
+                                                 SubscriptionPlan.code != "monthly").order_by(SubscriptionPlan.price_mnt, SubscriptionPlan.code))
     trial = get_setting(db, "trial_hours")
     return [{"id": p.id, "code": p.code, "name_en": p.name_en, "name_mn": p.name_mn, "price_mnt": p.price_mnt,
-             "duration_days": p.duration_days, "renewal": "manual", "trial_hours": trial} for p in rows]
+             "duration_days": p.duration_days, "scopes": list(PLAN_SCOPES.get(p.code, ())), "renewal": "manual", "trial_hours": trial} for p in rows]
 
 
 @router.get("/status")

@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 
 type TestCard = {
   slug: string; skill: string; title: string; title_mn: string | null; description: string | null; description_mn: string | null;
-  minutes: number; part_minutes?: number[]; question_count: number; attempts: number; best_band: number | null; last_attempt_id: string | null;
+  minutes: number; locked?: string | null; part_minutes?: number[]; question_count: number; attempts: number; best_band: number | null; last_attempt_id: string | null;
 };
 type Hist = { id: string; slug: string; skill: string; title: string; title_mn: string | null; band: number | null; raw: number | null; total: number | null; created_at: string };
 
@@ -46,6 +46,14 @@ export default function IeltsTestsPage() {
         {mn ? "Эдгээр тестийг энэ платформд зориулан бичсэн (Cambridge-ийн жинхэнэ тест биш). Band оноо нь тооцоолсон дүн бөгөөд албан ёсны IELTS үр дүн биш."
           : "These tests were written for this platform (they are not Cambridge test papers). Band scores are estimates, not official IELTS results."}
       </p>
+      {tests[0]?.locked && (
+        <div role="status" className="rounded-xl border border-navy-200 bg-navy-50 px-4 py-3 text-sm text-navy-900">
+          {tests[0].locked === "level_locked"
+            ? (mn ? "IELTS хичээл, тестүүд B1 түвшний шалгалтад тэнцсэний дараа нээгдэнэ." : "IELTS lessons and tests open after you pass the B1 level exam.")
+            : (mn ? "IELTS багц (49,900 ₮) эсвэл B2+ багц (69,900 ₮) шаардлагатай." : "An IELTS plan (49,900 MNT) or the B2+ bundle (69,900 MNT) is required.")}{" "}
+          <Link href={tests[0].locked === "level_locked" ? "/learning" : "/membership"} className="font-semibold underline">{tests[0].locked === "level_locked" ? (mn ? "Хичээл рүү" : "Go to lessons") : (mn ? "Багц авах" : "Get a plan")}</Link>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {SKILLS.map((s) => (
           <button key={s} onClick={() => setSkill(s)} aria-pressed={skill === s}

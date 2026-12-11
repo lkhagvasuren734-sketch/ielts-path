@@ -14,9 +14,30 @@ def user_level(user: User) -> str:
     return (lvl.value if hasattr(lvl, "value") else lvl) or "A1"
 
 
+IELTS_MIN_LEVEL = "B2"  # passing the B1 level exam promotes a student to B2, which opens IELTS
+
+
+def course_scope(course: Course) -> str | None:
+    """The plan scope that pays for a course: its CEFR level, or "IELTS" for the IELTS track."""
+    if course.track == Track.ielts_academic:
+        return "IELTS"
+    return course.cefr_level.value if course.cefr_level else None
+
+
+def ielts_level_locked(user: User) -> bool:
+    return user.role != Role.admin and CEFR_ORDER.index(user_level(user)) < CEFR_ORDER.index(IELTS_MIN_LEVEL)
+
+
 def course_level_locked(user: User, course: Course) -> bool:
-    """A General English level opens once the student has reached it (placement test or the previous level exam)."""
-    if user.role == Role.admin or course.track != Track.general_english or not course.cefr_level:
+    """A1 and A2 are open to everyone. B1 and above open once the student has reached the level (placement or the
+    previous level exam). IELTS opens after the B1 exam is passed."""
+    if user.role == Role.admin:
+        return False
+    if course.track == Track.ielts_academic:
+        return ielts_level_locked(user)
+    if course.track != Track.general_english or not course.cefr_level:
+        return False
+    if CEFR_ORDER.index(course.cefr_level.value) <= CEFR_ORDER.index("A2"):
         return False
     return CEFR_ORDER.index(course.cefr_level.value) > CEFR_ORDER.index(user_level(user))
 

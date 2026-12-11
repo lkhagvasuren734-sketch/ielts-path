@@ -64,6 +64,9 @@ class ProfileOut(ORMModel):
     onboarding_completed: bool
     timezone: str
     reminder_time: str | None
+    age: int | None = None
+    referral_source: str | None = None
+    target_level: str | None = None
 
 
 class AccessOut(BaseModel):
@@ -72,6 +75,7 @@ class AccessOut(BaseModel):
     trial_ends_at: datetime | None
     trial_seconds_left: int
     subscription_expires_at: datetime | None
+    scopes: list[str] = []
 
 
 class UserOut(ORMModel):

@@ -23,9 +23,7 @@ export function PlatformSettings() {
     <form onSubmit={save}>
       <Section title={t("Гишүүнчлэл ба туршилт", "Membership and trial")}>
         <div className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div><label className="label" htmlFor="pr">{t("Үнэ (₮)", "Price (MNT)")}</label>
-              <input id="pr" type="number" min={1000} step={1000} className="input" value={s.price_mnt} onChange={(e) => setS({ ...s, price_mnt: Number(e.target.value) })} /></div>
+          <div className="grid gap-4 sm:grid-cols-2">
             <div><label className="label" htmlFor="du">{t("Хугацаа (хоног)", "Length (days)")}</label>
               <input id="du" type="number" min={1} max={366} className="input" value={s.duration_days} onChange={(e) => setS({ ...s, duration_days: Number(e.target.value) })} /></div>
             <div><label className="label" htmlFor="th">{t("Туршилт (цаг)", "Free trial (hours)")}</label>
@@ -37,7 +35,35 @@ export function PlatformSettings() {
           <div className="flex items-center gap-3"><button className="btn-primary">{t("Хадгалах", "Save")}</button>{msg && <Notice kind={msg.kind}>{msg.text}</Notice>}</div>
         </div>
       </Section>
+      <PlanPrices />
     </form>
+  );
+}
+
+function PlanPrices() {
+  const { mn, t } = useMn();
+  const [plans, setPlans] = useState<{ code: string; name_mn: string; name_en: string; price_mnt: number }[] | null>(null);
+  const [edit, setEdit] = useState<Record<string, number>>({});
+  const [msg, setMsg] = useState<Msg>(null);
+  useEffect(() => { api.get<typeof plans>("/admin/plans").then(setPlans); }, []);
+  if (!plans) return <Spinner />;
+  async function save(code: string) {
+    try { setPlans(await api.put<NonNullable<typeof plans>>(`/admin/plans/${code}`, { price_mnt: edit[code] })); setMsg({ kind: "ok", text: t("Үнэ хадгаллаа", "Price saved") }); }
+    catch (err) { setMsg({ kind: "error", text: errText(err, mn) }); }
+  }
+  return (
+    <div className="mt-6"><Section title={t("Багцын үнэ", "Plan prices")}>
+      <div className="space-y-2">
+        {plans.map((p) => (
+          <div key={p.code} className="flex items-center gap-3">
+            <span className="w-56 text-sm font-medium">{mn ? p.name_mn : p.name_en}</span>
+            <input aria-label={p.code} type="number" min={1000} step={100} className="input max-w-40" value={edit[p.code] ?? p.price_mnt} onChange={(e) => setEdit({ ...edit, [p.code]: Number(e.target.value) })} />
+            <button type="button" className="btn-outline" disabled={edit[p.code] === undefined || edit[p.code] === p.price_mnt} onClick={() => save(p.code)}>{t("Хадгалах", "Save")}</button>
+          </div>
+        ))}
+      </div>
+      {msg && <div className="mt-3"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
+    </Section></div>
   );
 }
 

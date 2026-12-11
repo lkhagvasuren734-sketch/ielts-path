@@ -10,7 +10,7 @@ import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
 
-type Plan = { id: string; code: string; name_en: string; name_mn: string; price_mnt: number; duration_days: number; trial_hours: number };
+type Plan = { scopes?: string[]; id: string; code: string; name_en: string; name_mn: string; price_mnt: number; duration_days: number; trial_hours: number };
 type Pay = { id: string; status: string; amount_mnt: number; created_at: string; paid_at: string | null; sandbox: boolean; receipt_id: string | null };
 type Status = {
   access: { state: string; trial_seconds_left: number; subscription_expires_at: string | null; trial_ends_at: string | null };
@@ -23,6 +23,7 @@ export default function MembershipPage() {
   const { t, lang, pick } = useI18n();
   const mn = lang === "mn";
   const [plans, setPlans] = useState<Plan[] | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [history, setHistory] = useState<Pay[]>([]);
   const { reload } = useMe();
@@ -55,7 +56,18 @@ export default function MembershipPage() {
         {a.state === "expired" && <p className="mt-1 text-sm text-slate-600">{t("trial.expired")}</p>}
       </section>
 
-      {plans.map((p) => (
+      <h2 className="mb-3 text-lg font-semibold text-navy-900">{mn ? "Багцаа сонгох" : "Choose a plan"}</h2>
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {plans.map((p) => (
+          <button key={p.id} onClick={() => setSelected(p.code)} aria-pressed={(selected ?? plans[0].code) === p.code}
+            className={`rounded-2xl border p-4 text-left transition ${(selected ?? plans[0].code) === p.code ? "border-navy-800 bg-navy-800 text-white" : "border-slate-200 bg-white hover:border-navy-300"}`}>
+            <div className="font-semibold">{pick(p.name_en, p.name_mn)}</div>
+            <div className="mt-1 text-lg font-bold">{p.price_mnt.toLocaleString("en-US")} ₮</div>
+            <div className="text-xs opacity-70">{mn ? `${p.duration_days} хоног` : `${p.duration_days} days`}</div>
+          </button>
+        ))}
+      </div>
+      {plans.filter((p) => p.code === (selected ?? plans[0].code)).map((p) => (
         <section key={p.id} className="card overflow-hidden">
           <div className="bg-navy-900 p-6 text-white">
             <h2 className="text-lg font-semibold">{pick(p.name_en, p.name_mn)}</h2>

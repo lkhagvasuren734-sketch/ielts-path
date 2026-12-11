@@ -3,7 +3,7 @@ from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
 
 from app.api.deps import DB, CurrentUser, PremiumUser
-from app.services import reports, study_plan
+from app.services import goal_plan, reports, study_plan
 
 router = APIRouter(tags=["plan"])
 
@@ -37,3 +37,9 @@ def plan_item(key: str, data: ItemIn, user: PremiumUser, db: DB) -> dict:
 @router.get("/reports/weekly")
 def weekly_report(user: CurrentUser, db: DB, weeks_ago: int = Query(0, ge=0, le=12)) -> dict:
     return reports.weekly(db, user, weeks_ago)
+
+
+@router.get("/plan/goal")
+def goal(user: CurrentUser, db: DB) -> dict:
+    """The level-up plan: how long it takes to reach the student's goal, and what to focus on."""
+    return goal_plan.build(db, user)

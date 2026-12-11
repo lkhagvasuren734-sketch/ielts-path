@@ -5,11 +5,13 @@ import { useState } from "react";
 import { ErrorNote, LanguageToggle, Logo, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { LEVELS, OBJECTIVES } from "@/lib/levels";
+import GoalPlanView from "@/components/GoalPlanView";
+import { LEVELS } from "@/lib/levels";
 import { MeProvider, useMe } from "@/lib/me";
 import type { CEFR, Me } from "@/lib/types";
 
-const BANDS = ["4.0", "4.5", "5.0", "5.5", "6.0", "6.5", "7.0", "7.5", "8.0", "8.5", "9.0"];
+const SOURCES = [["facebook", "Facebook", "Facebook"], ["instagram", "Instagram", "Instagram"], ["internet", "Интернэт", "Internet"],
+  ["friend", "Танил", "A friend"], ["ads", "Зарын самбар", "Notice board"], ["other", "Бусад", "Other"]] as const;
 const MINUTES = [20, 30, 45, 60, 90, 120];
 
 function Onboarding() {
@@ -20,9 +22,14 @@ function Onboarding() {
   const [step, setStep] = useState(0);
   const [level, setLevel] = useState<CEFR | null>(me?.profile?.self_reported_level ?? null);
   const [band, setBand] = useState("6.5");
+  const [name, setName] = useState(me?.user.full_name ?? "");
+  const [age, setAge] = useState("");
+  const [source, setSource] = useState("");
+  const [goal, setGoal] = useState<"ielts" | "general">("ielts");
+  const [targetLevel, setTargetLevel] = useState<CEFR>("B2");
+  const [done, setDone] = useState<Me | null>(null);
   const [examDate, setExamDate] = useState("");
   const [minutes, setMinutes] = useState(60);
-  const [objective, setObjective] = useState("ielts_academic");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   if (loading || !me) return <Spinner />;
@@ -32,17 +39,35 @@ function Onboarding() {
     setError(null);
     try {
       const r = await api.post<Me>("/profile/onboarding", {
-        self_reported_level: level, target_band: band, target_exam_date: examDate || null,
-        daily_study_minutes: minutes, main_objective: objective,
+        self_reported_level: level, target_band: goal === "ielts" ? band : null, target_exam_date: goal === "ielts" ? examDate || null : null,
+        daily_study_minutes: minutes, main_objective: goal === "ielts" ? "ielts_academic" : "general_english",
+        full_name: name.trim(), age: Number(age), referral_source: source,
+        target_level: goal === "general" ? targetLevel : null,
       });
-      router.replace(r.profile?.placement_required ? "/placement" : "/dashboard");
+      setDone(r);
     } catch (e) {
       setError(e instanceof ApiError ? (mn && e.messageMn) || e.message : "Error");
       setBusy(false);
     }
   }
 
-  const steps = [mn ? "Түвшин" : "Level", mn ? "Зорилго" : "Goal", mn ? "Цаг" : "Time"];
+  const bandNum = Number(band);
+  const bandOk = bandNum >= 4 && bandNum <= 9 && (bandNum * 2) % 1 === 0;
+  const aboutOk = name.trim().length > 0 && Number(age) >= 5 && Number(age) <= 99 && source !== "";
+  const stepOk = [aboutOk, goal === "general" || bandOk, !!level, true];
+  const steps = [mn ? "Тухай" : "About you", mn ? "Зорилго" : "Goal", mn ? "Түвшин" : "Level", mn ? "Цаг" : "Time"];
+  if (done) {
+    return (
+      <div className="mx-auto max-w-2xl px-5 py-6">
+        <div className="flex items-center justify-between"><Logo /><LanguageToggle /></div>
+        <h1 className="mt-8 mb-4 text-2xl font-bold text-navy-900">{mn ? "Таны суралцах төлөвлөгөө" : "Your learning plan"}</h1>
+        <GoalPlanView />
+        <div className="mt-8 flex justify-end">
+          <button className="btn-accent" onClick={() => router.replace(done.profile?.placement_required ? "/placement" : "/dashboard")}>{mn ? "Эхлэх" : "Start learning"}</button>
+        </div>
+      </div>
+    );
+  }
   const isFoundation = level === "A1" || level === "A2";
   return (
     <div className="mx-auto max-w-2xl px-5 py-6">
@@ -59,6 +84,24 @@ function Onboarding() {
       <div className="mt-8">
         {error && <div className="mb-4"><ErrorNote message={error} /></div>}
         {step === 0 && (
+          <section className="space-y-5">
+            <h1 className="text-2xl font-bold text-navy-900">{mn ? "Тантай танилцъя" : "Tell us about you"}</h1>
+            <div><label className="label" htmlFor="nm">{mn ? "Нэр" : "Name"}</label>
+              <input id="nm" className="input" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} /></div>
+            <div><label className="label" htmlFor="ag">{mn ? "Нас" : "Age"}</label>
+              <input id="ag" type="number" min={5} max={99} className="input" value={age} onChange={(e) => setAge(e.target.value)} /></div>
+            <div>
+              <span className="label">{mn ? "Манай сайтыг хаанаас олж мэдсэн бэ?" : "How did you find our site?"}</span>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {SOURCES.map(([k, m, e]) => (
+                  <button key={k} type="button" onClick={() => setSource(k)} aria-pressed={source === k}
+                    className={`rounded-xl border px-4 py-3 text-sm font-medium ${source === k ? "border-navy-700 bg-navy-50 text-navy-900" : "border-slate-200 bg-white text-slate-700"}`}>{mn ? m : e}</button>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+        {step === 2 && (
           <section>
             <h1 className="text-2xl font-bold text-navy-900">{mn ? "Таны англи хэлний одоогийн түвшин?" : "What is your current English level?"}</h1>
             <p className="mt-1 text-sm text-slate-600">{mn ? "Эргэлзэж байвал доод түвшинг сонгоорой. Дараа нь өөрчилж болно." : "Not sure? Choose the lower level. You can change it later."}</p>
@@ -87,32 +130,41 @@ function Onboarding() {
         )}
         {step === 1 && (
           <section className="space-y-6">
-            <h1 className="text-2xl font-bold text-navy-900">{mn ? "Таны зорилго" : "Your goal"}</h1>
-            <div>
-              <span className="label">{mn ? "Гол зорилго" : "Main objective"}</span>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {OBJECTIVES.map((o) => (
-                  <button key={o.code} type="button" onClick={() => setObjective(o.code)} aria-pressed={objective === o.code}
-                    className={`rounded-xl border px-4 py-3 text-left text-sm font-medium ${objective === o.code ? "border-navy-700 bg-navy-50 text-navy-900" : "border-slate-200 bg-white text-slate-700"}`}>
-                    {mn ? o.mn : o.en}
-                  </button>
-                ))}
+            <h1 className="text-2xl font-bold text-navy-900">{mn ? "Англи хэлийг яагаад сурч байна вэ?" : "Why are you learning English?"}</h1>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {([["ielts", "IELTS оноотой болох", "Get an IELTS score"], ["general", "Англи хэлний ерөнхий мэдлэгээ сайжруулах", "Improve my general English"]] as const).map(([k, m, e]) => (
+                <button key={k} type="button" onClick={() => setGoal(k)} aria-pressed={goal === k}
+                  className={`card p-4 text-left font-medium ${goal === k ? "border-navy-700 ring-2 ring-navy-200" : "hover:border-navy-300"}`}>{mn ? m : e}</button>
+              ))}
+            </div>
+            {goal === "ielts" ? (
+              <>
+                <div>
+                  <label className="label" htmlFor="band">{mn ? "Зорьж буй IELTS оноо (4.0 - 9.0)" : "Target IELTS score (4.0 - 9.0)"}</label>
+                  <input id="band" type="number" min={4} max={9} step={0.5} className="input max-w-40" value={band} onChange={(e) => setBand(e.target.value)} />
+                  {!bandOk && <p className="mt-1 text-xs text-red-700">{mn ? "4.0-9.0 хооронд, 0.5-аар бич." : "Enter a score from 4.0 to 9.0 in steps of 0.5."}</p>}
+                </div>
+                <div>
+                  <label className="label" htmlFor="date">{mn ? "Шалгалт өгөх огноо (заавал биш)" : "Exam date (optional)"}</label>
+                  <input id="date" type="date" className="input" value={examDate} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setExamDate(e.target.value)} />
+                </div>
+              </>
+            ) : (
+              <div>
+                <span className="label">{mn ? "Хүрэхийг хүсэж буй түвшин" : "The level you want to reach"}</span>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {LEVELS.map((l) => (
+                    <button key={l.code} type="button" onClick={() => setTargetLevel(l.code)} aria-pressed={targetLevel === l.code}
+                      className={`rounded-xl border px-4 py-3 text-left ${targetLevel === l.code ? "border-navy-700 bg-navy-50" : "border-slate-200 bg-white"}`}>
+                      <span className="font-bold text-navy-900">{l.code}</span> <span className="text-sm text-slate-600">{mn ? l.mn : l.en}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-            <div>
-              <label className="label" htmlFor="band">{mn ? "Зорилтот IELTS оноо" : "Target IELTS band"}</label>
-              <select id="band" className="input" value={band} onChange={(e) => setBand(e.target.value)}>
-                {BANDS.map((b) => <option key={b}>{b}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className="label" htmlFor="date">{mn ? "Шалгалт өгөх огноо (заавал биш)" : "Exam date (optional)"}</label>
-              <input id="date" type="date" className="input" value={examDate} min={new Date().toISOString().slice(0, 10)}
-                onChange={(e) => setExamDate(e.target.value)} />
-            </div>
+            )}
           </section>
         )}
-        {step === 2 && (
+        {step === 3 && (
           <section>
             <h1 className="text-2xl font-bold text-navy-900">{mn ? "Өдөрт хэдэн минут суралцах вэ?" : "How much time can you study each day?"}</h1>
             <p className="mt-1 text-sm text-slate-600">{mn ? "Бид таны өдөр тутмын төлөвлөгөөг үүнд тохируулна." : "We'll fit your daily plan to this."}</p>
@@ -131,10 +183,10 @@ function Onboarding() {
 
       <div className="mt-10 flex justify-between">
         <button className="btn-ghost" onClick={() => setStep(step - 1)} disabled={step === 0}>{mn ? "Буцах" : "Back"}</button>
-        {step < 2 ? (
-          <button className="btn-primary" onClick={() => setStep(step + 1)} disabled={!level}>{mn ? "Үргэлжлүүлэх" : "Continue"}</button>
+        {step < 3 ? (
+          <button className="btn-primary" onClick={() => setStep(step + 1)} disabled={!stepOk[step]}>{mn ? "Үргэлжлүүлэх" : "Continue"}</button>
         ) : (
-          <button className="btn-accent" onClick={finish} disabled={busy || !level}>{busy ? "…" : mn ? "Эхлэх" : "Start learning"}</button>
+          <button className="btn-accent" onClick={finish} disabled={busy || !level}>{busy ? "…" : mn ? "Төлөвлөгөө харах" : "See my plan"}</button>
         )}
       </div>
     </div>

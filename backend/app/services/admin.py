@@ -210,11 +210,28 @@ def update_platform_settings(db: Session, admin: User, data: dict) -> dict:
     if data.get("price_mnt") is not None:
         plan.price_mnt = data["price_mnt"]
     if data.get("duration_days") is not None:
-        plan.duration_days = data["duration_days"]
+        for p in db.scalars(select(SubscriptionPlan)):
+            p.duration_days = data["duration_days"]
     after = get_platform_settings(db)
     audit(db, admin, "settings.update", "settings", None, {"before": before, "after": after})
     db.commit()
     return after
+
+
+def list_plans(db: Session) -> list[dict]:
+    rows = db.scalars(select(SubscriptionPlan).where(SubscriptionPlan.code != "monthly").order_by(SubscriptionPlan.price_mnt, SubscriptionPlan.code))
+    return [{"code": p.code, "name_mn": p.name_mn, "name_en": p.name_en, "price_mnt": p.price_mnt, "duration_days": p.duration_days} for p in rows]
+
+
+def set_plan_price(db: Session, admin: User, code: str, price_mnt: int) -> list[dict]:
+    plan = db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == code, SubscriptionPlan.code != "monthly"))
+    if plan is None:
+        raise not_found("Plan")
+    before = plan.price_mnt
+    plan.price_mnt = price_mnt  # applies to new checkouts only; open invoices keep their amount
+    audit(db, admin, "plan.price", "plan", None, {"code": code, "before": before, "after": price_mnt})
+    db.commit()
+    return list_plans(db)
 
 
 # --- announcements ---------------------------------------------------------------------------------

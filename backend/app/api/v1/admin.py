@@ -82,6 +82,20 @@ def put_settings(data: SettingsIn, admin: AdminUser, db: DB) -> dict:
     return svc.update_platform_settings(db, admin, data.model_dump())
 
 
+class PlanPriceIn(BaseModel):
+    price_mnt: int = Field(ge=1000, le=10_000_000)
+
+
+@router.get("/plans")
+def list_plans(admin: AdminUser, db: DB) -> list[dict]:
+    return svc.list_plans(db)
+
+
+@router.put("/plans/{code}")
+def put_plan_price(code: str, data: PlanPriceIn, admin: AdminUser, db: DB) -> list[dict]:
+    return svc.set_plan_price(db, admin, code, data.price_mnt)
+
+
 class AnnouncementIn(BaseModel):
     audience: Literal["all", "members", "trial", "no_access"] = "all"
     title_en: str = Field(min_length=2, max_length=200)

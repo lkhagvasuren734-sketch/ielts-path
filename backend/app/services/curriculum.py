@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.core.errors import AppError, not_found, subscription_required
 from app.models import Course, Exercise, Lesson, LessonProgress, Module, User
 from app.models.enums import ProgressStatus, Role, Track
-from app.services.levels import course_level_locked
+from app.services.levels import course_level_locked, course_scope
 from app.services.access import get_access_state
 
 
@@ -86,7 +86,7 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
             if not l.is_published:
                 continue
             p = progress.get(l.id)
-            reason = lesson_lock(user, l, prev_of[l.id], progress, access.has_premium, placement_required, level_locked)
+            reason = lesson_lock(user, l, prev_of[l.id], progress, access.covers(course_scope(course)), placement_required, level_locked)
             status = p.status if p else ProgressStatus.not_started
             done += status == ProgressStatus.completed
             items.append({
@@ -140,7 +140,7 @@ def open_lesson(db: Session, user: User, lesson_id: uuid.UUID) -> tuple[Lesson, 
     nxt = lessons[idx + 1] if idx is not None and idx + 1 < len(lessons) else None
     progress = progress_map(db, user.id, [lesson.id] + ([prev.id] if prev else []))
     access = get_access_state(db, user)
-    reason = lesson_lock(user, lesson, prev, progress, access.has_premium,
+    reason = lesson_lock(user, lesson, prev, progress, access.covers(course_scope(lesson.module.course)),
                          bool(user.profile and user.profile.placement_required),
                          course_level_locked(user, lesson.module.course))
     if reason == "subscription_required":
