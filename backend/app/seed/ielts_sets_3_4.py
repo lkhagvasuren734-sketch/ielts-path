@@ -202,4 +202,4 @@ E. What can be done? Some experts suggest that people should treat free time in 
         "Describe a time when you helped someone.\nYou should say: who you helped, what the problem was, what you did, and explain how you felt about it.",
         ["Why do some people find it hard to ask for help?", "Should schools teach children to help others?", "How has technology changed the way people help each other?"]),
 }
-TESTS = [make_test(n, sk, parts) for n, S in ((3, SET3), (4, SET4)) for sk, parts in S.items()]
+SETS = {3: SET3, 4: SET4}

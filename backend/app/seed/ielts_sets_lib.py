@@ -94,10 +94,10 @@ def speaking_parts(p1, cue, p3):
     ]
 
 
-SKILL_TITLE = {"listening": ("Listening", "Сонсох"), "reading": ("Academic Reading", "Академик унших"), "writing": ("Academic Writing", "Академик бичих"), "speaking": ("Speaking", "Ярих")}
+SKILL_TITLE = {"listening": ("Listening", "Сонсох"), "reading": ("IELTS Reading", "IELTS унших"), "writing": ("IELTS Writing", "IELTS бичих"), "speaking": ("Speaking", "Ярих")}
 DESC = {
-    "listening": ("Two timed sections of 10 questions each: note or form completion, then a talk with multiple choice and completion.", "Хугацаатай 2 хэсэг, тус бүр 10 асуулт: тэмдэглэл бөглөх, дараа нь олон сонголттой ба бөглөх асуулттай лекц."),
-    "reading": ("Two timed passages (20 minutes each) with True/False/Not Given, Yes/No/Not Given, multiple choice and completion.", "Хугацаатай 2 эх (тус бүр 20 минут): True/False/Not Given, Yes/No/Not Given, олон сонголттой, бөглөх."),
+    "listening": ("Four timed sections, 40 questions: form and note completion, multiple choice, discussion and lecture.", "Хугацаатай 4 хэсэг, 40 асуулт: маягт ба тэмдэглэл бөглөх, олон сонголттой, хэлэлцүүлэг, лекц."),
+    "reading": ("Three timed passages (20 minutes each), 40 questions: True/False/Not Given, Yes/No/Not Given, multiple choice and completion.", "Хугацаатай 3 эх (тус бүр 20 минут), 40 асуулт: True/False/Not Given, Yes/No/Not Given, олон сонголттой, бөглөх."),
     "writing": ("Task 1 (20 minutes, 150 words) and Task 2 (40 minutes, 250 words).", "Task 1 (20 минут, 150 үг) болон Task 2 (40 минут, 250 үг)."),
     "speaking": ("Part 1 interview (about 5 minutes) and Parts 2 and 3: long turn plus discussion (about 9 minutes).", "1-р хэсэг ярилцлага (ойролцоогоор 5 минут), 2-3-р хэсэг: урт хариулт ба хэлэлцүүлэг (ойролцоогоор 9 минут)."),
 }

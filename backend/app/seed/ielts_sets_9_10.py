@@ -203,4 +203,4 @@ E. The writer's advice is therefore to treat a mistake as information, not as a 
         "Describe a time when you learned something from a mistake.\nYou should say: what the mistake was, when it happened, what you learned, and explain how it changed what you do.",
         ["Why are some people afraid of failure?", "Should schools reward effort or results?", "How can companies encourage employees to learn from errors?"]),
 }
-TESTS = [make_test(n, sk, parts) for n, S in ((9, SET9), (10, SET10)) for sk, parts in S.items()]
+SETS = {9: SET9, 10: SET10}

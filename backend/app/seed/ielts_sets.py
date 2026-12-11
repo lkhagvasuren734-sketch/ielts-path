@@ -1,4 +1,29 @@
-"""All IELTS practice sets: 10 sets x (listening, reading, writing, speaking), each with two timed parts."""
-from app.seed import ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_sets_9_10
+"""All IELTS practice sets: 10 sets x (Listening, Reading, Writing, Speaking) in the official full-test structure.
 
-TESTS = [t for m in (ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_sets_9_10) for t in m.TESTS]
+Listening: 4 sections x 10 questions (30 minutes). Reading: 3 passages (20 minutes each, 13-14 questions each, 40 in total).
+Writing: Task 1 (20 minutes) and Task 2 (40 minutes). Speaking: Part 1 (about 5 minutes), Parts 2 and 3 (about 9 minutes)."""
+from app.seed import ielts_ext_1, ielts_ext_2, ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_sets_9_10
+from app.seed.ielts_sets_lib import _q, make_test
+
+SETS = {}
+for m in (ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_sets_9_10):
+    SETS.update(m.SETS)
+EXT = [ielts_ext_1, ielts_ext_2]
+
+
+def _build():
+    tests = []
+    for n in sorted(SETS):
+        ext = next(m for m in EXT if n in m.L)
+        s = SETS[n]
+        rd = s["reading"]
+        for part_, items in zip(rd, ext.EXTRA[n]["reading"]):
+            part_["questions"].extend(_q(*it) for it in items)
+        rd.append(ext.R3[n])
+        s["listening"].extend(ext.L[n])
+        for sk, parts in s.items():
+            tests.append(make_test(n, sk, parts))
+    return tests
+
+
+TESTS = _build()

@@ -204,4 +204,4 @@ E. For those who want to work better, the advice is simple. Do one demanding tas
         "Describe a piece of technology you use every day.\nYou should say: what it is, how often you use it, what you use it for, and explain why it is important to you.",
         ["How has technology changed the way people work?", "Do you think people depend too much on technology?", "What will be the most important invention of the next twenty years?"]),
 }
-TESTS = [make_test(n, sk, parts) for n, S in ((5, SET5), (6, SET6)) for sk, parts in S.items()]
+SETS = {5: SET5, 6: SET6}

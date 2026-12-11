@@ -184,4 +184,4 @@ E. Taken together, these points suggest that rooftop farming will not replace tr
         "Describe a place you visited that you really enjoyed.\nYou should say: where it was, when you went, what you did there, and explain why you enjoyed it.",
         ["What are the advantages and disadvantages of tourism for a local community?", "Why do some people prefer to travel alone?", "Do you think people will travel more or less in the future? Why?"]),
 }
-TESTS = [make_test(n, sk, parts) for n, S in ((1, SET1), (2, SET2)) for sk, parts in S.items()]
+SETS = {1: SET1, 2: SET2}

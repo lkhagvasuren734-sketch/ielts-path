@@ -205,4 +205,4 @@ E. The writer argues that the answer is neither to ban robots nor to ignore the 
         "Describe an occasion when you had to wait for something.\nYou should say: what you were waiting for, where you were, how long you waited, and explain how you felt about waiting.",
         ["Are people today less patient than in the past?", "Why do some people dislike waiting more than others?", "How could technology reduce waiting times in public services?"]),
 }
-TESTS = [make_test(n, sk, parts) for n, S in ((7, SET7), (8, SET8)) for sk, parts in S.items()]
+SETS = {7: SET7, 8: SET8}
