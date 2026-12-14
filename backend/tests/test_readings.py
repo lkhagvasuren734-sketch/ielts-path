@@ -2,7 +2,7 @@
 from sqlalchemy import select
 
 from app.models import Course
-from app.seed.readings import sync_readings
+from app.seed.readings import _extras, sync_readings
 from app.seed.readings_a1 import READINGS
 
 
@@ -77,3 +77,29 @@ def test_every_c1_c2_unit_gets_a_reading(db, seeded):
         course = db.scalar(select(Course).where(Course.slug == slug))
         have = {m.slug for m in course.modules if any(l.slug == "read-it" for l in m.lessons)}
         assert set(R) <= have, set(R) - have
+
+
+def test_b1_c2_readings_are_longer_and_have_not_given(db, seeded):
+    sync_readings(db)
+    db.commit()
+    db.expire_all()
+    for slug in ("general-b1", "general-b2", "general-c1", "general-c2"):
+        course = db.scalar(select(Course).where(Course.slug == slug))
+        n = 0
+        extra = _extras()[slug]
+        for m in course.modules:
+            lesson = next((l for l in m.lessons if l.slug == "read-it"), None)
+            if lesson is None or m.slug not in extra:
+                continue
+            ex = lesson.exercises[0]
+            n += 1
+            assert len(ex.passage.split()) >= 150, (m.slug, len(ex.passage.split()))
+            answers = [q.correct_answer["key"] for q in ex.questions if q.question_type.value == "true_false_not_given"]
+            assert "c" in answers, m.slug          # a Not Given answer
+            assert len(ex.questions) >= 7
+        assert n > 0
+    # idempotent
+    before = sum(len(l.exercises[0].questions) for m in course.modules for l in m.lessons if l.slug == "read-it")
+    sync_readings(db); db.commit(); db.expire_all()
+    after = sum(len(l.exercises[0].questions) for m in db.scalar(select(Course).where(Course.slug == "general-c2")).modules for l in m.lessons if l.slug == "read-it")
+    assert before == after

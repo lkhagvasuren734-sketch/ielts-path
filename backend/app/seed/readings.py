@@ -12,7 +12,9 @@ from app.models import Course, Lesson
 from app.models.enums import ExerciseType as E
 from app.models.enums import LessonType as LT
 from app.models.enums import Skill as S
+from app.models import Question
 from app.seed.builder import _exercise
+from app.seed.builder import tfng
 
 log = logging.getLogger("seed")
 
@@ -31,15 +33,51 @@ def _all_readings() -> dict[str, dict]:
     return out
 
 
+def _extras() -> dict[str, dict]:
+    """B1-C2 second paragraphs plus a Not Given and a True statement (IELTS style)."""
+    out: dict[str, dict] = {}
+    for name, slug in (("b1", "general-b1"), ("b2", "general-b2"), ("c1", "general-c1"), ("c2", "general-c2")):
+        try:
+            mod = __import__(f"app.seed.readings_extra_{name}", fromlist=["EXTRA"])
+        except ModuleNotFoundError:
+            continue
+        out[slug] = mod.EXTRA
+    return out
+
+
+def _extend(data, extra):
+    title, passage, questions = data
+    para, ng, true = extra
+    return title, passage + "\n\n" + para, [*questions, tfng(ng, "Not Given"), tfng(true, "True")], para
+
+
 def sync_readings(db: Session) -> int:
     added = 0
+    extras = _extras()
+    updated = 0
     for course_slug, readings in _all_readings().items():
         course = db.scalar(select(Course).where(Course.slug == course_slug))
         if course is None:
             continue
         for m in course.modules:
             data = readings.get(m.slug)
-            if data is None or any(l.slug == "read-it" for l in m.lessons):
+            if data is None:
+                continue
+            extra = extras.get(course_slug, {}).get(m.slug)
+            para = None
+            if extra:
+                title, passage, questions, para = _extend(data, extra)
+                data = (title, passage, questions)
+            existing = next((l for l in m.lessons if l.slug == "read-it"), None)
+            if existing is not None:
+                ex = existing.exercises[0] if existing.exercises else None
+                if para and ex is not None and ex.passage and para not in ex.passage:
+                    ex.passage = ex.passage + "\n\n" + para
+                    n = len(ex.questions)
+                    for i, q in enumerate(questions[-2:]):
+                        q = {"points": 1, "difficulty": 2, **q, "grammar_tag": q.get("grammar_tag") or m.grammar_topic}
+                        ex.questions.append(Question(order_index=n + i, **q))
+                    updated += 1
                 continue
             title, passage, questions = data
             last = max(m.lessons, key=lambda l: l.order_index)
@@ -54,5 +92,5 @@ def sync_readings(db: Session) -> int:
             m.lessons.append(lr)
             db.flush()
             added += 1
-    log.info("reading lessons added: %d", added)
+    log.info("reading lessons added: %d, extended: %d", added, updated)
     return added
