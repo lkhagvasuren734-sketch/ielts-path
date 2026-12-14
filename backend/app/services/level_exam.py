@@ -28,8 +28,8 @@ from app.services.notifications import notify
 
 PASS_OVERALL = 70
 SECTION_MIN = 50
-SECTION_ORDER = ("grammar", "listening", "writing")
-SECTION_MN = {"grammar": "Дүрэм", "listening": "Сонсгол", "writing": "Бичих"}
+SECTION_ORDER = ("grammar", "reading", "listening", "writing")
+SECTION_MN = {"grammar": "Дүрэм", "reading": "Унших", "listening": "Сонсгол", "writing": "Бичих"}
 STUDY_DAYS_PER_WEEK = 5
 WRITING_RUBRIC_MAX = 90  # the automatic rubric is capped at 90
 
@@ -82,7 +82,7 @@ def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
             continue
         objective = [q for q in ex.questions if grading.is_objective(q)]
         correct = sum(1 for q in objective if latest[q.id].is_correct)
-        key = "listening" if skill == "listening" else "grammar"
+        key = skill if skill in ("listening", "reading") else "grammar"
         s = sections.setdefault(key, {"correct": 0, "total": 0})
         s["correct"] += correct
         s["total"] += len(objective)
@@ -137,6 +137,14 @@ ADVICE = {  # how to improve a weak section (our own study tips)
          "Алдааны дэвтэр хөтөл: буруу өгүүлбэр, зөв өгүүлбэр, дүрмийг нэг мөрөнд бич. Долоо хоногт хоёр удаа давт."),
         ("Write five new sentences of your own with each weak structure; real use fixes habits faster than reading.",
          "Сул бүтэц бүрээр өөрийн 5 шинэ өгүүлбэр бич. Бодитоор хэрэглэх нь уншихаас хурдан зуршил засна."),
+    ],
+    "reading": [
+        ("Read the text twice: first quickly for the main idea, then slowly to find the answer to each question.",
+         "Бичвэрийг хоёр уншаарай: эхлээд хурдан гол санааг, дараа нь асуулт бүрийн хариултыг олохоор удаан."),
+        ("Underline the key words in the question, then find the same or similar words in the text.",
+         "Асуултын түлхүүр үгийг зураад, бичвэрээс ижил эсвэл төстэй үгийг ол."),
+        ("Read a little every day: short texts at your level, and write down five new words with their meaning.",
+         "Өдөр бүр бага багаар унш: өөрийн түвшний богино бичвэр, 5 шинэ үг утгатай нь тэмдэглэ."),
     ],
     "listening": [
         ("Listen to the same short recording three times: first for the general idea, then for details, then with the transcript.",
@@ -217,7 +225,7 @@ def build_plan(db: Session, user: User, course: Course, exam: Lesson, sections: 
                 add(_lesson_item(l, "grammar", why_en, why_mn))
 
     # 2. Weak sections: listening and writing lessons from this level.
-    for key, ltype, limit in (("listening", LessonType.listening, 3), ("writing", LessonType.writing, 3)):
+    for key, ltype, limit in (("reading", LessonType.reading, 3), ("listening", LessonType.listening, 3), ("writing", LessonType.writing, 3)):
         s = sections.get(key)
         if not s or s["strong"]:
             continue

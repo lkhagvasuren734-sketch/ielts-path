@@ -10,7 +10,7 @@ import type { ExamResult, ExamSection } from "@/lib/types";
 import { RUBRIC_FLAGS } from "@/components/FeedbackPanel";
 
 const SECTION_LABEL: Record<string, [string, string]> = {
-  grammar: ["Grammar", "Дүрэм"], listening: ["Listening", "Сонсгол"], writing: ["Writing", "Бичих"],
+  grammar: ["Grammar", "Дүрэм"], reading: ["Reading", "Унших"], listening: ["Listening", "Сонсгол"], writing: ["Writing", "Бичих"],
 };
 
 function SectionCard({ name, s, min }: { name: string; s: ExamSection; min: number | null }) {
@@ -51,7 +51,7 @@ export default function ExamResultPage() {
   if (!r) return <Spinner />;
   const mn = lang === "mn";
   const weeks = Array.from(new Set(r.plan.items.map((i) => i.week))).sort((a, b) => a - b);
-  const sections = (["grammar", "listening", "writing"] as const).filter((k) => r.sections[k]);
+  const sections = (["grammar", "reading", "listening", "writing"] as const).filter((k) => r.sections[k]);
   const date = new Date(r.created_at).toLocaleDateString(mn ? "mn-MN" : "en-GB", { year: "numeric", month: "short", day: "numeric" });
 
   return (

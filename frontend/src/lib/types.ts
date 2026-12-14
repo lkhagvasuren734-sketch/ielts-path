@@ -101,7 +101,7 @@ export interface ExamPlanItem {
 }
 export interface ExamResultSummary {
   id: string; level: string; overall: number; passed: boolean; created_at: string; lesson_id: string;
-  sections: Partial<Record<"grammar" | "listening" | "writing", ExamSection>>;
+  sections: Partial<Record<"grammar" | "reading" | "listening" | "writing", ExamSection>>;
 }
 export interface ExamResult extends ExamResultSummary {
   weak_topics: { tag: string; missed: number; total: number; module_id: string | null; title: string; title_mn: string }[];

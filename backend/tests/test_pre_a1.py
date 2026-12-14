@@ -30,7 +30,7 @@ def test_pre_a1_has_12_units_each_with_all_skills_and_an_exam(db, seeded):
 def test_exam_has_ten_versions_and_reading_texts_have_passages(db, seeded):
     exam = next(m for m in _course(db).modules if m.slug == "level-exam").lessons[0]
     assert {e.variant for e in exam.exercises} == set(range(1, 11))
-    reading = [e for m in _course(db).modules for l in m.lessons for e in l.exercises if e.skill.value == "reading"]
+    reading = [e for m in _course(db).modules if m.slug != "level-exam" for l in m.lessons for e in l.exercises if e.skill.value == "reading"]
     assert len(reading) == 12 and all(e.passage and len(e.questions) == 4 for e in reading)
 
 
@@ -62,9 +62,16 @@ def test_passing_the_pre_a1_exam_opens_a1(client, db, seeded):
             db.add(LessonProgress(user_id=user.id, lesson_id=l.id, status=ProgressStatus.completed, attempts=1,
                                   time_spent_seconds=60, started_at=utcnow(), completed_at=utcnow()))
     db.commit()
-    ex = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"][0]
-    r = client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h,
-                    json={"answers": [_correct(db, q) for q in ex["questions"]]}).json()
+    exs = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"]
+    assert [e["skill"] for e in exs] == ["grammar", "reading", "listening", "writing"]
+    essay = ("My name is Ali and I am twelve years old. I live in Ulaanbaatar with my mother, my father and my sister. "
+             "My father is a driver and my mother is a teacher. I like football and I can play the guitar. "
+             "I go to school every day.")
+    for ex in exs[:3]:
+        client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h,
+                    json={"answers": [_correct(db, q) for q in ex["questions"]]})
+    r = client.post(f"/api/v1/exercises/{exs[3]['id']}/submit", headers=h,
+                    json={"answers": [{"question_id": exs[3]["questions"][0]["id"], "text": essay}]}).json()
     assert r["lesson_completed_now"] is True and r["level_up"] == "A1"
     db.expire_all()
     assert db.get(User, user.id).profile.current_level == "A1"

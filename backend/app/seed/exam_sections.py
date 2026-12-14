@@ -162,4 +162,26 @@ C2 = dict(
              "бичнэ үү. Аргументыг үнэлж, эсрэг байр суурийг авч үзээд, сайн нотолсон тодорхой дүгнэлт хийнэ үү. 220-оос доошгүй үг.", 220),
 )
 
-SECTIONS = {"B1": B1, "B2": B2, "C1": C1, "C2": C2}
+A0 = dict(
+    reading=dict(
+        title="Part 2 · Reading: meet my family", title_mn="2-р хэсэг · Унших: миний гэр бүлтэй танилц",
+        passage=("Hello! My name is Nomin and I am eleven. I live in Ulaanbaatar with my mother, my father and my little brother. "
+                 "My mother is a teacher. Her school is near our flat. My father is a driver. He gets up at five o'clock every day. "
+                 "My brother is six and he likes football. I like music. I can play the piano, but I can't sing. "
+                 "At the weekend we visit my grandmother. She makes very good dumplings."),
+        questions=[M("How old is Nomin?", ["nine", "eleven", "sixteen"], "eleven"), M("What is Nomin's father's job?", ["teacher", "driver", "doctor"], "driver"),
+                   M("What does her brother like?", ["music", "football", "dumplings"], "football"), TF("Nomin can sing.", "False"),
+                   G("The family visits grandmother at the ___.", ["weekend"])]),
+    listening=dict(
+        title="Part 3 · Listening: at the market", title_mn="3-р хэсэг · Сонсгол: зах дээр",
+        transcript=("Seller: Good morning! Can I help you? Girl: Yes, please. How much are these apples? Seller: They are three thousand tugrik a kilo. "
+                    "Girl: That's cheap. I'd like two kilos, please. Seller: Anything else? Girl: Yes, I want some bread. Is this bread fresh? "
+                    "Seller: Yes, it is. It's two thousand tugrik. Girl: OK, I'll take one. How much is that altogether? Seller: Eight thousand tugrik."),
+        questions=[M("What does the girl buy?", ["apples and bread", "milk and eggs", "shoes"], "apples and bread"), M("How much are the apples a kilo?", ["two thousand", "three thousand", "eight thousand"], "three thousand"),
+                   M("How many kilos of apples does she want?", ["one", "two", "three"], "two"), TF("The bread is not fresh.", "False"),
+                   G("The total is ___ thousand tugrik.", ["eight", "8"])]),
+    writing=("Part 4 · Writing. Write 5 sentences about yourself: your name, your age, where you live, your family and one thing you like doing.",
+             "4-р хэсэг · Бичих. Өөрийнхөө тухай 5 өгүүлбэр бич: нэр, нас, хаана амьдардаг, гэр бүл, дуртай нэг зүйл.", 25),
+)
+
+SECTIONS = {"A0": A0, "B1": B1, "B2": B2, "C1": C1, "C2": C2}
