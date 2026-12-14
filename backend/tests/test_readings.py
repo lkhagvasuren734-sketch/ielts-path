@@ -65,3 +65,15 @@ def test_every_b2_unit_gets_a_reading(db, seeded):
     course = db.scalar(select(Course).where(Course.slug == "general-b2"))
     have = {m.slug for m in course.modules if any(l.slug == "read-it" for l in m.lessons)}
     assert set(B2) <= have
+
+
+def test_every_c1_c2_unit_gets_a_reading(db, seeded):
+    from app.seed.readings_c1 import READINGS as C1
+    from app.seed.readings_c2 import READINGS as C2
+    sync_readings(db)
+    db.commit()
+    db.expire_all()
+    for slug, R in (("general-c1", C1), ("general-c2", C2)):
+        course = db.scalar(select(Course).where(Course.slug == slug))
+        have = {m.slug for m in course.modules if any(l.slug == "read-it" for l in m.lessons)}
+        assert set(R) <= have, set(R) - have
