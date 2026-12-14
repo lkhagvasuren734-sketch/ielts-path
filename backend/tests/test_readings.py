@@ -31,3 +31,17 @@ def test_reading_sync_is_idempotent(db, seeded):
     sync_readings(db)
     db.commit()
     assert sync_readings(db) == 0
+
+
+def test_every_a2_unit_gets_a_reading(db, seeded):
+    from app.seed.readings_a2 import READINGS as A2
+    sync_readings(db)
+    db.commit()
+    db.expire_all()
+    course = db.scalar(select(Course).where(Course.slug == "general-a2"))
+    have = {m.slug for m in course.modules if any(l.slug == "read-it" for l in m.lessons)}
+    assert set(A2) <= have
+    for m in course.modules:
+        if m.slug in A2:
+            slugs = [l.slug for l in sorted(m.lessons, key=lambda l: l.order_index)]
+            assert slugs.index("read-it") < len(slugs) - 1
