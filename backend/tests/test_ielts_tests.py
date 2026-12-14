@@ -38,10 +38,10 @@ def _keys(slug):
 
 
 def test_ten_sets_four_skills_two_timed_parts_each():
-    assert len(TESTS) == 154  # 150 set tests + 1 full reading test and its 3 passages
+    assert len(TESTS) == 150
     split = [t for t in TESTS if "-part-" in t["slug"]]
-    assert len(split) == 113 and all(len(t["content"]["parts"]) == 1 for t in split)
-    for t in [t for t in TESTS if "-part-" not in t["slug"] and not t["slug"].startswith("full-")]:
+    assert len(split) == 110 and all(len(t["content"]["parts"]) == 1 for t in split)
+    for t in [t for t in TESTS if "-part-" not in t["slug"]]:
         parts = t["content"]["parts"]
         want = {"listening": 4, "reading": 3, "writing": 2, "speaking": 2}[t["skill"]]
         assert len(parts) == want and all(p["minutes"] > 0 for p in parts) and t["minutes"] == sum(p["minutes"] for p in parts)
@@ -58,7 +58,7 @@ def test_ten_sets_four_skills_two_timed_parts_each():
 def test_list_and_hidden_answer_key(client, seeded):
     h = auth_headers(register(client))
     tests = client.get(BASE, headers=h).json()
-    assert len(tests) == 154 and {t["skill"] for t in tests} == {"listening", "reading", "writing", "speaking"}
+    assert len(tests) == 150 and {t["skill"] for t in tests} == {"listening", "reading", "writing", "speaking"}
     assert next(t for t in tests if t["slug"] == "set-01-reading")["part_minutes"] == [20, 20, 20]
     body = client.get(f"{BASE}/set-01-listening", headers=h).json()
     assert body["question_count"] == 40 and "transcript" not in str(body) and [p["minutes"] for p in body["parts"]] == [8, 8, 7, 7]

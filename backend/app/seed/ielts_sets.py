@@ -3,6 +3,7 @@
 Listening: 4 sections x 10 questions (30 minutes). Reading: 3 passages (20 minutes each, 13-14 questions each, 40 in total).
 Writing: Task 1 (20 minutes) and Task 2 (40 minutes). Speaking: Part 1 (about 5 minutes), Parts 2 and 3 (about 9 minutes)."""
 from app.seed import ielts_ext_1, ielts_ext_2, ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_sets_9_10
+from app.seed import ielts_full_reading
 from app.seed.ielts_sets_lib import _q, make_test
 
 SETS = {}
@@ -27,10 +28,13 @@ def _build():
     for n in sorted(SETS):
         ext = next(m for m in EXT if n in m.L)
         s = SETS[n]
-        rd = s["reading"]
-        for part_, items in zip(rd, ext.EXTRA[n]["reading"]):
-            part_["questions"].extend(_q(*it) for it in items)
-        rd.append(ext.R3[n])
+        if n in ielts_full_reading.READING:
+            s["reading"] = ielts_full_reading.READING[n]  # full-length 700-900 word passages, 40 questions
+        else:
+            rd = s["reading"]
+            for part_, items in zip(rd, ext.EXTRA[n]["reading"]):
+                part_["questions"].extend(_q(*it) for it in items)
+            rd.append(ext.R3[n])
         s["listening"].extend(ext.L[n])
         for sk, parts in s.items():
             full = make_test(n, sk, parts)
@@ -40,7 +44,3 @@ def _build():
 
 
 TESTS = _build()
-from app.seed import ielts_full_reading  # noqa: E402  (full-length 700-900 word reading tests)
-for _t in ielts_full_reading.FULL:
-    TESTS.append(_t)
-    TESTS.extend(_split(_t))
