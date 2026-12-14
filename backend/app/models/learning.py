@@ -207,7 +207,7 @@ class Vocabulary(UUIDPk, Timestamps, Base):
     module = relationship("Module")
 
     __table_args__ = (
-        UniqueConstraint("word", "part_of_speech", name="uq_vocabulary_word_pos"),
+        UniqueConstraint("word", "part_of_speech", "cefr_level", name="uq_vocabulary_word_pos"),
         Index("ix_vocabulary_level_topic", "cefr_level", "topic"),
     )
 

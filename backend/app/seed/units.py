@@ -79,12 +79,30 @@ def build_unit(course: Course, order: int, d: dict) -> Module:
                                   "Answer out loud for 30–60 seconds. Use the new grammar.",
                                   "30–60 секунд чангаар хариулна уу. Шинэ дүрмээ ашиглаарай.", 1))
 
+    extra = []
+    if d.get("read"):  # optional reading lesson: (title, passage, questions)
+        r_title, r_passage, r_qs = d["read"]
+        lr = Lesson(slug="read-it", title=f"Reading: {r_title}", title_mn=f"Унших: {d['title_mn']}", lesson_type=LT.reading,
+                    skill=S.reading, order_index=3, estimated_minutes=10, is_published=True)
+        lr.exercises.append(_exercise(r_title, E.reading_comprehension, S.reading, _tag(r_qs, tag),
+                                      "Read the text, then answer the questions.", "Бичвэрийг уншаад асуултуудад хариулна уу.",
+                                      passage=r_passage))
+        extra.append(lr)
+    if d.get("listen"):  # optional listening lesson: (title, transcript, questions)
+        li_title, li_script, li_qs = d["listen"]
+        ll = Lesson(slug="listen-it", title=f"Listening: {li_title}", title_mn=f"Сонсох: {d['title_mn']}", lesson_type=LT.listening,
+                    skill=S.listening, order_index=3 + len(extra), estimated_minutes=10, is_published=True)
+        ll.exercises.append(_exercise(li_title, E.listening_comprehension, S.listening, _tag(li_qs, tag),
+                                      "Listen to the recording, then answer the questions.", "Бичлэгийг сонсоод асуултуудад хариулна уу.",
+                                      audio_transcript=li_script, max_plays=3))
+        extra.append(ll)
+
     l4 = Lesson(slug="unit-check", title=f"{d['title']}: unit check", title_mn=f"{d['title_mn']}: нэгжийн шалгалт",
-                lesson_type=LT.revision, skill=S.grammar, order_index=3, estimated_minutes=10, pass_score=70, is_published=True)
+                lesson_type=LT.revision, skill=S.grammar, order_index=3 + len(extra), estimated_minutes=10, pass_score=70, is_published=True)
     l4.exercises.append(_exercise("Unit check", E.mixed_review, S.grammar, _tag(d["check"], tag),
                                   "Answer all questions. You need 70% to finish the unit.",
                                   "Бүх асуултад хариулна уу. Нэгжийг дуусгахын тулд 70% авна."))
-    m.lessons.extend([l1, l2, l3, l4])
+    m.lessons.extend([l1, l2, l3, *extra, l4])
     return m
 
 
@@ -134,7 +152,7 @@ def sync_level(db: Session, course: Course, order: list[str], units: dict[str, d
     content = [by_slug[s] for s in order]
     grammar_qs = _exam_questions(content, per_module) + exam_extra
     sections = SECTIONS.get(level.value)
-    nxt = {"A1": "A2", "A2": "B1", "B1": "B2", "B2": "C1", "C1": "C2"}.get(level.value)
+    nxt = {"A0": "A1", "A1": "A2", "A2": "B1", "B1": "B2", "B2": "C1", "C1": "C2"}.get(level.value)
     title, title_mn = f"{level.value} level exam", f"{level.value} түвшний шалгалт"
     if sections:
         desc = (f"Three parts: grammar, listening and writing. Pass with an average of 70% and at least 50% in every part"

@@ -5,7 +5,7 @@ from app.models import User, UserProfile
 from app.models.enums import CEFRLevel, EntryPath
 from app.schemas.profile import OnboardingIn
 
-FOUNDATION_LEVELS = {CEFRLevel.A1, CEFRLevel.A2}
+FOUNDATION_LEVELS = {CEFRLevel.A0, CEFRLevel.A1, CEFRLevel.A2}
 
 
 def get_or_create_profile(db: Session, user: User) -> UserProfile:
@@ -45,7 +45,7 @@ def complete_onboarding(db: Session, user: User, data: OnboardingIn) -> UserProf
 
 
 def change_level(db: Session, user: User, level: CEFRLevel) -> UserProfile:
-    """Path A students may change their level freely within A1/A2.
+    """Path A students may change their level freely within Pre-A1, A1 and A2.
     Moving up to B1+ requires the placement assessment (the level is then set by the result)."""
     p = get_or_create_profile(db, user)
     if not p.onboarding_completed:

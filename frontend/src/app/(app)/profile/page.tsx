@@ -52,13 +52,13 @@ export default function ProfilePage() {
       <section className="card p-5">
         <h2 className="mb-1 font-semibold text-navy-900">{mn ? "Суралцах түвшин" : "Learning level"}</h2>
         <p className="mb-4 text-sm text-slate-600">
-          {mn ? "A1/A2 түвшинг чөлөөтэй сольж болно. B1 болон түүнээс дээш түвшинд түвшин тогтоох шалгалтаар тогтооно." : "You can switch between A1 and A2 freely. B1 and above is set by the placement test."}
+          {mn ? "Pre-A1, A1, A2 түвшинг чөлөөтэй сольж болно. B1 болон түүнээс дээш түвшинд түвшин тогтоох шалгалтаар тогтооно." : "You can switch between Pre-A1, A1 and A2 freely. B1 and above is set by the placement test."}
         </p>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-7">
           {LEVELS.map((l) => (
             <button key={l.code} type="button" onClick={() => changeLevel(l.code)} aria-pressed={level === l.code}
               className={`rounded-xl border py-2.5 text-sm font-semibold ${level === l.code ? "border-navy-800 bg-navy-800 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-navy-300"}`}>
-              {l.code}
+              {l.label}
             </button>
           ))}
         </div>

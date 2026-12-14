@@ -150,7 +150,7 @@ export function Vocabulary() {
           <div><label className="label" htmlFor="vw">{t("Үг", "Word")}</label><input id="vw" required className="input" {...f("word")} /></div>
           <div className="grid grid-cols-2 gap-2">
             <div><label className="label" htmlFor="vp">{t("Үгсийн аймаг", "Part of speech")}</label><input id="vp" required className="input" {...f("part_of_speech")} /></div>
-            <div><label className="label" htmlFor="vl">CEFR</label><select id="vl" className="input" {...f("cefr_level")}>{["A1", "A2", "B1", "B2", "C1", "C2"].map((x) => <option key={x}>{x}</option>)}</select></div>
+            <div><label className="label" htmlFor="vl">CEFR</label><select id="vl" className="input" {...f("cefr_level")}>{["A0", "A1", "A2", "B1", "B2", "C1", "C2"].map((x) => <option key={x}>{x}</option>)}</select></div>
           </div>
           <div><label className="label" htmlFor="vde">{t("Тайлбар (англи)", "Definition (English)")}</label><input id="vde" required className="input" {...f("definition_en")} /></div>
           <div><label className="label" htmlFor="vdm">{t("Орчуулга", "Mongolian")}</label><input id="vdm" className="input" {...f("definition_mn")} /></div>
@@ -166,7 +166,7 @@ export function Vocabulary() {
       {msg && <div className="mb-3"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
       <div className="mb-3 flex gap-2">
         <input className="input" placeholder={t("Үг хайх", "Search words")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Үг хайх", "Search words")} />
-        <select className="input w-28" value={level} onChange={(e) => setLevel(e.target.value)} aria-label="CEFR"><option value="">{t("Бүгд", "All")}</option>{["A1", "A2", "B1", "B2", "C1", "C2"].map((x) => <option key={x}>{x}</option>)}</select>
+        <select className="input w-28" value={level} onChange={(e) => setLevel(e.target.value)} aria-label="CEFR"><option value="">{t("Бүгд", "All")}</option>{["A0", "A1", "A2", "B1", "B2", "C1", "C2"].map((x) => <option key={x}>{x}</option>)}</select>
       </div>
       {!data ? <Spinner /> : (
         <ul className="divide-y divide-slate-100 text-sm">

@@ -1,5 +1,5 @@
 export type Lang = "mn" | "en";
-export type CEFR = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+export type CEFR = "A0" | "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 export type Skill = "grammar" | "vocabulary" | "reading" | "writing" | "listening" | "speaking";
 export type ProgressStatus = "not_started" | "in_progress" | "completed";
 

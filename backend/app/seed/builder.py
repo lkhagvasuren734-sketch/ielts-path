@@ -161,10 +161,13 @@ def build_module(db: Session, course: Course, order: int, d: dict, free_first_le
 
 
 def add_vocab(db: Session, v: tuple, level: CEFRLevel, module: Module | None = None, topic: str | None = None,
-              academic: bool = False):
+              academic: bool = False, per_level: bool = False):
     word, pos, def_en, def_mn, example, ipa = v
     db.flush()  # a word may appear in more than one list
-    if db.scalar(select(Vocabulary.id).where(Vocabulary.word == word, Vocabulary.part_of_speech == pos)):
+    q = select(Vocabulary.id).where(Vocabulary.word == word, Vocabulary.part_of_speech == pos)
+    if per_level:  # Pre-A1 repeats a few very basic words that A1 also lists, so each level has its own row
+        q = q.where(Vocabulary.cefr_level == level)
+    if db.scalar(q):
         return
     db.add(Vocabulary(word=word, part_of_speech=pos, cefr_level=level, definition_en=def_en, definition_mn=def_mn,
                       example_sentence=example, pronunciation_ipa=ipa, module=module, topic=topic,

@@ -77,7 +77,7 @@ export default function LessonPage() {
 
       <div className="space-y-4">
         {lesson.content_blocks.map((b) => <BlockView key={b.id} b={b} />)}
-        {lesson.exercises.map((ex) => <ExerciseView key={ex.id} ex={ex} onResult={setLast} bilingual={lesson.course_slug === "general-a1"} />)}
+        {lesson.exercises.map((ex) => <ExerciseView key={ex.id} ex={ex} onResult={setLast} bilingual={lesson.course_slug === "general-a0" || lesson.course_slug === "general-a1"} />)}
       </div>
 
       {last && (

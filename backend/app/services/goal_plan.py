@@ -22,6 +22,8 @@ BAND_TO_LEVEL = [(5.0, "B1"), (6.0, "B2"), (7.0, "B2"), (8.0, "C1"), (9.0, "C2")
 # Share of IELTS preparation time per skill, by target band (listening, reading, writing, speaking).
 IELTS_SPLIT = {"low": (25, 25, 30, 20), "mid": (22, 24, 32, 22), "high": (20, 22, 34, 24)}
 LEVEL_FOCUS = {  # what a learner can do at the end of each level (own wording, based on the CEFR descriptors)
+    "A0": ("greeting people, giving personal details, and understanding very short, slow, simple sentences",
+           "мэндчилгээ, хувийн мэдээлэл хэлэх, маш богино, удаан, энгийн өгүүлбэр ойлгох"),
     "A1": ("simple everyday sentences, introducing yourself, asking and answering basic questions",
            "энгийн өдөр тутмын өгүүлбэр, өөрийгөө танилцуулах, энгийн асуулт асууж хариулах"),
     "A2": ("routine tasks, describing your background, talking about the past and future in simple terms",

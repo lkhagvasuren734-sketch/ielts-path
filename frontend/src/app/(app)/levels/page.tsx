@@ -6,6 +6,9 @@ import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
 
 const L = [
+  { code: "A0", label: "Pre-A1", name: "Absolute beginner", nameMn: "Огт эхлэгч", color: "bg-rose-500", ielts: "—",
+    en: ["Greet people and say goodbye", "Say your name, age and country", "Use numbers and ask the price of things", "Understand very short, slow and simple sentences"],
+    mn: ["Мэндэлж, баяртай гэж хэлнэ", "Нэр, нас, улсаа хэлнэ", "Тоо хэрэглэж, эд зүйлийн үнийг асууна", "Маш богино, удаан, энгийн өгүүлбэрийг ойлгоно"] },
   { code: "A1", name: "Breakthrough", nameMn: "Эхлэл", color: "bg-orange-500", ielts: "—",
     en: ["Understand and use very simple everyday phrases", "Introduce yourself and others", "Ask and answer questions about personal details", "Interact in a simple way when the other person speaks slowly"],
     mn: ["Өдөр тутмын маш энгийн хэллэгийг ойлгож, хэрэглэнэ", "Өөрийгөө болон бусдыг танилцуулна", "Хувийн мэдээллийн талаар асууж хариулна", "Хажуугийн хүн удаан ярихад энгийнээр харилцана"] },
@@ -39,7 +42,7 @@ export default function LevelsPage() {
         {L.map((l) => (
           <section key={l.code} className={`overflow-hidden rounded-2xl border bg-white ${mine === l.code ? "border-navy-700 ring-2 ring-navy-200" : "border-slate-200"}`}>
             <div className={`${l.color} px-4 py-3 text-white`}>
-              <div className="flex items-baseline justify-between"><span className="text-2xl font-bold">{l.code}</span>{mine === l.code && <span className="rounded-full bg-white/25 px-2 py-0.5 text-xs">{mn ? "Таны түвшин" : "You are here"}</span>}</div>
+              <div className="flex items-baseline justify-between"><span className="text-2xl font-bold">{l.label ?? l.code}</span>{mine === l.code && <span className="rounded-full bg-white/25 px-2 py-0.5 text-xs">{mn ? "Таны түвшин" : "You are here"}</span>}</div>
               <div className="text-sm opacity-90">{mn ? l.nameMn : l.name}</div>
             </div>
             <div className="p-4">
@@ -53,7 +56,7 @@ export default function LevelsPage() {
       <section className="card p-5 text-sm text-slate-700">
         <h2 className="font-semibold text-navy-900">{mn ? "Түвшин хэрхэн нээгдэх вэ" : "How levels open"}</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
-          <li>{mn ? "A1-A2: өөрөө сонгож үзнэ. Бүх гишүүдэд нээлттэй." : "A1-A2: choose it yourself. Open to every member."}</li>
+          <li>{mn ? "Pre-A1, A1, A2: өөрөө сонгож үзнэ. Бүх гишүүдэд нээлттэй." : "Pre-A1, A1, A2: choose it yourself. Open to every member."}</li>
           <li>{mn ? "B1-C2: өмнөх түвшний шалгалтад тэнцсэнээр дараагийн түвшин нээгдэнэ." : "B1-C2: pass the previous level's exam to open the next level."}</li>
           <li>{mn ? "IELTS: B1 шалгалтад тэнцсэний дараа нээгдэнэ." : "IELTS: opens after you pass the B1 exam."}</li>
         </ul>

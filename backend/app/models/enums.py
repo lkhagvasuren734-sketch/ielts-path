@@ -27,6 +27,7 @@ class Language(StrEnum):
 
 
 class CEFRLevel(StrEnum):
+    A0 = "A0"  # shown to students as "Pre-A1 Beginner"
     A1 = "A1"
     A2 = "A2"
     B1 = "B1"

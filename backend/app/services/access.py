@@ -11,10 +11,10 @@ from app.models.enums import Role, SubscriptionStatus
 
 # Which parts of the platform each paid plan opens. "monthly" is the legacy all-access plan (also used for admin grants).
 PLAN_SCOPES: dict[str, tuple[str, ...]] = {
-    "a1a2": ("A1", "A2"), "b1": ("B1",), "b2": ("B2",), "c1": ("C1",), "c2": ("C2",), "ielts": ("IELTS",),
+    "a1a2": ("A0", "A1", "A2"), "b1": ("B1",), "b2": ("B2",), "c1": ("C1",), "c2": ("C2",), "ielts": ("IELTS",),
     "b2plus": ("B2", "C1", "C2", "IELTS"), "monthly": ("*",),
     # 6-month plans: pay for six months at a discount. They open nothing early: higher levels still open only by passing the exams.
-    "a1b1_6m": ("A1", "A2", "B1"), "b2c2_6m": ("B2", "C1", "C2"),
+    "a1b1_6m": ("A0", "A1", "A2", "B1"), "b2c2_6m": ("B2", "C1", "C2"),
 }
 SIX_MONTH_DISCOUNT_PERCENT = 20
 # code -> (months, monthly list price). The plan price is list price * months, minus the discount.

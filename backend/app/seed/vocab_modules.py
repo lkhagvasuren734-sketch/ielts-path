@@ -21,6 +21,7 @@ from app.models.enums import Skill as S
 from app.seed.builder import _exercise
 from app.seed.builder import gap as G
 from app.seed.builder import mcq as M
+from app.seed.vocab_a0 import TITLES as TITLES_A0
 from app.seed.vocab_cambridge_a1 import TITLES as TITLES_A1
 from app.seed.vocab_cambridge_a2 import TITLES as TITLES_A2
 from app.seed.vocab_cambridge_b1 import TITLES as TITLES_B1
@@ -49,7 +50,8 @@ A2_THEME_MAP = {"animals_nature": ["weather_nature"], "body_health": ["health_bo
 # (course slug, level, theme key -> older theme names to include, titles)
 C1_THEME_MAP = {k: [] for k in TITLES_C1}
 C2_THEME_MAP = {k: [] for k in TITLES_C2}
-LEVEL_MODULES = [("general-a1", CEFRLevel.A1, A1_THEME_MAP, TITLES_A1), ("general-a2", CEFRLevel.A2, A2_THEME_MAP, TITLES_A2), ("general-b1", CEFRLevel.B1, B1_THEME_MAP, TITLES_B1), ("general-b2", CEFRLevel.B2, B2_THEME_MAP, TITLES_B2),
+A0_THEME_MAP = {k: [] for k in TITLES_A0}
+LEVEL_MODULES = [("general-a0", CEFRLevel.A0, A0_THEME_MAP, TITLES_A0), ("general-a1", CEFRLevel.A1, A1_THEME_MAP, TITLES_A1), ("general-a2", CEFRLevel.A2, A2_THEME_MAP, TITLES_A2), ("general-b1", CEFRLevel.B1, B1_THEME_MAP, TITLES_B1), ("general-b2", CEFRLevel.B2, B2_THEME_MAP, TITLES_B2),
                 ("general-c1", CEFRLevel.C1, C1_THEME_MAP, TITLES_C1), ("general-c2", CEFRLevel.C2, C2_THEME_MAP, TITLES_C2)]
 
 

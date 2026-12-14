@@ -37,7 +37,7 @@ def course_level_locked(user: User, course: Course) -> bool:
         return ielts_level_locked(user)
     if course.track != Track.general_english or not course.cefr_level:
         return False
-    if CEFR_ORDER.index(course.cefr_level.value) <= CEFR_ORDER.index("A2"):
+    if CEFR_ORDER.index(course.cefr_level.value) <= CEFR_ORDER.index("A2"):  # Pre-A1, A1 and A2 are always open
         return False
     return CEFR_ORDER.index(course.cefr_level.value) > CEFR_ORDER.index(user_level(user))
 

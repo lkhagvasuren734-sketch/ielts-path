@@ -68,7 +68,7 @@ function Onboarding() {
       </div>
     );
   }
-  const isFoundation = level === "A1" || level === "A2";
+  const isFoundation = level === "A0" || level === "A1" || level === "A2";
   return (
     <div className="mx-auto max-w-2xl px-5 py-6">
       <div className="flex items-center justify-between"><Logo /><LanguageToggle /></div>
@@ -110,7 +110,7 @@ function Onboarding() {
                 <button key={l.code} type="button" onClick={() => setLevel(l.code)} aria-pressed={level === l.code}
                   className={`card p-4 text-left transition ${level === l.code ? "border-navy-700 ring-2 ring-navy-200" : "hover:border-navy-300"}`}>
                   <div className="flex items-center gap-2">
-                    <span className="chip bg-navy-800 text-white">{l.code}</span>
+                    <span className="chip bg-navy-800 text-white">{l.label}</span>
                     <span className="font-semibold text-navy-900">{mn ? l.mn : l.en}</span>
                   </div>
                   <p className="mt-2 text-sm text-slate-600">{mn ? l.descMn : l.descEn}</p>
@@ -153,7 +153,7 @@ function Onboarding() {
               <div>
                 <span className="label">{mn ? "Хүрэхийг хүсэж буй түвшин" : "The level you want to reach"}</span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {LEVELS.map((l) => (
+                  {LEVELS.filter((l) => l.code !== "A0").map((l) => (
                     <button key={l.code} type="button" onClick={() => setTargetLevel(l.code)} aria-pressed={targetLevel === l.code}
                       className={`rounded-xl border px-4 py-3 text-left ${targetLevel === l.code ? "border-navy-700 bg-navy-50" : "border-slate-200 bg-white"}`}>
                       <span className="font-bold text-navy-900">{l.code}</span> <span className="text-sm text-slate-600">{mn ? l.mn : l.en}</span>

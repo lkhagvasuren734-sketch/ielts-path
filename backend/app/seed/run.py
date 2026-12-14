@@ -22,6 +22,7 @@ from app.models import (
 )
 from app.models.enums import AssessmentKind, CEFRLevel, Role, Track
 from app.seed.builder import _add_questions, add_vocab, build_module
+from app.seed.vocab_a0 import A0_VOCAB
 from app.seed.vocab_a1 import A1_VOCAB
 from app.seed.vocab_a2 import A2_VOCAB
 from app.seed.vocab_b1 import B1_VOCAB
@@ -42,6 +43,9 @@ from app.services.settings_store import set_setting
 log = logging.getLogger("seed")
 
 GENERAL_COURSES = [
+    (CEFRLevel.A0, "general-a0", "Pre-A1 Beginner: first steps in English", "Pre-A1 Эхлэгч: англи хэлний анхны алхам",
+     "For absolute beginners: greetings, numbers, family, food, daily routine and simple past, with reading, listening, speaking and writing in every unit.",
+     "Огт эхлэгчдэд: мэндчилгээ, тоо, гэр бүл, хоол, өдөр тутмын ажил, энгийн өнгөрсөн цаг. Нэгж бүрд унших, сонсох, ярих, бичих хэсэгтэй.", []),
     (CEFRLevel.A1, "general-a1", "A1 Beginner: English foundations", "A1 Анхан шат: Англи хэлний суурь",
      "Basic sentence structures, Present Simple, Present Continuous, basic vocabulary and everyday conversations.",
      "Энгийн өгүүлбэрийн бүтэц, одоо цаг, үндсэн үгсийн сан, өдөр тутмын харилцан яриа.",
@@ -95,14 +99,17 @@ def seed_plans_and_settings(db: Session) -> None:
 
 def seed_general(db: Session) -> None:
     for order, (level, slug, title, title_mn, desc, desc_mn, modules) in enumerate(GENERAL_COURSES):
-        if db.scalar(select(Course.id).where(Course.slug == slug)):
+        existing = db.scalar(select(Course).where(Course.slug == slug))
+        if existing is not None:
+            if level == CEFRLevel.A0:
+                existing.order_index = -1
             continue
         c = Course(slug=slug, title=title, title_mn=title_mn, description=desc, description_mn=desc_mn,
-                   track=Track.general_english, cefr_level=level, order_index=order, is_published=True)
+                   track=Track.general_english, cefr_level=level, order_index=-1 if level == CEFRLevel.A0 else order, is_published=True)
         db.add(c)
         for i, m in enumerate(modules):
             # First lesson of the very first A1 module is free forever (taster after the trial ends).
-            build_module(db, c, i, m, free_first_lesson=(order == 0 and i == 0))
+            build_module(db, c, i, m, free_first_lesson=(level == CEFRLevel.A1 and i == 0))
         db.flush()
         log.info("seeded course %s", slug)
 
@@ -191,6 +198,10 @@ def seed_vocab(db: Session) -> None:
     for topic, words in CAMBRIDGE_C2.items():
         for v in words:
             add_vocab(db, v, CEFRLevel.C2, topic=topic)
+    # Pre-A1 goes last: it repeats a few basic words that A1 also lists, and the other levels must keep theirs.
+    for topic, words in A0_VOCAB.items():
+        for v in words:
+            add_vocab(db, v, CEFRLevel.A0, topic=topic, per_level=True)
 
 
 def ensure_admin(db: Session, strict: bool = True) -> None:
