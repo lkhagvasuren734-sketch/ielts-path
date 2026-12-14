@@ -276,3 +276,9 @@ CAMBRIDGE_B2 = {
 }
 
 TITLES = {'character_emotions': ('Character and emotions', 'Зан чанар, сэтгэл хөдлөл'), 'relationships_family': ('Family and relationships', 'Гэр бүл, харилцаа'), 'health_fitness': ('Health, food and fitness', 'Эрүүл мэнд, хоол, бие бялдар'), 'work_money': ('Work, business and money', 'Ажил, бизнес, мөнгө'), 'technology_media': ('Technology and media', 'Технологи, хэвлэл мэдээлэл'), 'entertainment_arts': ('Entertainment and the arts', 'Урлаг, зугаа цэнгэл'), 'travel_adventure': ('Travel and adventure', 'Аялал, адал явдал'), 'nature_environment': ('Nature and environment', 'Байгаль, орчин'), 'education_learning': ('Education and learning', 'Боловсрол, суралцахуй'), 'society_law': ('Society, crime and law', 'Нийгэм, гэмт хэрэг, хууль'), 'science_mind': ('Science and the mind', 'Шинжлэх ухаан, сэтгэхүй'), 'opinions_discussion': ('Opinions and discussion', 'Үзэл бодол, хэлэлцүүлэг'), 'home_lifestyle': ('Home, lifestyle and shopping', 'Гэр, амьдралын хэв маяг, хэрэглээ'), 'verbs_phrases': ('Useful verbs and phrasal verbs', 'Хэрэгтэй үйл үг, phrasal verb')}
+
+from app.seed.vocab_b2_more import MORE as _MORE  # noqa: E402
+from app.seed.vocab_b2_more import TITLES as _MORE_TITLES  # noqa: E402
+
+CAMBRIDGE_B2.update(_MORE)
+TITLES.update(_MORE_TITLES)
