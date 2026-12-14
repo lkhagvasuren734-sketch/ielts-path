@@ -40,3 +40,7 @@ def _build():
 
 
 TESTS = _build()
+from app.seed import ielts_full_reading  # noqa: E402  (full-length 700-900 word reading tests)
+for _t in ielts_full_reading.FULL:
+    TESTS.append(_t)
+    TESTS.extend(_split(_t))

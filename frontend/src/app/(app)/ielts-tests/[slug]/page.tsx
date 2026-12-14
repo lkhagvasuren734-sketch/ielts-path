@@ -235,7 +235,7 @@ function Questions({ part, answers, set }: { part: Part; answers: Record<string,
                 {q.options.map((o) => (
                   <button key={o.key} type="button" aria-pressed={v === o.key} onClick={() => set(k, v === o.key ? "" : o.key)}
                     className={`rounded-xl border px-3 py-2 text-sm ${v === o.key ? "border-navy-800 bg-navy-800 text-white" : "border-slate-300 bg-white text-slate-700 hover:border-navy-300"}`}>
-                    {q.type === "mcq" || q.type === "matching" ? `${o.key}. ` : ""}{o.text}
+                    {q.type === "mcq" || q.type === "matching" ? (o.text ? `${o.key}. ` : o.key) : ""}{o.text}
                   </button>
                 ))}
               </div>
