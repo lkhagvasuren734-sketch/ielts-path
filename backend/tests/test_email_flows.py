@@ -93,3 +93,31 @@ def test_expired_reset_token_is_rejected(client, seeded, mailbox, db):
         row.expires_at = utcnow() - timedelta(minutes=1)
     db.commit()
     assert client.post(f"{API}/reset-password", json={"token": _token(mailbox[0][1]), "password": "NewPassw0rd"}).status_code == 400
+
+
+def test_brevo_api_payload(monkeypatch):
+    import json
+
+    from app.services import email as mail
+    monkeypatch.setenv("BREVO_API_KEY", "k" * 20)
+    monkeypatch.setenv("BREVO_SENDER_EMAIL", "no-reply@example.test")
+    get_settings.cache_clear()
+    seen = {}
+
+    class R:
+        status = 201
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def fake(req, timeout):
+        seen["url"], seen["key"], seen["body"] = req.full_url, req.get_header("Api-key"), json.loads(req.data)
+        return R()
+    monkeypatch.setattr(mail.urllib.request, "urlopen", fake)
+    try:
+        assert get_settings().email_enabled
+        assert mail.send_email("a@b.co", "Hi", "Body") is True
+    finally:
+        monkeypatch.delenv("BREVO_API_KEY"); monkeypatch.delenv("BREVO_SENDER_EMAIL")
+        get_settings.cache_clear()
+    assert seen["url"] == "https://api.brevo.com/v3/smtp/email" and seen["key"] == "k" * 20
+    assert seen["body"]["to"] == [{"email": "a@b.co"}] and seen["body"]["sender"]["email"] == "no-reply@example.test"

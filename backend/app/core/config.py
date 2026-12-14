@@ -59,6 +59,10 @@ class Settings(BaseSettings):
     smtp_password: SecretStr | None = None
     smtp_from: str | None = None  # e.g. "IELTS PATH <no-reply@yourdomain.mn>"
     smtp_ssl: bool = False  # True = implicit TLS (port 465); False = STARTTLS
+    # Brevo HTTP API (preferred on hosts that block SMTP ports, e.g. Render free plan)
+    brevo_api_key: SecretStr | None = None
+    brevo_sender_email: str | None = None
+    brevo_sender_name: str = "IELTS PATH"
     reset_token_minutes: int = 60
     verify_token_hours: int = 48
 
@@ -79,7 +83,7 @@ class Settings(BaseSettings):
 
     @property
     def email_enabled(self) -> bool:
-        return bool(self.smtp_host and self.smtp_from)
+        return bool(self.brevo_api_key and self.brevo_sender_email) or bool(self.smtp_host and self.smtp_from)
 
     @field_validator("database_url", mode="before")
     @classmethod
