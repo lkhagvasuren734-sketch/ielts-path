@@ -45,3 +45,13 @@ def test_every_a2_unit_gets_a_reading(db, seeded):
         if m.slug in A2:
             slugs = [l.slug for l in sorted(m.lessons, key=lambda l: l.order_index)]
             assert slugs.index("read-it") < len(slugs) - 1
+
+
+def test_every_b1_unit_gets_a_reading(db, seeded):
+    from app.seed.readings_b1 import READINGS as B1
+    sync_readings(db)
+    db.commit()
+    db.expire_all()
+    course = db.scalar(select(Course).where(Course.slug == "general-b1"))
+    have = {m.slug for m in course.modules if any(l.slug == "read-it" for l in m.lessons)}
+    assert set(B1) <= have
