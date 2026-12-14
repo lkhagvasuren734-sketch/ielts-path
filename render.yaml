@@ -12,7 +12,7 @@ services:
     rootDir: backend
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: alembic upgrade head && python -m app.seed.run && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    startCommand: export PGOPTIONS='-c lock_timeout=60000' && alembic upgrade head && (python -m app.seed.run &) ; exec uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
     healthCheckPath: /api/v1/health
     envVars:
       - key: PYTHON_VERSION
