@@ -63,7 +63,7 @@ export function QuestionInput({ q, a, set, result, disabled }: {
   );
 }
 
-export function ExerciseView({ ex, onResult }: { ex: ExercisePublic; onResult: (r: ExerciseResult) => void }) {
+export function ExerciseView({ ex, onResult, bilingual = false }: { ex: ExercisePublic; onResult: (r: ExerciseResult) => void; bilingual?: boolean }) {
   const { t, pick, lang } = useI18n();
   const [answers, setAnswers] = useState<Record<string, Ans>>({});
   const [result, setResult] = useState<ExerciseResult | null>(null);
@@ -112,8 +112,14 @@ export function ExerciseView({ ex, onResult }: { ex: ExercisePublic; onResult: (
     <section className="card p-5 sm:p-6">
       <div className="mb-4">
         <h3 className="text-lg font-semibold text-navy-900">{ex.title}</h3>
+        {/* Exercise content stays English. Instructions are shown in both languages at A1 only. */}
         {(ex.instructions_en || ex.instructions_mn) && (
-          <p className="mt-1 text-sm text-slate-600">{pick(ex.instructions_en, ex.instructions_mn)}</p>
+          <>
+            <p className="mt-1 text-sm text-slate-600">{ex.instructions_en ?? ex.instructions_mn}</p>
+            {bilingual && ex.instructions_en && ex.instructions_mn && (
+              <p lang="mn" className="mt-0.5 text-sm text-slate-500">{ex.instructions_mn}</p>
+            )}
+          </>
         )}
       </div>
       {(ex.audio_url || ex.has_audio_transcript) && (
@@ -135,7 +141,6 @@ export function ExerciseView({ ex, onResult }: { ex: ExercisePublic; onResult: (
               <p className="mb-2 font-medium text-slate-900">
                 <span className="mr-2 text-slate-400">{i + 1}.</span>{q.prompt}
               </p>
-              {q.prompt_mn && <p className="-mt-1 mb-2 text-sm text-slate-500" lang="mn">{q.prompt_mn}</p>}
               <QuestionInput q={q} a={answers[q.id] ?? {}} set={(a) => setAnswers({ ...answers, [q.id]: a })} result={r}
                 disabled={Boolean(result) || busy} />
               {r && r.is_correct !== null && (
