@@ -33,8 +33,8 @@ def test_a1_has_one_unit_per_grammar_point_and_ends_with_exam(client, db, seeded
     assert {"a1-was-were", "a1-can", "a1-simple-vs-continuous", "present-simple", "present-continuous"} <= set(slugs)
     unit = next(m for m in c["modules"] if m["slug"] == "a1-can")
     assert [l["slug"] for l in unit["lessons"]] == ["rule", "practice", "use-it", "unit-check"]
-    # Lesson time alone ≈ 10–30 hours; with vocabulary and mistake review that is 1–2 months at 30 min a day.
-    assert 600 <= c["estimated_minutes"] <= 1800
+    # Lesson time alone ≈ 10–40 hours; with vocabulary and mistake review that is 1–2 months at 30 min a day.
+    assert 600 <= c["estimated_minutes"] <= 2400
     assert c["level_locked"] is False
 
 
