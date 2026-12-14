@@ -274,6 +274,9 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         stage("general courses")
         seed_levels(db)
         stage("levels")
+        from app.seed.readings import sync_readings
+        sync_readings(db)
+        stage("readings")
         seed_ielts(db)
         stage("ielts")
         seed_placement(db)

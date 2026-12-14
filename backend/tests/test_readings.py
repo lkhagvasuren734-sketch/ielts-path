@@ -1,0 +1,33 @@
+"""Reading lessons added to the general-English units by seed.readings.sync_readings."""
+from sqlalchemy import select
+
+from app.models import Course
+from app.seed.readings import sync_readings
+from app.seed.readings_a1 import READINGS
+
+
+def _a1(db):
+    return db.scalar(select(Course).where(Course.slug == "general-a1"))
+
+
+def test_every_a1_unit_gets_a_reading_before_its_final_lesson(db, seeded):
+    assert sync_readings(db) >= len(READINGS)
+    db.commit()
+    db.expire_all()
+    for m in _a1(db).modules:
+        lessons = sorted(m.lessons, key=lambda l: l.order_index)
+        slugs = [l.slug for l in lessons]
+        assert slugs.count("read-it") <= 1
+        if m.slug in READINGS or m.slug.startswith(("a1-past", "a1-comp", "a1-going", "a1-ee")):
+            assert "read-it" in slugs, m.slug
+        if "read-it" in slugs:
+            assert slugs.index("read-it") < len(slugs) - 1, m.slug  # the unit check stays last
+            ex = next(l for l in lessons if l.slug == "read-it").exercises[0]
+            assert ex.passage and len(ex.questions) >= 4
+        assert len({l.order_index for l in lessons}) == len(lessons)  # order numbers stay unique
+
+
+def test_reading_sync_is_idempotent(db, seeded):
+    sync_readings(db)
+    db.commit()
+    assert sync_readings(db) == 0
