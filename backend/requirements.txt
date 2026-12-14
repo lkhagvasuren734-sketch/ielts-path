@@ -10,3 +10,4 @@ argon2-cffi==25.1.0
 python-multipart==0.0.34
 httpx==0.29.0
 anthropic==2.18.0
+sentry-sdk[fastapi]==2.78.0

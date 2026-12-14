@@ -66,6 +66,10 @@ class Settings(BaseSettings):
     reset_token_minutes: int = 60
     verify_token_hours: int = 48
 
+    # Error monitoring (optional): set SENTRY_DSN to turn it on
+    sentry_dsn: SecretStr | None = None
+    sentry_traces_sample_rate: float = 0.0
+
     # AI
     ai_provider: Literal["anthropic", "disabled"] = "disabled"
     anthropic_api_key: SecretStr | None = None

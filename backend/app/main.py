@@ -17,6 +17,11 @@ def create_app() -> FastAPI:
     settings = get_settings()
     settings.validate_for_runtime()
     configure_logging(settings.debug)
+    if settings.sentry_dsn:
+        import sentry_sdk
+        sentry_sdk.init(dsn=settings.sentry_dsn.get_secret_value(), environment=settings.environment,
+                        traces_sample_rate=settings.sentry_traces_sample_rate,
+                        send_default_pii=False)  # never send emails, tokens or request bodies
 
     app = FastAPI(
         title=settings.app_name,
