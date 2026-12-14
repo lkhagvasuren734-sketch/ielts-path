@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import AppError
 from app.models import LearningActivity, StudentVocabulary, User
 from app.models.enums import VocabStatus
-from app.services import ai_feedback, curriculum
+from app.services import ai_feedback, curriculum, gamification
 from app.services.access import get_access_state
 from app.services import learning_engine, reports
 from app.services.activity import current_streak, local_today
@@ -58,6 +58,7 @@ def build_dashboard(db: Session, user: User) -> dict:
         "consistency_14d": learning_engine.consistency(db, user),
         "vocabulary": {"learning": sum(v for k, v in vocab.items() if k != VocabStatus.mastered),
                        "mastered": vocab.get(VocabStatus.mastered, 0)},
+        "gamification": gamification.summary(db, user),
         "access": get_access_state(db, user).__dict__,
         "ai_feedback": ai_feedback.status_for_user(db, user),
     }

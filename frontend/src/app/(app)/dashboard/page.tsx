@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DailyPlan } from "@/components/DailyPlan";
+import { XpCard, type Gamification } from "@/components/XpCard";
 import { Icon } from "@/components/icons";
 import { ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -19,6 +20,7 @@ type Dashboard = {
   skill_scores: Record<string, number | null>; weakest_skill: string | null;
   next_lesson: (LessonSummary & { module_title: string; module_title_mn: string | null; reason: string }) | null;
   vocabulary: { learning: number; mastered: number };
+  gamification: Gamification;
   also_recommended: (LessonSummary & { reason: string })[];
   repeated_mistakes: { tag: string; count: number }[];
   reassessment_due: boolean;
@@ -103,6 +105,8 @@ export default function DashboardPage() {
         <Stat label={mn ? "Суралцсан өдөр дараалан" : "Learning streak"} value={`${d.streak} ${mn ? "өдөр" : d.streak === 1 ? "day" : "days"}`} icon="flame" />
         <Stat label={mn ? "Гишүүнчлэл" : "Membership"} value={accessLabel ?? ""} href="/membership" />
       </div>
+
+      {d.gamification && <XpCard g={d.gamification} />}
 
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="card p-5">
