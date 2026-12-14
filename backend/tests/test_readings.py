@@ -103,3 +103,19 @@ def test_b1_c2_readings_are_longer_and_have_not_given(db, seeded):
     sync_readings(db); db.commit(); db.expire_all()
     after = sum(len(l.exercises[0].questions) for m in db.scalar(select(Course).where(Course.slug == "general-c2")).modules for l in m.lessons if l.slug == "read-it")
     assert before == after
+
+
+def test_a1_core_path_hides_overlaps_once(db, seeded):
+    from app.models import AppSetting
+    from app.seed.core_path import A1_HIDDEN, sync_core_path
+    n = sync_core_path(db)
+    db.commit()
+    course = db.scalar(select(Course).where(Course.slug == "general-a1"))
+    published = [m for m in course.modules if m.is_published]
+    assert n == len(A1_HIDDEN) and len(published) == 30
+    assert db.get(AppSetting, "a1_core_path_v1") is not None
+    # an admin republishing a unit is respected on later runs
+    hidden = next(m for m in course.modules if m.slug == "a1-imperatives")
+    hidden.is_published = True
+    db.commit()
+    assert sync_core_path(db) == 0 and hidden.is_published
