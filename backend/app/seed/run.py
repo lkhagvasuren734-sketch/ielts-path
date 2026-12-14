@@ -240,27 +240,62 @@ def seed_ielts_tests(db) -> None:
     log.info("ielts tests: %d", len(TESTS))
 
 
-def run(create_admin: bool = False) -> None:
+def _content_hash() -> str:
+    """Fingerprint of every seed file (and the admin email), so an unchanged build can skip the seed.
+    On a hosted database each statement is a network round trip, and a full pass takes minutes."""
+    import hashlib
+    from pathlib import Path
+    h = hashlib.sha256()
+    for f in sorted(Path(__file__).parent.glob("*.py")):
+        h.update(f.name.encode())
+        h.update(f.read_bytes())
+    h.update((os.environ.get("ADMIN_EMAIL") or "").encode())
+    return h.hexdigest()
+
+
+def run(create_admin: bool = False, force: bool = False) -> None:
+    import time
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    started = time.monotonic()
+
+    def stage(name: str) -> None:
+        log.info("seed: %s (%.1fs)", name, time.monotonic() - started)
+
+    digest = _content_hash()
     with SessionLocal() as db:
+        row = db.get(AppSetting, "seed_hash")
+        if not force and not create_admin and row is not None and (row.value or {}).get("value") == digest:
+            stage("content unchanged, nothing to do")
+            return
         seed_plans_and_settings(db)
+        stage("plans")
         seed_general(db)
         db.flush()
+        stage("general courses")
         seed_levels(db)
+        stage("levels")
         seed_ielts(db)
+        stage("ielts")
         seed_placement(db)
+        stage("placement")
         seed_vocab(db)
         db.flush()
+        stage("vocabulary")
         seed_vocab_modules(db)
+        stage("vocabulary modules")
         seed_ielts_tests(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):
             ensure_admin(db, strict=False)  # hosted deploys: create the admin from env when provided
+        set_setting(db, "seed_hash", digest, description="Fingerprint of the content the seed last wrote")
         db.commit()
+        stage("done")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--admin", action="store_true", help="create or promote the admin from ADMIN_EMAIL / ADMIN_PASSWORD")
-    run(p.parse_args().admin)
+    p.add_argument("--force", action="store_true", help="run the seed even if the content is unchanged")
+    a = p.parse_args()
+    run(a.admin, a.force)
