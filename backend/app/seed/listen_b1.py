@@ -150,7 +150,7 @@ LISTEN = {
          M("What does Boris dislike?", ["practising", "playing", "taking lessons"], "practising"),
          TF("Dina promises to call back in March.", "True"), G("Boris has started taking piano ___.", "lessons")]),
     "b1-modals-deduction": ("Who is at the door?",
-        "Sofia: Someone is knocking. It must be Tom. Grandad: It can't be Tom. He's at work until six. It might be the postman. Sofia: The postman always comes in the morning, so it can't be him. "
+        "Sofia: Grandad, someone is knocking. It must be Tom. Grandad: It can't be Tom. He's at work until six. It might be the postman. Sofia: The postman always comes in the morning, so it can't be him. "
         "It could be our neighbour. Grandad: She's on holiday, so it can't be her either. Sofia: Then it must be a delivery. Grandad: I ordered nothing. Sofia: Dad ordered new shelves, so it may well be them. "
         "Grandad: Open the door and see. Sofia: It's a man with a very big box! Grandad: You were right.",
         [M("Why can't it be Tom?", ["He is at work.", "He is on holiday.", "He is asleep."], "He is at work."),

@@ -33,7 +33,7 @@ def test_questions_never_depend_on_unspoken_speaker_labels():
     roles = {"teacher", "boy", "girl", "man", "woman", "guide", "host", "officer", "customer", "mechanic", "manager", "interviewer", "tutor",
              "caller", "receptionist", "chair", "lecturer", "narrator", "doctor", "director", "designer", "adviser", "analyst", "executive",
              "auditor", "lawyer", "critic", "presenter", "reporter", "spokesman", "student", "member", "assistant", "developer", "mum",
-             "waiter", "professor", "singer", "guest", "tourist", "clerk", "speaker", "agent", "radio", "police", "shop", "new", "mr", "mrs", "dr"}
+             "waiter", "professor", "singer", "guest", "tourist", "clerk", "speaker", "agent", "radio", "police", "shop", "new", "mr", "mrs", "dr", "seller", "friend", "nurse", "chef", "boss", "grandad"}
     for slug, (title, script, qs) in _sources().items():
         parts = tts.parse_script(script)
         spoken = " ".join(t for _, t in parts)
