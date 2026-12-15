@@ -16,23 +16,52 @@ COURSE_OF_PREFIX = {"a2": "general-a2", "b1": "general-b1", "b2": "general-b2", 
 
 
 def _sources() -> dict[str, tuple]:
-    from app.seed.listen_a2_b1 import LISTEN as A
+    from app.seed.listen_a0 import LISTEN as A0
+    from app.seed.listen_a1 import LISTEN as A1
+    from app.seed.listen_a2 import LISTEN as A2
+    from app.seed.listen_b1 import LISTEN as B1
+    from app.seed.listen_b2 import LISTEN as B2
+    from app.seed.listen_a2_b1 import LISTEN as AB
     from app.seed.listen_b2_c2 import LISTEN as B
     from app.seed.listen_tails import TAIL
-    out = {**A, **B}
-    return {k: (t, sc + TAIL.get(k, ""), q) for k, (t, sc, q) in out.items()}
+    out = {**AB, **B}
+    out = {k: (t, sc + TAIL.get(k, ""), q) for k, (t, sc, q) in out.items()}
+    out.update(B2)
+    out.update(B1)
+    out.update(A1)
+    out.update(A0)
+    out.update(A2)
+    return out
 
 
 def add_listening_lessons(db: Session) -> int:
+    """Add a listening lesson to every unit in the list; units that already have one get the new recording and
+    questions (unless a student has already answered its questions)."""
+    from app.models import Answer, Question
+    from app.seed.builder import _add_questions
     added = 0
     for slug, (title, script, qs) in _sources().items():
         m = db.scalars(select(Module).where(Module.slug == slug)).first()
         if m is None:
             continue
-        if any(l.slug == "listen-it" for l in m.lessons):
-            continue
         tag = m.grammar_topic
         qs = [{**q, "grammar_tag": q.get("grammar_tag") or tag} for q in qs]
+        old = next((l for l in m.lessons if l.skill == S.listening and l.slug in ("listen-it", "listening-practice")), None)
+        if old is not None:
+            ex = old.exercises[0] if old.exercises else None
+            if ex is None or ex.audio_transcript == script:
+                continue
+            ids = [q.id for q in ex.questions]
+            if ids and db.scalar(select(Answer.id).where(Answer.question_id.in_(ids)).limit(1)) is not None:
+                log.info("seed: %s listening already answered by students, kept", slug)
+                continue
+            ex.title, ex.audio_transcript = title, script
+            ex.questions.clear()
+            db.flush()
+            _add_questions(ex, qs)
+            old.title = f"Listening: {title}"
+            added += 1
+            continue
         last = max(m.lessons, key=lambda l: l.order_index)
         check = last if last.slug == "unit-check" else None
         pos = check.order_index if check else last.order_index + 1
@@ -46,7 +75,7 @@ def add_listening_lessons(db: Session) -> int:
         m.lessons.append(ll)
         added += 1
     db.flush()
-    log.info("seed: added %d listening lessons", added)
+    log.info("seed: added or refreshed %d listening lessons", added)
     return added
 
 

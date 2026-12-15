@@ -301,6 +301,20 @@ def normalize_lesson_titles(db: Session) -> None:
             FROM modules m WHERE m.id = l.module_id AND l.slug = :slug"""), {"en": en, "mn": mn, "slug": slug})
 
 
+PRACTICE_PREFIXES = {"listening-practice": ("Listening", "Сонсох"), "speaking-practice": ("Speaking", "Ярих"),
+                     "writing-practice": ("Writing", "Бичих")}
+
+
+def prefix_practice_titles(db: Session) -> None:
+    """Older lessons (slug <skill>-practice) get the same kind-first title as the unit lessons."""
+    from sqlalchemy import text
+    for slug, (en, mn) in PRACTICE_PREFIXES.items():
+        db.execute(text("UPDATE lessons SET title = :p || title WHERE slug = :s AND title NOT LIKE :l"),
+                   {"p": f"{en}: ", "s": slug, "l": f"{en}: %"})
+        db.execute(text("UPDATE lessons SET title_mn = :p || title_mn WHERE slug = :s AND title_mn IS NOT NULL AND title_mn NOT LIKE :l"),
+                   {"p": f"{mn}: ", "s": slug, "l": f"{mn}: %"})
+
+
 def rename_names_in_database(db: Session) -> int:
     """Seeding does not rewrite existing lessons, so apply the name change (app.seed.name_map) to stored content too.
     Whole words only, in every text / jsonb column of the content tables. Safe to repeat: old names no longer match."""
@@ -374,6 +388,7 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         add_ielts_listening(db)
         simplify_low_level_tfng(db)
         normalize_lesson_titles(db)
+        prefix_practice_titles(db)
         rename_names_in_database(db)
         from app.seed.grammar_patches import apply_grammar_patches
         apply_grammar_patches(db)

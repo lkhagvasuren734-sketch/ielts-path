@@ -12,7 +12,7 @@ LISTEN = {
         "Helen: So what happens now? Peter: They've promised him a second interview next week.",
         [M("Why did Mark miss the train?", ["He left home too late.", "The train was cancelled.", "He lost his ticket."], "He left home too late."),
          M("Why didn't Mark phone the company?", ["His battery had run out.", "He forgot the number.", "He was too embarrassed."], "His battery had run out."),
-         M("According to Peter, a taxi would have", ["been stuck in roadworks", "saved time", "been cheap"], "been stuck in roadworks"),
+         M("According to the second speaker, a taxi would have", ["been stuck in roadworks", "saved time", "been cheap"], "been stuck in roadworks"),
          TF("Mark has lost the chance of the job completely.", "False"), G("Mark will have a second interview next ___.", "week")]),
     "b2-wish-if-only": ("Regrets and wishes",
         "Interviewer: You are famous now, but do you ever have regrets? Singer: Of course. I wish I had finished university. My parents begged me to stay, and I wish I had listened. "
