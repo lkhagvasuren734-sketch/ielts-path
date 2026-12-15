@@ -295,8 +295,9 @@ def normalize_lesson_titles(db: Session) -> None:
     from sqlalchemy import text
     for slug, (en, mn) in PREFIXES.items():
         db.execute(text("""
-            UPDATE lessons l SET title = :en || ': ' || m.title,
-                                 title_mn = CASE WHEN m.title_mn IS NULL THEN l.title_mn ELSE :mn || ': ' || m.title_mn END
+            UPDATE lessons l SET title = :en || ': ' || regexp_replace(m.title, '^Vocabulary: ', ''),
+                                 title_mn = CASE WHEN m.title_mn IS NULL THEN l.title_mn
+                                                 ELSE :mn || ': ' || regexp_replace(m.title_mn, '^Үгсийн сан: ', '') END
             FROM modules m WHERE m.id = l.module_id AND l.slug = :slug"""), {"en": en, "mn": mn, "slug": slug})
 
 

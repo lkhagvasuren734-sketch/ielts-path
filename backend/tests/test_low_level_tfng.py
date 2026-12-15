@@ -52,3 +52,13 @@ def test_old_mongolian_names_are_renamed_in_stored_content(seeded, db):
     db.commit()
     assert db.execute(text("select prompt_mn from questions where prompt like 'ZZ Who is Mrs%'")).scalar() == 'Элла хэнд хэлсэн бэ? Гэрэл унтарсан.'
     assert rename_names_in_database(db) == 0
+
+
+def test_vocabulary_lessons_do_not_repeat_the_vocabulary_word(seeded, db):
+    from app.seed.run import normalize_lesson_titles
+    normalize_lesson_titles(db)
+    db.commit()
+    rows = db.execute(text("select l.title, l.title_mn from lessons l join modules m on m.id = l.module_id where m.slug like 'vocab-%'")).all()
+    assert rows
+    for en, mn in rows:
+        assert "Vocabulary" not in en and "Үгсийн сан" not in (mn or ""), (en, mn)
