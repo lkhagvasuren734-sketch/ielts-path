@@ -8,7 +8,9 @@ import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
 type QR = { n: number; part: number; type: string; prompt: string; your_answer: string | null; correct_answer: string | null; is_correct: boolean; explanation: string | null; explanation_mn: string | null };
-type Task = { title: string; prompt: string; part?: number; text: string; words: number; min_words: number; band: number; bands: Record<string, number>; flags: string[]; tips: { en: string; mn: string }[] };
+type Task = { title: string; prompt: string; part?: number; text: string; words: number; min_words: number; band: number; bands: Record<string, number>; flags: string[]; tips: { en: string; mn: string }[]; model_answer?: string | null;
+  structure?: { checks: { key: string; ok: boolean; en: string; mn: string }[]; ok: number; total: number; profile_en: string; profile_mn: string };
+  data?: { coverage: number; covered: { en: string; mn: string }[]; missed: { en: string; mn: string }[]; wrong_numbers: string[]; overview: boolean } };
 type Attempt = {
   id: string; band: number; seconds_used: number | null; test: { slug: string; skill: string; title: string; title_mn: string | null };
   result: { skill: string; raw?: number; total?: number; percent?: number; parts?: { title: string; correct: number; total: number }[];
@@ -105,6 +107,24 @@ export default function ResultPage() {
             ))}
           </div>
           {t.tips.length > 0 && <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">{t.tips.map((x, j) => <li key={j}>{mn ? x.mn : x.en}</li>)}</ul>}
+          {t.data && (
+            <div className="rounded-xl border border-slate-200 p-3 text-sm">
+              <p className="font-medium text-navy-900">{mn ? "Зургийн өгөгдлийг зөв дүрсэлсэн эсэх" : "Did you report the figure correctly?"} ({Math.round(t.data.coverage * 100)}%)</p>
+              <ul className="mt-1 space-y-0.5">
+                {t.data.covered.map((c, j) => <li key={`c${j}`} className="text-sage-700">✓ {mn ? c.mn : c.en}</li>)}
+                {t.data.missed.map((c, j) => <li key={`m${j}`} className="text-amber-700">✗ {mn ? c.mn : c.en}</li>)}
+              </ul>
+              {t.data.wrong_numbers.length > 0 && <p className="mt-1 text-red-600">{mn ? "Зурагт байхгүй тоо: " : "Numbers not found in the figure: "}{t.data.wrong_numbers.join(", ")}</p>}
+            </div>
+          )}
+          {t.structure && (
+            <div className="rounded-xl border border-slate-200 p-3 text-sm">
+              <p className="font-medium text-navy-900">{mn ? "7–8 оноотой хариулттай харьцуулалт" : "Compared with a Band 7–8 answer"} ({t.structure.ok}/{t.structure.total})</p>
+              <ul className="mt-1 space-y-0.5">{t.structure.checks.map((c) => <li key={c.key} className={c.ok ? "text-sage-700" : "text-amber-700"}>{c.ok ? "✓" : "✗"} {mn ? c.mn : c.en}</li>)}</ul>
+              <p className="mt-2 text-xs text-slate-500">{mn ? t.structure.profile_mn : t.structure.profile_en}</p>
+            </div>
+          )}
+          {t.model_answer && <details><summary className="cursor-pointer text-sm font-medium text-navy-700">{mn ? "Загвар хариулт (7–8 оноо)" : "Model answer (Band 7–8)"}</summary><p className="mt-2 whitespace-pre-wrap rounded-xl bg-sage-50 p-3 text-sm">{t.model_answer}</p></details>}
           {t.text && <details><summary className="cursor-pointer text-sm font-medium text-navy-700">{mn ? "Миний бичсэн хариулт" : "My answer"}</summary><p className="mt-2 whitespace-pre-wrap rounded-xl bg-slate-50 p-3 text-sm">{t.text}</p></details>}
         </section>
       ))}

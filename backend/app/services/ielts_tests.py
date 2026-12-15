@@ -8,6 +8,7 @@ from app.core.errors import AppError, not_found
 from app.models import IeltsAudio, IeltsTest, IeltsTestAttempt, User
 from app.services import grading
 from app.services.activity import record_activity
+from app.services.writing_benchmark import data_report, structure_report
 from app.services.writing_rubric import score_writing
 
 SKILLS = ("listening", "reading", "writing", "speaking")
@@ -42,7 +43,7 @@ def _public(test: IeltsTest, audio_parts: set[int] | None = None) -> dict:
     parts = []
     for i, p in enumerate(test.content.get("parts", [])):
         q = [{k: v for k, v in item.items() if k not in ("answer", "explanation", "explanation_mn")} for item in p.get("questions", [])]
-        parts.append({**{k: v for k, v in p.items() if k not in ("questions", "transcript", "voices")}, "index": i, "questions": q,
+        parts.append({**{k: v for k, v in p.items() if k not in ("questions", "transcript", "voices", "key_points", "figure_numbers", "model_answer")}, "index": i, "questions": q,
                       "has_audio": bool(p.get("transcript")),
                       "has_file": i in audio_parts})
     return {"slug": test.slug, "skill": test.skill, "title": test.title, "title_mn": test.title_mn, "description": test.description,
@@ -190,6 +191,29 @@ def _assess_text(text: str, prompt: str, min_words: int, speaking: bool) -> dict
     return {"band": overall, "bands": bands, "words": r["word_count"], "flags": flags, "tips": tips, "linkers": r.get("linkers_used", [])}
 
 
+def _benchmark(a: dict, text: str, part: dict) -> None:
+    """Add the Band 7-8 structure check and, for Task 1, the check against the figure's data; the data check can lower the Task Achievement band."""
+    task = 2 if part.get("task") == 2 else 1
+    a["structure"] = structure_report(text, task, part)
+    d = data_report(text, part) if task == 1 else None
+    if d is None:
+        return
+    pct = max(0.0, min(100.0, d["coverage"] * 100 - 5 * min(3, len(d["wrong_numbers"])) + (10 if d["overview"] else -10)))
+    old = a["bands"].get("task", 0.0)
+    old_pct = max(0.0, (old - 2.5) / 5.5 * 100)
+    new = _crit_band(0.4 * old_pct + 0.6 * pct)
+    a["bands"]["task"] = new
+    a["band"] = _half(a["band"] + (new - old) / 4)
+    a["data"] = {"coverage": round(d["coverage"], 2), "covered": [{"en": c["en"], "mn": c["mn"]} for c in part["key_points"] if c["id"] in d["covered"]],
+                 "missed": [{"en": m["en"], "mn": m["mn"]} for m in d["missed"]], "wrong_numbers": d["wrong_numbers"], "overview": d["overview"]}
+    for m in d["missed"][:3]:
+        a["tips"].append({"en": f"Report this feature of the figure: {m['en']}.", "mn": f"Зургийн энэ онцлогийг дүрсэл: {m['mn']}."})
+    if not d["overview"]:
+        a["tips"].append({"en": "Add an overview sentence (Overall, ...) that names the main trends.", "mn": "Гол чиг хандлагыг нэрлэсэн ерөнхий дүгнэлт (Overall, ...) нэм."})
+    if d["wrong_numbers"]:
+        a["tips"].append({"en": "Check these numbers against the figure: " + ", ".join(d["wrong_numbers"]) + ".", "mn": "Эдгээр тоог зурагтай дахин тулга: " + ", ".join(d["wrong_numbers"]) + "."})
+
+
 def _grade_writing(test: IeltsTest, answers: dict[str, str]) -> dict:
     tasks, weights = [], []
     for i, p in enumerate(test.content["parts"]):
@@ -199,7 +223,8 @@ def _grade_writing(test: IeltsTest, answers: dict[str, str]) -> dict:
             a = {"band": 0.0, "bands": {}, "words": 0, "flags": [], "tips": [{"en": "No answer was written for this task.", "mn": "Энэ даалгаварт хариулт бичээгүй байна."}], "linkers": []}
         else:
             a = _assess_text(text, p.get("prompt", ""), mw, False)
-        tasks.append({"title": p.get("title"), "prompt": p.get("prompt"), "min_words": mw, "text": text, **a})
+            _benchmark(a, text, p)
+        tasks.append({"title": p.get("title"), "prompt": p.get("prompt"), "min_words": mw, "text": text, "model_answer": p.get("model_answer"), **a})
         weights.append(2 if p.get("task") == 2 else 1)
     overall = _half(sum(t["band"] * w for t, w in zip(tasks, weights)) / sum(weights)) if tasks else 0.0
     return {"band": overall, "tasks": tasks}
