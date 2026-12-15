@@ -304,7 +304,7 @@ def rename_names_in_database(db: Session) -> int:
     """Seeding does not rewrite existing lessons, so apply the name change (app.seed.name_map) to stored content too.
     Whole words only, in every text / jsonb column of the content tables. Safe to repeat: old names no longer match."""
     from sqlalchemy import text
-    from app.seed.name_map import NAMES, TABLES
+    from app.seed.name_map import NAMES, PHRASES, TABLES
     pattern = r"\m(" + "|".join(sorted(NAMES, key=len, reverse=True)) + r")\M"
     cols = db.execute(text("""SELECT table_name, column_name, data_type FROM information_schema.columns
         WHERE table_schema = 'public' AND table_name = ANY(:t) AND data_type IN ('text', 'character varying', 'jsonb')
@@ -321,6 +321,13 @@ def rename_names_in_database(db: Session) -> int:
             db.execute(text(f'UPDATE "{table}" SET "{col}" = regexp_replace({expr}, :o, :n, \'g\'){cast} WHERE {expr} ~ :o'),
                        {"o": rf"\m{old}\M", "n": new})
         changed += hits
+    for table, col, dtype in cols:
+        expr = f'"{col}"::text'
+        cast = "::jsonb" if dtype == "jsonb" else ""
+        for old, new in PHRASES:
+            n = db.execute(text(f'UPDATE "{table}" SET "{col}" = replace({expr}, :o, :n){cast} WHERE {expr} LIKE :l'),
+                           {"o": old, "n": new, "l": f"%{old}%"}).rowcount
+            changed += n or 0
     return changed
 
 

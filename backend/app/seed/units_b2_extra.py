@@ -277,7 +277,7 @@ QUESTION_FORMS = dict(
            ("Prepositions at the end", "Informal: Who did you go with? Formal: With whom did you go? What are you looking for?", "Угтвар үг төгсгөлд: Who did you go with?"),
            ("Clarifying and checking", "Could you clarify that? What do you mean by …? Do you mean that …? Sorry, could you say that again? So you're saying …?", "Тодруулах: Could you clarify that? What do you mean by …?")],
     form=[("Who wrote this? / Who did you ask?", "Үүнийг хэн бичсэн бэ? / Чи хэнээс асуусан бэ?"), ("Why haven't you called?", "Яагаад залгаагүй юм бэ?"), ("What do you mean by 'flexible'?", "'flexible' гэж юу гэсэн үг вэ?")],
-    examples=[("Who told you the news?", "Мэдээг чамд хэн хэлсэн бэ?"), ("Who did Ella tell?", "Ану хэнд хэлсэн бэ?"), ("Aren't you coming with us?", "Чи бидэнтэй хамт ирэхгүй юу?"), ("Could you clarify what you mean by 'soon'?", "'удахгүй' гэж юу гэсэн утгатайг тодруулж өгөх үү?")],
+    examples=[("Who told you the news?", "Мэдээг чамд хэн хэлсэн бэ?"), ("Who did Ella tell?", "Элла хэнд хэлсэн бэ?"), ("Aren't you coming with us?", "Чи бидэнтэй хамт ирэхгүй юу?"), ("Could you clarify what you mean by 'soon'?", "'удахгүй' гэж юу гэсэн утгатайг тодруулж өгөх үү?")],
     mistakes=[("Who did call you?", "Who called you?", "No did in subject questions.", "Эзэн асуултад did хэрэггүй."),
               ("What you are looking at?", "What are you looking at?", "Auxiliary before the subject.", "Туслах үйл үг эзний өмнө."),
               ("Why you didn't come?", "Why didn't you come?", "Negative auxiliary before the subject.", "Үгүйсгэсэн туслах үйл үг эзний өмнө.")],

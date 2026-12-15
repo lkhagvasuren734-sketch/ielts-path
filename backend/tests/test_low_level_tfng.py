@@ -46,4 +46,9 @@ def test_old_mongolian_names_are_renamed_in_stored_content(seeded, db):
     q = db.execute(text("select prompt, options::text from questions where prompt like 'ZZ Who is Mrs%'")).one()
     assert q[0] == "ZZ Who is Mrs Clark? Mary and Daniel. Nomins is not a name." and "Mary" in q[1] and "Nomin" not in q[1]
     assert db.execute(text("select audio_transcript from exercises where audio_transcript like 'ZZ Teacher: I am%'")).scalar() == "ZZ Teacher: I am Mrs Clark. Boy: I am Daniel."
+    db.execute(text("update questions set prompt_mn = 'Ану хэнд хэлсэн бэ? Гэрэл унтарсан.' where prompt like 'ZZ Who is Mrs%'"))
+    db.commit()
+    rename_names_in_database(db)
+    db.commit()
+    assert db.execute(text("select prompt_mn from questions where prompt like 'ZZ Who is Mrs%'")).scalar() == 'Элла хэнд хэлсэн бэ? Гэрэл унтарсан.'
     assert rename_names_in_database(db) == 0

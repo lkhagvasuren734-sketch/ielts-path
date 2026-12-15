@@ -110,7 +110,7 @@ A1_PRESENT_SIMPLE = dict(
                  tasks=[dict(prompt="Describe your daily routine (5–6 sentences).", prompt_mn="Өдөр тутмын хуваарьаа бичнэ үү.", min_words=35),
                         dict(prompt="Write 3 sentences about the routine of a family member. Remember -s with he/she.",
                              prompt_mn="Гэр бүлийн нэг гишүүний өдрийн хуваарийн тухай 3 өгүүлбэр бичнэ үү. He/she-тэй -s-ийг санаарай.", min_words=20)]),
-    listening=dict(title="A day in Isabel's life", title_mn="Болорын нэг өдөр",
+    listening=dict(title="A day in Isabel's life", title_mn="Изабелийн нэг өдөр",
                    transcript="Hi, I'm Isabel. I'm a nurse at a hospital in Ulaanbaatar. I start work very early, at six thirty, "
                               "so I get up at five. I don't eat breakfast at home. I usually buy a sandwich near the hospital. "
                               "My husband works at a school. He teaches maths. In the evening we cook together and we watch the news. "

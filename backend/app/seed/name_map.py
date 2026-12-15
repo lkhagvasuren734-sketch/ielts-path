@@ -6,3 +6,10 @@ NAMES = {"Anu": "Ella", "Dorj": "James", "Gerel": "Zoe", "Temuulen": "Daniel", "
          "Khulan": "Olivia", "Enkhbat": "Adam", "Narantuya": "Helen", "Gantulga": "Luke", "Batbayar": "Chris", "Dolgor": "Clark",
          "Amar": "Alex", "Nomin": "Mary"}
 TABLES = ("courses", "modules", "lessons", "lesson_content", "assessments", "exercises", "questions", "vocabulary")
+
+# Mongolian-text spellings of the same names (exact phrases, so words like гэрэл "light" or наран "sun" stay)
+PHRASES = [('Ану хэнд хэлсэн', 'Элла хэнд хэлсэн'),
+          ('Түүний нэр Номин.', 'Түүний нэр Мэри.'),
+          ('Тэмүүлэнгийн утас', 'Даниелийн утас'),
+          ('Болорын нэг өдөр', 'Изабелийн нэг өдөр'),
+          ('харин Ану дуусгасан', 'харин Элла дуусгасан')]

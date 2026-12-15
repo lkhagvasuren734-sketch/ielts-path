@@ -220,7 +220,7 @@ ELLIPSIS = dict(
             "Давтагдсан үгийг орхино: I wanted to go, but I couldn't.")],
     form=[("Will it rain? — I hope not.", "Бороо орох уу? — Орохгүй байгаасай."), ("I'll have the big one.", "Би томыг нь авъя."), ("She speaks French and so does her brother.", "Тэр франц хэлээр ярьдаг, ах нь ч бас.")],
     examples=[("Is he coming? — I don't think so.", "Тэр ирэх үү? — Ирэхгүй байх."), ("I asked him to leave and he did so immediately.", "Түүнийг гараарай гэхэд тэр тэр дороо гарсан."),
-              ("I haven't finished, but Ella has.", "Би дуусаагүй, харин Ану дуусгасан."), ("Which cake would you like? — The chocolate one.", "Аль бялуу авах вэ? — Шоколадтайг.")],
+              ("I haven't finished, but Ella has.", "Би дуусаагүй, харин Элла дуусгасан."), ("Which cake would you like? — The chocolate one.", "Аль бялуу авах вэ? — Шоколадтайг.")],
     mistakes=[("I think yes.", "I think so.", "Use 'so'.", "'so' хэрэглэнэ."), ("I hope no.", "I hope not.", "Use 'not'.", "'not' хэрэглэнэ."),
               ("I like the blue.", "I like the blue one.", "Use 'one' after an adjective.", "Тэмдэг нэрийн дараа 'one'.")],
     tips=[("Good writers vary reference to avoid repeating the same noun again and again.", "Сайн бичигч нэг нэр үгийг дахин дахин давтахгүй.")],
