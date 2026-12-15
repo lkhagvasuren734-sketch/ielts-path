@@ -197,6 +197,11 @@ export default function IeltsTestRunner() {
         ) : test.skill === "writing" ? (
           <div className="space-y-3">
             <p className="whitespace-pre-wrap text-lg font-semibold text-navy-900">{part.prompt}</p>
+            {part.figure_svg && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img alt={mn ? "Даалгаварт өгөгдсөн график, зураг" : "The chart, plan or diagram for this task"} className="mx-auto max-h-[30rem] w-full rounded-xl border border-slate-200 bg-white p-2"
+                src={`data:image/svg+xml;utf8,${encodeURIComponent(part.figure_svg)}`} />
+            )}
             {part.data && <pre className="overflow-x-auto rounded-xl bg-slate-50 p-4 text-sm">{part.data}</pre>}
             <textarea className="input min-h-[320px]" value={answers[String(part.index)] ?? ""} onChange={(e) => set(String(part.index), e.target.value)}
               placeholder={mn ? "Эндээс бичиж эхэлнэ үү…" : "Start writing here…"} />
