@@ -100,10 +100,11 @@ def _student_course_slugs(user) -> list[str]:
 
 
 @router.get("/skills/{skill}/lessons")
-def lessons_by_skill(skill: Skill, user: CurrentUser, db: DB) -> dict:
+def lessons_by_skill(skill: Skill, user: CurrentUser, db: DB, all_levels: bool = False) -> dict:
     """All lessons for one skill in the student's current level course (and IELTS course where relevant)."""
     items = []
-    for slug in _student_course_slugs(user):
+    slugs = [f"general-{lv.lower()}" for lv in LEVEL_ORDER] + ["ielts-academic"] if all_levels else _student_course_slugs(user)
+    for slug in slugs:
         try:
             tree = curriculum.course_tree(db, user, curriculum.load_course(db, slug))
         except AppError:  # course not published yet
@@ -115,4 +116,4 @@ def lessons_by_skill(skill: Skill, user: CurrentUser, db: DB) -> dict:
                             "course_title_mn": tree["title_mn"], "track": tree["track"],
                             "module_title": m["title"], "module_title_mn": m["title_mn"]}
                     items.append(mn_policy.scrub(item) if slug in ("general-b2", "general-c1", "general-c2") else item)
-    return {"skill": skill, "courses": _student_course_slugs(user), "lessons": items}
+    return {"skill": skill, "courses": slugs, "lessons": items}
