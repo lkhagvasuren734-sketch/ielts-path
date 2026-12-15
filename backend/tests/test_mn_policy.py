@@ -34,3 +34,14 @@ def test_b2_and_above_lessons_are_english_only(client, seeded, db):
             assert all(not it.get("mn") for b in blocks for it in (b.get("data") or {}).get("items", []))
         else:
             assert body["title_mn"]
+
+
+def test_skill_pages_list_current_and_earlier_levels(client, seeded, db):
+    h, user = _student(client, db)  # B1 student
+    r = client.get("/api/v1/skills/writing/lessons", headers=h)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["courses"][:4] == ["general-b1", "general-a2", "general-a1", "general-a0"]
+    assert {l["course_slug"] for l in body["lessons"]} >= {"general-b1", "general-a1", "general-a0"}
+    first_levels = [l["course_slug"] for l in body["lessons"]]
+    assert first_levels.index("general-b1") < first_levels.index("general-a0")  # current level first

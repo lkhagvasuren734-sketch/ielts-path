@@ -84,10 +84,16 @@ def lesson_detail(lesson_id: uuid.UUID, user: CurrentUser, db: DB):
     return out
 
 
+LEVEL_ORDER = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"]
+
+
 def _student_course_slugs(user) -> list[str]:
+    """Current level first, then every earlier level (for revision), then the IELTS course where it applies."""
     p = user.profile
-    level = (p.current_level or p.self_reported_level) if p else None
-    slugs = [f"general-{(level or 'A1').lower()}"]
+    raw = (p.current_level or p.self_reported_level) if p else None
+    level = getattr(raw, "value", raw) or "A1"
+    upto = LEVEL_ORDER[: LEVEL_ORDER.index(level) + 1] if level in LEVEL_ORDER else ["A1"]
+    slugs = [f"general-{lv.lower()}" for lv in reversed(upto)]
     if level in ("B1", "B2", "C1", "C2") or (p and p.main_objective and str(p.main_objective).startswith("ielts")):
         slugs.append("ielts-academic")
     return slugs
