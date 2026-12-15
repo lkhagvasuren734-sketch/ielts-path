@@ -133,10 +133,19 @@ PATCHES = {
     "a0-past-simple-regular": _pick(("When do we use", "Two forms", "Regular verbs", "Spelling rule", "How we say", "Negatives", "Questions")),
     "a0-past-simple-irregular": _pick(("When do we use", "Two forms", "Irregular verbs", "Negatives", "Questions", "A quick way")),
 }
-from app.seed import grammar_a0  # noqa: E402
+from app.seed import grammar_a0, grammar_a1  # noqa: E402
 
-for _slug, _rules in grammar_a0.DATA.items():
-    PATCHES[_slug] = (lambda r=_rules: r)
+for _data in (grammar_a0.DATA, grammar_a1.DATA):
+    for _slug, _rules in _data.items():
+        PATCHES[_slug] = (lambda r=_rules: r)
+
+# A1 units that repeat an A0 topic use the same explanation
+for _a1, _a0 in {"be-and-basic-sentences": "a0-hello-be", "a1-this-that": "a0-this-that-prices", "a1-possessives": "a0-possessives",
+                 "a1-can": "a0-can-like-ing", "present-continuous": "a0-present-continuous",
+                 "a1-was-were": "a0-was-were", "a1-going-to": "a0-going-to"}.items():
+    PATCHES[_a1] = PATCHES[_a0]
+PATCHES["present-simple"] = lambda: grammar_a0.DATA["a0-present-simple-i-you-we"][:-1] + grammar_a0.DATA["a0-present-simple-he-she"]
+PATCHES["comparatives-superlatives"] = PATCHES["a1-comparatives-superlatives"]  # A2 unit with the same topic
 
 
 def apply_grammar_patches(db: Session) -> int:
