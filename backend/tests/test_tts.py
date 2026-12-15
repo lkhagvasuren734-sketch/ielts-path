@@ -46,7 +46,7 @@ def test_synthesis_uses_header_key_and_escapes_ssml():
     assert len(calls) == 3 and data.startswith(b"MP3")
     assert all(c[2] == "secret-key" and "secret-key" not in c[3] for c in calls)  # key only in the header
     assert "&amp;" in calls[2][1] and "<break" in calls[0][1]
-    assert calls[0][0] == "en-AU-Chirp3-HD-Leda"
+    assert calls[0][0] == "en-AU-Neural2-A"
 
 
 def test_generate_stores_skips_and_regenerates(client, seeded, db, monkeypatch):
