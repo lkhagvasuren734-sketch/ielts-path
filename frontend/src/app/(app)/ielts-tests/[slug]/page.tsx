@@ -65,9 +65,11 @@ export default function IeltsTestRunner() {
   // Each part has its own clock (as in the real test). Only the part you are working on counts down.
   useEffect(() => {
     if (!test) return;
+    // Listening: a part's clock starts when its recording is first played, not when the page opens.
+    if (test.skill === "listening" && test.parts[partI]?.has_audio && !(plays[partI] > 0)) return;
     const id = setInterval(() => setLeft((l) => l.map((v, i) => (i === partI && !expired[i] ? v - 1 : v))), 1000);
     return () => clearInterval(id);
-  }, [test, partI, expired]);
+  }, [test, partI, expired, plays]);
 
   useEffect(() => {
     if (!test || left.length === 0 || expired[partI] || left[partI] > 0) return;
@@ -147,7 +149,7 @@ export default function IeltsTestRunner() {
         <div className="flex items-center gap-3">
           <div className="text-right leading-tight">
             <span className={`font-mono text-2xl font-bold ${(left[partI] ?? 0) <= 60 ? "text-red-600" : "text-navy-800"}`} aria-label={mn ? "Энэ хэсгийн үлдсэн хугацаа" : "Time left in this part"}>{fmt(left[partI] ?? 0)}</span>
-            <div className="text-[11px] text-slate-500">{mn ? "Энэ хэсэг" : "This part"} · {mn ? "нийт" : "total"} {fmt(left.reduce((a, b) => a + b, 0))}</div>
+            <div className="text-[11px] text-slate-500">{test.skill === "listening" && part.has_audio && !(plays[partI] > 0) ? (mn ? "▶ Сонсох дарахад цаг эхэлнэ" : "Clock starts when you press Play") : <>{mn ? "Энэ хэсэг" : "This part"}</>} · {mn ? "нийт" : "total"} {fmt(left.reduce((a, b) => a + b, 0))}</div>
           </div>
           <button className="btn-accent" onClick={() => setConfirm(true)} disabled={busy}>{mn ? "Дуусгах" : "Finish"}</button>
         </div>
