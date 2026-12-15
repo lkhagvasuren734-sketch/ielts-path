@@ -300,6 +300,30 @@ def normalize_lesson_titles(db: Session) -> None:
             FROM modules m WHERE m.id = l.module_id AND l.slug = :slug"""), {"en": en, "mn": mn, "slug": slug})
 
 
+def rename_names_in_database(db: Session) -> int:
+    """Seeding does not rewrite existing lessons, so apply the name change (app.seed.name_map) to stored content too.
+    Whole words only, in every text / jsonb column of the content tables. Safe to repeat: old names no longer match."""
+    from sqlalchemy import text
+    from app.seed.name_map import NAMES, TABLES
+    pattern = r"\m(" + "|".join(sorted(NAMES, key=len, reverse=True)) + r")\M"
+    cols = db.execute(text("""SELECT table_name, column_name, data_type FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = ANY(:t) AND data_type IN ('text', 'character varying', 'jsonb')
+          AND column_name NOT IN ('slug')"""), {"t": list(TABLES)}).all()
+    changed = 0
+    for table, col, dtype in cols:
+        expr = f'"{col}"::text'
+        hits = db.execute(text(f'SELECT count(*) FROM "{table}" WHERE {expr} ~ :p'), {"p": pattern}).scalar()
+        if not hits:
+            continue
+        # one pass per name keeps the mapping exact (a regexp_replace cannot look the new name up)
+        for old, new in NAMES.items():
+            cast = "::jsonb" if dtype == "jsonb" else ""
+            db.execute(text(f'UPDATE "{table}" SET "{col}" = regexp_replace({expr}, :o, :n, \'g\'){cast} WHERE {expr} ~ :o'),
+                       {"o": rf"\m{old}\M", "n": new})
+        changed += hits
+    return changed
+
+
 def run(create_admin: bool = False, force: bool = False) -> None:
     import time
     logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -338,6 +362,7 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         seed_ielts_tests(db)
         simplify_low_level_tfng(db)
         normalize_lesson_titles(db)
+        rename_names_in_database(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):

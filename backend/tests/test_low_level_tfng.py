@@ -33,3 +33,17 @@ def test_lesson_titles_start_with_their_kind(seeded, db):
     assert rows
     for slug, en, mn in rows:
         assert en.startswith(kinds[slug][0]) and mn.startswith(kinds[slug][1]), (slug, en, mn)
+
+
+def test_old_mongolian_names_are_renamed_in_stored_content(seeded, db):
+    from app.seed.run import rename_names_in_database
+    db.execute(text("""update questions set prompt = 'ZZ Who is Mrs Dolgor? Nomin and Temuulen. Nomins is not a name.', options = '[{"key":"a","text":"Nomin"}]'::jsonb
+                        where id = (select id from questions limit 1)"""))
+    db.execute(text("update exercises set audio_transcript = 'ZZ Teacher: I am Mrs Dolgor. Boy: I am Temuulen.' where id = (select id from exercises limit 1)"))
+    db.commit()
+    assert rename_names_in_database(db) >= 2
+    db.commit()
+    q = db.execute(text("select prompt, options::text from questions where prompt like 'ZZ Who is Mrs%'")).one()
+    assert q[0] == "ZZ Who is Mrs Clark? Mary and Daniel. Nomins is not a name." and "Mary" in q[1] and "Nomin" not in q[1]
+    assert db.execute(text("select audio_transcript from exercises where audio_transcript like 'ZZ Teacher: I am%'")).scalar() == "ZZ Teacher: I am Mrs Clark. Boy: I am Daniel."
+    assert rename_names_in_database(db) == 0
