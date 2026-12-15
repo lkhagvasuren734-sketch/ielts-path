@@ -21,17 +21,22 @@ def _sources() -> dict[str, tuple]:
     from app.seed.listen_a2 import LISTEN as A2
     from app.seed.listen_b1 import LISTEN as B1
     from app.seed.listen_b2 import LISTEN as B2
+    from app.seed.listen_c1 import LISTEN as C1
+    from app.seed.listen_c2 import LISTEN as C2
     from app.seed.listen_a2_b1 import LISTEN as AB
     from app.seed.listen_b2_c2 import LISTEN as B
     from app.seed.listen_tails import TAIL
     out = {**AB, **B}
     out = {k: (t, sc + TAIL.get(k, ""), q) for k, (t, sc, q) in out.items()}
+    out.update(C2)
+    out.update(C1)
     out.update(B2)
     out.update(B1)
     out.update(A1)
     out.update(A0)
     out.update(A2)
-    return out
+    from app.seed.listen_ext import EXT
+    return {k: (t, sc + (EXT.get(k, "") if EXT.get(k, "")[:30] not in sc else ""), q) for k, (t, sc, q) in out.items()}
 
 
 def add_listening_lessons(db: Session) -> int:

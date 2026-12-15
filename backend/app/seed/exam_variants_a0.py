@@ -73,7 +73,7 @@ LISTEN = [
      [M("What is the brother's job?", ["doctor", "teacher", "driver"], "doctor"), M("When does he get up?", ["at five", "at six", "at seven"], "at five"),
       TF("He goes to the hospital by car.", "False"), G("He goes to bed at ___.", ["ten", "10"])]),
     ("last weekend", "өнгөрсөн амралт",
-     "Tuya: What did you do last weekend? Nara: I went to the park with my cousin. We played badminton and ate ice cream. Tuya: Was it sunny? Nara: Yes, it was. And you? Tuya: I stayed at home and watched a film. It was funny.",
+     "Tuya: What did you do last weekend, Nara? Nara: I went to the park with my cousin. We played badminton and ate ice cream. Tuya: Was it sunny? Nara: Yes, it was. And you, Tuya? Tuya: I stayed at home and watched a film. It was funny.",
      [M("Where did Nara go?", ["to the park", "to the lake", "to school"], "to the park"), M("What did Tuya do?", ["played badminton", "watched a film", "went shopping"], "watched a film"),
       TF("It was rainy.", "False"), G("Nara and her cousin ate ice ___.", ["cream"])]),
     ("hobbies", "хобби",

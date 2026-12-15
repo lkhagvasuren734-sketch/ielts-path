@@ -38,7 +38,7 @@ LISTEN = [
       TF("Scientists have found one single cause of the decline.", "False"),
       G("Individuals can leave part of their garden ___.", ["wild"])]),
     ("a conversation about a trip", "аялалын тухай яриа",
-     "Maya: How was your trip to Japan? Luke: Fantastic, though I'd underestimated how expensive it would be. Food was fine, but "
+     "Maya: How was your trip to Japan, Luke? Luke: Fantastic, Maya, though I'd underestimated how expensive it would be. Food was fine, but "
      "accommodation cost twice what I'd budgeted. Maya: Did you manage to see much? Luke: Quite a lot. We spent four days in Tokyo and "
      "three in Kyoto. I preferred Kyoto, which was calmer and had more old temples. The only problem was the language. Hardly anyone spoke "
      "English outside the big hotels, so we relied on a translation app. Maya: I'd love to go. Luke: Go in autumn; the leaves are "

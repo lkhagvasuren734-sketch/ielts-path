@@ -64,7 +64,7 @@ LISTEN = [
       TF("The gift shop closes at five o'clock.", "True"),
       G("The café is on the ___ floor.", ["ground"])]),
     ("planning a birthday party", "төрсөн өдрийн үдэшлэг төлөвлөх",
-     "Isabel: Shall we have Ella's birthday party at my flat? Daniel: It's a bit small. What about the restaurant near the park? Isabel: "
+     "Isabel: Shall we have Ella's birthday party at my flat, Daniel? Daniel: It's a bit small, Isabel. What about the restaurant near the park? Isabel: "
      "That's expensive. We could have a picnic instead, if the weather is good. Daniel: Good idea. I'll make a cake, and you can bring the "
      "drinks. Isabel: OK. How many people are coming? Daniel: About twelve. Isabel: Then we'll need a lot of sandwiches. I'll ask James to bring "
      "his speaker so we can have music. Let's meet at two o'clock on Saturday.",

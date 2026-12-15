@@ -14,11 +14,13 @@ def _count(db, slug):
 def test_listening_lessons_added_for_every_level(seeded, db):
     assert add_listening_lessons(db) > 0 and add_ielts_listening(db) == 4
     db.flush()
-    assert _count(db, "general-a2") >= 11 and _count(db, "general-b1") >= 11
-    for lv in ("b2", "c1", "c2"):
-        assert _count(db, f"general-{lv}") >= 9
-    assert _count(db, "ielts-academic") >= 8
     assert add_listening_lessons(db) == 0 and add_ielts_listening(db) == 0  # idempotent
+    # every grammar unit (not vocabulary, not the level exam) of every general course has a listening lesson
+    lacking = db.execute(select(Course.slug, Module.slug).join(Module, Module.course_id == Course.id)
+                         .where(Course.slug.like("general-%"), ~Module.slug.like("vocab-%"), Module.slug != "level-exam",
+                                ~select(Lesson.id).where(Lesson.module_id == Module.id, Lesson.skill == Skill.listening).exists())).all()
+    assert not lacking, lacking
+    assert _count(db, "ielts-academic") >= 8
 
 
 def test_new_scripts_parse_into_speakers():
