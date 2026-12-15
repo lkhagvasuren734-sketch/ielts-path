@@ -206,3 +206,122 @@ In conclusion, although loneliness and cost are genuine problems, I believe that
 for _n, (_t1a, _t2a) in MODEL.items():
     WRITING[_n][0]["model_answer"] = _t1a
     WRITING[_n][1]["model_answer"] = _t2a
+
+
+MODEL.update({
+    4: ["""The bar chart compares the percentage of adults in one country who took part in four types of adult education in 2010 and in 2022.
+
+Overall, languages, cooking and business skills all became more popular, while computing was the only subject that lost participants. Business skills were the most popular course at the end of the period.
+
+In 2010, computing was the most popular subject, attracting 25% of adults, followed by business skills at 22% and languages at 18%. Cooking was by far the least popular at just 9%.
+
+By 2022, the picture had changed considerably. Participation in business skills rose to 30%, which was the highest figure in the chart, and languages increased to 24%. Cooking more than doubled, from 9% to 21%, whereas computing fell to 17%, so that it became the least popular of the four courses. In short, adults are now more interested in practical and social skills than in technical ones. The overall gap between the most and least popular subjects also became smaller, from 16 percentage points in 2010 to 13 in 2022, which shows that participation became more evenly spread.""",
+        """Many adults decide to return to education later in life. There are several reasons for this trend, and in my opinion it is a very positive development for both individuals and society.
+
+The main reason is the need to keep up with a changing job market. Technology is altering almost every profession, so workers often have to learn new skills to keep their jobs or to change career. For example, a bank clerk may study computing in the evenings in order to move into a better-paid position. Another reason is personal fulfilment, which is difficult to measure but very important to many people. Some adults left school early or never had the chance to go to university, and they return simply because they want to prove to themselves that they can succeed.
+
+The benefits are considerable. Adults who study are usually more confident and more productive at work, and employers gain staff with up-to-date knowledge. Moreover, education improves mental health and gives older people a purpose and a social life. For instance, retired people who join language classes often make new friends and stay active for longer.
+
+However, there are some drawbacks. Courses can be expensive, and adults who are working and raising children may find it hard to balance their time, and employers do not always allow them time off to attend classes. This can cause stress and, in some cases, lead them to give up. Governments could reduce this problem by offering grants and flexible evening or online courses.
+
+In conclusion, adults return to study mainly for career and personal reasons, and I believe that this is a positive trend, provided that education is affordable and flexible enough for people with busy lives."""],
+    5: ["""The two pie charts show the sources of electricity in one country in 1995 and in 2023.
+
+Overall, there was a dramatic shift from coal to renewable energy over the period, and renewables became the largest source in 2023.
+
+In 1995, coal was the main source and produced more than half of the country's electricity, at 52%. Gas came next with 28%, followed by nuclear power at 14%, whereas renewable sources provided only 6%.
+
+By 2023, the situation had changed completely. Coal fell sharply to just 12%, while renewables rose more than six times to 40%, making them the leading source. Gas increased slightly to 31%, and nuclear power also rose a little, from 14% to 17%. As a result, the country relied far less on coal and much more on cleaner sources than it had done almost thirty years earlier. It is also noticeable that renewables were more than twice as important as gas in 2023, although they had been the smallest source in 1995, which confirms how quickly the energy mix changed during this period and shows a clear move towards cleaner and more modern technology.""",
+        """Noise is a serious problem for many people who live in large cities. In my opinion, the main causes are transport and construction, and the problem can be reduced if governments and citizens act together.
+
+The most important cause is traffic. Cars, buses, motorbikes and aircraft produce constant noise, especially during rush hour and near airports. A second cause is building work, as cities expand and new roads and apartments are built, often at night. In addition, loud music from bars and neighbours can disturb residents, particularly in crowded areas where people live close together.
+
+The effects can be serious. Noise makes it hard to sleep and concentrate, particularly for shift workers and elderly residents, and research links long-term exposure to stress, high blood pressure and poor performance at school. For example, children who study near busy roads often find it more difficult to learn to read.
+
+There are several possible solutions. Firstly, governments could limit the hours when building work may take place and punish companies that break these rules. Secondly, they could encourage quieter transport, such as electric vehicles and trams, and build barriers or plant trees along busy roads. Thirdly, councils could introduce quiet zones near hospitals and schools, with fines for drivers who use their horns unnecessarily. At the individual level, people can show more consideration by keeping music low after ten o'clock and by using public transport.
+
+In conclusion, traffic, construction and loud entertainment are the main causes of urban noise, and I believe that stricter rules combined with quieter transport and better planning of new neighbourhoods would greatly improve the quality of life in cities for all residents, especially children and elderly people."""],
+    6: ["""The two plans show how the village of Millbrook changed between 1990 and the present day.
+
+Overall, the village became much more developed and commercial, with shops and flats replacing farmland, while the woodland remained the same.
+
+In 1990, the main road ran along the top of the village. Below it, there was a farm on the left and two areas of houses in the middle and on the right. There were open fields in the south-west and a large area of woodland in the south-east.
+
+Today, the main road is wider than before. A supermarket has replaced the farm on the left, and the houses on the right have been replaced by flats, whereas the central houses are unchanged. The fields in the south-west have been turned into a car park for the supermarket. The woodland has not changed, so the south-east of the village looks the same as it did in 1990. In general, the changes meet the needs of shoppers and drivers, while the amount of land used for farming has disappeared completely.""",
+        """Some people think that increasing the number of sports facilities is the best way to improve public health, while others believe that different measures are more important. In my opinion, sports facilities are useful, but they are not enough on their own.
+
+On the one hand, good facilities make exercise easier. If people have a swimming pool, a park or a gym near their homes, they are more likely to be active, and regular exercise reduces the risk of heart disease and obesity. For example, when a city builds free sports grounds for young people, more teenagers play sport and fewer spend all of their free time indoors. In addition, sports clubs bring communities together, which also benefits mental health.
+
+On the other hand, facilities alone do not change habits. Many people already have access to a gym but never use it, because they are tired after work or lack motivation. Moreover, health depends strongly on diet, sleep and stress. Governments could therefore achieve more by teaching children about healthy eating at school, by taxing sugary drinks and by making fast food less attractive. Cheap, high-quality healthcare and early screening for disease are equally important, because they help people to stay healthy for longer and to treat problems at an early stage.
+
+For these reasons, I believe that a combined approach is best. Sports facilities should be built, but they should be supported by education and by policies that make healthy food affordable, because prevention is cheaper and more effective than treating illness later.
+
+In conclusion, although sports facilities can improve public health, I disagree that they are the best solution on their own, because lifestyle and healthcare also play a major role."""],
+    7: ["""The line graph shows the percentage of households in one country that used four types of heating between 1980 and 2020.
+
+Overall, the use of coal and wood fell dramatically, while electricity and heat pumps became more common. Gas was the most popular type of heating from 1990 onwards, although its share dropped at the end of the period.
+
+In 1980, coal or wood was the most common form of heating, used by 45% of households, followed by gas at 30% and electricity at 20%. Over the next forty years, coal and wood declined steadily and consistently to only 4%, which was the lowest figure on the graph. By contrast, gas rose to 42% in 1990 and then continued to increase, peaking at 55% in 2010, before falling back to 48% in 2020.
+
+Electricity grew gradually from 20% to 38% over the whole period. Heat pumps were not used at all until 2000, but they rose slowly to 3% in 2010 and then to 9% in 2020. In total, the percentage of households using the two older fuels combined fell by more than half, whereas modern electric systems together reached nearly half of all homes by 2020.""",
+        """Some people say that museums and art galleries should be free for everyone, while others think that visitors should pay. In this essay, I will discuss both views, and I believe that free access to the main collections is the better approach.
+
+Those who support free entry argue that culture should be open to all. If tickets are expensive, families with low incomes may never visit, and children from poorer backgrounds would miss the chance to learn about history and art. For example, in London, many national museums are free, and they attract millions of visitors each year, including many students. Free access also encourages people to return more often, which increases public interest in culture.
+
+On the other hand, supporters of charging believe that museums need money to survive. Looking after collections, paying staff and organising exhibitions are very expensive, and governments do not always provide enough funding. Moreover, people sometimes value things more when they have paid for them, so entrance fees may attract visitors who are really interested. Revenue from tickets can be used to improve displays and to buy new works, and this can make the visit more interesting for everyone.
+
+In my opinion, the best solution is a compromise. Permanent collections should be free, so that everyone can enjoy them, while special exhibitions could have a fee. In addition, museums can raise money through shops, cafes and donations, which reduces the need for high ticket prices.
+
+In conclusion, both views have strong arguments, but I believe that access to culture is too important to be limited by price, and free entry to the main collections should be the rule, with extra charges only for special events."""],
+    8: ["""The diagram shows the eight stages in the production of chocolate from cocoa beans.
+
+Overall, the process begins with the harvest of cocoa pods on the farm and ends with the packaging of the finished chocolate, and it involves a combination of drying, heating and mixing.
+
+First, the cocoa pods are picked by hand, and the beans are removed from them. These beans are then left to ferment for about a week. After that, they are dried in the sun.
+
+Next, the dried beans are roasted, and their shells are removed. The beans are then ground into a thick paste. In the following stage, sugar and milk are added to this paste, and the mixture is stirred and heated for several hours so that it becomes smooth. Finally, the liquid chocolate is poured into moulds, cooled and wrapped, ready to be sold. In total, the whole process takes many days, and the long fermenting and heating stages are the ones that most affect the final taste and texture of the chocolate.""",
+        """Nowadays, many people buy products online instead of in local shops. I believe that the advantages of this trend outweigh the disadvantages, although local communities may suffer.
+
+The main advantage is convenience. Customers can compare prices from several sellers in a few minutes, order at any time of the day and have goods delivered to their door. This is particularly useful for people who are elderly, disabled or live far from a shopping centre. In addition, online shops often offer lower prices, because they do not pay the high rents of a city-centre store. For example, a student can buy a textbook online for half of the price in a bookshop.
+
+However, there are some disadvantages. Local shops lose customers and may close, which reduces the number of jobs and makes high streets less lively. Furthermore, buying online means that people cannot see or try a product, so they sometimes receive items of poor quality that must be returned. Delivery vehicles also add to traffic and pollution, and personal data can be misused by dishonest websites.
+
+Despite these problems, I think that the benefits are greater, because most people gain time and money, and the problems can be reduced by sensible rules and by good advice for customers. Governments can help local shops by supporting them to sell online as well, and they can regulate delivery services to reduce their effect on the environment. Consumers can also protect themselves by using trusted websites, reading reviews and choosing safe payment methods.
+
+In conclusion, online shopping offers convenience and savings that are valuable to most people, and although it has costs for local businesses and the environment, I believe that its advantages are more important."""],
+    9: ["""The bar chart compares the average amount of money that students spent each month on five items in two cities.
+
+Overall, rent was by far the largest expense in both cities and was higher in City A, whereas students in City B spent more on every other item.
+
+In City A, students paid 420 pounds a month for rent, compared with 310 pounds in City B. The remaining items cost much less. Food was the second largest expense in both cities, at 180 pounds in City A and slightly more, at 200 pounds, in City B.
+
+Students in City B also spent more than those in City A on transport, at 95 pounds against 60 pounds, and on leisure, at 120 pounds compared with 90 pounds. Books were the lowest cost in both cities, at 40 pounds in City A and 55 pounds in City B. Taken together, the total monthly spending of a student was very similar in the two cities, because the higher rent in City A was balanced by higher costs elsewhere in City B, especially for leisure and transport.""",
+        """Some young people leave their home town to study or work in another country. There are several reasons for this, and I believe that the effect on the home country is mostly negative, although it can bring some benefits.
+
+The main reason is better opportunities. Universities and companies abroad often offer higher-quality education, better salaries and more advanced technology than are available at home. For example, a talented engineer from a small country may move abroad because there are few jobs in his field. Other young people go in order to experience a different culture or to escape political and economic problems.
+
+For the home country, the loss of educated young people is a serious problem. Governments spend large amounts on training doctors, teachers and engineers, but if they leave, the country does not benefit from its investment. This is often called a brain drain, and it can slow economic development and leave hospitals and schools short of staff.
+
+On the other hand, there are some advantages. Emigrants often send money to their families, which increases the income of the home country, and many return after some years with new skills, ideas and international contacts, which can help to start new businesses at home. Countries such as India have built successful technology industries partly because of returning workers.
+
+In my opinion, governments should try to keep their talented young people by improving wages and working conditions, and by offering incentives for those who return. In conclusion, young people leave mainly in search of better opportunities, and although the home country gains some money and experience, I believe that the overall effect is negative unless the brain drain is controlled."""],
+    10: ["""The two plans show an island before and after it was developed for tourism.
+
+Overall, the island changed from a quiet fishing community into a tourist destination, with a hotel, a harbour and a car park replacing the village, while the beach remained the same.
+
+Before the development, the north of the island was bordered by the sea. Below it, there was a beach on the left and a small fishing village on the right, and a large forest covered the whole of the south of the island.
+
+After the development, the beach has not changed, but a hotel stands where the fishing village used to be. A harbour has been added on the right-hand side, next to the hotel, and a car park has been built in the south-west. As a result, the forest is much smaller than before, because part of it was cleared to make space for the car park. In general, the island is now more accessible to visitors, although the natural area has been reduced.""",
+        """Many people believe that tourism damages the environment of popular places. In this essay, I will describe the main problems that tourism causes and suggest some solutions, because I believe that these problems can be managed.
+
+The most serious problem is pollution. Aeroplanes, coaches and cruise ships release large amounts of carbon dioxide, and tourists produce a lot of rubbish, which often ends up in rivers and seas. A second problem is the damage to natural habitats. Hotels and roads are built on forests and beaches, and visitors can harm wildlife and fragile places, for example by walking on coral reefs or leaving the paths in national parks. Finally, too many visitors can use up local water and energy, so that residents suffer, and prices for local housing and food often rise because of the demand from visitors.
+
+There are several ways to solve these problems. Firstly, governments can limit the number of visitors to the most sensitive places and charge an entrance fee, which can be used to protect the environment. Venice and some Pacific islands already apply such controls. Secondly, hotels should be required to use renewable energy, recycle their waste and save water, and new buildings should be kept away from protected areas. Thirdly, tourists themselves can be encouraged to travel by train, stay in local guesthouses and follow rules such as taking all their rubbish home.
+
+In my opinion, tourism does not need to be stopped, because it provides jobs and income for many communities. However, it must be managed carefully.
+
+In conclusion, pollution, habitat loss and overcrowding are the main environmental problems caused by tourism, and I believe that visitor limits, strict building rules and responsible behaviour can reduce them significantly."""],
+})
+for _n, (_t1a, _t2a) in MODEL.items():
+    WRITING[_n][0]["model_answer"] = _t1a
+    WRITING[_n][1]["model_answer"] = _t2a

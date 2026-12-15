@@ -3,7 +3,7 @@ from app.services.writing_benchmark import data_report, structure_report
 
 
 def test_model_answers_meet_the_benchmark_and_report_the_figure_correctly():
-    for n in (1, 2, 3):
+    for n in range(1, 11):
         t1, t2 = WRITING[n]
         d = data_report(t1["model_answer"], t1)
         assert d["coverage"] >= 0.8 and not d["wrong_numbers"] and d["overview"], (n, d)

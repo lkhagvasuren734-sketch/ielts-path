@@ -84,7 +84,13 @@ def data_report(text: str, part: dict) -> dict | None:
         windows = sents + [f"{a} {b}" for a, b in zip(sents, sents[1:]) if FOLLOW_RX.match(b)]
         hit = any(all(p.search(w) for p in pats) for w in windows)
         (covered if hit else missed).append(kp)
-    nums = {str(n) for n in part.get("figure_numbers", [])}
+    base = [n for n in part.get("figure_numbers", []) if isinstance(n, (int, float))]
+    nums = {str(n) for n in base}
+    if 0 < len(base) <= 20:  # sums and differences of two figures are legitimate calculations, not mistakes
+        for i, a in enumerate(base):
+            for j, b in enumerate(base):
+                nums.update({str(a + b), str(abs(a - b))})
+        nums = {n[:-2] if n.endswith(".0") else n for n in nums}
     wrong = []
     if nums:
         for m in NUM_RX.finditer(text):
