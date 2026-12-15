@@ -37,6 +37,15 @@ export function SkillLessons({ skill, intro, introBasic }: { skill: Skill; intro
                 "Энд таны одоогийн болон өмнөх түвшний хичээлүүд харагдаж байна. Түвшин ахих шалгалт өгснөөр түвшнөө ахиулах боломжтой.")}
         </p>
       )}
+      {level && (
+        <Link href={examId ? `/lesson/${examId}` : `/learning/general-${level.toLowerCase()}`} className="card mb-5 flex items-center gap-4 p-5 ring-2 ring-sage-400 transition hover:shadow-md">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sage-500 text-white"><Icon name="check" className="h-5 w-5" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-slate-800">{pick("Level-up exam", "Түвшин ахих шалгалт")}</span>
+            <span className="block text-sm text-slate-500">{pick("Pass it to open the next level.", "Тэнцвэл дараагийн түвшин нээгдэнэ.")} {level} →</span>
+          </span>
+        </Link>
+      )}
       {!items ? <Spinner /> : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {items.map((l) => {
@@ -63,15 +72,6 @@ export function SkillLessons({ skill, intro, introBasic }: { skill: Skill; intro
             );
           })}
         </ul>
-      )}
-      {examId && (
-        <Link href={`/lesson/${examId}`} className="card mt-6 flex items-center gap-4 p-5 ring-2 ring-sage-400 transition hover:shadow-md">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sage-500 text-white"><Icon name="check" className="h-5 w-5" /></span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold text-slate-800">{pick("Level-up exam", "Түвшин ахих шалгалт")}</span>
-            <span className="block text-sm text-slate-500">{pick("Pass it to open the next level.", "Тэнцвэл дараагийн түвшин нээгдэнэ.")} {level} →</span>
-          </span>
-        </Link>
       )}
       {(skill === "writing" || skill === "speaking") && <SubmissionHistory kind={skill} />}
     </div>
