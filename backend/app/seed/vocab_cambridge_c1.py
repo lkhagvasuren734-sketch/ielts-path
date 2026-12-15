@@ -274,7 +274,7 @@ CAMBRIDGE_C1 = {
         ('presumably', 'adverb', 'as you would expect', 'магадгүй, таамаглахад', 'Presumably he is late.', '/prəˈzuːməbli/'),
         ('regardless', 'adverb', 'without considering', 'үл харгалзан', 'We continued regardless.', '/rəˈɡɑːdləs/'),
         ('reportedly', 'adverb', 'according to reports', 'мэдээлснээр', 'He reportedly left.', '/rɪˈpɔːtədli/'),
-        ('respectively', 'adverb', 'in the order mentioned', 'харгалзан', 'Anu and Bat are 10 and 12 respectively.', '/rɪˈspektɪvli/'),
+        ('respectively', 'adverb', 'in the order mentioned', 'харгалзан', 'Ella and Bat are 10 and 12 respectively.', '/rɪˈspektɪvli/'),
         ('seemingly', 'adverb', 'in a way that appears true', 'харагдахуйц', 'A seemingly easy task.', '/ˈsiːmɪŋli/'),
         ('simultaneously', 'adverb', 'at the same time', 'нэгэн зэрэг', 'They spoke simultaneously.', '/ˌsaɪməˈlteɪniəsli/'),
         ('solely', 'adverb', 'only', 'зөвхөн', 'The decision rests solely with her.', '/ˈsəʊəli/'),

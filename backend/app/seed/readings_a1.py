@@ -15,20 +15,20 @@ READINGS = {
         [M("How many bedrooms does the flat have?", ["one", "two", "three"], "two"), M("What is in the kitchen?", ["a table and chairs", "a sofa", "a bed"], "a table and chairs"),
          M("Where is the shelf?", ["next to the window", "in the bathroom", "on the balcony"], "next to the window"), TF("Bold's friends live in flats.", "False"), G("Bold likes the flat because it is ___.", "quiet")]),
     "a1-this-that": ("At the market",
-        "Saran is at the market with her friend. 'What's this?' she asks. 'This is a traditional hat,' says the seller. 'And what are those?' 'Those are leather boots.' "
-        "Saran likes these boots, but she thinks they are expensive. 'How much are these gloves?' she asks. 'Those gloves are ten thousand tugrik.' 'That's good. I'll take this pair, please.'",
-        [M("What does the seller call 'this'?", ["a hat", "boots", "gloves"], "a hat"), M("What does Saran think about the boots?", ["They are cheap.", "They are expensive.", "They are old."], "They are expensive."),
-         M("How much are the gloves?", ["ten thousand tugrik", "two thousand tugrik", "twenty thousand tugrik"], "ten thousand tugrik"), TF("Saran buys the boots.", "False"), G("Those boots are made of ___.", "leather")]),
+        "Lucy is at the market with her friend. 'What's this?' she asks. 'This is a traditional hat,' says the seller. 'And what are those?' 'Those are leather boots.' "
+        "Lucy likes these boots, but she thinks they are expensive. 'How much are these gloves?' she asks. 'Those gloves are ten thousand tugrik.' 'That's good. I'll take this pair, please.'",
+        [M("What does the seller call 'this'?", ["a hat", "boots", "gloves"], "a hat"), M("What does Lucy think about the boots?", ["They are cheap.", "They are expensive.", "They are old."], "They are expensive."),
+         M("How much are the gloves?", ["ten thousand tugrik", "two thousand tugrik", "twenty thousand tugrik"], "ten thousand tugrik"), TF("Lucy buys the boots.", "False"), G("Those boots are made of ___.", "leather")]),
     "a1-imperatives": ("Rules in the school library",
         "Welcome to our library! Please read these rules. Be quiet. Don't talk on the phone. Don't eat or drink in the library. Turn off your phone, please. Put the books back on the shelf after you read them. "
         "Don't write in the books. Ask the librarian if you need help. You can borrow three books for two weeks. Return them on time. Enjoy your reading!",
         [M("How many books can you borrow?", ["two", "three", "five"], "three"), M("Which is a rule?", ["Be quiet.", "Talk loudly.", "Eat in the library."], "Be quiet."),
          TF("You can write in the books.", "False"), M("Who can help you?", ["the librarian", "the teacher", "a friend"], "the librarian"), G("You can borrow books for two ___.", "weeks")]),
     "a1-possessives": ("Whose is it?",
-        "There is a big party at our school. Everybody brings something. Dorj's mother makes her special cake. Nara brings her guitar, and her brother brings his drums. "
-        "The teachers bring their cameras. Who is the singer? It is Anu. Her voice is beautiful. The children's songs are very funny. At the end Mr Bat says, 'Thank you, students! The party is our best event of the year.'",
-        [M("What does Nara bring?", ["her guitar", "a cake", "a camera"], "her guitar"), M("Who makes a cake?", ["Dorj's mother", "Nara", "Mr Bat"], "Dorj's mother"),
-         M("Who is the singer?", ["Anu", "Nara", "Dorj"], "Anu"), TF("The teachers bring drums.", "False"), G("The party is the school's ___ event of the year.", "best")]),
+        "There is a big party at our school. Everybody brings something. James's mother makes her special cake. Nara brings her guitar, and her brother brings his drums. "
+        "The teachers bring their cameras. Who is the singer? It is Ella. Her voice is beautiful. The children's songs are very funny. At the end Mr Bat says, 'Thank you, students! The party is our best event of the year.'",
+        [M("What does Nara bring?", ["her guitar", "a cake", "a camera"], "her guitar"), M("Who makes a cake?", ["James's mother", "Nara", "Mr Bat"], "James's mother"),
+         M("Who is the singer?", ["Ella", "Nara", "James"], "Ella"), TF("The teachers bring drums.", "False"), G("The party is the school's ___ event of the year.", "best")]),
     "a1-object-pronouns": ("My friend Chimeg",
         "I have a good friend. Her name is Chimeg. I see her every day at school. We help each other with our homework. She likes music, so I give her new songs. "
         "She often calls me in the evening. Her parents are very kind. They invite me to dinner on Sundays, and I like them a lot. Chimeg says, 'My dog loves you, too!' It always runs to me when I arrive.",
@@ -66,15 +66,15 @@ READINGS = {
         [M("Where is the museum?", ["next to the post office", "behind the bank", "in the park"], "next to the post office"), M("When does it close?", ["at 6 p.m.", "at 10 a.m.", "at 8 p.m."], "at 6 p.m."),
          M("Which day is it closed?", ["Monday", "Sunday", "Friday"], "Monday"), TF("The museum is between a café and a bookshop.", "True"), G("It takes about ten ___ on foot.", "minutes")]),
     "a1-can": ("Talent show",
-        "Our school has a talent show. Amar can play the piano and he can sing very well. Sara can't sing, but she can dance. She can do difficult dances and she can run fast, too. "
-        "Their friend Bayar can't play any instrument, but he can do magic tricks. Can he really do magic? Yes, he can! The teachers can't believe it. After the show the children can eat pizza and drink juice.",
-        [M("What can Amar do?", ["play the piano and sing", "dance and run", "do magic"], "play the piano and sing"), M("What can't Sara do?", ["sing", "dance", "run"], "sing"),
-         M("What can Bayar do?", ["magic tricks", "dance", "play the piano"], "magic tricks"), TF("The children can eat after the show.", "True"), G("Bayar can't play any ___.", "instrument")]),
+        "Our school has a talent show. Alex can play the piano and he can sing very well. Sara can't sing, but she can dance. She can do difficult dances and she can run fast, too. "
+        "Their friend Peter can't play any instrument, but he can do magic tricks. Can he really do magic? Yes, he can! The teachers can't believe it. After the show the children can eat pizza and drink juice.",
+        [M("What can Alex do?", ["play the piano and sing", "dance and run", "do magic"], "play the piano and sing"), M("What can't Sara do?", ["sing", "dance", "run"], "sing"),
+         M("What can Peter do?", ["magic tricks", "dance", "play the piano"], "magic tricks"), TF("The children can eat after the show.", "True"), G("Peter can't play any ___.", "instrument")]),
     "a1-like-want-would-like": ("At the café",
-        "Waiter: What would you like? Anu: I'd like a coffee, please. And a piece of apple pie. I like sweet food. Waiter: Anything else? Anu: No, thank you. Her friend Bat looks at the menu. "
+        "Waiter: What would you like? Ella: I'd like a coffee, please. And a piece of apple pie. I like sweet food. Waiter: Anything else? Ella: No, thank you. Her friend Bat looks at the menu. "
         "Bat: I want something warm, but I don't like coffee. Waiter: Would you like tea? Bat: Yes, I'd like a green tea. I love tea. Waiter: Would you like a sandwich too? Bat: No, thanks. I'm not hungry.",
-        [M("What does Anu order?", ["coffee and apple pie", "tea and a sandwich", "juice"], "coffee and apple pie"), M("What does Bat order?", ["green tea", "coffee", "milk"], "green tea"),
-         TF("Bat likes coffee.", "False"), M("Why doesn't Bat want a sandwich?", ["He isn't hungry.", "He has one.", "It is expensive."], "He isn't hungry."), G("Anu likes ___ food.", "sweet")]),
+        [M("What does Ella order?", ["coffee and apple pie", "tea and a sandwich", "juice"], "coffee and apple pie"), M("What does Bat order?", ["green tea", "coffee", "milk"], "green tea"),
+         TF("Bat likes coffee.", "False"), M("Why doesn't Bat want a sandwich?", ["He isn't hungry.", "He has one.", "It is expensive."], "He isn't hungry."), G("Ella likes ___ food.", "sweet")]),
     "present-continuous": ("A busy Saturday",
         "It is Saturday afternoon and the park is full of people. Some children are playing football near the lake. A boy is riding his bike, and his sister is running after him. "
         "Two old men are sitting on a bench and they are talking. A woman is taking photos of the flowers. What am I doing? I'm sitting under a tree, I'm reading a book and I'm eating an apple. "

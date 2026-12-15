@@ -38,12 +38,12 @@ LISTEN = [
       TF("Scientists have found one single cause of the decline.", "False"),
       G("Individuals can leave part of their garden ___.", ["wild"])]),
     ("a conversation about a trip", "аялалын тухай яриа",
-     "Ariuna: How was your trip to Japan? Gantulga: Fantastic, though I'd underestimated how expensive it would be. Food was fine, but "
-     "accommodation cost twice what I'd budgeted. Ariuna: Did you manage to see much? Gantulga: Quite a lot. We spent four days in Tokyo and "
+     "Maya: How was your trip to Japan? Luke: Fantastic, though I'd underestimated how expensive it would be. Food was fine, but "
+     "accommodation cost twice what I'd budgeted. Maya: Did you manage to see much? Luke: Quite a lot. We spent four days in Tokyo and "
      "three in Kyoto. I preferred Kyoto, which was calmer and had more old temples. The only problem was the language. Hardly anyone spoke "
-     "English outside the big hotels, so we relied on a translation app. Ariuna: I'd love to go. Gantulga: Go in autumn; the leaves are "
+     "English outside the big hotels, so we relied on a translation app. Maya: I'd love to go. Luke: Go in autumn; the leaves are "
      "spectacular and it isn't as hot as in summer.",
-     [M("What surprised Gantulga about the trip?", ["the food", "the cost of accommodation", "the weather"], "the cost of accommodation"),
+     [M("What surprised Luke about the trip?", ["the food", "the cost of accommodation", "the weather"], "the cost of accommodation"),
       M("Which city did he prefer?", ["Tokyo", "Kyoto", "Osaka"], "Kyoto"),
       M("How did they cope with the language problem?", ["They used a translation app.", "They hired a guide.", "They spoke English."], "They used a translation app."),
       TF("They spent more days in Kyoto than in Tokyo.", "False"),

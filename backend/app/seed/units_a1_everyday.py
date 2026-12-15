@@ -70,10 +70,10 @@ PRICES = dict(
            "Худалдагч, худалдан авагчийн богино харилцан яриа бичнэ үү (6 мөр). How much...? I'd like... Can I pay by card? Here's your change. ашигла.", 40),
     speak=[("You are in a shop. Ask the price of a jacket and say you'll take it.", "Та дэлгүүрт байна. Хүрэмний үнийг асуугаад авна гэж хэл."), ("What do you usually buy at the market? How much is it?", "Зах дээрээс юу авдаг вэ? Хэд вэ?")],
     read=("At the market",
-          "Saran goes to the market on Saturday. She buys two kilos of potatoes for six thousand tugrik and a kilo of apples for four thousand tugrik. "
-          "The seller says, 'That's ten thousand altogether.' Saran gives him a twenty-thousand note. He gives her ten thousand change. Then she sees a nice scarf. It costs fifteen thousand tugrik. She thinks it is too expensive, so she doesn't buy it.",
+          "Lucy goes to the market on Saturday. She buys two kilos of potatoes for six thousand tugrik and a kilo of apples for four thousand tugrik. "
+          "The seller says, 'That's ten thousand altogether.' Lucy gives him a twenty-thousand note. He gives her ten thousand change. Then she sees a nice scarf. It costs fifteen thousand tugrik. She thinks it is too expensive, so she doesn't buy it.",
           [M("How much are the potatoes?", ["six thousand", "ten thousand", "four thousand"], "six thousand"), M("What is the total?", ["ten thousand", "twenty thousand", "fifteen thousand"], "ten thousand"),
-           M("How much change does Saran get?", ["ten thousand", "five thousand", "fifteen thousand"], "ten thousand"), TF("Saran buys the scarf.", "False"), G("The scarf costs fifteen ___ tugrik.", "thousand")]),
+           M("How much change does Lucy get?", ["ten thousand", "five thousand", "fifteen thousand"], "ten thousand"), TF("Lucy buys the scarf.", "False"), G("The scarf costs fifteen ___ tugrik.", "thousand")]),
     listen=("In a café",
             "Waiter: Good morning. Can I help you? Girl: Yes, I'd like a coffee and a cake, please. Waiter: Large or small coffee? Girl: Small, please. How much is that? "
             "Waiter: The coffee is three thousand five hundred and the cake is four thousand. So that's seven thousand five hundred. Girl: Can I pay by card? Waiter: Sorry, only cash. Girl: OK. Here you are, ten thousand. Waiter: And here's your change.",
@@ -107,9 +107,9 @@ DATES = dict(
            "Чухал огнооны тухай 6 өгүүлбэр бичнэ үү: төрсөн өдөр, дуртай баяр, англи хэлний курс хэзээ эхэлж дуусах. Огноог үсгээр бич.", 40),
     speak=[("When is your birthday? When are your family's birthdays?", "Таны төрсөн өдөр хэзээ вэ? Гэр бүлийн гишүүдийн төрсөн өдөр хэзээ вэ?"), ("What is your favourite month? Why?", "Хамгийн дуртай сар чинь аль вэ? Яагаад?")],
     read=("A busy month",
-          "April is a busy month for Zaya. On the third of April she has a dentist appointment. On Saturday the ninth it is her mother's birthday, and the family has a party. "
+          "April is a busy month for Fiona. On the third of April she has a dentist appointment. On Saturday the ninth it is her mother's birthday, and the family has a party. "
           "Her English exam is on Thursday the fourteenth. After the exam, on the fifteenth, she is going to take a short holiday. She comes back on the twentieth.",
-          [M("What does Zaya have on the third?", ["a dentist appointment", "an exam", "a party"], "a dentist appointment"), M("When is her mother's birthday?", ["April 9", "April 14", "April 20"], "April 9"),
+          [M("What does Fiona have on the third?", ["a dentist appointment", "an exam", "a party"], "a dentist appointment"), M("When is her mother's birthday?", ["April 9", "April 14", "April 20"], "April 9"),
            M("When is her English exam?", ["April 14", "April 15", "April 3"], "April 14"), TF("She comes back on the fifteenth.", "False"), G("The exam is on ___ the fourteenth.", "Thursday")]),
     listen=("When is it?",
             "Teacher: Class, please write the dates. The test is on Friday the twelfth of May. The school trip is on the twenty-third of May. And the summer holiday starts on the first of June. "
@@ -184,10 +184,10 @@ SOCIAL = dict(
            "Намбайн үдэшлэг дээр анх уулзсан хоёр хүний 8 мөр харилцан яриа бичнэ үү. Nice to meet you, How are you?, Thank you, Sorry, баяртай хэллэгүүдийг ашигла.", 45),
     speak=[("Introduce yourself to a new classmate. Say hello, ask how they are and say goodbye.", "Шинэ ангийнхантайгаа танилц. Мэндэл, сайн байгаа эсэхийг асуу, баяртай хэл."), ("Your friend says 'Happy birthday!' How do you answer? What do you say when you leave?", "Найз чинь 'Төрсөн өдрийн мэнд!' гэвэл яаж хариулах вэ? Явахдаа юу гэх вэ?")],
     read=("At a party",
-          "Bayar arrives at Nara's party. 'Hi, Nara! Happy birthday!' 'Thank you, Bayar! How are you?' 'I'm fine, thanks. And you?' 'I'm great. This is my cousin, Ana.' 'Nice to meet you, Ana.' 'Nice to meet you too.' "
-          "Later Bayar says, 'Sorry, I have to go.' 'That's OK. Thanks for coming!' 'You're welcome. See you on Monday!' 'See you! Have a good weekend!' 'You too!'",
-          [M("Whose party is it?", ["Nara's", "Bayar's", "Ana's"], "Nara's"), M("Who is Ana?", ["Nara's cousin", "Bayar's sister", "a teacher"], "Nara's cousin"),
-           TF("Bayar stays until the end.", "False"), M("When will Bayar see Nara again?", ["on Monday", "tomorrow", "on Sunday"], "on Monday"), G("'Have a good ___!' 'You too!'", "weekend")]),
+          "Peter arrives at Nara's party. 'Hi, Nara! Happy birthday!' 'Thank you, Peter! How are you?' 'I'm fine, thanks. And you?' 'I'm great. This is my cousin, Ana.' 'Nice to meet you, Ana.' 'Nice to meet you too.' "
+          "Later Peter says, 'Sorry, I have to go.' 'That's OK. Thanks for coming!' 'You're welcome. See you on Monday!' 'See you! Have a good weekend!' 'You too!'",
+          [M("Whose party is it?", ["Nara's", "Peter's", "Ana's"], "Nara's"), M("Who is Ana?", ["Nara's cousin", "Peter's sister", "a teacher"], "Nara's cousin"),
+           TF("Peter stays until the end.", "False"), M("When will Peter see Nara again?", ["on Monday", "tomorrow", "on Sunday"], "on Monday"), G("'Have a good ___!' 'You too!'", "weekend")]),
     listen=("Meeting the neighbours",
             "Woman: Hello! Are you the new neighbour? Man: Yes, I am. I'm Tom. Nice to meet you. Woman: Nice to meet you too. I'm Sara. How are you? Man: I'm fine, thanks. And you? "
             "Woman: Very well. Sorry, what's your name again? Pardon? Man: Tom. T-O-M. Woman: Welcome, Tom. If you need anything, just ask. Man: Thank you very much. Woman: You're welcome. See you soon!",

@@ -17,7 +17,7 @@ LISTEN = [
      "Receptionist: Good afternoon, Blue Sky Hotel. Guest: Hello, I'd like to book a double room for three nights from the fifth of May. "
      "Receptionist: Certainly. A double room is eighty dollars a night, and breakfast costs an extra eight dollars per person. Guest: Is there "
      "a room with a view of the mountains? Receptionist: Yes, on the fourth floor, but it's ten dollars more. Guest: That's fine. Could I also "
-     "have a taxi from the airport? Receptionist: Of course, I'll arrange it. May I have your name? Guest: Tuya Enkhbat.",
+     "have a taxi from the airport? Receptionist: Of course, I'll arrange it. May I have your name? Guest: Tuya Adam.",
      [M("How many nights does the guest want?", ["two", "three", "five"], "three"),
       M("How much is a double room a night?", ["sixty dollars", "eighty dollars", "ninety dollars"], "eighty dollars"),
       M("What costs ten dollars more?", ["breakfast", "a taxi", "a mountain view"], "a mountain view"),
@@ -64,13 +64,13 @@ LISTEN = [
       TF("The gift shop closes at five o'clock.", "True"),
       G("The café is on the ___ floor.", ["ground"])]),
     ("planning a birthday party", "төрсөн өдрийн үдэшлэг төлөвлөх",
-     "Bolor: Shall we have Anu's birthday party at my flat? Temuulen: It's a bit small. What about the restaurant near the park? Bolor: "
-     "That's expensive. We could have a picnic instead, if the weather is good. Temuulen: Good idea. I'll make a cake, and you can bring the "
-     "drinks. Bolor: OK. How many people are coming? Temuulen: About twelve. Bolor: Then we'll need a lot of sandwiches. I'll ask Dorj to bring "
+     "Isabel: Shall we have Ella's birthday party at my flat? Daniel: It's a bit small. What about the restaurant near the park? Isabel: "
+     "That's expensive. We could have a picnic instead, if the weather is good. Daniel: Good idea. I'll make a cake, and you can bring the "
+     "drinks. Isabel: OK. How many people are coming? Daniel: About twelve. Isabel: Then we'll need a lot of sandwiches. I'll ask James to bring "
      "his speaker so we can have music. Let's meet at two o'clock on Saturday.",
-     [M("Why do they not choose Bolor's flat?", ["It is too far.", "It is a bit small.", "It is dirty."], "It is a bit small."),
+     [M("Why do they not choose Isabel's flat?", ["It is too far.", "It is a bit small.", "It is dirty."], "It is a bit small."),
       M("Why not the restaurant?", ["It is expensive.", "It is closed.", "It is noisy."], "It is expensive."),
-      M("Who will make the cake?", ["Bolor", "Temuulen", "Dorj"], "Temuulen"),
+      M("Who will make the cake?", ["Isabel", "Daniel", "James"], "Daniel"),
       TF("About twelve people are coming.", "True"),
       G("They will meet at two o'clock on ___.", ["Saturday"])]),
     ("a phone message about a lost bag", "алдсан цүнхний тухай утасны мэдээ",

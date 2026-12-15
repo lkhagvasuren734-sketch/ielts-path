@@ -45,12 +45,12 @@ B1_PRESENT_PERFECT = dict(
                        "friends from different countries. Overall, this experience has made me more independent and confident.",
                  tasks=[dict(prompt="Write a paragraph about an important experience (100–120 words).", min_words=100)]),
     listening=dict(title="A job interview", title_mn="Ажлын ярилцлага",
-                   transcript="Interviewer: So, Ms Enkhjin, how long have you worked as a translator?\nEnkhjin: I've worked as a "
+                   transcript="Interviewer: So, Ms Alice, how long have you worked as a translator?\nEnkhjin: I've worked as a "
                               "translator for six years. Before that, I taught English at a high school.\nInterviewer: Have you ever "
                               "worked with legal documents?\nEnkhjin: Yes, I have. In my current job I've translated more than two hundred "
                               "contracts.\nInterviewer: And why do you want to leave?\nEnkhjin: I've been in the same position since 2019, "
                               "and I'm looking for new challenges.",
-                   questions=[mcq("How long has Enkhjin worked as a translator?", ["two years", "six years", "since 2019"], "six years"),
+                   questions=[mcq("How long has Alice worked as a translator?", ["two years", "six years", "since 2019"], "six years"),
                               mcq("What did she do before?", ["She was a lawyer.", "She taught English.", "She worked in a bank."], "She taught English."),
                               gap("She has translated more than ___ contracts.", ["two hundred", "200"]),
                               tfng("She wants to leave because the salary is low.", "Not Given")]),
@@ -103,11 +103,11 @@ B1_CONDITIONALS = dict(
                  prompt_mn="100–120 үгээр бичнэ үү: Хэрэв хотынхоо нэг зүйлийг өөрчилж чаддаг бол юуг өөрчлөх байсан бэ, яагаад?",
                  tasks=[dict(prompt="If you could change one thing in your city... (100–120 words)", min_words=100)]),
     listening=dict(title="Weekend plans", title_mn="Амралтын төлөвлөгөө",
-                   transcript="Ganaa: What are you doing this weekend?\nMichelle: If the weather is good, I'll go to Bogd Khan mountain with my "
+                   transcript="Noah: What are you doing this weekend?\nMichelle: If the weather is good, I'll go to Bogd Khan mountain with my "
                               "colleagues.\nGanaa: And if it's bad?\nMichelle: Then I'll probably stay home and finish my report. "
                               "Honestly, if I didn't have this report, I would go to Khuvsgul for the whole week!",
                    questions=[mcq("Where will Michelle go if the weather is good?", ["Khuvsgul", "Bogd Khan mountain", "the office"], "Bogd Khan mountain"),
-                              mcq("What will she do if the weather is bad?", ["finish her report", "go shopping", "visit Ganaa"], "finish her report"),
+                              mcq("What will she do if the weather is bad?", ["finish her report", "go shopping", "visit Noah"], "finish her report"),
                               tfng("Michelle is going to Khuvsgul this week.", "False")]),
     speaking=dict(title="Hypothetical questions", title_mn="Таамаглалын асуултууд",
                   prompts=[("If you could live in any country, where would you live and why?", "Хэрэв дурын улсад амьдарч чаддаг бол хаана амьдрах байсан бэ?"),

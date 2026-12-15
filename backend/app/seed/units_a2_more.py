@@ -38,11 +38,11 @@ SECOND_COND = dict(
            "Хэрвээ нэг сая доллар хожсон бол, эсвэл хаана ч амьдарч чадах бол юу хийхээ 6 өгүүлбэрээр бичнэ үү. Хоёр дахь нөхцөл ашигла.", 60),
     speak=[("What would you do if you had a free day tomorrow?", "Маргааш чөлөөтэй өдөртэй бол юу хийх вэ?"), ("If you could meet anyone in the world, who would it be? Why?", "Дэлхийн хэн ч хүнтэй уулзаж чадах бол хэнтэй уулзах вэ? Яагаад?")],
     read=("If I could change one thing",
-          "My name is Bayar, and I often think about 'what if' questions. If I could change one thing in my city, I would make the air cleaner. Every winter the smoke is terrible, and many people get ill. "
+          "My name is Peter, and I often think about 'what if' questions. If I could change one thing in my city, I would make the air cleaner. Every winter the smoke is terrible, and many people get ill. "
           "If I were the mayor, I would give families cheaper, cleaner heaters. I would also plant more trees in the parks. Of course, I am only a student, so I can't do this. "
           "But if more people talked about the problem, maybe things would change.",
-          [M("What would Bayar change?", ["the air quality", "the traffic", "the schools"], "the air quality"), M("What would he do as mayor?", ["build more roads", "give families cleaner heaters", "close the parks"], "give families cleaner heaters"),
-           TF("Bayar is the mayor.", "False"), M("When is the smoke worst?", ["in summer", "in winter", "in spring"], "in winter"), G("He would plant more ___ in the parks.", "trees")]),
+          [M("What would Peter change?", ["the air quality", "the traffic", "the schools"], "the air quality"), M("What would he do as mayor?", ["build more roads", "give families cleaner heaters", "close the parks"], "give families cleaner heaters"),
+           TF("Peter is the mayor.", "False"), M("When is the smoke worst?", ["in summer", "in winter", "in spring"], "in winter"), G("He would plant more ___ in the parks.", "trees")]),
     listen=("What would you do?",
             "Ann: What would you do if you didn't have to work? Tom: Oh, I'd travel. I'd go to Iceland first because I'd love to see the northern lights. Ann: Wow! I wouldn't travel so much. "
             "I'd stay at home and paint. If I had more time, I'd also learn the piano. Tom: You would be a great painter. Ann: I don't think so, but it would be fun.",

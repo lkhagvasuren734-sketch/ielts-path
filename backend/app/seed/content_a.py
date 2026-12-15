@@ -44,12 +44,12 @@ A1_SENTENCES = dict(
                  model="My name is Saraa. I am from Darkhan. I am a student at a high school. My father is a driver and my mother is a nurse.",
                  tasks=[dict(prompt="Introduce yourself in 4–5 sentences.", prompt_mn="Өөрийгөө 4–5 өгүүлбэрээр танилцуулна уу.", min_words=25)]),
     listening=dict(title="Meeting a new classmate", title_mn="Шинэ ангийнхантай танилцах",
-                   transcript="Anna: Hi, I'm Anna. Are you new here?\nTemuujin: Yes, I am. My name is Temuujin. I'm from Erdenet.\n"
-                              "Anna: Nice to meet you, Temuujin. Is this your first English class?\nTemuujin: No, it isn't. "
-                              "It's my second class. My sister is a student here too.\nAnna: Oh, great! What's her name?\nTemuujin: Her name is Nomin.",
-                   questions=[mcq("Where is Temuujin from?", ["Ulaanbaatar", "Erdenet", "Darkhan"], "Erdenet"),
-                              mcq("Is it Temuujin's first class?", ["Yes, it is.", "No, it isn't."], "No, it isn't."),
-                              gap("Temuujin's sister's name is ___.", "Nomin")]),
+                   transcript="Anna: Hi, I'm Anna. Are you new here?\nTemuujin: Yes, I am. My name is Ryan. I'm from Erdenet.\n"
+                              "Anna: Nice to meet you, Ryan. Is this your first English class?\nTemuujin: No, it isn't. "
+                              "It's my second class. My sister is a student here too.\nAnna: Oh, great! What's her name?\nTemuujin: Her name is Mary.",
+                   questions=[mcq("Where is Ryan from?", ["Ulaanbaatar", "Erdenet", "Darkhan"], "Erdenet"),
+                              mcq("Is it Ryan's first class?", ["Yes, it is.", "No, it isn't."], "No, it isn't."),
+                              gap("Ryan's sister's name is ___.", "Mary")]),
     speaking=dict(title="Say hello", title_mn="Мэндлэх",
                   pronunciation=("Practise the short forms: I'm /aɪm/, she's /ʃiːz/, they're /ðeə/.",
                                  "Товчилсон хэлбэрийг давтаарай: I'm /aɪm/, she's /ʃiːz/, they're /ðeə/."),
@@ -110,14 +110,14 @@ A1_PRESENT_SIMPLE = dict(
                  tasks=[dict(prompt="Describe your daily routine (5–6 sentences).", prompt_mn="Өдөр тутмын хуваарьаа бичнэ үү.", min_words=35),
                         dict(prompt="Write 3 sentences about the routine of a family member. Remember -s with he/she.",
                              prompt_mn="Гэр бүлийн нэг гишүүний өдрийн хуваарийн тухай 3 өгүүлбэр бичнэ үү. He/she-тэй -s-ийг санаарай.", min_words=20)]),
-    listening=dict(title="A day in Bolor's life", title_mn="Болорын нэг өдөр",
-                   transcript="Hi, I'm Bolor. I'm a nurse at a hospital in Ulaanbaatar. I start work very early, at six thirty, "
+    listening=dict(title="A day in Isabel's life", title_mn="Болорын нэг өдөр",
+                   transcript="Hi, I'm Isabel. I'm a nurse at a hospital in Ulaanbaatar. I start work very early, at six thirty, "
                               "so I get up at five. I don't eat breakfast at home. I usually buy a sandwich near the hospital. "
                               "My husband works at a school. He teaches maths. In the evening we cook together and we watch the news. "
                               "On Sundays we visit my parents in the countryside.",
-                   questions=[mcq("What is Bolor's job?", ["teacher", "nurse", "doctor"], "nurse"),
+                   questions=[mcq("What is Isabel's job?", ["teacher", "nurse", "doctor"], "nurse"),
                               mcq("What time does she get up?", ["5:00", "6:30", "7:00"], "5:00"),
-                              tfng("Bolor eats breakfast at home.", "False"),
+                              tfng("Isabel eats breakfast at home.", "False"),
                               gap("Her husband teaches ___.", ["maths", "math"]),
                               mcq("What do they do on Sundays?", ["go shopping", "visit her parents", "watch films"], "visit her parents")]),
     speaking=dict(title="Talk about your routine", title_mn="Өдөр тутмаа ярих",
@@ -274,7 +274,7 @@ A2_COMPARATIVES = dict(
         completion=[gap("Everest is ___ (high) mountain in the world.", "the highest"),
                     gap("My new phone is ___ (good) than my old one.", "better")],
         correction=[fix("He is more older than his sister.", ["He is older than his sister."])],
-        transformation=[transform("Rewrite with 'not as ... as': Bat is taller than Dorj.", ["Dorj is not as tall as Bat.", "Dorj isn't as tall as Bat."])],
+        transformation=[transform("Rewrite with 'not as ... as': Bat is taller than James.", ["James is not as tall as Bat.", "James isn't as tall as Bat."])],
     ),
     writing=dict(title="Compare two cities", title_mn="Хоёр хотыг харьцуулах",
                  prompt="Compare two cities you know (60–80 words). Use at least four comparative or superlative forms.",

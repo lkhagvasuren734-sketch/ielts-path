@@ -32,7 +32,7 @@ HAVE_GET = dict(
     check=[M("She ___ her teeth whitened.", ["had", "has made", "was"], "had"), M("He got ___ with a warning.", ["away", "round", "over"], "away"),
            M("I'm trying to get ___ to him but he won't listen.", ["through", "round", "away"], "through"), M("Which is wrong?", ["I'm having a car.", "I had a look.", "I'm having lunch."], "I'm having a car."),
            G("I'll have the report ___ (send) tonight.", "sent"), G("She finally got ___ the cold.", "over"),
-           F("I had my brother fixing the bike.", ["I had my brother fix the bike."]), T("Rewrite with 'get': Anu was caught in the traffic.", ["Anu got caught in the traffic."])],
+           F("I had my brother fixing the bike.", ["I had my brother fix the bike."]), T("Rewrite with 'get': Ella was caught in the traffic.", ["Ella got caught in the traffic."])],
 )
 
 DISCOURSE = dict(

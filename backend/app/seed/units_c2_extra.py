@@ -193,7 +193,7 @@ VERB_PATTERNS = dict(
     check=[M("The film made me ___.", ["cry", "to cry", "crying"], "cry"), M("Can you get Tuya ___ me back?", ["to call", "call", "calling"], "to call"),
            M("I'm having my teeth ___ tomorrow.", ["checked", "check", "to check"], "checked"), M("I heard the baby ___ all night.", ["crying", "to cry", "cried"], "crying"),
            G("They wouldn't let us ___ (take) photos.", "take"), G("He was made ___ (apologise) to the class.", "to apologise"),
-           F("She let me to use her phone.", ["She let me use her phone."]), T("Rewrite with 'got': I persuaded Anu to join us. → I got ___", ["Anu to join us", "I got Anu to join us."])],
+           F("She let me to use her phone.", ["She let me use her phone."]), T("Rewrite with 'got': I persuaded Ella to join us. → I got ___", ["Ella to join us", "I got Ella to join us."])],
 )
 
 FOCUS_ADVERBS = dict(
@@ -306,7 +306,7 @@ AGREEMENT = dict(
            ("What is the best piece of advice you've ever been given?", "Таны авч байсан хамгийн сайн зөвлөгөө юу вэ?")],
     check=[M("The number of applicants ___ lower this year.", ["is", "are", "have"], "is"), M("A number of mistakes ___ found.", ["were", "was", "has"], "were"),
            M("Neither of the answers ___ correct.", ["is", "are", "be"], "is"), M("The news ___ good today.", ["is", "are", "were being"], "is"),
-           G("Every student and teacher ___ invited. (be, present perfect)", "has been"), G("Neither Anu nor her sisters ___ (speak) Russian.", "speak"),
+           G("Every student and teacher ___ invited. (be, present perfect)", "has been"), G("Neither Ella nor her sisters ___ (speak) Russian.", "speak"),
            F("The datas shows a clear trend.", ["The data shows a clear trend.", "The data show a clear trend."]),
            T("Rewrite with 'The majority of': Most people in the survey were happy. → The majority of ___", ["people in the survey were happy", "The majority of people in the survey were happy."])],
 )

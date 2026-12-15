@@ -39,11 +39,11 @@ PAST_SIMPLE = dict(
            "Өнгөрсөн амралт эсвэл амралтын өдрийн тухай 6-8 өгүүлбэр бичнэ үү. Хаана очсон, юу хийсэн, юу идсэн, хэн хамт байсныг бич. Зөрүүтэй гурваас доошгүй үйл үг ашигла.", 50),
     speak=[("What did you do last weekend?", "Өнгөрсөн амралтаар юу хийсэн бэ?"), ("Tell me about your last holiday. Where did you go and what did you see?", "Сүүлд амарсан аялалынхаа тухай ярь. Хаана очиж юу үзсэн бэ?")],
     read=("A trip to Terelj",
-          "Last Saturday, Dorj and his friends went to Terelj. They left Ulaanbaatar at eight o'clock and arrived at ten. The weather was sunny, so they walked in the mountains for three hours. "
-          "At lunchtime they made a fire and cooked meat and potatoes. Dorj took a lot of photos. In the evening they were tired, but they were very happy. They came home by bus and went to bed early.",
+          "Last Saturday, James and his friends went to Terelj. They left Ulaanbaatar at eight o'clock and arrived at ten. The weather was sunny, so they walked in the mountains for three hours. "
+          "At lunchtime they made a fire and cooked meat and potatoes. James took a lot of photos. In the evening they were tired, but they were very happy. They came home by bus and went to bed early.",
           [M("When did they go to Terelj?", ["last Saturday", "last Sunday", "yesterday"], "last Saturday"), M("How did they come home?", ["by bus", "by car", "on foot"], "by bus"),
            M("What did they cook?", ["fish and rice", "meat and potatoes", "soup"], "meat and potatoes"), TF("The weather was rainy.", "False"),
-           G("Dorj took a lot of ___.", "photos")]),
+           G("James took a lot of ___.", "photos")]),
     listen=("What did you do?",
             "Ann: Hi Bat! What did you do at the weekend? Bat: On Saturday I visited my grandparents. We had lunch together and I helped my grandfather in the garden. "
             "Ann: Nice! And on Sunday? Bat: I stayed at home. I didn't go out because it rained. I watched a film and I read a book. Ann: Which film did you watch? Bat: A funny one about a dog.",
@@ -140,9 +140,9 @@ GOING_TO = dict(
           [M("When is Tuya going to finish school?", ["in June", "in July", "in September"], "in June"), M("Where is she going to work in July?", ["in a school", "in her uncle's shop", "in a bank"], "in her uncle's shop"),
            TF("Tuya is going to take a long holiday.", "False"), M("What is she going to study?", ["English", "law", "music"], "English"), G("Her brother is going to visit her in ___.", "autumn")]),
     listen=("Tomorrow's plans",
-            "Mum: What are you going to do tomorrow, Sara? Sara: In the morning I'm going to clean my room. Then I'm going to meet Anu at the library. We're going to study for the test. "
+            "Mum: What are you going to do tomorrow, Sara? Sara: In the morning I'm going to clean my room. Then I'm going to meet Ella at the library. We're going to study for the test. "
             "Mum: And in the evening? Sara: We aren't going to stay at the library. We're going to go to the cinema. Mum: OK, but don't come home late. Sara: I won't.",
-            [M("What is Sara going to do first?", ["clean her room", "meet Anu", "go to the cinema"], "clean her room"), M("Where are they going to study?", ["at home", "at the library", "at the cinema"], "at the library"),
+            [M("What is Sara going to do first?", ["clean her room", "meet Ella", "go to the cinema"], "clean her room"), M("Where are they going to study?", ["at home", "at the library", "at the cinema"], "at the library"),
              M("What are they going to do in the evening?", ["study", "go to the cinema", "cook dinner"], "go to the cinema"), TF("They are going to stay at the library all day.", "False"),
              G("Sara is going to study for the ___.", "test")]),
     check=[M("She ___ going to study tonight.", ["is", "are", "am"], "is"), M("We ___ going to be late.", ["aren't", "isn't", "don't"], "aren't"),

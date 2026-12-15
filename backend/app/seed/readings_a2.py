@@ -54,23 +54,23 @@ READINGS = {
         [M("When is the writer meeting the English teacher?", ["on Monday", "on Tuesday", "on Friday"], "on Monday"), M("Who is arriving on Wednesday?", ["the writer's sister", "the writer's cousin", "the writer's uncle"], "the writer's sister"),
          M("What is the writer doing on Thursday?", ["staying at home", "going to the airport", "visiting the farm"], "staying at home"), TF("They are going to the farm on Friday.", "True"), G("On Tuesday evening the writer is having dinner with his ___.", "cousins")]),
     "comparatives-superlatives": ("The three brothers",
-        "Bat, Dorj and Tuvshin are brothers. Bat is the oldest. He is taller than Dorj, but Tuvshin is the tallest. Bat is more serious than his brothers, and Dorj is funnier. "
-        "Tuvshin is the youngest, but he is the best student in the family. Dorj is a better football player than Bat, and he is faster than everybody. "
+        "Bat, James and Henry are brothers. Bat is the oldest. He is taller than James, but Henry is the tallest. Bat is more serious than his brothers, and James is funnier. "
+        "Henry is the youngest, but he is the best student in the family. James is a better football player than Bat, and he is faster than everybody. "
         "Their house is bigger than the neighbours' houses, and it has the most beautiful garden in the street. The brothers say their mother is the best cook in the world.",
-        [M("Who is the oldest?", ["Bat", "Dorj", "Tuvshin"], "Bat"), M("Who is the tallest?", ["Tuvshin", "Dorj", "Bat"], "Tuvshin"),
-         M("Who is the best student?", ["Tuvshin", "Bat", "Dorj"], "Tuvshin"), TF("Dorj is slower than Bat.", "False"), G("Their mother is the best ___ in the world.", "cook")]),
+        [M("Who is the oldest?", ["Bat", "James", "Henry"], "Bat"), M("Who is the tallest?", ["Henry", "James", "Bat"], "Henry"),
+         M("Who is the best student?", ["Henry", "Bat", "James"], "Henry"), TF("James is slower than Bat.", "False"), G("Their mother is the best ___ in the world.", "cook")]),
     "a2-as-as-too-enough": ("Choosing a flat",
-        "Anu is looking for a flat. The first flat is not big enough for her family. It has only one bedroom, and it is too small. The second one is as big as the first one, but it isn't as expensive. "
+        "Ella is looking for a flat. The first flat is not big enough for her family. It has only one bedroom, and it is too small. The second one is as big as the first one, but it isn't as expensive. "
         "It is quite cheap, but it is too far from the school. 'It isn't close enough,' says her husband. The third flat is perfect. It is as large as a house, and the rent is cheap enough. "
-        "The kitchen is not as old as the other kitchens. The neighbours are very friendly. Anu says, 'It's not too noisy and not too dark. Let's take it!'",
-        [M("Why doesn't Anu take the first flat?", ["It is too small.", "It is too expensive.", "It is too far."], "It is too small."), M("What is wrong with the second flat?", ["It is too far from the school.", "It is too old.", "It is too noisy."], "It is too far from the school."),
-         TF("The third flat is too dark.", "False"), M("What does Anu decide?", ["to take the third flat", "to look again", "to take the first flat"], "to take the third flat"), G("The rent of the third flat is cheap ___.", "enough")]),
+        "The kitchen is not as old as the other kitchens. The neighbours are very friendly. Ella says, 'It's not too noisy and not too dark. Let's take it!'",
+        [M("Why doesn't Ella take the first flat?", ["It is too small.", "It is too expensive.", "It is too far."], "It is too small."), M("What is wrong with the second flat?", ["It is too far from the school.", "It is too old.", "It is too noisy."], "It is too far from the school."),
+         TF("The third flat is too dark.", "False"), M("What does Ella decide?", ["to take the third flat", "to look again", "to take the first flat"], "to take the third flat"), G("The rent of the third flat is cheap ___.", "enough")]),
     "a2-quantifiers": ("A healthy week",
-        "Zaya wants to eat a healthier diet. She doesn't eat much sugar now, and she drinks a lot of water. She has some fruit every morning, but she doesn't eat any chocolate. "
-        "There isn't much meat in her fridge, but there are plenty of vegetables. Her friend asks, 'How many apples do you eat a day?' 'Only a few,' says Zaya. 'How much time do you exercise?' "
+        "Fiona wants to eat a healthier diet. She doesn't eat much sugar now, and she drinks a lot of water. She has some fruit every morning, but she doesn't eat any chocolate. "
+        "There isn't much meat in her fridge, but there are plenty of vegetables. Her friend asks, 'How many apples do you eat a day?' 'Only a few,' says Fiona. 'How much time do you exercise?' "
         "'I walk a little every day, and I do a lot of sport at the weekend.' She has too many snacks in her bag, but she is giving them away. 'I need a few more weeks,' she says, 'then I'll feel great!'",
-        [M("What does Zaya drink a lot of?", ["water", "juice", "tea"], "water"), M("What is there plenty of in her fridge?", ["vegetables", "meat", "chocolate"], "vegetables"),
-         M("How many apples does she eat a day?", ["a few", "a lot", "none"], "a few"), TF("Zaya eats a lot of chocolate.", "False"), G("She has too many ___ in her bag.", "snacks")]),
+        [M("What does Fiona drink a lot of?", ["water", "juice", "tea"], "water"), M("What is there plenty of in her fridge?", ["vegetables", "meat", "chocolate"], "vegetables"),
+         M("How many apples does she eat a day?", ["a few", "a lot", "none"], "a few"), TF("Fiona eats a lot of chocolate.", "False"), G("She has too many ___ in her bag.", "snacks")]),
     "a2-must-have-to": ("Rules at a summer camp",
         "Welcome to Blue Lake Summer Camp! You must wear a hat in the sun. You mustn't swim alone. You have to be at breakfast by eight o'clock. "
         "You don't have to wear a uniform, but you must keep your room tidy. Children under twelve have to go to bed at nine. You don't have to bring your own towels because the camp has plenty. "
@@ -97,9 +97,9 @@ READINGS = {
          M("What do children do at the lake?", ["feed ducks", "swim", "fish"], "feed ducks"), TF("The writer's friend lives in the same city.", "False"), G("The bookshop sells ___ books.", "English")]),
     "a2-first-conditional": ("Weekend plans",
         "'If the weather is nice on Saturday, we'll go to the lake,' says Dad. 'If it rains, we'll stay at home and play board games.' Mum adds, 'If you finish your homework, you can invite a friend.' "
-        "My brother says, 'If Ariuna comes, I'll cook pancakes.' I say, 'If we go to the lake, I'll take my camera.' It's Friday evening now. I look at the sky. If it rains, I won't be happy. "
+        "My brother says, 'If Maya comes, I'll cook pancakes.' I say, 'If we go to the lake, I'll take my camera.' It's Friday evening now. I look at the sky. If it rains, I won't be happy. "
         "I check my phone: the forecast says sunny. I smile. If everything goes well, tomorrow will be a perfect day.",
-        [M("What will they do if the weather is nice?", ["go to the lake", "play board games", "go shopping"], "go to the lake"), M("What will the brother do if Ariuna comes?", ["cook pancakes", "play football", "go home"], "cook pancakes"),
+        [M("What will they do if the weather is nice?", ["go to the lake", "play board games", "go shopping"], "go to the lake"), M("What will the brother do if Maya comes?", ["cook pancakes", "play football", "go home"], "cook pancakes"),
          M("What does the forecast say?", ["sunny", "rainy", "cloudy"], "sunny"), TF("The writer is sure it will rain.", "False"), G("If they go to the lake, the writer will take a ___.", "camera")]),
     "a2-present-perfect-experience": ("Have you ever…?",
         "I have visited five countries, but I have never been to Africa. I've tried sushi, and I've eaten snails in France. I haven't ridden a camel, but my sister has. "
@@ -108,9 +108,9 @@ READINGS = {
         [M("Which continent has the writer never visited?", ["Africa", "Asia", "Europe"], "Africa"), M("What has the sister done?", ["ridden a camel", "eaten snails", "lost a passport"], "ridden a camel"),
          M("Who has met a football player?", ["the writer's father", "the writer", "the sister"], "the writer's father"), TF("The writer has broken a bone.", "False"), G("The writer has seen the Harry Potter films ___.", "twice")]),
     "a2-present-perfect-for-since": ("How long?",
-        "Naran has lived in this town for ten years. He has worked at the same bakery since 2018. He has known his best friend, Gan, since they were children. "
-        "They have played chess together every Saturday for six years. Naran hasn't been on holiday since last summer. He has wanted a new bike for months, but he hasn't saved enough money yet. "
-        "'How long have you had your bakery job?' a customer asks. 'Since I left school,' says Naran. 'I've made bread for a long time, and I still love it.'",
-        [M("How long has Naran lived in the town?", ["for ten years", "since 2018", "for six years"], "for ten years"), M("How often do Naran and Gan play chess?", ["every Saturday", "every day", "every month"], "every Saturday"),
-         M("When was Naran's last holiday?", ["last summer", "last year", "this month"], "last summer"), TF("Naran has already bought a new bike.", "False"), G("Naran has worked at the bakery ___ 2018.", "since")]),
+        "Leo has lived in this town for ten years. He has worked at the same bakery since 2018. He has known his best friend, Gan, since they were children. "
+        "They have played chess together every Saturday for six years. Leo hasn't been on holiday since last summer. He has wanted a new bike for months, but he hasn't saved enough money yet. "
+        "'How long have you had your bakery job?' a customer asks. 'Since I left school,' says Leo. 'I've made bread for a long time, and I still love it.'",
+        [M("How long has Leo lived in the town?", ["for ten years", "since 2018", "for six years"], "for ten years"), M("How often do Leo and Gan play chess?", ["every Saturday", "every day", "every month"], "every Saturday"),
+         M("When was Leo's last holiday?", ["last summer", "last year", "this month"], "last summer"), TF("Leo has already bought a new bike.", "False"), G("Leo has worked at the bakery ___ 2018.", "since")]),
 }

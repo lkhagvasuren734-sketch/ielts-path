@@ -33,11 +33,11 @@ READINGS = {
         [M("How long had the driver been lying in the road?", ["almost twenty minutes", "two hours", "one minute"], "almost twenty minutes"), M("Why had he been driving fast?", ["He was trying to reach the airport.", "He was late for work.", "He was chased."], "He was trying to reach the airport."),
          TF("The weather had been dry all day.", "False"), M("Why was he fortunate?", ["He had been wearing a seat belt.", "He had a new car.", "It was a short trip."], "He had been wearing a seat belt."), G("A passer-by had been walking her ___.", "dog")]),
     "b2-adverb-position": ("A change of career",
-        "Four years ago, Enkhbat suddenly decided to leave his job. He had always dreamed of running a restaurant, and he quickly found a small place in the city centre. "
+        "Four years ago, Adam suddenly decided to leave his job. He had always dreamed of running a restaurant, and he quickly found a small place in the city centre. "
         "He didn't open it immediately, however; he spent six months carefully planning the menu. 'I rarely sleep more than five hours,' he admits. Fortunately, the restaurant was an instant success. "
         "People still queue outside at weekends. 'I definitely made the right choice,' he says, 'although it hasn't always been easy.' "
         "He hardly ever takes a day off, and he almost never eats at home. Strangely enough, his wife says he is happier than before. 'He probably works harder now, but he certainly smiles more.'",
-        [M("What did Enkhbat do four years ago?", ["He left his job.", "He retired.", "He moved abroad."], "He left his job."), M("How long did he plan the menu?", ["six months", "two weeks", "two years"], "six months"),
+        [M("What did Adam do four years ago?", ["He left his job.", "He retired.", "He moved abroad."], "He left his job."), M("How long did he plan the menu?", ["six months", "two weeks", "two years"], "six months"),
          TF("He often takes days off.", "False"), M("What does his wife say?", ["He smiles more.", "He sleeps more.", "He is richer."], "He smiles more."), G("The restaurant was an instant ___.", "success")]),
     "b2-future-perfect": ("By the year 2040",
         "By 2040, many experts predict that scientists will have developed cheaper solar panels, and most cities will have introduced electric buses. "
@@ -75,19 +75,19 @@ READINGS = {
         [M("What did the mayor announce?", ["a new library", "new taxes", "a new school"], "a new library"), M("What did the resident accuse the council of?", ["wasting money", "lying", "closing a park"], "wasting money"),
          TF("The mayor admitted that money had been wasted.", "False"), M("What did the librarian suggest?", ["opening on Sundays", "closing early", "charging fees"], "opening on Sundays"), G("The mayor ___ for the inconvenience.", "apologised")]),
     "b2-third-conditional": ("If only I had known",
-        "'If I had listened to my teacher, I wouldn't have failed the exam,' admits Temuulen. 'If I hadn't stayed up all night playing games, I would have understood the questions.' "
+        "'If I had listened to my teacher, I wouldn't have failed the exam,' admits Daniel. 'If I hadn't stayed up all night playing games, I would have understood the questions.' "
         "He also regrets selling his bicycle. 'If I hadn't sold it, I could have cycled to work and saved money.' His sister disagrees. 'If you hadn't failed, you wouldn't have changed your habits,' she says. "
-        "'And if you hadn't sold the bike, you wouldn't have bought the guitar.' Temuulen laughs. 'You're right. If I hadn't bought it, I wouldn't have met my band.' "
+        "'And if you hadn't sold the bike, you wouldn't have bought the guitar.' Daniel laughs. 'You're right. If I hadn't bought it, I wouldn't have met my band.' "
         "He now studies two hours every evening and says that, had he started earlier, he might have passed with distinction.",
-        [M("Why did Temuulen fail?", ["He stayed up all night playing games.", "He was ill.", "He arrived late."], "He stayed up all night playing games."), M("What did he sell?", ["his bicycle", "his guitar", "his phone"], "his bicycle"),
+        [M("Why did Daniel fail?", ["He stayed up all night playing games.", "He was ill.", "He arrived late."], "He stayed up all night playing games."), M("What did he sell?", ["his bicycle", "his guitar", "his phone"], "his bicycle"),
          TF("He met his band because he bought a guitar.", "True"), M("How long does he study every evening now?", ["two hours", "ten minutes", "five hours"], "two hours"), G("If he hadn't failed, he wouldn't have ___ his habits.", "changed")]),
     "b2-mixed-conditionals": ("A different life",
-        "'If I had accepted that job in Canada, I would be living there now,' says Munkh. 'I'd probably have a bigger salary, and my children would speak perfect English.' "
+        "'If I had accepted that job in Canada, I would be living there now,' says Paul. 'I'd probably have a bigger salary, and my children would speak perfect English.' "
         "He looks out of the window. 'But if I were a different person, I wouldn't have made that decision in the first place.' His wife smiles. "
-        "'If we hadn't stayed, we wouldn't have this house, and your mother wouldn't be so close.' Munkh nods. 'If I weren't so stubborn, I might have asked for a better salary here.' "
+        "'If we hadn't stayed, we wouldn't have this house, and your mother wouldn't be so close.' Paul nods. 'If I weren't so stubborn, I might have asked for a better salary here.' "
         "Their daughter, who is listening, says: 'If you had gone, I wouldn't be here — I wouldn't have met my best friend!' The family laughs, and the conversation ends.",
-        [M("Where would Munkh be living if he had accepted the job?", ["in Canada", "in the UK", "in Korea"], "in Canada"), M("What does his wife say about staying?", ["They have a house and her mother nearby.", "They are poor.", "She regrets it."], "They have a house and her mother nearby."),
-         TF("The daughter wishes they had gone to Canada.", "False"), M("What would Munkh have asked for if he weren't stubborn?", ["a better salary", "a new house", "a holiday"], "a better salary"), G("'If I were a different person, I wouldn't have made that ___,' says Munkh.", "decision")]),
+        [M("Where would Paul be living if he had accepted the job?", ["in Canada", "in the UK", "in Korea"], "in Canada"), M("What does his wife say about staying?", ["They have a house and her mother nearby.", "They are poor.", "She regrets it."], "They have a house and her mother nearby."),
+         TF("The daughter wishes they had gone to Canada.", "False"), M("What would Paul have asked for if he weren't stubborn?", ["a better salary", "a new house", "a holiday"], "a better salary"), G("'If I were a different person, I wouldn't have made that ___,' says Paul.", "decision")]),
     "b2-wish-if-only": ("Wishes",
         "Everyone has wishes. Tuya wishes she lived in a bigger flat, and her husband wishes he didn't have to work on Saturdays. Their son wishes he could play the drums, but the neighbours wish he wouldn't. "
         "'If only I had more free time,' says Tuya. 'I wish I had learned to drive when I was younger.' Her husband regrets not buying a car last year. 'I wish I had listened to you.' "
@@ -96,19 +96,19 @@ READINGS = {
         [M("What does Tuya wish?", ["She lived in a bigger flat.", "She had a car.", "She worked less."], "She lived in a bigger flat."), M("What does the husband wish?", ["He didn't have to work on Saturdays.", "He had more money.", "He lived abroad."], "He didn't have to work on Saturdays."),
          TF("The neighbours wish the son would play the drums.", "False"), M("What does the grandfather want?", ["people to stop complaining", "more snow", "a new car"], "people to stop complaining"), G("'If only it would stop ___!' says the daughter.", "snowing")]),
     "b2-be-used-to": ("Settling in",
-        "When Khulan moved to Seoul, she wasn't used to eating spicy food, and she couldn't get used to the crowded underground. Now, two years later, she has got used to both. "
+        "When Olivia moved to Seoul, she wasn't used to eating spicy food, and she couldn't get used to the crowded underground. Now, two years later, she has got used to both. "
         "'I am used to getting up early and walking everywhere,' she says. 'I'm still not used to the humid summers, though.' Her sister, who studies in Munich, had a different problem. "
         "'I wasn't used to the cold at first, but I got used to it. I'm used to cycling in the snow now!' Both sisters used to live in the same house, and they miss each other. "
-        "'We're used to talking every day on the phone,' says Khulan, 'so the time difference is the hardest thing to get used to.'",
-        [M("What wasn't Khulan used to at first?", ["spicy food", "cold weather", "long hours"], "spicy food"), M("What is she still not used to?", ["the humid summers", "the underground", "walking"], "the humid summers"),
+        "'We're used to talking every day on the phone,' says Olivia, 'so the time difference is the hardest thing to get used to.'",
+        [M("What wasn't Olivia used to at first?", ["spicy food", "cold weather", "long hours"], "spicy food"), M("What is she still not used to?", ["the humid summers", "the underground", "walking"], "the humid summers"),
          TF("Her sister studies in Seoul.", "False"), M("What is hardest for them to get used to?", ["the time difference", "the food", "the language"], "the time difference"), G("The sister is used to ___ in the snow.", "cycling")]),
     "b2-past-modals-deduction": ("Who took the cake?",
-        "When Zaya came home, the birthday cake had disappeared. 'It can't have been the dog,' she said. 'He was outside all day.' 'It might have been Bat,' said her mother. 'He came while we were out.' "
-        "'It can't have been Bat. He doesn't like sweet things,' said Zaya. They noticed chocolate on the carpet. 'Somebody must have carried the cake through the living room,' her mother said. "
-        "Then they heard a noise from under the table. It was the cat, sitting on the missing cake! 'She must have jumped on the table when we left the window open,' Zaya said. "
+        "When Fiona came home, the birthday cake had disappeared. 'It can't have been the dog,' she said. 'He was outside all day.' 'It might have been Bat,' said her mother. 'He came while we were out.' "
+        "'It can't have been Bat. He doesn't like sweet things,' said Fiona. They noticed chocolate on the carpet. 'Somebody must have carried the cake through the living room,' her mother said. "
+        "Then they heard a noise from under the table. It was the cat, sitting on the missing cake! 'She must have jumped on the table when we left the window open,' Fiona said. "
         "Her mother sighed. 'We should have closed it. We'll have to buy another cake.'",
         [M("What had disappeared?", ["the birthday cake", "a pizza", "a book"], "the birthday cake"), M("Why can't it have been the dog?", ["He was outside all day.", "He was asleep.", "He doesn't eat cake."], "He was outside all day."),
-         M("Who had taken the cake?", ["the cat", "Bat", "the dog"], "the cat"), TF("Zaya thinks Bat took it.", "False"), G("Somebody must have carried the cake through the ___.", "living room")]),
+         M("Who had taken the cake?", ["the cat", "Bat", "the dog"], "the cat"), TF("Fiona thinks Bat took it.", "False"), G("Somebody must have carried the cake through the ___.", "living room")]),
     "b2-verbs-of-the-senses": ("A strange restaurant",
         "The restaurant looked ordinary from outside, but inside it smelled wonderful. The soup tasted of garlic and herbs, and the bread felt warm and soft. 'This sounds like a good idea,' my friend said, hearing music from the kitchen. "
         "The waiter seemed nervous. 'Everything looks delicious,' I told him. The meat smelled slightly burnt, though. I tasted it carefully. It tasted strange, a bit like smoke. "
@@ -124,12 +124,12 @@ READINGS = {
         [M("Where was the painting found?", ["in a village church", "in a museum", "in a castle"], "in a village church"), M("When is it expected to be shown?", ["next spring", "next week", "in ten years"], "next spring"),
          TF("The painting is being cleaned by experts.", "True"), M("What will happen to the church?", ["It will be closed until the painting is examined.", "It will be sold.", "It will be demolished."], "It will be closed until the painting is examined."), G("The work was ___ during a war.", "hidden")]),
     "b2-have-something-done": ("Getting ready for the wedding",
-        "Next month Sarnai is getting married, and she has had a lot done. She had her dress made by a tailor, and she is having her hair done on the morning of the wedding. "
+        "Next month Nina is getting married, and she has had a lot done. She had her dress made by a tailor, and she is having her hair done on the morning of the wedding. "
         "Her mother has had the whole house painted, and the garden has been cleaned. 'We're having the food delivered by a restaurant,' she says. 'I have my shoes repaired, because they were broken.' "
         "Her brother is going to have his photo taken with the bride. Her father had his suit cleaned yesterday. 'I'd like to get my car washed before I drive her,' he says. "
-        "Sarnai laughs. 'It's good to have so many things done for me. But next week I'll have to do the shopping myself!'",
-        [M("Who made Sarnai's dress?", ["a tailor", "her mother", "a shop"], "a tailor"), M("What has the mother had done?", ["the house painted", "a new car", "a haircut"], "the house painted"),
-         TF("The food will be cooked by Sarnai.", "False"), M("What does the father want to get done?", ["his car washed", "his house cleaned", "his suit made"], "his car washed"), G("Sarnai is having her hair ___ on the wedding morning.", "done")]),
+        "Nina laughs. 'It's good to have so many things done for me. But next week I'll have to do the shopping myself!'",
+        [M("Who made Nina's dress?", ["a tailor", "her mother", "a shop"], "a tailor"), M("What has the mother had done?", ["the house painted", "a new car", "a haircut"], "the house painted"),
+         TF("The food will be cooked by Nina.", "False"), M("What does the father want to get done?", ["his car washed", "his house cleaned", "his suit made"], "his car washed"), G("Nina is having her hair ___ on the wedding morning.", "done")]),
     "b2-contrast-purpose": ("Why I changed my route",
         "Although I live only two kilometres from the office, I take a longer route to work. Despite the extra time, it's more relaxing. I go through the park in order to avoid the traffic. "
         "I leave early so as to enjoy the morning quiet. Even though it was raining last Monday, I still walked, whereas my colleague took a taxi. "

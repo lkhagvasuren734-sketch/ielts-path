@@ -268,6 +268,17 @@ def simplify_low_level_tfng(db: Session) -> int:
           AND c.slug IN ('general-a0', 'general-a1', 'general-a2')
           AND q.correct_answer->>'key' IN ('a', 'b')
           AND jsonb_array_length(q.options) = 3"""))
+    # A0-A1: add the Mongolian word beside each option
+    db.execute(text("""
+        UPDATE questions q
+        SET options = '[{"key": "a", "text": "True (Үнэн)"}, {"key": "b", "text": "False (Худал)"}]'::jsonb
+        FROM exercises e
+        JOIN lessons l ON l.id = e.lesson_id
+        JOIN modules m ON m.id = l.module_id
+        JOIN courses c ON c.id = m.course_id
+        WHERE q.exercise_id = e.id AND q.question_type = 'true_false_not_given'
+          AND c.slug IN ('general-a0', 'general-a1')
+          AND q.options->0->>'text' = 'True' AND jsonb_array_length(q.options) = 2"""))
     return r.rowcount or 0
 
 

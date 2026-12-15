@@ -29,7 +29,7 @@ A0_VOCAB = {
         W("thanks", "exclamation", "a short way to say thank you", "баярлалаа", "Thanks for your help."),
         W("sorry", "adjective", "a word you say when you make a mistake", "уучлаарай", "Sorry, I am late."),
         W("welcome", "exclamation", "a friendly word when someone arrives", "тавтай морилно уу", "Welcome to our school."),
-        W("name", "noun", "the word people call you", "нэр", "My name is Saran."),
+        W("name", "noun", "the word people call you", "нэр", "My name is Lucy."),
         W("morning", "noun", "the first part of the day", "өглөө", "Good morning, teacher."),
         W("evening", "noun", "the end of the day, before night", "орой", "Good evening, everyone."),
         W("night", "noun", "the dark part of the day", "шөнө", "Good night, sleep well."),

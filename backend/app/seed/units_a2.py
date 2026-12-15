@@ -205,7 +205,7 @@ PRES_CONT_FUTURE = dict(
          M("What time ___ the concert start?", ["is", "does", "will"], "does"), M("___ you doing anything this evening?", ["Do", "Are", "Will"], "Are"),
          M("We ___ a meeting at 3 pm tomorrow.", ["are having", "have had", "had"], "are having"), M("The plane ___ at 10:40.", ["lands", "is land", "landing"], "lands"),
          M("She ___ to Japan next month — her flight is booked.", ["is flying", "flies", "fly"], "is flying")],
-    gaps=[G("I ___ (play) tennis with Anu on Friday.", ["am playing", "'m playing"]), G("The museum ___ (close) at 6 pm.", "closes"),
+    gaps=[G("I ___ (play) tennis with Ella on Friday.", ["am playing", "'m playing"]), G("The museum ___ (close) at 6 pm.", "closes"),
           G("What ___ you doing after class?", "are"), G("They ___ (not / come) to the wedding.", ["aren't coming", "are not coming"])],
     fixes=[F("I see the doctor tomorrow at 10.", ["I'm seeing the doctor tomorrow at 10.", "I am seeing the doctor tomorrow at 10."]),
            F("The film is starting at 8 every night.", ["The film starts at 8 every night."])],
@@ -345,7 +345,7 @@ PP_EXPERIENCE = dict(
     check=[M("Have you ever ___ a horse?", ["rode", "ridden", "ride"], "ridden"), M("I ___ that book. It was great.", ["have read", "have readed", "has read"], "have read"),
            M("She ___ been to Europe.", ["has never", "never has", "have never"], "has never"), M("I ___ Bat last week.", ["have met", "met"], "met"),
            G("___ he ever won a medal?", "Has"), G("They've ___ (see) the Naadam festival many times.", "seen"),
-           F("I have went to Khuvsgul.", ["I have been to Khuvsgul.", "I've been to Khuvsgul."]), M("Where is Anu? — She's ___ to the shop.", ["been", "gone"], "gone")],
+           F("I have went to Khuvsgul.", ["I have been to Khuvsgul.", "I've been to Khuvsgul."]), M("Where is Ella? — She's ___ to the shop.", ["been", "gone"], "gone")],
 )
 
 from app.seed import units_a2_extra, units_a2_more  # noqa: E402

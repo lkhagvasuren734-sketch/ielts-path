@@ -5,10 +5,10 @@ from app.seed.builder import tfng as TF
 
 READINGS = {
     "present-perfect": ("A year abroad",
-        "Enkhjin has lived in Prague for a year. She has made a lot of friends and she has learned to cook Czech food. She hasn't visited every region yet, but she has seen the most famous castles. "
+        "Alice has lived in Prague for a year. She has made a lot of friends and she has learned to cook Czech food. She hasn't visited every region yet, but she has seen the most famous castles. "
         "'I have changed a lot,' she says. 'I've become more independent. I have also improved my German, because many people here speak it.' Her mother has called her every Sunday since she left. "
-        "Enkhjin has just booked a ticket home for the summer. She hasn't decided what to do after the holiday. 'I haven't made up my mind,' she says. 'Maybe I will stay another year.'",
-        [M("How long has Enkhjin lived in Prague?", ["a year", "two years", "six months"], "a year"), M("What has she learned to cook?", ["Czech food", "sushi", "Mongolian dumplings"], "Czech food"),
+        "Alice has just booked a ticket home for the summer. She hasn't decided what to do after the holiday. 'I haven't made up my mind,' she says. 'Maybe I will stay another year.'",
+        [M("How long has Alice lived in Prague?", ["a year", "two years", "six months"], "a year"), M("What has she learned to cook?", ["Czech food", "sushi", "Mongolian dumplings"], "Czech food"),
          TF("She has visited every region.", "False"), M("What has she just done?", ["booked a ticket home", "found a job", "moved flat"], "booked a ticket home"), G("Her mother has called her every Sunday ___ she left.", "since")]),
     "b1-present-perfect-vs-past-simple": ("A career in photography",
         "Tuul became interested in photography when she was fifteen. She bought her first camera in 2015, and she took her first professional photos two years later. "
@@ -72,11 +72,11 @@ READINGS = {
         [M("When is the removal van coming?", ["on the fifteenth", "next year", "in September"], "on the fifteenth"), M("When will the husband start his job?", ["in September", "next month", "tomorrow"], "in September"),
          TF("Tuya is certain the children will be unhappy.", "False"), M("What is going to happen soon?", ["It's going to rain.", "The train will leave.", "The school will close."], "It's going to rain."), G("The family is going to move to the ___.", "countryside")]),
     "conditionals": ("If I could change the past",
-        "'If I had studied harder, I would have gone to a better university,' says Gerel. 'If I won the lottery, I'd buy a house for my parents.' He also says, 'If I lived near the sea, I would swim every day.' "
-        "Gerel is thirty and works in a bank. He often thinks about his life. 'If I hadn't missed that bus, I wouldn't have met my wife,' he says with a smile. 'She was on the same bus, and we started talking.' "
+        "'If I had studied harder, I would have gone to a better university,' says Zoe. 'If I won the lottery, I'd buy a house for my parents.' He also says, 'If I lived near the sea, I would swim every day.' "
+        "Zoe is thirty and works in a bank. He often thinks about his life. 'If I hadn't missed that bus, I wouldn't have met my wife,' he says with a smile. 'She was on the same bus, and we started talking.' "
         "He tells his students: 'If you work hard, you will succeed. If you don't try, you won't know what you can do. And if you make a mistake, learn from it.'",
-        [M("What would Gerel buy if he won the lottery?", ["a house for his parents", "a car", "a boat"], "a house for his parents"), M("How did Gerel meet his wife?", ["on a bus", "at university", "at work"], "on a bus"),
-         TF("Gerel lives near the sea.", "False"), M("What is Gerel's advice?", ["Work hard and learn from mistakes.", "Never take risks.", "Buy lottery tickets."], "Work hard and learn from mistakes."), G("Gerel works in a ___.", "bank")]),
+        [M("What would Zoe buy if he won the lottery?", ["a house for his parents", "a car", "a boat"], "a house for his parents"), M("How did Zoe meet his wife?", ["on a bus", "at university", "at work"], "on a bus"),
+         TF("Zoe lives near the sea.", "False"), M("What is Zoe's advice?", ["Work hard and learn from mistakes.", "Never take risks.", "Buy lottery tickets."], "Work hard and learn from mistakes."), G("Zoe works in a ___.", "bank")]),
     "b1-passive-present-past": ("The history of chocolate",
         "Chocolate is made from the seeds of the cacao tree. The tree was first grown in South America about three thousand years ago. In the beginning, the seeds were used to make a bitter drink, which was served at special ceremonies. "
         "When the Spanish arrived, the drink was taken to Europe. Sugar was added, and chocolate became popular. In the nineteenth century, the first solid chocolate bar was produced. "
@@ -84,11 +84,11 @@ READINGS = {
         [M("Where was the cacao tree first grown?", ["in South America", "in Europe", "in Asia"], "in South America"), M("What was chocolate originally?", ["a bitter drink", "a bar", "a cake"], "a bitter drink"),
          TF("Sugar was never added to chocolate.", "False"), M("Where is most cacao grown today?", ["in West Africa", "in Spain", "in China"], "in West Africa"), G("The first solid chocolate bar was ___ in the nineteenth century.", "produced")]),
     "b1-reported-statements": ("The job interview",
-        "Anu told her friend about her interview yesterday. 'The manager said that the company was growing fast,' she explained. 'She told me that they needed new people. "
+        "Ella told her friend about her interview yesterday. 'The manager said that the company was growing fast,' she explained. 'She told me that they needed new people. "
         "She asked me about my experience, and I said that I had worked in a hotel for two years. She said that she was impressed. Then she told me that the job would start in April. "
-        "I said that I could start immediately, and she replied that she would call me by Friday.' Her friend said, 'I think you'll get it.' Anu answered that she hoped so, but that she was very nervous.",
-        [M("What did the manager say about the company?", ["It was growing fast.", "It was closing.", "It was small."], "It was growing fast."), M("How long had Anu worked in a hotel?", ["two years", "five years", "six months"], "two years"),
-         TF("The manager said the job would start in April.", "True"), M("When would the manager call?", ["by Friday", "tomorrow", "next month"], "by Friday"), G("Anu said she was very ___.", "nervous")]),
+        "I said that I could start immediately, and she replied that she would call me by Friday.' Her friend said, 'I think you'll get it.' Ella answered that she hoped so, but that she was very nervous.",
+        [M("What did the manager say about the company?", ["It was growing fast.", "It was closing.", "It was small."], "It was growing fast."), M("How long had Ella worked in a hotel?", ["two years", "five years", "six months"], "two years"),
+         TF("The manager said the job would start in April.", "True"), M("When would the manager call?", ["by Friday", "tomorrow", "next month"], "by Friday"), G("Ella said she was very ___.", "nervous")]),
     "b1-indirect-questions": ("At the tourist office",
         "'Excuse me, could you tell me where the museum is?' a tourist asks. The clerk smiles. 'Of course. Do you know how to get to the main square?' 'No, I don't,' says the tourist. "
         "'Can you tell me if there is a bus?' 'Yes. I'll show you where the bus stop is. I don't know what time the next bus leaves, but I can check.' 'Could you also tell me how much a ticket costs?' "
@@ -108,7 +108,7 @@ READINGS = {
         [M("What is the neighbourhood famous for?", ["its markets", "its museums", "its beaches"], "its markets"), M("Who makes the best bread?", ["the woman who owns the bakery", "the neighbour", "the writer"], "the woman who owns the bakery"),
          TF("The café opened a year ago.", "False"), M("Whose dog barks every morning?", ["the man next door's", "the baker's", "the writer's"], "the man next door's"), G("The park has a ___ where children play.", "playground")]),
     "b1-gerunds-infinitives": ("Learning to ride a horse",
-        "I've always wanted to learn to ride a horse. Last month I decided to take lessons. My teacher, Mr Dorj, suggested starting with a quiet horse. 'Don't forget to hold the reins gently,' he said. "
+        "I've always wanted to learn to ride a horse. Last month I decided to take lessons. My teacher, Mr James, suggested starting with a quiet horse. 'Don't forget to hold the reins gently,' he said. "
         "At first I was afraid of falling, but I managed to stay on. I enjoy being outside, and I love feeling the wind. After two weeks I stopped worrying and began to relax. "
         "I'm looking forward to riding in the mountains next summer. My friends keep asking me to show them my skills, and I promise to take them with me. I'm interested in joining a riding club, too.",
         [M("What did the writer decide to do?", ["take riding lessons", "buy a horse", "move to the mountains"], "take riding lessons"), M("What was the writer afraid of?", ["falling", "the teacher", "the wind"], "falling"),

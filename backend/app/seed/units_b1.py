@@ -16,7 +16,7 @@ PP_VS_PAST = dict(
            ("Conversation pattern", "Start with the Present Perfect, then give details in the Past Simple: Have you been to Japan? — Yes, I went there in 2022. It was amazing.",
             "Ярианд эхлээд одоо төгссөн цагаар асууж, дэлгэрэнгүйг өнгөрсөн энгийн цагаар өгүүлнэ.")],
     form=[("I've finished my report. (it's ready now)", "Тайлангаа дуусгасан (одоо бэлэн)."), ("I finished it at 5 pm. (finished time)", "5 цагт дуусгасан."),
-          ("Have you seen Anu today? / Did you see Anu yesterday?", "Өнөөдөр / өчигдөр")],
+          ("Have you seen Ella today? / Did you see Ella yesterday?", "Өнөөдөр / өчигдөр")],
     examples=[("She has worked here since 2020.", "Тэр 2020 оноос хойш энд ажиллаж байна."), ("She worked in a bank before that.", "Түүнээс өмнө банкинд ажиллаж байсан."),
               ("I've drunk three coffees today.", "Өнөөдөр гурван кофе уусан."), ("Shakespeare wrote 39 plays.", "Шекспир 39 жүжиг бичсэн (амьд биш).")],
     mistakes=[("I have seen him yesterday.", "I saw him yesterday.", "Yesterday = finished time.", "Yesterday — дууссан цаг."),
@@ -245,7 +245,7 @@ PASSIVE = dict(
          M("The novel was written ___ a young woman.", ["by", "from", "with"], "by"), M("These cars ___ in Japan.", ["made", "are made", "are make"], "are made")],
     gaps=[G("The Naadam festival ___ (hold) every July.", ["is held"]), G("The thief ___ (catch) last night.", ["was caught"]),
           G("These photos were ___ (take) by my brother.", "taken"), G("___ the email sent yesterday?", "Was")],
-    fixes=[F("The letter was wrote by Anu.", ["The letter was written by Anu."]), F("Cars produce in this factory.", ["Cars are produced in this factory."])],
+    fixes=[F("The letter was wrote by Ella.", ["The letter was written by Ella."]), F("Cars produce in this factory.", ["Cars are produced in this factory."])],
     trans=[T("Make it passive: Someone stole my phone.", ["My phone was stolen."]), T("Make it passive: They speak Kazakh in Bayan-Ölgii.", ["Kazakh is spoken in Bayan-Ölgii."])],
     write=("Describe how a product from your country is made (e.g. cashmere, airag, a ger). Use at least six passive verbs.",
            "Танай орны нэг бүтээгдэхүүн (ноолуур, айраг, гэр) хэрхэн хийгддэгийг 6-аас доошгүй үйлдэгдэхүүн хэвээр тайлбарлана уу.", 70),
@@ -290,7 +290,7 @@ REPORTED = dict(
            M("'We will win.' → They said they ___ win.", ["will", "would", "won"], "would"), M("'I lost my bag.' → She said she ___ her bag.", ["had lost", "lost has", "loses"], "had lost"),
            G("'I can't come.' → He said he ___ come.", ["couldn't", "could not"]), G("He ___ me he was sorry.", "told"),
            F("She told that she lived here.", ["She said that she lived here.", "She told me that she lived here."]),
-           T("Report: 'I am learning Japanese,' said Anu.", ["Anu said she was learning Japanese.", "Anu said that she was learning Japanese."])],
+           T("Report: 'I am learning Japanese,' said Ella.", ["Ella said she was learning Japanese.", "Ella said that she was learning Japanese."])],
 )
 
 RELATIVE = dict(
@@ -374,7 +374,7 @@ DEDUCTION = dict(
     mistakes=[("He mustn't be at home — the lights are off.", "He can't be at home — the lights are off.", "Negative certainty → can't.", "Үгүйсгэх итгэл → can't."),
               ("She must to be tired.", "She must be tired.", "No 'to'.", "'to' байхгүй."), ("It might is true.", "It might be true.", "Base verb after might.", "might-ийн дараа үндсэн хэлбэр.")],
     tips=[("Show your evidence: 'He must be rich — look at his car!'", "Нотолгоогоо хамт хэлээрэй: 'Тэр баян байх — машиныг нь хар!'")],
-    mcq=[M("She's got a cold. She ___ feel terrible.", ["must", "can't", "mustn't"], "must"), M("That ___ be Anu's bag. Hers is red.", ["must", "can't", "might"], "can't"),
+    mcq=[M("She's got a cold. She ___ feel terrible.", ["must", "can't", "mustn't"], "must"), M("That ___ be Ella's bag. Hers is red.", ["must", "can't", "might"], "can't"),
          M("I'm not sure where he is. He ___ be in the library.", ["might", "must", "can't"], "might"), M("You've been travelling all day. You ___ be exhausted.", ["must", "can't"], "must"),
          M("He ___ be joking! That's impossible.", ["must", "might", "can't"], "must"), M("They ___ be at home. Nobody's answering.", ["can't", "must", "mustn't"], "can't")],
     gaps=[G("The phone is ringing. It ___ be Mum — she said she'd call. (sure)", "must"), G("Take an umbrella. It ___ rain later. (maybe)", ["might", "may", "could"]),

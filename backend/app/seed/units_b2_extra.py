@@ -166,7 +166,7 @@ REPORTING_VERBS = dict(
     check=[M("He ___ to pay.", ["refused", "denied", "admitted"], "refused"), M("She ___ me not to go.", ["warned", "suggested", "denied"], "warned"),
            M("They ___ he had stolen it.", ["claimed", "refused", "promised"], "claimed"), M("He apologised ___ me.", ["to", "for", "of"], "to"),
            G("She suggested ___ (take) a taxi.", "taking"), G("He promised ___ (return) it.", "to return"),
-           F("He denied to know her.", ["He denied knowing her."]), T("Report: 'I'll help you,' said Anu. (offer)", ["Anu offered to help me.", "Anu offered to help."])],
+           F("He denied to know her.", ["He denied knowing her."]), T("Report: 'I'll help you,' said Ella. (offer)", ["Ella offered to help me.", "Ella offered to help."])],
 )
 
 CONTRAST_PURPOSE = dict(
@@ -233,7 +233,7 @@ QUANTIFIERS_NOUNS = dict(
     check=[M("She gave me some good ___.", ["advice", "advices", "an advice"], "advice"), M("___ of the two answers is correct.", ["Neither", "None", "No"], "Neither"),
            M("Every ___ must sign.", ["employee", "employees", "employees' "], "employee"), M("The police ___ looking for him.", ["are", "is", "has"], "are"),
            G("I haven't got ___ (much / many) money.", "much"), G("___ (all / every) the students passed.", "All"),
-           F("The news are surprising.", ["The news is surprising."]), T("Rewrite with 'both': Anu and Bat are teachers.", ["Both Anu and Bat are teachers.", "They are both teachers."])],
+           F("The news are surprising.", ["The news is surprising."]), T("Rewrite with 'both': Ella and Bat are teachers.", ["Both Ella and Bat are teachers.", "They are both teachers."])],
 )
 
 ARTICLES_B2 = dict(
@@ -277,7 +277,7 @@ QUESTION_FORMS = dict(
            ("Prepositions at the end", "Informal: Who did you go with? Formal: With whom did you go? What are you looking for?", "Угтвар үг төгсгөлд: Who did you go with?"),
            ("Clarifying and checking", "Could you clarify that? What do you mean by …? Do you mean that …? Sorry, could you say that again? So you're saying …?", "Тодруулах: Could you clarify that? What do you mean by …?")],
     form=[("Who wrote this? / Who did you ask?", "Үүнийг хэн бичсэн бэ? / Чи хэнээс асуусан бэ?"), ("Why haven't you called?", "Яагаад залгаагүй юм бэ?"), ("What do you mean by 'flexible'?", "'flexible' гэж юу гэсэн үг вэ?")],
-    examples=[("Who told you the news?", "Мэдээг чамд хэн хэлсэн бэ?"), ("Who did Anu tell?", "Ану хэнд хэлсэн бэ?"), ("Aren't you coming with us?", "Чи бидэнтэй хамт ирэхгүй юу?"), ("Could you clarify what you mean by 'soon'?", "'удахгүй' гэж юу гэсэн утгатайг тодруулж өгөх үү?")],
+    examples=[("Who told you the news?", "Мэдээг чамд хэн хэлсэн бэ?"), ("Who did Ella tell?", "Ану хэнд хэлсэн бэ?"), ("Aren't you coming with us?", "Чи бидэнтэй хамт ирэхгүй юу?"), ("Could you clarify what you mean by 'soon'?", "'удахгүй' гэж юу гэсэн утгатайг тодруулж өгөх үү?")],
     mistakes=[("Who did call you?", "Who called you?", "No did in subject questions.", "Эзэн асуултад did хэрэггүй."),
               ("What you are looking at?", "What are you looking at?", "Auxiliary before the subject.", "Туслах үйл үг эзний өмнө."),
               ("Why you didn't come?", "Why didn't you come?", "Negative auxiliary before the subject.", "Үгүйсгэсэн туслах үйл үг эзний өмнө.")],

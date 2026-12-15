@@ -5,10 +5,10 @@ from app.seed.builder import tfng as TF
 
 READINGS = {
     "c1-have-get": ("Getting things done",
-        "Having moved to a new city, Narantuya soon realised that getting anything done took time. She had the locks changed, got the flat painted and had a new internet connection installed within a fortnight, "
+        "Having moved to a new city, Helen soon realised that getting anything done took time. She had the locks changed, got the flat painted and had a new internet connection installed within a fortnight, "
         "but getting a bank account proved far harder. 'I got turned away twice,' she recalls, 'because I hadn't had my documents translated.' Eventually she got a colleague to help. "
         "'You wouldn't believe how much you can get done when you know the right person,' she laughs. She has since got used to the system and now has her post redirected, her laundry collected and her bills paid automatically.",
-        [M("What did Narantuya find hardest?", ["getting a bank account", "painting the flat", "changing locks"], "getting a bank account"), M("Why was she turned away?", ["Her documents hadn't been translated.", "She was late.", "She had no passport."], "Her documents hadn't been translated."),
+        [M("What did Helen find hardest?", ["getting a bank account", "painting the flat", "changing locks"], "getting a bank account"), M("Why was she turned away?", ["Her documents hadn't been translated.", "She was late.", "She had no passport."], "Her documents hadn't been translated."),
          TF("A colleague helped her.", "True"), M("What does she say about knowing the right person?", ["It makes things easier.", "It is unfair.", "It is expensive."], "It makes things easier."), G("She now has her bills ___ automatically.", "paid")]),
     "c1-discourse-markers": ("The remote-work debate",
         "Remote work has, on the whole, been a success. To begin with, employees save time on commuting. Furthermore, many report greater concentration at home. That said, not everyone is convinced. "
@@ -60,17 +60,17 @@ READINGS = {
         [M("What did Aruna find exhausting?", ["the attention", "the travel", "the rehearsals"], "the attention"), M("What does she plan to do?", ["take a year-long break", "retire for ever", "move abroad"], "take a year-long break"),
          TF("She complained constantly.", "False"), M("What did fans see?", ["a glamorous life", "a lonely person", "a sad person"], "a glamorous life"), G("Much as she loved performing, she found the attention ___.", "exhausting")]),
     "c1-hedging": ("An expert's cautious view",
-        "'It would appear that the climate is changing faster than we thought,' says Dr Batbayar. 'There seems to be a link between rising temperatures and heavier rainfall, although it is difficult to be certain.' "
+        "'It would appear that the climate is changing faster than we thought,' says Dr Chris. 'There seems to be a link between rising temperatures and heavier rainfall, although it is difficult to be certain.' "
         "He is careful with his claims. 'This may suggest that coastal cities are at risk. It could be argued that the evidence is still limited, and further research is probably needed.' "
         "Critics say he is too cautious. 'In my view, a scientist should not overstate,' he replies. 'I tend to think that honesty about uncertainty builds trust, to some extent at least.'",
-        [M("What does Dr Batbayar say about the climate?", ["It appears to change faster than thought.", "It is stable.", "It is cooling."], "It appears to change faster than thought."), M("Why is he careful with claims?", ["He thinks honesty builds trust.", "He is afraid.", "He is paid."], "He thinks honesty builds trust."),
+        [M("What does Dr Chris say about the climate?", ["It appears to change faster than thought.", "It is stable.", "It is cooling."], "It appears to change faster than thought."), M("Why is he careful with claims?", ["He thinks honesty builds trust.", "He is afraid.", "He is paid."], "He thinks honesty builds trust."),
          TF("He thinks the evidence is complete.", "False"), M("What do critics say?", ["He is too cautious.", "He is too bold.", "He is wrong."], "He is too cautious."), G("'This may ___ that coastal cities are at risk,' he says.", "suggest")]),
     "c1-participle-clauses": ("A long journey",
-        "Having missed the last bus, Temuujin decided to walk. Walking along the empty road, he thought about his day. Exhausted by the long shift, he stopped to rest. "
+        "Having missed the last bus, Ryan decided to walk. Walking along the empty road, he thought about his day. Exhausted by the long shift, he stopped to rest. "
         "Having been warned about wolves, he carried a torch. Sitting on a stone, he heard a noise. Frightened, he stood up, only to see a lost sheep, looking just as scared as he was. "
         "Laughing at himself, he led the sheep to a nearby farm. Given a bowl of hot soup by the farmer, he felt much better. "
         "Having thanked the family, he continued his journey, arriving home just before dawn.",
-        [M("Why did Temuujin walk?", ["He missed the last bus.", "He liked walking.", "His car broke down."], "He missed the last bus."), M("What was making the noise?", ["a lost sheep", "a wolf", "a dog"], "a lost sheep"),
+        [M("Why did Ryan walk?", ["He missed the last bus.", "He liked walking.", "His car broke down."], "He missed the last bus."), M("What was making the noise?", ["a lost sheep", "a wolf", "a dog"], "a lost sheep"),
          TF("He arrived home before the evening.", "False"), M("What did the farmer give him?", ["hot soup", "a coat", "a bed"], "hot soup"), G("Having been warned about wolves, he carried a ___.", "torch")]),
     "c1-reporting-verbs": ("A press conference",
         "At the press conference, the minister claimed that the economy was recovering. She admitted that unemployment remained high, but insisted that the government had acted quickly. "
@@ -80,11 +80,11 @@ READINGS = {
         [M("What did the minister claim?", ["The economy was recovering.", "Unemployment was low.", "Taxes would fall."], "The economy was recovering."), M("What did she admit?", ["Unemployment remained high.", "She had failed.", "Funding was cut."], "Unemployment remained high."),
          TF("She accepted the accusation about rural areas.", "False"), M("What did she urge citizens to do?", ["remain patient", "pay more", "move"], "remain patient"), G("The minister's office has ___ to comment further.", "refused")]),
     "c1-future-in-the-past": ("A turning point",
-        "In 2015, Nomin was about to leave her village. She was going to study medicine in the capital, and she thought she would be back within a year. "
+        "In 2015, Mary was about to leave her village. She was going to study medicine in the capital, and she thought she would be back within a year. "
         "She had no idea that she would never return for good. She was to become a surgeon and, later, the head of a major hospital. Her mother had hoped she would take over the family shop, "
-        "but she would later understand her daughter's choice. 'I was going to call every day,' Nomin remembers, 'but my schedule was never going to allow it.' "
+        "but she would later understand her daughter's choice. 'I was going to call every day,' Mary remembers, 'but my schedule was never going to allow it.' "
         "The train was just leaving when she waved from the window, unaware of what lay ahead.",
-        [M("Where was Nomin going to study?", ["in the capital", "abroad", "in her village"], "in the capital"), M("What did she become?", ["a surgeon", "a teacher", "a shopkeeper"], "a surgeon"),
+        [M("Where was Mary going to study?", ["in the capital", "abroad", "in her village"], "in the capital"), M("What did she become?", ["a surgeon", "a teacher", "a shopkeeper"], "a surgeon"),
          TF("She returned to the village for good.", "False"), M("What had her mother hoped?", ["that she would take over the shop", "that she would marry", "that she would stay"], "that she would take over the shop"), G("She was to ___ a surgeon.", "become")]),
     "c1-noun-clauses": ("The question of free time",
         "What people do with their free time reveals a great deal about them. Whether we realise it or not, how we spend our evenings shapes who we become. "
