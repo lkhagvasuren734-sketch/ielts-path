@@ -133,9 +133,9 @@ PATCHES = {
     "a0-past-simple-regular": _pick(("When do we use", "Two forms", "Regular verbs", "Spelling rule", "How we say", "Negatives", "Questions")),
     "a0-past-simple-irregular": _pick(("When do we use", "Two forms", "Irregular verbs", "Negatives", "Questions", "A quick way")),
 }
-from app.seed import grammar_a0, grammar_a1  # noqa: E402
+from app.seed import grammar_a0, grammar_a1, grammar_a2  # noqa: E402
 
-for _data in (grammar_a0.DATA, grammar_a1.DATA):
+for _data in (grammar_a0.DATA, grammar_a1.DATA, grammar_a2.DATA):
     for _slug, _rules in _data.items():
         PATCHES[_slug] = (lambda r=_rules: r)
 
@@ -145,6 +145,8 @@ for _a1, _a0 in {"be-and-basic-sentences": "a0-hello-be", "a1-this-that": "a0-th
                  "a1-was-were": "a0-was-were", "a1-going-to": "a0-going-to"}.items():
     PATCHES[_a1] = PATCHES[_a0]
 PATCHES["present-simple"] = lambda: grammar_a0.DATA["a0-present-simple-i-you-we"][:-1] + grammar_a0.DATA["a0-present-simple-he-she"]
+PATCHES["a2-going-to"] = PATCHES["a0-going-to"]
+PATCHES["a2-past-simple-questions"] = _pick(("The verb be", "Negatives", "Questions", "A quick way"), True)
 PATCHES["comparatives-superlatives"] = PATCHES["a1-comparatives-superlatives"]  # A2 unit with the same topic
 
 
