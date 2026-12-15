@@ -1,0 +1,14 @@
+from sqlalchemy import text
+
+from app.seed.run import simplify_low_level_tfng
+
+
+def test_a0_a2_have_only_true_false(seeded, db):
+    simplify_low_level_tfng(db)
+    db.commit()
+    rows = db.execute(text("""select c.slug, jsonb_array_length(q.options) from questions q join exercises e on e.id=q.exercise_id
+        join lessons l on l.id=e.lesson_id join modules m on m.id=l.module_id join courses c on c.id=m.course_id
+        where q.question_type='true_false_not_given'""")).all()
+    assert rows
+    for slug, n in rows:
+        assert n == (2 if slug in ("general-a0", "general-a1", "general-a2") else 3), slug

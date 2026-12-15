@@ -253,6 +253,24 @@ def _content_hash() -> str:
     return h.hexdigest()
 
 
+def simplify_low_level_tfng(db: Session) -> int:
+    """A0-A2 learners get True/False only: "Not Given" is too hard below B1. Questions whose answer is Not Given
+    (none exist at present) are left alone so no key can point at a removed option."""
+    from sqlalchemy import text
+    r = db.execute(text("""
+        UPDATE questions q
+        SET options = '[{"key": "a", "text": "True"}, {"key": "b", "text": "False"}]'::jsonb
+        FROM exercises e
+        JOIN lessons l ON l.id = e.lesson_id
+        JOIN modules m ON m.id = l.module_id
+        JOIN courses c ON c.id = m.course_id
+        WHERE q.exercise_id = e.id AND q.question_type = 'true_false_not_given'
+          AND c.slug IN ('general-a0', 'general-a1', 'general-a2')
+          AND q.correct_answer->>'key' IN ('a', 'b')
+          AND jsonb_array_length(q.options) = 3"""))
+    return r.rowcount or 0
+
+
 def run(create_admin: bool = False, force: bool = False) -> None:
     import time
     logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -289,6 +307,7 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         from app.seed.core_path import sync_core_path
         sync_core_path(db)
         seed_ielts_tests(db)
+        simplify_low_level_tfng(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):
