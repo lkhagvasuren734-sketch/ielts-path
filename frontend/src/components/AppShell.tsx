@@ -26,7 +26,7 @@ const NAV: { href: string; key: DictKey; icon: string }[] = [
   { href: "/membership", key: "nav.membership", icon: "membership" },
   { href: "/profile", key: "nav.profile", icon: "profile" },
 ];
-const MOBILE_PRIMARY = ["/dashboard", "/learning", "/vocabulary", "/ielts"];
+const IELTS_PAGES = ["/ielts", "/ielts-tests"];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -34,7 +34,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { me, logout } = useMe();
   const [moreOpen, setMoreOpen] = useState(false);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const nav = me?.user.role === "admin" ? [...NAV, { href: "/admin", key: "nav.admin" as DictKey, icon: "admin" }] : NAV;
+  const isAdmin = me?.user.role === "admin";
+  const level = me?.profile?.current_level || me?.profile?.self_reported_level || null;
+  // IELTS pages are for B2 and above; up to B1 learners (and learners without a level yet) follow the general-English path
+  const hideIelts = !isAdmin && (!level || !["B2", "C1", "C2"].includes(level));
+  const visible = hideIelts ? NAV.filter((n) => !IELTS_PAGES.includes(n.href)) : NAV;
+  const nav = isAdmin ? [...visible, { href: "/admin", key: "nav.admin" as DictKey, icon: "admin" }] : visible;
+  const MOBILE_PRIMARY = ["/dashboard", "/learning", "/vocabulary", hideIelts ? "/writing" : "/ielts"];
 
   return (
     <div className="min-h-dvh lg:flex">
@@ -77,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Main">
-        {NAV.filter((n) => MOBILE_PRIMARY.includes(n.href)).map((n) => (
+        {visible.filter((n) => MOBILE_PRIMARY.includes(n.href)).map((n) => (
           <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
             className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive(n.href) ? "text-navy-800" : "text-slate-500"}`}>
             <Icon name={n.icon} className="h-6 w-6" />
