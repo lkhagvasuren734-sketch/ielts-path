@@ -12,7 +12,7 @@ export default function IeltsAudio() {
   const [st, setSt] = useState<St | null>(null);
   const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const load = useCallback(() => { api.get<St>("/admin/ielts-audio").then(setSt); }, []);
-  useEffect(() => { load(); const id = setInterval(load, 8000); return () => clearInterval(id); }, [load]);
+  useEffect(() => { load(); const id = setInterval(load, 15000); return () => clearInterval(id); }, [load]);
   async function run(slug: string | null, force: boolean) {
     try { await api.post("/admin/ielts-audio/generate", { slug, force }); setMsg({ kind: "ok", text: t("Үүсгэж эхэллээ. Хэдэн минут болно.", "Started. This takes a few minutes.") }); load(); }
     catch (e) { setMsg({ kind: "error", text: errText(e, mn) }); }

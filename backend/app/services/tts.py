@@ -11,7 +11,7 @@ import threading
 from xml.sax.saxutils import escape
 
 import httpx
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -176,15 +176,16 @@ def run_in_background(slug: str | None, force: bool) -> bool:
 
 def status(db: Session) -> dict:
     rows = []
-    have = {(a.test_id, a.part_index): a for a in db.scalars(select(IeltsAudio)).all()}
+    # Never load the MP3 bytes here (the admin page polls this): ask the database for hash and size only.
+    have = {(r[0], r[1]): (r[2], r[3]) for r in db.execute(select(IeltsAudio.test_id, IeltsAudio.part_index, IeltsAudio.script_hash, func.length(IeltsAudio.data)))}
     for t in db.scalars(select(IeltsTest).where(IeltsTest.skill == "listening").order_by(IeltsTest.order_index)).all():
         parts = []
         for i, p in enumerate(t.content.get("parts", [])):
             if not p.get("transcript"):
                 continue
             a = have.get((t.id, i))
-            parts.append({"part": i, "chars": len(p["transcript"]), "state": "none" if not a else ("ready" if a.script_hash == script_hash(p) else "stale"),
-                          "kb": len(a.data) // 1024 if a else 0})
+            parts.append({"part": i, "chars": len(p["transcript"]), "state": "none" if not a else ("ready" if a[0] == script_hash(p) else "stale"),
+                          "kb": (a[1] or 0) // 1024 if a else 0})
         if parts:
             rows.append({"slug": t.slug, "title": t.title, "parts": parts, "error": _errors.get(t.slug)})
     return {"configured": configured(), "running": _running.locked(), "tests": rows}
