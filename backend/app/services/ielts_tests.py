@@ -235,7 +235,8 @@ def _grade_speaking(test: IeltsTest, answers: dict[str, str]) -> dict:
     for pi, p in enumerate(test.content["parts"]):
         for qi, prompt in enumerate(p.get("prompts", [])):
             text = str(answers.get(f"{pi}-{qi}", "") or "").strip()
-            mw = int(p.get("min_words", 40))
+            per = p.get("prompt_min_words") or []
+            mw = int(per[qi] if qi < len(per) else p.get("min_words", 40))
             a = _assess_text(text, prompt, mw, True) if text else {"band": 0.0, "bands": {}, "words": 0, "flags": [], "tips": [{"en": "No answer was given.", "mn": "Хариулт өгөөгүй байна."}], "linkers": []}
             items.append({"part": p.get("part"), "title": p.get("title"), "prompt": prompt, "text": text, "min_words": mw, **a})
             if text:

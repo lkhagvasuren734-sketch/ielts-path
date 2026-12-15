@@ -9,7 +9,7 @@ import { useI18n } from "@/lib/i18n";
 type Q = { n: number; type: string; prompt: string; group?: string; options?: { key: string; text: string }[] };
 type Part = {
   index: number; minutes?: number; title: string; title_mn?: string; instructions?: string; instructions_mn?: string; passage?: string; figure_svg?: string; has_audio: boolean; has_file?: boolean;
-  questions: Q[]; task?: number; prompt?: string; data?: string; min_words?: number; hint?: string; hint_mn?: string; part?: number; prompts?: string[]; seconds?: number;
+  questions: Q[]; task?: number; prompt?: string; data?: string; min_words?: number; hint?: string; hint_mn?: string; part?: number; prompts?: string[]; prompt_topics?: (string | null)[]; prompt_min_words?: number[]; seconds?: number;
 };
 type Test = { slug: string; skill: string; title: string; title_mn: string | null; minutes: number; parts: Part[]; question_count: number };
 
@@ -213,14 +213,17 @@ export default function IeltsTestRunner() {
           <div className="space-y-6">
             {part.prompts?.map((p, qi) => {
               const key = `${part.index}-${qi}`;
+              const need = part.prompt_min_words?.[qi] ?? part.min_words;
+              const topic = part.prompt_topics?.[qi];
               return (
                 <div key={key} className="space-y-2">
+                  {topic && <p className="mt-2 text-xs font-bold uppercase tracking-wide text-sage-700">{mn ? "Сэдэв" : "Topic"}: {topic}</p>}
                   <p className="whitespace-pre-wrap font-semibold text-navy-900">{qi + 1}. {p}</p>
                   <textarea className="input min-h-[110px]" value={answers[key] ?? ""} onChange={(e) => set(key, e.target.value)}
                     placeholder={mn ? "Чангаар хариулж, бичвэр энд гарна. Эсвэл гараар бичнэ." : "Answer out loud and the text appears here, or type it."} />
                   <div className="flex items-center gap-3 text-sm text-slate-500">
                     {canMic && <button type="button" className={rec === key ? "btn-accent" : "btn-outline"} onClick={() => toggleMic(key)}>{rec === key ? (mn ? "■ Зогсоох" : "■ Stop") : (mn ? "🎙 Ярих" : "🎙 Speak")}</button>}
-                    <span>{wc(answers[key] ?? "")} / {part.min_words}+ {mn ? "үг" : "words"}</span>
+                    <span>{wc(answers[key] ?? "")} / {need}+ {mn ? "үг" : "words"}</span>
                   </div>
                 </div>
               );

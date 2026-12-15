@@ -19,6 +19,7 @@ for _info in pkgutil.iter_modules([str(Path(__file__).parent)]):
     if _info.name.startswith("ielts_full_reading_"):
         _m = importlib.import_module(f"app.seed.{_info.name}")
         FULL_READING[_m.N] = _m.TEST
+from app.seed.ielts_speaking_new import build as build_speaking  # noqa: E402
 from app.seed.ielts_writing_new import WRITING as NEW_WRITING  # noqa: E402
 FULL_LISTENING = {}  # set number -> four full-length sections (about 3,000 words of script)
 for _info in pkgutil.iter_modules([str(Path(__file__).parent)]):
@@ -54,6 +55,8 @@ def _build():
             s["listening"] = FULL_LISTENING[n]
         else:
             s["listening"].extend(ext.L[n])
+        old = s["speaking"][1]["prompts"]
+        s["speaking"] = build_speaking(n, old[0], old[1:4])  # real-test shape: 3 Part 1 topics, a cue card, 6 Part 3 questions
         if n in NEW_WRITING:
             s["writing"] = NEW_WRITING[n]  # Task 1 with a figure, Task 2 of a defined essay type
         for sk, parts in s.items():
