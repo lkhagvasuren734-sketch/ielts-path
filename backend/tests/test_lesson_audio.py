@@ -27,3 +27,19 @@ def test_lesson_audio_generation_and_serving(seeded, db, monkeypatch):
         st = tts.lesson_status(db)
         assert st["ready"] == st["total"] and st["stale"] == 0
         assert ex.id in tts.exercise_ids_with_audio(db, [ex.id])
+
+
+def test_inline_speakers_are_split_and_gendered():
+    t = "Teacher: Good morning! What is your name? Boy: Good morning. I am Temuulen. Teacher: Nice to meet you, Temuulen."
+    turns = tts.parse_script(t)
+    assert [s for s, _ in turns] == ["Teacher", "Boy", "Teacher"]
+    assert all(":" not in b[:12] and "Teacher" not in b and "Boy" not in b for _, b in turns)
+    v = tts.voice_map({}, turns)
+    assert v["Teacher"] in tts.FEMALE_VOICES and v["Boy"] in tts.MALE_VOICES
+
+
+def test_script_with_spelled_name_and_monologue():
+    turns = tts.parse_script("Woman: What is your name? Man: Tom. T-O-M. Woman: Welcome, Tom.")
+    assert [s for s, _ in turns] == ["Woman", "Man", "Woman"] and "T-O-M." in turns[1][1]
+    assert tts.parse_script("Hi, I'm Bolor. I am a nurse.") == [("", "Hi, I'm Bolor. I am a nurse.")]
+    assert [s for s, _ in tts.parse_script("Recording 1. Woman: Hi.\nMan: Hello.")] == ["Woman", "Man"]

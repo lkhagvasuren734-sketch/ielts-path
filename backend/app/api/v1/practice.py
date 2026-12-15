@@ -53,11 +53,6 @@ def audio_script(exercise_id: uuid.UUID, user: CurrentUser, db: DB) -> dict:
     else:
         from app.services.placement import ensure_assessment_access
         ensure_assessment_access(db, user, ex)
-    lines = []
-    for raw in ex.audio_transcript.splitlines():
-        raw = raw.strip()
-        if not raw:
-            continue
-        speaker, _, text = raw.partition(":") if ":" in raw[:30] else ("", "", raw)
-        lines.append({"speaker": speaker.strip() or None, "text": (text or raw).strip()})
+    from app.services import tts
+    lines = [{"speaker": sp or None, "text": text} for sp, text in tts.parse_script(ex.audio_transcript)]
     return {"exercise_id": ex.id, "lines": lines, "synthetic": ex.audio_url is None}

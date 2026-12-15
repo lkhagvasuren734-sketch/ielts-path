@@ -29,31 +29,71 @@ _errors: dict[str, str] = {}  # slug -> last failure message (admin status)
 _running = threading.Lock()
 
 
+_WORD = r"[A-Z][A-Za-z'-]*"
+# "Teacher:", "Dr Ganbold:", "Shop assistant:" at the start of the text or right after the end of a sentence
+_LABEL = re.compile(rf"(?:^|(?<=[.?!\"”’)]))\s*((?:(?:Dr|Mr|Mrs|Ms|Prof)\.? )?{_WORD}(?: (?:[a-z]+|{_WORD})){{0,2}}):\s+")
+_ALIASES = {"A": "Speaker A", "B": "Speaker B"}
+
+
 def parse_script(transcript: str) -> list[tuple[str, str]]:
+    """Split "Speaker: text" turns. Turns may be on separate lines or run together in one paragraph."""
+    text = re.sub(r"(?m)^\s*Recording \d+\.\s*", "", transcript).strip()
+    marks = list(_LABEL.finditer(text))
+    if not marks:
+        return [("", " ".join(text.split()))] if text else []
     turns = []
-    for raw in transcript.splitlines():
-        raw = raw.strip()
-        if not raw:
-            continue
-        head, sep, rest = raw.partition(":")
-        if sep and 0 < len(head) <= 30 and re.fullmatch(r"[A-Za-z][A-Za-z .'-]*", head):
-            turns.append((head.strip(), rest.strip()))
-        else:
-            turns.append(("", raw))
+    if marks[0].start() > 0 and text[:marks[0].start()].strip():
+        turns.append(("", " ".join(text[:marks[0].start()].split())))
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        body = " ".join(text[m.end():end].split())
+        if body:
+            name = m.group(1).strip()
+            turns.append((_ALIASES.get(name, name), body))
     return turns
 
 
+FEMALE = {"teacher", "mum", "mother", "girl", "woman", "receptionist", "waitress", "ann", "anna", "tuya", "nara", "bolor", "oyunaa", "enkhjin",
+          "sara", "mia", "ariuna", "michelle", "delgerma", "nomin", "gerel", "anu", "speaker b"}
+MALE = {"boy", "man", "dad", "father", "tom", "bat", "bold", "ben", "ganaa", "gantulga", "temuujin", "temuulen", "dr ganbold", "hart",
+        "professor", "waiter", "speaker a"}
+FEMALE_VOICES = ["en-GB-Chirp3-HD-Aoede", "en-GB-Chirp3-HD-Kore", "en-GB-Chirp3-HD-Leda", "en-GB-Chirp3-HD-Zephyr"]
+MALE_VOICES = ["en-GB-Chirp3-HD-Charon", "en-GB-Chirp3-HD-Puck", "en-GB-Chirp3-HD-Orus", "en-GB-Chirp3-HD-Fenrir"]
+
+
+def _gender(label: str) -> str | None:
+    k = label.lower()
+    if k in FEMALE:
+        return "f"
+    if k in MALE:
+        return "m"
+    return None
+
+
 def script_hash(part: dict) -> str:
-    blob = json.dumps({"t": part.get("transcript", ""), "v": part.get("voices") or {}, "r": SPEAKING_RATE, "p": PAUSE_MS}, sort_keys=True)
+    d = {"t": part.get("transcript", ""), "v": part.get("voices") or {}, "r": SPEAKING_RATE, "p": PAUSE_MS}
+    if part.get("parser"):
+        d["parser"] = part["parser"]  # lesson recordings: bump when speaker splitting / voice choice changes
+    blob = json.dumps(d, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
 def voice_map(part: dict, turns: list[tuple[str, str]]) -> dict[str, str]:
+    """Explicit voices first; the rest by gender of the label (teacher/mum/girl = female, boy/man/dad = male),
+    unknown names get the opposite gender of the previous speaker so a dialogue never has two identical voices."""
     chosen = dict(part.get("voices") or {})
-    free = [v for v in DEFAULT_VOICES if v not in chosen.values()] or DEFAULT_VOICES
+    used = set(chosen.values())
+    last = None
     for sp, _ in turns:
-        if sp not in chosen:
-            chosen[sp] = free[len(chosen) % len(free)]
+        if sp in chosen:
+            last = "f" if chosen[sp] in FEMALE_VOICES else "m" if chosen[sp] in MALE_VOICES else last
+            continue
+        g = _gender(sp) or (("m" if last == "f" else "f") if last else "f")
+        pool = FEMALE_VOICES if g == "f" else MALE_VOICES
+        free = [v for v in pool if v not in used] or pool
+        chosen[sp] = free[0]
+        used.add(free[0])
+        last = g
     return chosen
 
 
@@ -163,7 +203,7 @@ LESSON_SLUG = "lessons"  # pseudo-slug: generate the lesson / level-test exercis
 
 
 def _lesson_part(ex: Exercise) -> dict:
-    return {"transcript": ex.audio_transcript or "", "voices": (ex.data or {}).get("voices") or {}}
+    return {"transcript": ex.audio_transcript or "", "voices": (ex.data or {}).get("voices") or {}, "parser": 2}
 
 
 def generate_for_lessons(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
