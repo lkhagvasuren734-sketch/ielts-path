@@ -14,7 +14,7 @@ from tests.conftest import auth_headers
 
 BASE = "/api/v1/ielts-tests"
 PART = {"transcript": "Guide: Welcome to the reserve.\nVisitor: Thank you.\nGuide: Please follow me & stay together.",
-        "voices": {"Guide": "en-AU-Neural2-A"}}
+        "voices": {"Guide": "en-AU-Chirp3-HD-Leda"}}
 
 
 def _mock(calls):
@@ -31,7 +31,7 @@ def test_parse_and_voices():
     turns = tts.parse_script(PART["transcript"])
     assert turns[0] == ("Guide", "Welcome to the reserve.")
     v = tts.voice_map(PART, turns)
-    assert v["Guide"] == "en-AU-Neural2-A" and v["Visitor"] != v["Guide"]
+    assert v["Guide"] == "en-AU-Chirp3-HD-Leda" and v["Visitor"] != v["Guide"]
 
 
 def test_chunking_keeps_requests_small():
@@ -45,7 +45,7 @@ def test_synthesis_uses_header_key_and_escapes_ssml():
     assert len(calls) == 3 and data.startswith(b"MP3")
     assert all(c[2] == "secret-key" and "secret-key" not in c[3] for c in calls)  # key only in the header
     assert "&amp;" in calls[2][1] and "<break" in calls[0][1]
-    assert calls[0][0] == "en-AU-Neural2-A"
+    assert calls[0][0] == "en-AU-Chirp3-HD-Leda"
 
 
 def test_generate_stores_skips_and_regenerates(client, seeded, db, monkeypatch):

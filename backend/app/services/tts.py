@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 ENDPOINT = "https://texttospeech.googleapis.com/v1/text:synthesize"
 MAX_BYTES = 4000  # Google allows 5000 bytes of input per request; stay below it
 PAUSE_MS = 700  # silence after each speaker turn
-DEFAULT_VOICES = ["en-GB-Neural2-A", "en-GB-Neural2-B", "en-GB-Neural2-C", "en-GB-Neural2-D", "en-GB-Neural2-F"]
+DEFAULT_VOICES = ["en-GB-Chirp3-HD-Aoede", "en-GB-Chirp3-HD-Charon", "en-GB-Chirp3-HD-Kore", "en-GB-Chirp3-HD-Puck", "en-GB-Chirp3-HD-Leda"]
 SPEAKING_RATE = 0.95
 
 _errors: dict[str, str] = {}  # slug -> last failure message (admin status)
@@ -73,9 +73,12 @@ def _chunks(text: str) -> list[str]:
 
 
 def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bool) -> bytes:
-    gap = f'<break time="{PAUSE_MS}ms"/>' if pause else ""
-    ssml = f"<speak>{escape(text)}{gap}</speak>"
-    body = {"input": {"ssml": ssml}, "voice": {"languageCode": voice[:5], "name": voice},
+    if "Chirp3-HD" in voice:  # the most natural voices; they take plain text (no SSML) and pause on their own between turns
+        inp = {"text": text}
+    else:
+        gap = f'<break time="{PAUSE_MS}ms"/>' if pause else ""
+        inp = {"ssml": f"<speak>{escape(text)}{gap}</speak>"}
+    body = {"input": inp, "voice": {"languageCode": voice[:5], "name": voice},
             "audioConfig": {"audioEncoding": "MP3", "speakingRate": SPEAKING_RATE, "sampleRateHertz": 24000}}
     last: Exception | None = None
     for attempt in range(3):
