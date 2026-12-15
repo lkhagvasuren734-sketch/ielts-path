@@ -22,7 +22,7 @@ def _mock(calls):
         body = request.read()
         import json
         j = json.loads(body)
-        calls.append((j["voice"]["name"], j["input"]["ssml"], request.headers.get("X-Goog-Api-Key"), str(request.url)))
+        calls.append((j["voice"]["name"], j["input"].get("ssml") or j["input"]["text"], request.headers.get("X-Goog-Api-Key"), str(request.url)))
         return httpx.Response(200, json={"audioContent": base64.b64encode(b"MP3" + j["voice"]["name"].encode()).decode()})
     return httpx.Client(transport=httpx.MockTransport(handler))
 
@@ -41,7 +41,8 @@ def test_chunking_keeps_requests_small():
 
 def test_synthesis_uses_header_key_and_escapes_ssml():
     calls = []
-    data, voices = tts.synthesize_part(PART, "secret-key", _mock(calls))
+    part = {**PART, "voices": {"Guide": "en-AU-Neural2-A"}}  # Neural2 voices take SSML; Chirp 3 HD voices take plain text
+    data, voices = tts.synthesize_part(part, "secret-key", _mock(calls))
     assert len(calls) == 3 and data.startswith(b"MP3")
     assert all(c[2] == "secret-key" and "secret-key" not in c[3] for c in calls)  # key only in the header
     assert "&amp;" in calls[2][1] and "<break" in calls[0][1]
