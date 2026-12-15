@@ -80,7 +80,7 @@ def test_listening_all_correct_then_mixed_with_review(client, seeded):
     assert r["result"]["raw"] == 40 and r["band"] == 9.0
     mixed = _keys("set-03-listening")
     mixed["1"] = "Smith"
-    mixed["12"] = "C"
+    mixed["12"] = "Z"  # not a valid option for any question type
     mixed["40"] = ""
     r2 = client.post(f"{BASE}/set-03-listening/submit", headers=h, json={"answers": mixed}).json()
     res = r2["result"]
