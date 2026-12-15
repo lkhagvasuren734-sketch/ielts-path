@@ -14,8 +14,8 @@ def test_model_answers_meet_the_benchmark_and_report_the_figure_correctly():
 
 def test_task1_checker_spots_missing_points_and_wrong_numbers():
     t1 = WRITING[1][0]
-    d = data_report("The graph shows hours. TV rose to 30 hours in 2020. Sport was 7.", t1)
-    assert d["coverage"] < 0.5 and "30" in d["wrong_numbers"] and not d["overview"]
+    d = data_report("The graph shows hours. TV rose to 77 hours in 2020. Sport was 7.", t1)
+    assert d["coverage"] < 0.5 and "77" in d["wrong_numbers"] and not d["overview"]
     assert any(m["id"] == "tv" for m in d["missed"])
     assert data_report("anything", WRITING[1][1]) is None  # Task 2 has no figure
 
@@ -34,12 +34,12 @@ def test_writing_submission_returns_data_check_benchmark_and_model_answer(client
     assert "key_points" not in blob and "model_answer" not in blob and "figure_numbers" not in blob
     assert pub["parts"][0]["figure_svg"].startswith("<svg")
     good = {"0": WRITING[1][0]["model_answer"], "1": WRITING[1][1]["model_answer"]}
-    weak = {"0": "The graph is about teenagers. TV went up to 40 hours. It is a graph " * 6, "1": "I like cars. " * 25}
+    weak = {"0": "The graph is about teenagers. TV went up to 77 hours. It is a graph " * 6, "1": "I like cars. " * 25}
     r_good = client.post("/api/v1/ielts-tests/set-01-writing/submit", headers=h, json={"answers": good}).json()
     r_weak = client.post("/api/v1/ielts-tests/set-01-writing/submit", headers=h, json={"answers": weak}).json()
     t_good, t_weak = r_good["result"]["tasks"][0], r_weak["result"]["tasks"][0]
     assert t_good["data"]["coverage"] >= 0.8 and not t_good["data"]["wrong_numbers"]
-    assert t_weak["data"]["coverage"] < 0.4 and "40" in t_weak["data"]["wrong_numbers"]
+    assert t_weak["data"]["coverage"] < 0.4 and "77" in t_weak["data"]["wrong_numbers"]
     assert t_good["model_answer"] and t_good["structure"]["ok"] == t_good["structure"]["total"]
     assert r_good["band"] > r_weak["band"]
 
