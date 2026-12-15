@@ -55,9 +55,9 @@ def parse_script(transcript: str) -> list[tuple[str, str]]:
 
 FEMALE = {"teacher", "mum", "mother", "girl", "woman", "receptionist", "waitress", "ann", "anna", "tuya", "nara", "bolor", "oyunaa", "enkhjin",
           "sara", "mia", "ariuna", "michelle", "delgerma", "nomin", "gerel", "anu", "speaker b",
-          "ella", "zoe", "lucy", "fiona", "isabel", "maya", "nina", "rachel", "alice", "laura", "olivia", "helen", "mary", "emma", "sophie", "kate", "emily", "grace", "chloe", "hannah", "julia", "rose"}
+          "ella", "zoe", "lucy", "fiona", "isabel", "maya", "nina", "rachel", "alice", "laura", "olivia", "helen", "mary", "emma", "sophie", "kate", "emily", "grace", "chloe", "hannah", "julia", "rose", "priya", "carla", "mrs rose", "singer"}
 MALE = {"boy", "man", "dad", "father", "tom", "bat", "bold", "ben", "ganaa", "gantulga", "temuujin", "temuulen", "dr ganbold", "hart", "james", "daniel", "peter", "ryan", "henry", "leo", "paul", "noah", "adam", "luke", "chris", "alex", "oliver", "jack", "sam", "mark", "tim", "dr white",
-        "professor", "waiter", "speaker a"}
+        "professor", "waiter", "martin", "dan", "mr clark", "mr hart", "mr grey", "dr hart", "speaker a"}
 FEMALE_VOICES = ["en-GB-Chirp3-HD-Aoede", "en-GB-Chirp3-HD-Kore", "en-GB-Chirp3-HD-Leda", "en-GB-Chirp3-HD-Zephyr"]
 MALE_VOICES = ["en-GB-Chirp3-HD-Charon", "en-GB-Chirp3-HD-Puck", "en-GB-Chirp3-HD-Orus", "en-GB-Chirp3-HD-Fenrir"]
 

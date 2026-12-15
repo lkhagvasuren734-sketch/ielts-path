@@ -368,6 +368,10 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         from app.seed.core_path import sync_core_path
         sync_core_path(db)
         seed_ielts_tests(db)
+        from app.seed.listen_apply import add_listening_lessons
+        add_listening_lessons(db)
+        from app.seed.listen_apply import add_ielts_listening
+        add_ielts_listening(db)
         simplify_low_level_tfng(db)
         normalize_lesson_titles(db)
         rename_names_in_database(db)
