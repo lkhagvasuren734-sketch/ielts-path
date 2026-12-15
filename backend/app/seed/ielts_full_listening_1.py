@@ -117,7 +117,7 @@ ACTIONS = [("A", "Ask for feedback from the tutor"), ("B", "Cut it down"), ("C",
 OPT5 = lambda *t: list(zip("ABCDE", t))
 
 PARTS = [
-    {"title": "Section 1: Cookery class enquiry", "title_mn": "1-р хэсэг: Хоолны курсын лавлагаа", "minutes": 8, "transcript": S1,
+    {"title": "Section 1: Cookery class enquiry", "title_mn": "1-р хэсэг: Хоолны курсын лавлагаа", "minutes": 8, "transcript": S1, "voices": {"Receptionist": "en-GB-Neural2-A", "Caller": "en-GB-Neural2-B"},
      "instructions": "Questions 1-10: Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer.",
      "instructions_mn": "1-10: Бүртгэлийн маягтыг бөглөнө үү. Хариулт бүрт НЭГ ҮГ ба/эсвэл ТОО бичнэ.",
      "questions": [
@@ -132,7 +132,7 @@ PARTS = [
          gap(0, "Nearest car park: behind the ______", ["library"], "Not the staff car park."),
          gap(0, "A ten per cent discount is available to ______ only", ["students", "student"], "He is retired, so it does not apply."),
      ]},
-    {"title": "Section 2: Nature reserve introduction", "title_mn": "2-р хэсэг: Байгалийн цогцолборт газрын танилцуулга", "minutes": 8, "transcript": S2, "figure_svg": MAP,
+    {"title": "Section 2: Nature reserve introduction", "title_mn": "2-р хэсэг: Байгалийн цогцолборт газрын танилцуулга", "minutes": 8, "transcript": S2, "voices": {"Guide": "en-AU-Neural2-A"}, "figure_svg": MAP,
      "instructions": "Questions 11-14: Choose TWO letters, A-E.  Questions 15-20: Label the map. Choose the correct letter, A-H, next to the places.",
      "instructions_mn": "11-14: Хоёр үсгийг (A-E) сонгоно уу.  15-20: Газрын зургийг тэмдэглэнэ үү. Газар бүрт зөв үсгийг (A-H) сонгоно уу.",
      "questions": [
@@ -149,7 +149,7 @@ PARTS = [
          ending(0, "Picnic shelter", PLACES, "F", "East along the south bank, past the café."),
          ending(0, "First-aid room", PLACES, "C", "At the end of the main path."),
      ]},
-    {"title": "Section 3: Student project discussion", "title_mn": "3-р хэсэг: Оюутны төслийн хэлэлцүүлэг", "minutes": 7, "transcript": S3,
+    {"title": "Section 3: Student project discussion", "title_mn": "3-р хэсэг: Оюутны төслийн хэлэлцүүлэг", "minutes": 7, "transcript": S3, "voices": {"Hannah": "en-GB-Neural2-C", "Ravi": "en-GB-Neural2-D", "Dr Lewis": "en-AU-Neural2-B"},
      "instructions": "Questions 21-24: Choose TWO letters, A-E.  Questions 25-30: What do the students decide to do about each stage of their report? Choose SIX answers from the box and write the correct letter, A-H, next to Questions 25-30.",
      "instructions_mn": "21-24: Хоёр үсгийг (A-E) сонгоно уу.  25-30: Оюутнууд тайлангийн үе шат бүрт юу хийхээр шийдсэн бэ? Хайрцгаас зургаан хариулт сонгож A-H үсгийг 25-30 дугаарын дэргэд бичнэ үү.",
      "questions": [
@@ -166,7 +166,7 @@ PARTS = [
          ending(0, "Presentation slides", ACTIONS, "G", "Wait until the report is finished."),
          ending(0, "Conclusion", ACTIONS, "C", "A short case study of one garden."),
      ]},
-    {"title": "Section 4: Lecture on seaweed", "title_mn": "4-р хэсэг: Далайн ургамлын тухай лекц", "minutes": 7, "transcript": S4,
+    {"title": "Section 4: Lecture on seaweed", "title_mn": "4-р хэсэг: Далайн ургамлын тухай лекц", "minutes": 7, "transcript": S4, "voices": {"Lecturer": "en-GB-Neural2-D"},
      "instructions": "Questions 31-40: Complete the notes. Write ONE WORD ONLY for each answer.",
      "instructions_mn": "31-40: Тэмдэглэлийг бөглөнө үү. Хариулт бүрт НЭГ ҮГ ЛЭЭ бичнэ.",
      "questions": [

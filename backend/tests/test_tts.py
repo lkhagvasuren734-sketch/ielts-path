@@ -1,0 +1,94 @@
+"""Listening audio: script parsing, voice choice, generation with a mocked Google endpoint, storage and the gated file route."""
+import base64
+
+import httpx
+from pydantic import SecretStr
+from sqlalchemy import select
+
+from app.core.config import get_settings
+from app.models import IeltsAudio, IeltsTest, User
+from app.models.enums import Role
+from app.services import tts
+from tests.test_ielts_tests import register
+from tests.conftest import auth_headers
+
+BASE = "/api/v1/ielts-tests"
+PART = {"transcript": "Guide: Welcome to the reserve.\nVisitor: Thank you.\nGuide: Please follow me & stay together.",
+        "voices": {"Guide": "en-AU-Neural2-A"}}
+
+
+def _mock(calls):
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = request.read()
+        import json
+        j = json.loads(body)
+        calls.append((j["voice"]["name"], j["input"]["ssml"], request.headers.get("X-Goog-Api-Key"), str(request.url)))
+        return httpx.Response(200, json={"audioContent": base64.b64encode(b"MP3" + j["voice"]["name"].encode()).decode()})
+    return httpx.Client(transport=httpx.MockTransport(handler))
+
+
+def test_parse_and_voices():
+    turns = tts.parse_script(PART["transcript"])
+    assert turns[0] == ("Guide", "Welcome to the reserve.")
+    v = tts.voice_map(PART, turns)
+    assert v["Guide"] == "en-AU-Neural2-A" and v["Visitor"] != v["Guide"]
+
+
+def test_chunking_keeps_requests_small():
+    text = " ".join(["This is a sentence of moderate length."] * 400)
+    assert all(len(c.encode()) <= tts.MAX_BYTES for c in tts._chunks(text))
+
+
+def test_synthesis_uses_header_key_and_escapes_ssml():
+    calls = []
+    data, voices = tts.synthesize_part(PART, "secret-key", _mock(calls))
+    assert len(calls) == 3 and data.startswith(b"MP3")
+    assert all(c[2] == "secret-key" and "secret-key" not in c[3] for c in calls)  # key only in the header
+    assert "&amp;" in calls[2][1] and "<break" in calls[0][1]
+    assert calls[0][0] == "en-AU-Neural2-A"
+
+
+def test_generate_stores_skips_and_regenerates(client, seeded, db, monkeypatch):
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    t = db.scalar(select(IeltsTest).where(IeltsTest.slug == "set-01-listening-part-1"))
+    calls = []
+    assert tts.generate_for_test(db, t, _mock(calls)) == {"made": 1, "skipped": 0}
+    n = len(calls)
+    assert tts.generate_for_test(db, t, _mock(calls)) == {"made": 0, "skipped": 1} and len(calls) == n
+    assert tts.generate_for_test(db, t, _mock(calls), force=True)["made"] == 1
+    assert db.scalar(select(IeltsAudio).where(IeltsAudio.test_id == t.id)).data
+
+
+def test_not_configured_refuses(client, seeded, db, monkeypatch):
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", None)
+    t = db.scalar(select(IeltsTest).where(IeltsTest.skill == "listening"))
+    try:
+        tts.generate_for_test(db, t, _mock([]))
+        raise AssertionError("should refuse")
+    except Exception as e:
+        assert getattr(e, "code", "") == "tts_not_configured"
+
+
+def test_file_route_and_admin_endpoints(client, seeded, db, monkeypatch):
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    h = register(client)
+    h = auth_headers(h)
+    slug = "set-01-listening-part-1"
+    assert client.get(f"{BASE}/{slug}/audio/0/file", headers=h).status_code in (402, 404)  # no plan, or no file yet
+    t = db.scalar(select(IeltsTest).where(IeltsTest.slug == slug))
+    tts.generate_for_test(db, t, _mock([]))
+    ah = auth_headers(register(client, email="admin@example.com", name="Admin"))
+    u = db.scalar(select(User).where(User.email == "admin@example.com"))
+    u.role = Role.admin
+    db.commit()
+    st = client.get("/api/v1/admin/ielts-audio", headers=ah).json()
+    assert st["configured"] is True
+    row = next(x for x in st["tests"] if x["slug"] == slug)
+    assert row["parts"][0]["state"] == "ready"
+    assert client.get("/api/v1/admin/ielts-audio", headers=h).status_code == 403
+    r = client.get(f"{BASE}/{slug}/audio/0/file", headers=h)
+    assert r.status_code in (200, 402)
+    if r.status_code == 200:
+        assert r.headers["content-type"] == "audio/mpeg" and r.content.startswith(b"MP3")
+        body = client.get(f"{BASE}/{slug}", headers=h).json()
+        assert body["parts"][0]["has_file"] is True and "voices" not in body["parts"][0]

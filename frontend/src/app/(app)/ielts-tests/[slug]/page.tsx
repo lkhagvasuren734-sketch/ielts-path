@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 
 type Q = { n: number; type: string; prompt: string; group?: string; options?: { key: string; text: string }[] };
 type Part = {
-  index: number; minutes?: number; title: string; title_mn?: string; instructions?: string; instructions_mn?: string; passage?: string; figure_svg?: string; has_audio: boolean;
+  index: number; minutes?: number; title: string; title_mn?: string; instructions?: string; instructions_mn?: string; passage?: string; figure_svg?: string; has_audio: boolean; has_file?: boolean;
   questions: Q[]; task?: number; prompt?: string; data?: string; min_words?: number; hint?: string; hint_mn?: string; part?: number; prompts?: string[]; seconds?: number;
 };
 type Test = { slug: string; skill: string; title: string; title_mn: string | null; minutes: number; parts: Part[]; question_count: number };
@@ -35,6 +35,7 @@ export default function IeltsTestRunner() {
   const [confirm, setConfirm] = useState(false);
   const [plays, setPlays] = useState<Record<number, number>>({});
   const [speakingNow, setSpeakingNow] = useState(false);
+  const player = useRef<HTMLAudioElement | null>(null);
   const [rec, setRec] = useState<string | null>(null);
   const started = useRef(Date.now());
   const recog = useRef<Recognition | null>(null);
@@ -82,7 +83,22 @@ export default function IeltsTestRunner() {
   }, [left, partI, test, expired, mn, submit]);
 
   async function playAudio(part: Part) {
-    if (speakingNow) { window.speechSynthesis.cancel(); setSpeakingNow(false); return; }
+    if (speakingNow) { window.speechSynthesis?.cancel(); player.current?.pause(); setSpeakingNow(false); return; }
+    if (part.has_file) {
+      // Recorded voices (female/male, British/Australian) generated on the server; same-origin request carries the session cookie.
+      const res = await fetch(`/api/backend/ielts-tests/${slug}/audio/${part.index}/file`, { cache: "force-cache" });
+      if (res.ok) {
+        const url = URL.createObjectURL(await res.blob());
+        const a = new Audio(url);
+        player.current = a;
+        a.onended = () => { setSpeakingNow(false); URL.revokeObjectURL(url); };
+        a.onerror = () => setSpeakingNow(false);
+        setPlays((p) => ({ ...p, [part.index]: (p[part.index] ?? 0) + 1 }));
+        setSpeakingNow(true);
+        await a.play().catch(() => setSpeakingNow(false));
+        return;
+      }
+    }
     const r = await api.get<{ lines: { speaker: string | null; text: string }[] }>(`/ielts-tests/${slug}/audio/${part.index}`);
     setPlays((p) => ({ ...p, [part.index]: (p[part.index] ?? 0) + 1 }));
     setSpeakingNow(true);

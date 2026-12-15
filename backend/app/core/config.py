@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     smtp_ssl: bool = False  # True = implicit TLS (port 465); False = STARTTLS
     # Brevo HTTP API (preferred on hosts that block SMTP ports, e.g. Render free plan)
     brevo_api_key: SecretStr | None = None
+    google_tts_api_key: SecretStr | None = None
     brevo_sender_email: str | None = None
     brevo_sender_name: str = "IELTS PATH"
     reset_token_minutes: int = 60

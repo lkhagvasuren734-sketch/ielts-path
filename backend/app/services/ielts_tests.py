@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError, not_found
-from app.models import IeltsTest, IeltsTestAttempt, User
+from app.models import IeltsAudio, IeltsTest, IeltsTestAttempt, User
 from app.services import grading
 from app.services.activity import record_activity
 from app.services.writing_rubric import score_writing
@@ -37,12 +37,14 @@ def _half(x: float) -> float:
     return max(0.0, min(9.0, round(x * 2) / 2))
 
 
-def _public(test: IeltsTest) -> dict:
+def _public(test: IeltsTest, audio_parts: set[int] | None = None) -> dict:
+    audio_parts = audio_parts or set()
     parts = []
     for i, p in enumerate(test.content.get("parts", [])):
         q = [{k: v for k, v in item.items() if k not in ("answer", "explanation", "explanation_mn")} for item in p.get("questions", [])]
-        parts.append({**{k: v for k, v in p.items() if k not in ("questions", "transcript")}, "index": i, "questions": q,
-                      "has_audio": bool(p.get("transcript"))})
+        parts.append({**{k: v for k, v in p.items() if k not in ("questions", "transcript", "voices")}, "index": i, "questions": q,
+                      "has_audio": bool(p.get("transcript")),
+                      "has_file": i in audio_parts})
     return {"slug": test.slug, "skill": test.skill, "title": test.title, "title_mn": test.title_mn, "description": test.description,
             "description_mn": test.description_mn, "minutes": test.minutes, "parts": parts,
             "question_count": sum(len(p["questions"]) for p in parts)}
@@ -74,7 +76,9 @@ def _get(db: Session, slug: str) -> IeltsTest:
 
 
 def get_test(db: Session, slug: str) -> dict:
-    return _public(_get(db, slug))
+    t = _get(db, slug)
+    have = set(db.scalars(select(IeltsAudio.part_index).where(IeltsAudio.test_id == t.id)))
+    return _public(t, have)
 
 
 def audio_script(db: Session, slug: str, part: int) -> dict:

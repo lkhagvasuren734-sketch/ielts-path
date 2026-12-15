@@ -7,13 +7,14 @@ import Overview from "@/components/admin/Overview";
 import Users from "@/components/admin/Users";
 import Content, { Vocabulary } from "@/components/admin/Content";
 import { BankSettingsForm, TransferQueue } from "@/components/admin/Payments";
+import IeltsAudio from "@/components/admin/Audio";
 import Feedback from "@/components/admin/Feedback";
 import { Announcements, AuditLog, PlatformSettings } from "@/components/admin/Settings";
 
 const TABS = [
   ["overview", "Тойм", "Overview"], ["users", "Хэрэглэгчид", "Users"], ["payments", "Төлбөр", "Payments"],
   ["content", "Хичээл", "Lessons"], ["vocabulary", "Үгсийн сан", "Vocabulary"], ["settings", "Тохиргоо", "Settings"],
-  ["feedback", "Санал хүсэлт", "Feedback"], ["announcements", "Зарлал", "Announcements"], ["audit", "Бүртгэл", "Activity log"],
+  ["audio", "IELTS аудио", "IELTS audio"], ["feedback", "Санал хүсэлт", "Feedback"], ["announcements", "Зарлал", "Announcements"], ["audit", "Бүртгэл", "Activity log"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
@@ -44,6 +45,7 @@ export default function AdminPage() {
         {tab === "content" && <Content />}
         {tab === "vocabulary" && <Vocabulary />}
         {tab === "settings" && <PlatformSettings />}
+        {tab === "audio" && <IeltsAudio />}
         {tab === "feedback" && <Feedback />}
         {tab === "announcements" && <Announcements />}
         {tab === "audit" && <AuditLog />}

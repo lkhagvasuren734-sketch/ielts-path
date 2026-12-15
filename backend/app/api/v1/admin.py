@@ -9,8 +9,10 @@ from fastapi import APIRouter, Query, Response
 from pydantic import BaseModel, Field
 
 from app.api.deps import DB, AdminUser
+from app.core.errors import AppError
 from app.models.enums import CEFRLevel, ContentBlockType, ExerciseType, LessonType, QuestionType, Skill
 from app.services import admin as svc
+from app.services import tts
 from app.services import admin_content as cms
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -344,3 +346,21 @@ def patch_vocab(vocab_id: uuid.UUID, data: VocabIn, admin: AdminUser, db: DB) ->
 def remove_vocab(vocab_id: uuid.UUID, admin: AdminUser, db: DB) -> Response:
     cms.delete_vocab(db, admin, vocab_id)
     return Response(status_code=204)
+
+
+class AudioGenIn(BaseModel):
+    slug: str | None = Field(default=None, max_length=80)  # one test, or all listening tests when empty
+    force: bool = False
+
+
+@router.get("/ielts-audio")
+def ielts_audio_status(admin: AdminUser, db: DB) -> dict:
+    return tts.status(db)
+
+
+@router.post("/ielts-audio/generate", status_code=202)
+def ielts_audio_generate(data: AudioGenIn, admin: AdminUser, db: DB) -> dict:
+    if not tts.configured():
+        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
+    started = tts.run_in_background(data.slug, data.force)
+    return {"started": started}

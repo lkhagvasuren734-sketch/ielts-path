@@ -36,6 +36,9 @@ services:
         sync: false
       - key: QPAY_INVOICE_CODE
         sync: false
+      # Realistic listening voices (Google Cloud Text-to-Speech): paste the key in the Render dashboard only
+      - key: GOOGLE_TTS_API_KEY
+        sync: false
       # AI feedback: set AI_PROVIDER to "anthropic" and paste a key in the Render dashboard to switch it on
       - key: AI_PROVIDER
         value: disabled

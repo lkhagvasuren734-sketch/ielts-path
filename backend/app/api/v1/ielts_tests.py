@@ -1,11 +1,11 @@
 import uuid
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 from pydantic import BaseModel, Field
 
 from app.api.deps import DB, CurrentUser
 from app.core.errors import AppError
-from app.services import ielts_tests
+from app.services import ielts_tests, tts
 from app.services.access import get_access_state
 from app.services.levels import ielts_level_locked
 
@@ -64,6 +64,13 @@ def get_test(slug: str, user: CurrentUser, db: DB) -> dict:
 def audio(slug: str, part: int, user: CurrentUser, db: DB) -> dict:
     _gate(user, db)
     return ielts_tests.audio_script(db, slug, part)
+
+
+@router.get("/{slug}/audio/{part}/file")
+def audio_file(slug: str, part: int, user: CurrentUser, db: DB) -> Response:
+    _gate(user, db)
+    return Response(tts.get_audio(db, slug, part), media_type="audio/mpeg",
+                    headers={"Cache-Control": "private, max-age=3600", "Accept-Ranges": "none"})
 
 
 @router.post("/{slug}/submit")

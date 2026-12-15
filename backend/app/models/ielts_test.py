@@ -2,7 +2,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, Text, func
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, LargeBinary, String, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -40,3 +40,17 @@ class IeltsTestAttempt(UUIDPk, Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     __table_args__ = (Index("ix_ielts_attempts_user_time", "user_id", "created_at"),)
+
+
+class IeltsAudio(UUIDPk, Base):
+    """Synthesised recording (MP3) of one listening part. `script_hash` ties it to the transcript and voices it was made from."""
+    __tablename__ = "ielts_audio"
+
+    test_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("ielts_tests.id", ondelete="CASCADE"), nullable=False)
+    part_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    script_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    data: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    voices: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    __table_args__ = (UniqueConstraint("test_id", "part_index", name="uq_ielts_audio_part"),)
