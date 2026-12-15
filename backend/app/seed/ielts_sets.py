@@ -19,6 +19,11 @@ for _info in pkgutil.iter_modules([str(Path(__file__).parent)]):
     if _info.name.startswith("ielts_full_reading_"):
         _m = importlib.import_module(f"app.seed.{_info.name}")
         FULL_READING[_m.N] = _m.TEST
+FULL_LISTENING = {}  # set number -> four full-length sections (about 3,000 words of script)
+for _info in pkgutil.iter_modules([str(Path(__file__).parent)]):
+    if _info.name.startswith("ielts_full_listening_"):
+        _m = importlib.import_module(f"app.seed.{_info.name}")
+        FULL_LISTENING[_m.N] = _m.PARTS
 
 
 def _split(full):
@@ -44,7 +49,10 @@ def _build():
             for part_, items in zip(rd, ext.EXTRA[n]["reading"]):
                 part_["questions"].extend(_q(*it) for it in items)
             rd.append(ext.R3[n])
-        s["listening"].extend(ext.L[n])
+        if n in FULL_LISTENING:
+            s["listening"] = FULL_LISTENING[n]
+        else:
+            s["listening"].extend(ext.L[n])
         for sk, parts in s.items():
             full = make_test(n, sk, parts)
             tests.append(full)

@@ -29,11 +29,16 @@ def _test(slug):
 
 
 def _keys(slug):
-    out = {}
+    out, used = {}, {}
     for p in _test(slug)["content"]["parts"]:
         for q in p["questions"]:
             a = q["answer"]
-            out[str(q["n"])] = a["key"] if "key" in a else a["accepted"][0]
+            if "keys" in a:  # "choose two": the nth question of the group takes the nth correct letter
+                i = used.get(q["group"], 0)
+                used[q["group"]] = i + 1
+                out[str(q["n"])] = a["keys"][i]
+            else:
+                out[str(q["n"])] = a["key"] if "key" in a else a["accepted"][0]
     return out
 
 
