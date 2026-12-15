@@ -58,6 +58,7 @@ def lesson_detail(lesson_id: uuid.UUID, user: CurrentUser, db: DB):
     exercises = []
     from app.services import tts
     with_file = tts.exercise_ids_with_audio(db, [e.id for e in lesson.exercises if e.audio_transcript])
+    slow_ok = tts.speed_choice(lesson.module.course)
     for e in lesson.exercises:
         if nav.get("variant") is not None and (e.variant or 1) != nav["variant"]:
             continue  # level exam: show only this student's version
@@ -65,7 +66,7 @@ def lesson_detail(lesson_id: uuid.UUID, user: CurrentUser, db: DB):
             "id": e.id, "title": e.title, "instructions_en": e.instructions_en, "instructions_mn": e.instructions_mn,
             "exercise_type": e.exercise_type, "skill": e.skill, "order_index": e.order_index,
             "audio_url": e.audio_url, "passage": e.passage, "max_plays": e.max_plays,
-            "has_audio_transcript": bool(e.audio_transcript), "has_audio_file": e.id in with_file, "data": e.data, "questions": e.questions,
+            "has_audio_transcript": bool(e.audio_transcript), "has_audio_file": e.id in with_file, "speed_choice": slow_ok, "data": e.data, "questions": e.questions,
         })
     return {
         "id": lesson.id, "slug": lesson.slug, "title": lesson.title, "title_mn": lesson.title_mn,

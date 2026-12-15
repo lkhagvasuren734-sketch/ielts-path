@@ -73,7 +73,7 @@ export interface QuestionPublic {
 export interface ExercisePublic {
   id: string; title: string; instructions_en: string | null; instructions_mn: string | null; exercise_type: string;
   skill: Skill; order_index: number; audio_url: string | null; passage: string | null; max_plays: number | null;
-  has_audio_transcript: boolean; has_audio_file?: boolean; data: Record<string, unknown> | null; questions: QuestionPublic[];
+  has_audio_transcript: boolean; has_audio_file?: boolean; speed_choice?: boolean; data: Record<string, unknown> | null; questions: QuestionPublic[];
 }
 
 export interface LessonDetail {

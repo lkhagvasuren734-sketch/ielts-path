@@ -199,6 +199,11 @@ def generate(db: Session, slug: str | None, force: bool = False, client: httpx.C
     return totals
 
 
+def speed_choice(course) -> bool:
+    """Learners may pick 0.5x / 0.75x / 1x playback in general-English listening exercises from A0 to B1."""
+    return course.track.value == "general_english" and course.cefr_level.value in ("A0", "A1", "A2", "B1")
+
+
 LESSON_SLUG = "lessons"  # pseudo-slug: generate the lesson / level-test exercises instead of IELTS tests
 
 

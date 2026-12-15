@@ -97,6 +97,7 @@ class ExercisePublic(ORMModel):
     max_plays: int | None
     has_audio_transcript: bool = False
     has_audio_file: bool = False
+    speed_choice: bool = False
     data: dict | None
     questions: list[QuestionPublic]
 

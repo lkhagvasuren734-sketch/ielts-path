@@ -43,3 +43,14 @@ def test_script_with_spelled_name_and_monologue():
     assert [s for s, _ in turns] == ["Woman", "Man", "Woman"] and "T-O-M." in turns[1][1]
     assert tts.parse_script("Hi, I'm Bolor. I am a nurse.") == [("", "Hi, I'm Bolor. I am a nurse.")]
     assert [s for s, _ in tts.parse_script("Recording 1. Woman: Hi.\nMan: Hello.")] == ["Woman", "Man"]
+
+
+
+def test_speed_choice_only_a0_to_b1(seeded, db):
+    from app.models import Course
+    got = {c.slug: tts.speed_choice(c) for c in db.scalars(select(Course)).all()}
+    for lvl in ("a0", "a1", "a2", "b1"):
+        assert got[f"general-{lvl}"] is True
+    for lvl in ("b2", "c1", "c2"):
+        assert got[f"general-{lvl}"] is False
+    assert got["ielts-academic"] is False
