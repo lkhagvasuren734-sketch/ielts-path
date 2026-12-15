@@ -12,4 +12,8 @@ PHRASES = [('Ану хэнд хэлсэн', 'Элла хэнд хэлсэн'),
           ('Түүний нэр Номин.', 'Түүний нэр Мэри.'),
           ('Тэмүүлэнгийн утас', 'Даниелийн утас'),
           ('Болорын нэг өдөр', 'Изабелийн нэг өдөр'),
-          ('харин Ану дуусгасан', 'харин Элла дуусгасан')]
+          ('харин Ану дуусгасан', 'харин Элла дуусгасан'),
+          ("This time tomorrow she'll be taking her IELTS exam.", "This time tomorrow she'll be taking her driving test."),
+          ('Маргааш энэ үед тэр IELTS шалгалт өгч байна.', 'Маргааш энэ үед тэр жолооны шалгалт өгч байна.'),
+          ('The passive is common in news, science and IELTS Task 1 process diagrams.', 'The passive is common in news, science and descriptions of how things are made.'),
+          ('Мэдээ, шинжлэх ухаан, IELTS Task 1-ийн процессын диаграмд түгээмэл.', 'Мэдээ, шинжлэх ухаан, юу яаж хийгддэгийг тайлбарлахад түгээмэл.')]

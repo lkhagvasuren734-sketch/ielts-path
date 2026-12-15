@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "./icons";
 import { SubmissionHistory } from "./SubmissionHistory";
 import { PageHeader, SKILL_STYLE, Spinner } from "./ui";
+import { useMe } from "@/lib/me";
 import { api } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import type { LessonSummary, Skill } from "@/lib/types";
@@ -12,14 +13,18 @@ import type { LessonSummary, Skill } from "@/lib/types";
 type Item = LessonSummary & { course_slug: string; course_title: string; course_title_mn: string | null; track: string;
   module_title: string; module_title_mn: string | null };
 
-export function SkillLessons({ skill, intro }: { skill: Skill; intro: { en: string; mn: string } }) {
+export function SkillLessons({ skill, intro, introBasic }: { skill: Skill; intro: { en: string; mn: string }; introBasic?: { en: string; mn: string } }) {
   const { t, pick } = useI18n();
+  const { me } = useMe();
+  const level = me?.profile?.current_level || me?.profile?.self_reported_level || null;
+  // Up to B1 the pages talk about general English only; IELTS is mentioned from B2
+  const text = introBasic && (!level || !["B2", "C1", "C2"].includes(level)) ? introBasic : intro;
   const [items, setItems] = useState<Item[] | null>(null);
   useEffect(() => { api.get<{ lessons: Item[] }>(`/skills/${skill}/lessons`).then((r) => setItems(r.lessons)); }, [skill]);
   const s = SKILL_STYLE[skill];
   return (
     <div>
-      <PageHeader title={t(`nav.${skill}` as DictKey)} subtitle={pick(intro.en, intro.mn)} />
+      <PageHeader title={t(`nav.${skill}` as DictKey)} subtitle={pick(text.en, text.mn)} />
       {!items ? <Spinner /> : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {items.map((l) => {
