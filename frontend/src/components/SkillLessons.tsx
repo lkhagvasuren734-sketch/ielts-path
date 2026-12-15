@@ -21,10 +21,22 @@ export function SkillLessons({ skill, intro, introBasic }: { skill: Skill; intro
   const text = introBasic && (!level || !["B2", "C1", "C2"].includes(level)) ? introBasic : intro;
   const [items, setItems] = useState<Item[] | null>(null);
   useEffect(() => { api.get<{ lessons: Item[] }>(`/skills/${skill}/lessons`).then((r) => setItems(r.lessons)); }, [skill]);
+  const [examId, setExamId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!level) return;
+    api.get<{ modules: { slug: string; lessons: { id: string }[] }[] }>(`/courses/general-${level.toLowerCase()}`)
+      .then((c) => setExamId(c.modules.find((m) => m.slug === "level-exam")?.lessons[0]?.id ?? null)).catch(() => setExamId(null));
+  }, [level]);
   const s = SKILL_STYLE[skill];
   return (
     <div>
       <PageHeader title={t(`nav.${skill}` as DictKey)} subtitle={pick(text.en, text.mn)} />
+      {level && (
+        <p className="mb-4 rounded-xl bg-sage-50 px-4 py-3 text-sm text-sage-700">
+          {pick("These lessons are for your current level and the levels before it. To move up a level, take the level-up exam.",
+                "Энд таны одоогийн болон өмнөх түвшний хичээлүүд харагдаж байна. Түвшин ахих шалгалт өгснөөр түвшнөө ахиулах боломжтой.")}
+        </p>
+      )}
       {!items ? <Spinner /> : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {items.map((l) => {
@@ -51,6 +63,15 @@ export function SkillLessons({ skill, intro, introBasic }: { skill: Skill; intro
             );
           })}
         </ul>
+      )}
+      {examId && (
+        <Link href={`/lesson/${examId}`} className="card mt-6 flex items-center gap-4 p-5 ring-2 ring-sage-400 transition hover:shadow-md">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sage-500 text-white"><Icon name="check" className="h-5 w-5" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-slate-800">{pick("Level-up exam", "Түвшин ахих шалгалт")}</span>
+            <span className="block text-sm text-slate-500">{pick("Pass it to open the next level.", "Тэнцвэл дараагийн түвшин нээгдэнэ.")} {level} →</span>
+          </span>
+        </Link>
       )}
       {(skill === "writing" || skill === "speaking") && <SubmissionHistory kind={skill} />}
     </div>
