@@ -83,7 +83,7 @@ def build_vocab_module(course: Course, order: int, key: str, rows: list[Vocabula
     rng = random.Random(key)
     meaning, gaps = _questions(rows, rng)
 
-    l1 = Lesson_(slug="words", title=f"{title}: the words", title_mn=f"{title_mn}: үгс", order=0, minutes=15, lt=LT.vocabulary, skill=S.vocabulary)
+    l1 = Lesson_(slug="words", title=f"Words: {title}", title_mn=f"Үгс: {title_mn}", order=0, minutes=15, lt=LT.vocabulary, skill=S.vocabulary)
     blocks = [LessonContent(block_type=B.text, heading="How to learn these words",
                             body_en="Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
                             body_mn="Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу."),
@@ -95,12 +95,12 @@ def build_vocab_module(course: Course, order: int, key: str, rows: list[Vocabula
         l1.content_blocks.append(b)
     l1.exercises.append(_exercise("Quick check", E.vocabulary_practice, S.vocabulary, meaning[:3], "Choose the correct meaning.", "Зөв утгыг сонгоно уу."))
 
-    l2 = Lesson_(slug="practice", title=f"{title}: practice", title_mn=f"{title_mn}: дасгал", order=1, minutes=12, lt=LT.vocabulary, skill=S.vocabulary)
+    l2 = Lesson_(slug="practice", title=f"Practice: {title}", title_mn=f"Дасгал: {title_mn}", order=1, minutes=12, lt=LT.vocabulary, skill=S.vocabulary)
     l2.exercises.append(_exercise("Match the meaning", E.vocabulary_practice, S.vocabulary, meaning[3:11], "Choose the correct meaning.", "Зөв утгыг сонгоно уу.", 0))
     l2.exercises.append(_exercise("Complete the sentences", E.sentence_completion, S.vocabulary, gaps[:8], "Write the missing word.", "Дутуу үгийг бичнэ үү.", 1))
 
     check = meaning[11:] + gaps[8:]
-    l3 = Lesson_(slug="check", title=f"{title}: check", title_mn=f"{title_mn}: шалгалт", order=2, minutes=10, lt=LT.revision, skill=S.vocabulary, pass_score=70)
+    l3 = Lesson_(slug="check", title=f"Check: {title}", title_mn=f"Шалгалт: {title_mn}", order=2, minutes=10, lt=LT.revision, skill=S.vocabulary, pass_score=70)
     l3.exercises.append(_exercise("Word check", E.mixed_review, S.vocabulary, check[:12] or meaning[:8], "Answer all questions. You need 70% to finish.",
                                   "Бүх асуултад хариулна уу. Дуусгахын тулд 70% авна."))
     m.lessons.extend([l1, l2, l3])

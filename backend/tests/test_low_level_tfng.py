@@ -21,3 +21,15 @@ def test_a0_a1_show_mongolian_words(seeded, db):
         join lessons l on l.id=e.lesson_id join modules m on m.id=l.module_id join courses c on c.id=m.course_id
         where q.question_type='true_false_not_given' and c.slug in ('general-a0','general-a1','general-a2')""")).all()
     assert {t for s, t in got if s != "general-a2"} == {"True (Үнэн)"} and {t for s, t in got if s == "general-a2"} == {"True"}
+
+
+def test_lesson_titles_start_with_their_kind(seeded, db):
+    from app.seed.run import normalize_lesson_titles
+    normalize_lesson_titles(db)
+    db.commit()
+    rows = db.execute(text("select slug, title, title_mn from lessons where slug in ('rule','practice','use-it','unit-check','read-it','listen-it')")).all()
+    kinds = {"rule": ("Grammar:", "Дүрэм:"), "practice": ("Practice:", "Дасгал:"), "use-it": ("Use it:", "Хэрэглээ:"),
+             "unit-check": ("Unit check:", "Нэгжийн шалгалт:"), "read-it": ("Reading:", "Унших:"), "listen-it": ("Listening:", "Сонсох:")}
+    assert rows
+    for slug, en, mn in rows:
+        assert en.startswith(kinds[slug][0]) and mn.startswith(kinds[slug][1]), (slug, en, mn)

@@ -73,7 +73,7 @@ def build_module(db: Session, course: Course, order: int, d: dict, free_first_le
     tag = d.get("topic")
 
     # Lesson 1: grammar explanation
-    l1 = Lesson(slug="grammar-explanation", title=f"{d['title']}: the rule", title_mn=f"{d.get('title_mn')}: дүрэм",
+    l1 = Lesson(slug="grammar-explanation", title=f"Grammar: {d['title']}", title_mn=f"Дүрэм: {d.get('title_mn')}",
                 summary=d.get("summary"), summary_mn=d.get("summary_mn"), lesson_type=LT.grammar_explanation,
                 skill=S.grammar, order_index=0, estimated_minutes=15, is_premium=not free_first_lesson,
                 is_published=True)
@@ -94,7 +94,7 @@ def build_module(db: Session, course: Course, order: int, d: dict, free_first_le
 
     # Lesson 2: grammar exercises
     ex = d["exercises"]
-    l2 = Lesson(slug="grammar-exercises", title=f"{d['title']}: practice", title_mn=f"{d.get('title_mn')}: дасгал",
+    l2 = Lesson(slug="grammar-exercises", title=f"Practice: {d['title']}", title_mn=f"Дасгал: {d.get('title_mn')}",
                 lesson_type=LT.grammar_exercises, skill=S.grammar, order_index=1, estimated_minutes=10, is_published=True)
     blocks = [
         ("Multiple choice", E.multiple_choice, ex["mcq"], "Choose the correct answer.", "Зөв хариултыг сонгоно уу."),

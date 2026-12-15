@@ -282,6 +282,24 @@ def simplify_low_level_tfng(db: Session) -> int:
     return r.rowcount or 0
 
 
+PREFIXES = {  # lesson slug -> (English, Mongolian) label that goes first in the title
+    "rule": ("Grammar", "Дүрэм"), "grammar-explanation": ("Grammar", "Дүрэм"),
+    "practice": ("Practice", "Дасгал"), "grammar-exercises": ("Practice", "Дасгал"),
+    "use-it": ("Use it", "Хэрэглээ"), "unit-check": ("Unit check", "Нэгжийн шалгалт"),
+    "words": ("Words", "Үгс"), "check": ("Check", "Шалгалт"),
+}
+
+
+def normalize_lesson_titles(db: Session) -> None:
+    """Every unit lists its lessons the same way: the kind first ("Дүрэм: …", "Унших: …"), then the unit topic."""
+    from sqlalchemy import text
+    for slug, (en, mn) in PREFIXES.items():
+        db.execute(text("""
+            UPDATE lessons l SET title = :en || ': ' || m.title,
+                                 title_mn = CASE WHEN m.title_mn IS NULL THEN l.title_mn ELSE :mn || ': ' || m.title_mn END
+            FROM modules m WHERE m.id = l.module_id AND l.slug = :slug"""), {"en": en, "mn": mn, "slug": slug})
+
+
 def run(create_admin: bool = False, force: bool = False) -> None:
     import time
     logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -319,6 +337,7 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         sync_core_path(db)
         seed_ielts_tests(db)
         simplify_low_level_tfng(db)
+        normalize_lesson_titles(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):

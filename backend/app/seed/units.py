@@ -42,7 +42,7 @@ def build_unit(course: Course, order: int, d: dict) -> Module:
     m = Module(course=course, slug=d["slug"], title=d["title"], title_mn=d["title_mn"], description=d["summary"],
                description_mn=d["summary_mn"], grammar_topic=tag, order_index=order, is_published=True)
 
-    l1 = Lesson(slug="rule", title=f"{d['title']}: the rule", title_mn=f"{d['title_mn']}: дүрэм", summary=d["summary"],
+    l1 = Lesson(slug="rule", title=f"Grammar: {d['title']}", title_mn=f"Дүрэм: {d['title_mn']}", summary=d["summary"],
                 summary_mn=d["summary_mn"], lesson_type=LT.grammar_explanation, skill=S.grammar, order_index=0,
                 estimated_minutes=12, is_published=True)
     blocks = [LessonContent(block_type=B.rule, heading=h, body_en=en, body_mn=mn) for h, en, mn in d["rules"]]
@@ -59,7 +59,7 @@ def build_unit(course: Course, order: int, d: dict) -> Module:
     l1.exercises.append(_exercise("Quick check", E.multiple_choice, S.grammar, _tag(d["mcq"][:2], tag),
                                   "Choose the correct answer.", "Зөв хариултыг сонгоно уу."))
 
-    l2 = Lesson(slug="practice", title=f"{d['title']}: practice", title_mn=f"{d['title_mn']}: дасгал",
+    l2 = Lesson(slug="practice", title=f"Practice: {d['title']}", title_mn=f"Дасгал: {d['title_mn']}",
                 lesson_type=LT.grammar_exercises, skill=S.grammar, order_index=1, estimated_minutes=12, is_published=True)
     sets = [("Multiple choice", E.multiple_choice, d["mcq"][2:], "Choose the correct answer.", "Зөв хариултыг сонгоно уу."),
             ("Complete the sentences", E.sentence_completion, d["gaps"], "Write the correct form.", "Зөв хэлбэрийг бичнэ үү."),
@@ -71,7 +71,7 @@ def build_unit(course: Course, order: int, d: dict) -> Module:
         l2.exercises.append(_exercise(title, et, S.grammar, _tag(qs, tag), ie, im, o))
 
     w_en, w_mn, words = d["write"]
-    l3 = Lesson(slug="use-it", title=f"{d['title']}: use it", title_mn=f"{d['title_mn']}: хэрэглэе",
+    l3 = Lesson(slug="use-it", title=f"Use it: {d['title']}", title_mn=f"Хэрэглээ: {d['title_mn']}",
                 lesson_type=LT.writing, skill=S.writing, order_index=2, estimated_minutes=15, is_published=True)
     l3.content_blocks.append(LessonContent(block_type=B.task_prompt, order_index=0, heading="Your task", body_en=w_en, body_mn=w_mn))
     l3.exercises.append(_exercise("Write", E.writing_task, S.writing, [writing(w_en, w_mn, words, tag)], w_en, w_mn, 0))
@@ -97,7 +97,7 @@ def build_unit(course: Course, order: int, d: dict) -> Module:
                                       audio_transcript=li_script, max_plays=3))
         extra.append(ll)
 
-    l4 = Lesson(slug="unit-check", title=f"{d['title']}: unit check", title_mn=f"{d['title_mn']}: нэгжийн шалгалт",
+    l4 = Lesson(slug="unit-check", title=f"Unit check: {d['title']}", title_mn=f"Нэгжийн шалгалт: {d['title_mn']}",
                 lesson_type=LT.revision, skill=S.grammar, order_index=3 + len(extra), estimated_minutes=10, pass_score=70, is_published=True)
     l4.exercises.append(_exercise("Unit check", E.mixed_review, S.grammar, _tag(d["check"], tag),
                                   "Answer all questions. You need 70% to finish the unit.",

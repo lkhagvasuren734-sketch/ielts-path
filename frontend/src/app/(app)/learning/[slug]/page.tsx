@@ -46,8 +46,8 @@ export default function CoursePage() {
         {course.track === "general_english" && (
           <p className="border-t border-slate-100 px-5 py-3 text-sm text-slate-600">
             {lang === "mn"
-              ? `Цаг, дүрэм бүр тусдаа Unit: дүрэм → дасгал → хэрэглээ → Unit шалгалт. Өдөрт ${daily} минут суралцвал ≈ ${studyWeeks(course.estimated_minutes, daily)} долоо хоног. Төгсгөлд нь түвшний шалгалт өгч${["B1", "B2", "C1", "C2"].includes(course.cefr_level || "") ? " (дүрэм, сонсгол, бичих)" : ""}, тэнцвэл дараагийн түвшин нээгдэж, хариултаас тань суралцах төлөвлөгөө гарна.`
-              : `Every tense and grammar point is its own unit: rule → practice → use it → unit check. At ${daily} minutes a day ≈ ${studyWeeks(course.estimated_minutes, daily)} weeks. Finish with the level exam${["B1", "B2", "C1", "C2"].includes(course.cefr_level || "") ? " (grammar, listening, writing)" : ""}; passing opens the next level, and your answers build a study plan.`}
+              ? `Цаг, дүрэм бүр тусдаа Unit: дүрэм → дасгал → хэрэглээ → унших → сонсох → Unit шалгалт. Өдөрт ${daily} минут суралцвал ≈ ${studyWeeks(course.estimated_minutes, daily)} долоо хоног. Төгсгөлд нь түвшний шалгалт өгч${["B1", "B2", "C1", "C2"].includes(course.cefr_level || "") ? " (дүрэм, сонсгол, бичих)" : ""}, тэнцвэл дараагийн түвшин нээгдэж, хариултаас тань суралцах төлөвлөгөө гарна.`
+              : `Every tense and grammar point is its own unit: rule → practice → use it → reading → listening → unit check. At ${daily} minutes a day ≈ ${studyWeeks(course.estimated_minutes, daily)} weeks. Finish with the level exam${["B1", "B2", "C1", "C2"].includes(course.cefr_level || "") ? " (grammar, listening, writing)" : ""}; passing opens the next level, and your answers build a study plan.`}
           </p>
         )}
       </div>
