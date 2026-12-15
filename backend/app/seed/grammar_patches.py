@@ -122,10 +122,21 @@ def past_simple_rules(v3: bool) -> list[tuple[str, str, str]]:
     return rules
 
 
+def _pick(prefixes: tuple[str, ...], v3: bool = False):
+    """The parts of the Past Simple explanation that fit a narrower unit (A0 regular / irregular verbs)."""
+    return lambda: [r for r in past_simple_rules(v3) if r[0].startswith(prefixes)]
+
+
 PATCHES = {
     "past-simple": lambda: past_simple_rules(True),       # A2
     "a1-past-simple": lambda: past_simple_rules(False),   # A1
+    "a0-past-simple-regular": _pick(("When do we use", "Two forms", "Regular verbs", "Spelling rule", "How we say", "Negatives", "Questions")),
+    "a0-past-simple-irregular": _pick(("When do we use", "Two forms", "Irregular verbs", "Negatives", "Questions", "A quick way")),
 }
+from app.seed import grammar_a0  # noqa: E402
+
+for _slug, _rules in grammar_a0.DATA.items():
+    PATCHES[_slug] = (lambda r=_rules: r)
 
 
 def apply_grammar_patches(db: Session) -> int:
