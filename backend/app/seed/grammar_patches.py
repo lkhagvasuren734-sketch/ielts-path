@@ -133,9 +133,9 @@ PATCHES = {
     "a0-past-simple-regular": _pick(("When do we use", "Two forms", "Regular verbs", "Spelling rule", "How we say", "Negatives", "Questions")),
     "a0-past-simple-irregular": _pick(("When do we use", "Two forms", "Irregular verbs", "Negatives", "Questions", "A quick way")),
 }
-from app.seed import grammar_a0, grammar_a1, grammar_a2  # noqa: E402
+from app.seed import grammar_a0, grammar_a1, grammar_a2, grammar_b1  # noqa: E402
 
-for _data in (grammar_a0.DATA, grammar_a1.DATA, grammar_a2.DATA):
+for _data in (grammar_a0.DATA, grammar_a1.DATA, grammar_a2.DATA, grammar_b1.DATA):
     for _slug, _rules in _data.items():
         PATCHES[_slug] = (lambda r=_rules: r)
 

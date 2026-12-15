@@ -12,7 +12,7 @@ from app.models import (
 from app.models.enums import AIFeedbackTarget, FeedbackStatus, ProgressStatus, QuestionType, Track
 from app.schemas.practice import ExerciseSubmitIn
 from app.services.levels import is_level_exam, promote_after_exam
-from app.services import ai_feedback, curriculum, grading, level_exam
+from app.services import ai_feedback, curriculum, grading, level_exam, mn_policy
 from app.services.access import utcnow
 from app.services.activity import record_activity
 from app.services.writing_rubric import score_writing
@@ -48,7 +48,8 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
         if is_correct is not None:
             objective_total += 1
             correct += int(is_correct)
-            item.update(correct_answer=grading.display_answer(q), explanation_en=q.explanation_en, explanation_mn=q.explanation_mn)
+            item.update(correct_answer=grading.display_answer(q), explanation_en=q.explanation_en,
+                        explanation_mn=None if mn_policy.hides_mn(lesson.module.course) else q.explanation_mn)
             if q.options and a.key:
                 item["your_answer"] = next((o["text"] for o in q.options if o["key"] == a.key), a.key)
         elif q.question_type == QuestionType.open_writing:

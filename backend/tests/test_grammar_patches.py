@@ -23,3 +23,15 @@ def test_past_simple_rules_are_full_and_applied(seeded, db):
             assert len(rules) >= 4 and (len(rules) >= 10 or slug not in ('past-simple', 'a1-past-simple')) and [b.order_index for b in blocks] == list(range(len(blocks)))
             assert blocks[len(rules)].block_type != B.rule  # examples and mistakes follow the rules
     assert apply_grammar_patches(db) == 0  # repeat is a no-op
+
+
+def test_every_a0_to_b1_grammar_unit_has_a_full_explanation(seeded, db):
+    from app.models import Course
+    missing = []
+    for slug in ("general-a0", "general-a1", "general-a2", "general-b1"):
+        course = db.scalar(select(Course).where(Course.slug == slug))
+        for m in course.modules:
+            if any(l.slug in ("rule", "grammar-explanation") for l in m.lessons) and not m.title.startswith(("Vocabulary", "Everyday")) \
+                    and m.slug not in PATCHES:
+                missing.append(m.slug)
+    assert not missing, missing

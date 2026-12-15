@@ -9,7 +9,7 @@ from app.models import Course, Lesson, LessonProgress, Module
 from app.models.enums import CEFRLevel, ProgressStatus, Skill, Track
 from app.schemas.content import CourseDetail, CourseSummary, LessonDetail
 from app.services.levels import course_level_locked
-from app.services import curriculum
+from app.services import curriculum, mn_policy
 
 router = APIRouter(tags=["courses"])
 
@@ -49,7 +49,9 @@ def list_courses(user: CurrentUser, db: DB, track: Track | None = None, level: C
 
 @router.get("/courses/{slug}", response_model=CourseDetail)
 def course_detail(slug: str, user: CurrentUser, db: DB):
-    return curriculum.course_tree(db, user, curriculum.load_course(db, slug))
+    course = curriculum.load_course(db, slug)
+    tree = curriculum.course_tree(db, user, course)
+    return mn_policy.scrub(tree) if mn_policy.hides_mn(course) else tree
 
 
 @router.get("/lessons/{lesson_id}", response_model=LessonDetail)
@@ -68,7 +70,7 @@ def lesson_detail(lesson_id: uuid.UUID, user: CurrentUser, db: DB):
             "audio_url": e.audio_url, "passage": e.passage, "max_plays": e.max_plays,
             "has_audio_transcript": bool(e.audio_transcript), "has_audio_file": e.id in with_file, "speed_choice": slow_ok, "data": e.data, "questions": e.questions,
         })
-    return {
+    out = {
         "id": lesson.id, "slug": lesson.slug, "title": lesson.title, "title_mn": lesson.title_mn,
         "summary": lesson.summary, "summary_mn": lesson.summary_mn, "lesson_type": lesson.lesson_type,
         "skill": lesson.skill, "estimated_minutes": lesson.estimated_minutes, "pass_score": lesson.pass_score,
@@ -77,6 +79,9 @@ def lesson_detail(lesson_id: uuid.UUID, user: CurrentUser, db: DB):
         "status": nav["status"], "best_score": nav["best_score"], "previous_lesson_id": nav["prev"],
         "next_lesson_id": nav["next"],
     }
+    if mn_policy.hides_mn(lesson.module.course):
+        return mn_policy.scrub(LessonDetail.model_validate(out, from_attributes=True))
+    return out
 
 
 def _student_course_slugs(user) -> list[str]:
@@ -100,7 +105,8 @@ def lessons_by_skill(skill: Skill, user: CurrentUser, db: DB) -> dict:
         for m in tree["modules"]:
             for l in m["lessons"]:
                 if l["skill"] == skill:
-                    items.append({**l, "course_slug": tree["slug"], "course_title": tree["title"],
-                                  "course_title_mn": tree["title_mn"], "track": tree["track"],
-                                  "module_title": m["title"], "module_title_mn": m["title_mn"]})
+                    item = {**l, "course_slug": tree["slug"], "course_title": tree["title"],
+                            "course_title_mn": tree["title_mn"], "track": tree["track"],
+                            "module_title": m["title"], "module_title_mn": m["title_mn"]}
+                    items.append(mn_policy.scrub(item) if slug in ("general-b2", "general-c1", "general-c2") else item)
     return {"skill": skill, "courses": _student_course_slugs(user), "lessons": items}
