@@ -16,7 +16,7 @@ type Item = LessonSummary & { course_slug: string; course_title: string; course_
 export function SkillLessons({ skill, intro, introBasic }: { skill: Skill; intro: { en: string; mn: string }; introBasic?: { en: string; mn: string } }) {
   const { t, pick } = useI18n();
   const { me } = useMe();
-  const level = me?.profile?.current_level || me?.profile?.self_reported_level || null;
+  const level = me ? (me.profile?.current_level || me.profile?.self_reported_level || "A1") : null;  // A1 is the default level when none is set
   // Up to B1 the pages talk about general English only; IELTS is mentioned from B2
   const text = introBasic && (!level || !["B2", "C1", "C2"].includes(level)) ? introBasic : intro;
   const [items, setItems] = useState<Item[] | null>(null);
