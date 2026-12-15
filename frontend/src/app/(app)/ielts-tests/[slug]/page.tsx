@@ -6,9 +6,9 @@ import { ErrorNote, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
-type Q = { n: number; type: string; prompt: string; options?: { key: string; text: string }[] };
+type Q = { n: number; type: string; prompt: string; group?: string; options?: { key: string; text: string }[] };
 type Part = {
-  index: number; minutes?: number; title: string; title_mn?: string; instructions?: string; instructions_mn?: string; passage?: string; has_audio: boolean;
+  index: number; minutes?: number; title: string; title_mn?: string; instructions?: string; instructions_mn?: string; passage?: string; figure_svg?: string; has_audio: boolean;
   questions: Q[]; task?: number; prompt?: string; data?: string; min_words?: number; hint?: string; hint_mn?: string; part?: number; prompts?: string[]; seconds?: number;
 };
 type Test = { slug: string; skill: string; title: string; title_mn: string | null; minutes: number; parts: Part[]; question_count: number };
@@ -168,7 +168,14 @@ export default function IeltsTestRunner() {
             <Questions part={part} answers={answers} set={set} />
           </div>
         ) : test.skill === "listening" ? (
-          <Questions part={part} answers={answers} set={set} />
+          <div className="space-y-4">
+            {part.figure_svg && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img alt={mn ? "Газрын зураг, дүрслэл" : "Map or diagram for the questions"} className="mx-auto max-h-[28rem] rounded-xl border border-slate-200 bg-white p-2"
+                src={`data:image/svg+xml;utf8,${encodeURIComponent(part.figure_svg)}`} />
+            )}
+            <Questions part={part} answers={answers} set={set} />
+          </div>
         ) : test.skill === "writing" ? (
           <div className="space-y-3">
             <p className="whitespace-pre-wrap text-lg font-semibold text-navy-900">{part.prompt}</p>
@@ -227,6 +234,33 @@ function Questions({ part, answers, set }: { part: Part; answers: Record<string,
     <div className="space-y-5">
       {part.questions.map((q) => {
         const k = String(q.n); const v = answers[k] ?? "";
+        if (q.type === "multi") {
+          const mates = part.questions.filter((x) => x.group === q.group);
+          if (mates[0].n !== q.n) return null;            // the whole "choose two" group is drawn once
+          const picked = mates.map((m) => answers[String(m.n)] ?? "").filter(Boolean);
+          const toggle = (key: string) => {
+            if (picked.includes(key)) {
+              const rest = picked.filter((x) => x !== key);
+              mates.forEach((m, i) => set(String(m.n), rest[i] ?? ""));
+            } else if (picked.length < mates.length) {
+              const next = [...picked, key];
+              mates.forEach((m, i) => set(String(m.n), next[i] ?? ""));
+            }
+          };
+          return (
+            <div key={q.n} className="space-y-2">
+              <p className="font-medium text-slate-900"><span className="mr-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-navy-100 px-1 text-xs font-bold text-navy-800">{mates[0].n}–{mates[mates.length - 1].n}</span>{q.prompt}</p>
+              <div className="flex flex-col gap-2">
+                {q.options?.map((o) => (
+                  <label key={o.key} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2 text-sm ${picked.includes(o.key) ? "border-navy-800 bg-navy-50" : "border-slate-300 bg-white hover:border-navy-300"}`}>
+                    <input type="checkbox" checked={picked.includes(o.key)} onChange={() => toggle(o.key)} className="mt-1" />
+                    <span><b>{o.key}.</b> {o.text}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          );
+        }
         return (
           <div key={q.n} className="space-y-2">
             <p className="font-medium text-slate-900"><span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy-100 text-xs font-bold text-navy-800">{q.n}</span>{q.prompt}</p>

@@ -52,3 +52,10 @@ C. One reason may be distraction. A tablet that can display a lesson can also di
 D. Another concern is the quality of what students read online. Surveys show that many teenagers find it hard to tell reliable information from advertising or opinion. Educators now argue that the ability to judge sources should be taught as carefully as spelling or grammar.
 
 E. None of this means that technology has no place in the classroom. Used well, it gives pupils in remote areas access to expert teachers, helps students with disabilities, and lets teachers see at once which topics a class has not understood. The challenge for schools is to decide when a screen helps and when a book or a conversation works better."""
+
+
+def multi(n, group, prompt, options, keys, ex="", ex_mn=""):
+    """'Choose TWO letters': two consecutive question numbers share one prompt, one option list and one set of correct letters."""
+    base = {"type": "multi", "group": group, "prompt": prompt, "options": [{"key": k, "text": t} for k, t in options],
+            "answer": {"keys": list(keys)}, "explanation": ex, "explanation_mn": ex_mn}
+    return [{**base, "n": n}, {**base, "n": n + 1}]

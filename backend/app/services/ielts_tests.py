@@ -16,6 +16,7 @@ TYPE_LABEL = {
     "gap_fill": ("Form / sentence completion", "Бөглөх (маягт, өгүүлбэр)"), "short": ("Short answer", "Богино хариулт"),
     "mcq": ("Multiple choice", "Олон сонголттой"), "tfng": ("True / False / Not Given", "Үнэн / Худал / Дурдаагүй"),
     "ynng": ("Yes / No / Not Given", "Тийм / Үгүй / Дурдаагүй"), "matching": ("Matching", "Тааруулах"),
+    "multi": ("Choose two answers", "Хоёр хариулт сонгох"),
 }
 # Approximate raw-score -> band conversion for a 40-question test (Academic Reading / Listening). Estimates only.
 _LISTENING = [(39, 9), (37, 8.5), (35, 8), (32, 7.5), (30, 7), (26, 6.5), (23, 6), (18, 5.5), (16, 5), (13, 4.5), (10, 4), (7, 3.5), (5, 3), (3, 2.5)]
@@ -95,6 +96,8 @@ def _check(q: dict, given: str) -> bool:
     if not given:
         return False
     ans = q.get("answer") or {}
+    if q["type"] == "multi":
+        return given.lower() in {str(k).lower() for k in ans.get("keys", [])}
     if q["type"] in KEYED:
         return given.lower() == str(ans.get("key", "")).lower()
     return grading.normalize(given) in {grading.normalize(a) for a in ans.get("accepted", [])}
@@ -103,7 +106,7 @@ def _check(q: dict, given: str) -> bool:
 def _shown(q: dict, value: str | None) -> str | None:
     if not value:
         return None
-    if q["type"] in KEYED:
+    if q["type"] in KEYED or q["type"] == "multi":
         opt = next((o for o in q.get("options", []) if str(o["key"]).lower() == value.lower()), None)
         if opt:
             return opt["text"]
@@ -112,20 +115,25 @@ def _shown(q: dict, value: str | None) -> str | None:
 
 
 def _grade_objective(test: IeltsTest, answers: dict[str, str]) -> dict:
-    questions, per_part, per_type = [], [], {}
+    questions, per_part, per_type, multi_seen = [], [], {}, {}
     correct_total = total = 0
     for pi, p in enumerate(test.content["parts"]):
         pc = pt = 0
         for q in p.get("questions", []):
             given = str(answers.get(str(q["n"]), "") or "")
             ok = _check(q, given)
+            if q["type"] == "multi":  # "choose two": each correct letter scores once, a repeated letter does not
+                seen = multi_seen.setdefault(q.get("group"), set())
+                ok = ok and given.lower() not in seen
+                seen.add(given.lower())
             pt += 1
             pc += int(ok)
             t = per_type.setdefault(q["type"], [0, 0])
             t[0] += int(ok)
             t[1] += 1
             ans = q.get("answer") or {}
-            correct = ans.get("key") if q["type"] in KEYED else (ans.get("accepted") or [""])[0]
+            correct = (ans.get("key") if q["type"] in KEYED
+                       else ", ".join(ans.get("keys", [])) if q["type"] == "multi" else (ans.get("accepted") or [""])[0])
             questions.append({"n": q["n"], "part": pi, "type": q["type"], "prompt": q["prompt"], "your_answer": _shown(q, given) if given else None,
                               "correct_answer": _shown(q, str(correct)), "is_correct": ok, "explanation": q.get("explanation"),
                               "explanation_mn": q.get("explanation_mn")})

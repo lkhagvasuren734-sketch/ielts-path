@@ -9,6 +9,8 @@ RULE = {
     "gap_fill": ("Complete the {what}. Write {limit} for each answer.", "{what_mn} бөглөнө үү. Хариулт бүрт {limit_mn} бичнэ."),
     "short": ("Answer the questions. Write {limit} for each answer.", "Асуултад хариулна уу. Хариулт бүрт {limit_mn} бичнэ."),
     "mcq": ("Choose the correct letter, A, B or C.", "Зөв үсгийг (A, B эсвэл C) сонгоно уу."),
+    "multi": ("Choose TWO letters, A-E.", "Хоёр үсгийг (A-E) сонгоно уу."),
+    "matching": ("Match each item with the correct letter.", "Зүйл бүрийг зөв үсэгтэй тааруулна уу."),
     "tfng": ("Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.",
              "Өгүүлбэрүүд эхийн мэдээлэлтэй тохирч байна уу? TRUE, FALSE эсвэл NOT GIVEN сонгоно уу."),
     "ynng": ("Do the statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.",
