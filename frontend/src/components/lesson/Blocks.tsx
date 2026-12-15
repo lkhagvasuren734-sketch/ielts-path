@@ -10,13 +10,13 @@ function MnToggle({ en, mn }: { en?: string | null; mn?: string | null }) {
   const [showMn, setShowMn] = useState(lang === "mn");
   return (
     <div>
-      {en && <p className="leading-relaxed text-slate-800">{en}</p>}
+      {en && <p className="whitespace-pre-line leading-relaxed text-slate-800">{en}</p>}
       {mn && (
         <div className="mt-2">
           <button type="button" onClick={() => setShowMn(!showMn)} className="text-xs font-semibold text-sage-700 hover:underline">
             {showMn ? "Монгол тайлбар нуух" : "Монгол тайлбар харах"}
           </button>
-          {showMn && <p className="mt-1.5 rounded-lg bg-sage-50 px-3 py-2 text-sm leading-relaxed text-sage-700" lang="mn">{mn}</p>}
+          {showMn && <p className="mt-1.5 whitespace-pre-line rounded-lg bg-sage-50 px-3 py-2 text-sm leading-relaxed text-sage-700" lang="mn">{mn}</p>}
         </div>
       )}
     </div>

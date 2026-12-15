@@ -370,6 +370,8 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         simplify_low_level_tfng(db)
         normalize_lesson_titles(db)
         rename_names_in_database(db)
+        from app.seed.grammar_patches import apply_grammar_patches
+        apply_grammar_patches(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):
