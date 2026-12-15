@@ -3,7 +3,7 @@
 Listening: 4 sections x 10 questions (30 minutes). Reading: 3 passages (20 minutes each, 13-14 questions each, 40 in total).
 Writing: Task 1 (20 minutes) and Task 2 (40 minutes). Speaking: Part 1 (about 5 minutes), Parts 2 and 3 (about 9 minutes)."""
 from app.seed import ielts_ext_1, ielts_ext_2, ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_sets_9_10
-from app.seed import ielts_full_reading, ielts_full_reading_2
+from app.seed import ielts_full_reading, ielts_full_reading_2, ielts_full_reading_3
 from app.seed.ielts_sets_lib import _q, make_test
 
 SETS = {}
@@ -11,7 +11,7 @@ for m in (ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_
     SETS.update(m.SETS)
 EXT = [ielts_ext_1, ielts_ext_2]
 FULL_READING = dict(ielts_full_reading.READING)  # set number -> three full-length passages
-for _m in (ielts_full_reading_2,):
+for _m in (ielts_full_reading_2, ielts_full_reading_3):
     FULL_READING[_m.N] = _m.TEST
 
 
