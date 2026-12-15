@@ -6,14 +6,16 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { ErrorNote, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
-import { useI18n, type DictKey } from "@/lib/i18n";
+import { ENGLISH_ONLY_COURSES, EnglishOnly, englishView, useI18n, type DictKey } from "@/lib/i18n";
 import type { CourseDetail, ExamResultSummary } from "@/lib/types";
 import { studyWeeks } from "@/lib/levels";
 import { useMe } from "@/lib/me";
 
 export default function CoursePage() {
   const { slug } = useParams<{ slug: string }>();
-  const { t, pick, lang } = useI18n();
+  const base = useI18n();
+  const englishOnly = ENGLISH_ONLY_COURSES.has(slug);
+  const { t, pick, lang } = englishOnly ? englishView(base) : base;
   const [course, setCourse] = useState<CourseDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { me } = useMe();
@@ -30,7 +32,7 @@ export default function CoursePage() {
   if (!course) return <Spinner />;
   const pct = course.lesson_count ? (course.completed_lessons / course.lesson_count) * 100 : 0;
 
-  return (
+  const body = (
     <div>
       <Link href="/learning" className="text-sm font-medium text-slate-500 hover:text-navy-800">← {t("nav.learning")}</Link>
       <div className="card mt-3 overflow-hidden">
@@ -107,4 +109,5 @@ export default function CoursePage() {
       </div>
     </div>
   );
+  return englishOnly ? <EnglishOnly>{body}</EnglishOnly> : body;
 }

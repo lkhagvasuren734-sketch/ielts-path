@@ -101,3 +101,20 @@ export function useI18n() {
   if (!c) throw new Error("useI18n outside provider");
   return c;
 }
+
+/** General-English courses from B2 up are English only: same context, but the language is fixed to English. */
+export const ENGLISH_ONLY_COURSES = new Set(["general-b2", "general-c1", "general-c2"]);
+
+export function englishView(c: Ctx): Ctx {
+  const t = (k: DictKey, vars?: Record<string, string | number>) => {
+    let s: string = dict[k]?.en ?? k;
+    if (vars) for (const [a, b] of Object.entries(vars)) s = s.replace(`{${a}}`, String(b));
+    return s;
+  };
+  return { ...c, lang: "en", t, pick: (en, mn) => (en || mn) ?? "" };
+}
+
+export function EnglishOnly({ children }: { children: ReactNode }) {
+  const c = useI18n();
+  return <I18nContext.Provider value={englishView(c)}>{children}</I18nContext.Provider>;
+}

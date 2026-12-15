@@ -7,14 +7,16 @@ import { BlockView } from "@/components/lesson/Blocks";
 import { ExerciseView } from "@/components/lesson/ExerciseView";
 import { ErrorNote, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
-import { useI18n } from "@/lib/i18n";
+import { ENGLISH_ONLY_COURSES, EnglishOnly, englishView, useI18n } from "@/lib/i18n";
 import type { ExamResultSummary, ExerciseResult, LessonDetail } from "@/lib/types";
 
 export default function LessonPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { t, pick, lang } = useI18n();
+  const base = useI18n();
   const [lesson, setLesson] = useState<LessonDetail | null>(null);
+  const englishOnly = !!lesson && ENGLISH_ONLY_COURSES.has(lesson.course_slug);
+  const { t, pick, lang } = englishOnly ? englishView(base) : base;
   const [error, setError] = useState<ApiError | null>(null);
   const [last, setLast] = useState<ExerciseResult | null>(null);
   const [prevExam, setPrevExam] = useState<ExamResultSummary | null>(null);
@@ -46,7 +48,7 @@ export default function LessonPage() {
   const style = SKILL_STYLE[lesson.skill];
   const completed = lesson.status === "completed" || last?.lesson_status === "completed";
 
-  return (
+  const body = (
     <div className="mx-auto max-w-3xl">
       <Link href={`/learning/${lesson.course_slug}`} className="text-sm font-medium text-slate-500 hover:text-navy-800">← {lesson.module_title}</Link>
       <header className="mt-3 mb-6">
@@ -115,4 +117,5 @@ export default function LessonPage() {
       </nav>
     </div>
   );
+  return englishOnly ? <EnglishOnly>{body}</EnglishOnly> : body;
 }
