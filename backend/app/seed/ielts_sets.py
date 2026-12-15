@@ -3,13 +3,16 @@
 Listening: 4 sections x 10 questions (30 minutes). Reading: 3 passages (20 minutes each, 13-14 questions each, 40 in total).
 Writing: Task 1 (20 minutes) and Task 2 (40 minutes). Speaking: Part 1 (about 5 minutes), Parts 2 and 3 (about 9 minutes)."""
 from app.seed import ielts_ext_1, ielts_ext_2, ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_sets_9_10
-from app.seed import ielts_full_reading
+from app.seed import ielts_full_reading, ielts_full_reading_2
 from app.seed.ielts_sets_lib import _q, make_test
 
 SETS = {}
 for m in (ielts_sets_1_2, ielts_sets_3_4, ielts_sets_5_6, ielts_sets_7_8, ielts_sets_9_10):
     SETS.update(m.SETS)
 EXT = [ielts_ext_1, ielts_ext_2]
+FULL_READING = dict(ielts_full_reading.READING)  # set number -> three full-length passages
+for _m in (ielts_full_reading_2,):
+    FULL_READING[_m.N] = _m.TEST
 
 
 def _split(full):
@@ -28,8 +31,8 @@ def _build():
     for n in sorted(SETS):
         ext = next(m for m in EXT if n in m.L)
         s = SETS[n]
-        if n in ielts_full_reading.READING:
-            s["reading"] = ielts_full_reading.READING[n]  # full-length 700-900 word passages, 40 questions
+        if n in FULL_READING:
+            s["reading"] = FULL_READING[n]  # full-length 700-900 word passages, 40 questions
         else:
             rd = s["reading"]
             for part_, items in zip(rd, ext.EXTRA[n]["reading"]):

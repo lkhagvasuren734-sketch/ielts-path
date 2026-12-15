@@ -1,5 +1,4 @@
-from app.seed.ielts_full_reading import READING
-from app.seed.ielts_sets import TESTS
+from app.seed.ielts_sets import FULL_READING as READING, TESTS
 
 
 def test_full_reading_structure():
