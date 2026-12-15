@@ -349,7 +349,7 @@ def remove_vocab(vocab_id: uuid.UUID, admin: AdminUser, db: DB) -> Response:
 
 
 class AudioGenIn(BaseModel):
-    slug: str | None = Field(default=None, max_length=80)  # one test, or all listening tests when empty
+    slug: str | None = Field(default=None, max_length=80)  # "lessons" = A1–C2 lesson exercises; one test slug, or all listening tests when empty
     force: bool = False
 
 

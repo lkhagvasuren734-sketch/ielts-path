@@ -96,6 +96,7 @@ class ExercisePublic(ORMModel):
     passage: str | None
     max_plays: int | None
     has_audio_transcript: bool = False
+    has_audio_file: bool = False
     data: dict | None
     questions: list[QuestionPublic]
 

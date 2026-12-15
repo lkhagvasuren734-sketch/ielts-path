@@ -124,7 +124,7 @@ export function ExerciseView({ ex, onResult, bilingual = false }: { ex: Exercise
       </div>
       {(ex.audio_url || ex.has_audio_transcript) && (
         <div className="mb-5">
-          <AudioPlayer exerciseId={ex.id} audioUrl={ex.audio_url} hasScript={ex.has_audio_transcript} maxPlays={ex.max_plays}
+          <AudioPlayer exerciseId={ex.id} audioUrl={ex.audio_url} hasScript={ex.has_audio_transcript} hasFile={ex.has_audio_file} maxPlays={ex.max_plays}
             onPlay={(n) => { plays.current = n; }} />
         </div>
       )}

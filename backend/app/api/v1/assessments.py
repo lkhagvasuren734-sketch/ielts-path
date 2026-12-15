@@ -32,8 +32,13 @@ def get_placement(user: CurrentUser, db: DB) -> dict:
         AssessmentAttempt.status == AttemptStatus.in_progress))
     last = db.scalar(select(AssessmentResult).where(AssessmentResult.user_id == user.id)
                      .order_by(AssessmentResult.created_at.desc()).limit(1))
+    pub = placement.public_assessment(a)
+    from app.services import tts
+    with_file = tts.exercise_ids_with_audio(db, [x["id"] for x in pub["sections"] if x["has_audio_transcript"]])
+    for x in pub["sections"]:
+        x["has_audio_file"] = x["id"] in with_file
     return {
-        "assessment": placement.public_assessment(a),
+        "assessment": pub,
         "attempt": {"id": current.id, "started_at": current.started_at} if current else None,
         "last_result": placement.result_payload(last) if last else None,
     }

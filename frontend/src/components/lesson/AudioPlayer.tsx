@@ -11,17 +11,21 @@ type Line = { speaker: string | null; text: string };
  * Plays the studio recording when one exists. Until recordings are uploaded, it falls back to the
  * browser's speech synthesis, with a different voice per speaker. Play count is limited (IELTS-style).
  */
-export function AudioPlayer({ exerciseId, audioUrl, hasScript, maxPlays, onPlay }: {
-  exerciseId: string; audioUrl: string | null; hasScript: boolean; maxPlays: number | null; onPlay?: (n: number) => void;
+export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, maxPlays, onPlay }: {
+  exerciseId: string; audioUrl: string | null; hasScript: boolean; hasFile?: boolean; maxPlays: number | null; onPlay?: (n: number) => void;
 }) {
   const { t } = useI18n();
   const [plays, setPlays] = useState(0);
   const [playing, setPlaying] = useState(false);
   const lines = useRef<Line[] | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
+  const blobUrl = useRef<string | null>(null);
   const left = maxPlays ? maxPlays - plays : null;
 
-  useEffect(() => () => { if (typeof window !== "undefined") window.speechSynthesis?.cancel(); }, []);
+  useEffect(() => () => {
+    if (typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
+  }, []);
 
   async function play() {
     if (playing || (left !== null && left <= 0)) return;
@@ -31,6 +35,21 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, maxPlays, onPlay 
     if (audioUrl) {
       audio.current?.play();
       return;
+    }
+    if (hasFile) {
+      try {
+        if (!blobUrl.current) {
+          const r = await fetch(`/api/backend/exercises/${exerciseId}/audio-file`, { credentials: "include" });
+          if (!r.ok) throw new Error("audio");
+          blobUrl.current = URL.createObjectURL(await r.blob());
+        }
+        const a = new Audio(blobUrl.current);
+        a.onended = () => setPlaying(false);
+        a.onerror = () => setPlaying(false);
+        setPlaying(true);
+        await a.play();
+        return;
+      } catch { setPlaying(false); /* fall back to the browser voice below */ }
     }
     if (!lines.current) {
       const r = await api.get<{ lines: Line[] }>(`/exercises/${exerciseId}/audio-script`);
@@ -62,7 +81,7 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, maxPlays, onPlay 
         <Icon name="play" className="h-4 w-4" /> {playing ? "…" : t("lesson.listen")}
       </button>
       {left !== null && <span className="text-sm text-sage-700">{t("lesson.playsLeft", { n: Math.max(0, left) })}</span>}
-      {!audioUrl && <span className="w-full text-xs text-slate-500">{t("lesson.ttsNote")}</span>}
+      {!audioUrl && !hasFile && <span className="w-full text-xs text-slate-500">{t("lesson.ttsNote")}</span>}
     </div>
   );
 }

@@ -132,7 +132,7 @@ export default function PlacementPage() {
         <h2 className="text-xl font-semibold text-navy-900">{mn ? SECTION_MN[section.section] ?? section.title : section.title}</h2>
         <p className="mt-1 text-sm text-slate-600">{pick(section.instructions_en, section.instructions_mn)}</p>
         {section.has_audio_transcript && (
-          <div className="mt-4"><AudioPlayer exerciseId={section.id} audioUrl={section.audio_url} hasScript maxPlays={section.max_plays} /></div>
+          <div className="mt-4"><AudioPlayer exerciseId={section.id} audioUrl={section.audio_url} hasScript hasFile={section.has_audio_file} maxPlays={section.max_plays} /></div>
         )}
         <ol className="mt-6 space-y-6">
           {section.questions.map((q, i) => (

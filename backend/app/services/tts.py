@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.errors import AppError, not_found
-from app.models import IeltsAudio, IeltsTest
+from app.models import Exercise, ExerciseAudio, IeltsAudio, IeltsTest
 
 log = logging.getLogger(__name__)
 ENDPOINT = "https://texttospeech.googleapis.com/v1/text:synthesize"
@@ -159,6 +159,85 @@ def generate(db: Session, slug: str | None, force: bool = False, client: httpx.C
     return totals
 
 
+LESSON_SLUG = "lessons"  # pseudo-slug: generate the lesson / level-test exercises instead of IELTS tests
+
+
+def _lesson_part(ex: Exercise) -> dict:
+    return {"transcript": ex.audio_transcript or "", "voices": (ex.data or {}).get("voices") or {}}
+
+
+def generate_for_lessons(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
+    """Recordings for every general-English listening exercise that has a script and no uploaded studio file."""
+    settings = get_settings()
+    if not settings.google_tts_api_key:
+        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
+    key = settings.google_tts_api_key.get_secret_value()
+    own = client is None
+    client = client or httpx.Client(timeout=60)
+    made = skipped = failed = 0
+    try:
+        exs = db.scalars(select(Exercise).where(Exercise.audio_transcript.is_not(None), Exercise.audio_transcript != "",
+                                                Exercise.audio_url.is_(None)).order_by(Exercise.created_at)).all()
+        for ex in exs:
+            part = _lesson_part(ex)
+            h = script_hash(part)
+            row = db.scalar(select(ExerciseAudio).where(ExerciseAudio.exercise_id == ex.id))
+            if row and row.script_hash == h and not force:
+                skipped += 1
+                continue
+            try:
+                data, voices = synthesize_part(part, key, client)
+            except AppError as e:
+                failed += 1
+                _errors[LESSON_SLUG] = e.message if hasattr(e, "message") else str(e)
+                log.warning("tts failed for exercise %s: %s", ex.id, e)
+                continue
+            if row:
+                row.script_hash, row.data, row.voices = h, data, voices
+            else:
+                db.add(ExerciseAudio(exercise_id=ex.id, script_hash=h, data=data, voices=voices))
+            db.commit()
+            made += 1
+        if not failed:
+            _errors.pop(LESSON_SLUG, None)
+    finally:
+        if own:
+            client.close()
+    return {"made": made, "skipped": skipped, "failed": failed}
+
+
+def lesson_status(db: Session) -> dict:
+    have = {r[0]: (r[1], r[2]) for r in db.execute(select(ExerciseAudio.exercise_id, ExerciseAudio.script_hash, func.length(ExerciseAudio.data)))}
+    exs = db.scalars(select(Exercise).where(Exercise.audio_transcript.is_not(None), Exercise.audio_transcript != "",
+                                            Exercise.audio_url.is_(None))).all()
+    ready = stale = none = chars = kb = 0
+    for ex in exs:
+        chars += len(ex.audio_transcript)
+        a = have.get(ex.id)
+        if not a:
+            none += 1
+        elif a[0] == script_hash(_lesson_part(ex)):
+            ready += 1
+            kb += (a[1] or 0) // 1024
+        else:
+            stale += 1
+    return {"total": len(exs), "ready": ready, "stale": stale, "none": none, "chars": chars, "kb": kb, "error": _errors.get(LESSON_SLUG)}
+
+
+def get_exercise_audio(db: Session, exercise_id) -> bytes:
+    a = db.scalar(select(ExerciseAudio).where(ExerciseAudio.exercise_id == exercise_id))
+    if not a:
+        raise not_found("Audio")
+    return a.data
+
+
+def exercise_ids_with_audio(db: Session, ids: list) -> set:
+    """Ids (among `ids`) whose recording exists. Hash is not compared here: a stale file still beats the robot voice."""
+    if not ids:
+        return set()
+    return set(db.scalars(select(ExerciseAudio.exercise_id).where(ExerciseAudio.exercise_id.in_(ids))).all())
+
+
 def run_in_background(slug: str | None, force: bool) -> bool:
     """Start generation on a worker thread with its own DB session. False if one is already running."""
     from app.db.session import SessionLocal
@@ -169,7 +248,10 @@ def run_in_background(slug: str | None, force: bool) -> bool:
     def work() -> None:
         try:
             with SessionLocal() as db:
-                generate(db, slug, force)
+                if slug == LESSON_SLUG:
+                    generate_for_lessons(db, None, force)
+                else:
+                    generate(db, slug, force)
         finally:
             _running.release()
 
@@ -191,7 +273,7 @@ def status(db: Session) -> dict:
                           "kb": (a[1] or 0) // 1024 if a else 0})
         if parts:
             rows.append({"slug": t.slug, "title": t.title, "parts": parts, "error": _errors.get(t.slug)})
-    return {"configured": configured(), "running": _running.locked(), "tests": rows}
+    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db)}
 
 
 def get_audio(db: Session, slug: str, part: int) -> bytes:

@@ -5,7 +5,7 @@ import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { Badge, errText, Notice, Section, useMn } from "./common";
 
-type St = { configured: boolean; running: boolean; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
+type St = { configured: boolean; running: boolean; lessons: { total: number; ready: number; stale: number; none: number; chars: number; kb: number; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
 
 export default function IeltsAudio() {
   const { mn, t } = useMn();
@@ -23,6 +23,15 @@ export default function IeltsAudio() {
       action={<button className="btn-primary" disabled={!st.configured || st.running} onClick={() => run(null, false)}>{st.running ? t("Үүсгэж байна…", "Generating…") : t("Дутууг үүсгэх", "Generate missing")}</button>}>
       {!st.configured && <Notice kind="error">{t("GOOGLE_TTS_API_KEY Render-д тохируулаагүй байна.", "GOOGLE_TTS_API_KEY is not set in Render.")}</Notice>}
       {msg && <div className="my-3"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
+      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
+        <span className="font-medium">{t("A1–C2 хичээл ба түвшний шалгалтын сонсгол", "A1–C2 lesson and level-test listening")}</span>
+        <Badge tone="green">{`ready ${st.lessons.ready}/${st.lessons.total}`}</Badge>
+        {st.lessons.stale > 0 && <Badge tone="amber">{`stale ${st.lessons.stale}`}</Badge>}
+        {st.lessons.none > 0 && <Badge tone="slate">{`none ${st.lessons.none}`}</Badge>}
+        <span className="text-xs text-slate-500">{`${st.lessons.chars} ${t("тэмдэгт", "chars")}, ${st.lessons.kb} KB`}</span>
+        {st.lessons.error && <span className="text-red-600">{st.lessons.error}</span>}
+        <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("lessons", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
+      </div>
       <ul className="mt-3 space-y-2 text-sm">
         {st.tests.map((x) => (
           <li key={x.slug} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2">

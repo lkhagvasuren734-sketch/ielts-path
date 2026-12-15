@@ -21,6 +21,24 @@ def submit(exercise_id: uuid.UUID, data: ExerciseSubmitIn, user: CurrentUser, db
     return result
 
 
+@router.get("/exercises/{exercise_id}/audio-file")
+def audio_file(exercise_id: uuid.UUID, user: CurrentUser, db: DB):
+    from fastapi import Response
+    from app.core.errors import not_found
+    from app.models import Exercise
+    from app.services import curriculum, tts
+    ex = db.get(Exercise, exercise_id)
+    if ex is None:
+        raise not_found("Audio")
+    if ex.lesson_id:
+        curriculum.open_lesson(db, user, ex.lesson_id)
+    else:
+        from app.services.placement import ensure_assessment_access
+        ensure_assessment_access(db, user, ex)
+    return Response(tts.get_exercise_audio(db, exercise_id), media_type="audio/mpeg",
+                    headers={"Cache-Control": "private, max-age=3600", "Accept-Ranges": "none"})
+
+
 @router.get("/exercises/{exercise_id}/audio-script")
 def audio_script(exercise_id: uuid.UUID, user: CurrentUser, db: DB) -> dict:
     """Script used for browser text-to-speech while studio recordings are not yet uploaded."""

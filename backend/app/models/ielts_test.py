@@ -54,3 +54,14 @@ class IeltsAudio(UUIDPk, Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     __table_args__ = (UniqueConstraint("test_id", "part_index", name="uq_ielts_audio_part"),)
+
+
+class ExerciseAudio(UUIDPk, Base):
+    """Synthesised recording (MP3) of a lesson or level-test listening exercise, made from its `audio_transcript`."""
+    __tablename__ = "exercise_audio"
+
+    exercise_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("exercises.id", ondelete="CASCADE"), nullable=False, unique=True)
+    script_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    data: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    voices: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
