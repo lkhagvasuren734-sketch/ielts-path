@@ -42,3 +42,15 @@ def test_writing_submission_returns_data_check_benchmark_and_model_answer(client
     assert t_weak["data"]["coverage"] < 0.4 and "40" in t_weak["data"]["wrong_numbers"]
     assert t_good["model_answer"] and t_good["structure"]["ok"] == t_good["structure"]["total"]
     assert r_good["band"] > r_weak["band"]
+
+
+def test_key_points_accept_varied_learner_wording_and_reject_wrong_directions():
+    from tests.writing_corpus import C
+    total = hit = 0
+    for n, items in C.items():
+        for text, expect in items:
+            got = set(data_report(text, WRITING[n][0])["covered"])
+            assert got <= expect, (n, text[:50], got - expect)  # never credit a feature that was not described correctly
+            total += len(expect)
+            hit += len(expect & got)
+    assert hit / total >= 0.95, (hit, total)

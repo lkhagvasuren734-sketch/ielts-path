@@ -79,12 +79,12 @@ WRITING = {
 
 
 # ---- What a correct Task 1 answer must report (checked automatically) and the numbers that appear in each figure ----
-_UP = r"\b(rose|rise|rises|rising|risen|increas\w*|grew|grow\w*|climb\w*|went up|doubl\w*|tripl\w*|surg\w*|jump\w*|gain\w*|improv\w*)\b"
-_DOWN = r"\b(fell|fall\w*|decreas\w*|declin\w*|drop\w*|dropp\w*|reduc\w*|went down|decreas\w*|shr[au]nk|plung\w*|dwindl\w*)\b"
-_STABLE = r"\b(stable|steady|stayed|stays|remain\w*|fluctuat\w*|little change|constant|similar|unchanged|slightly|barely)\b"
-_NEW = r"\b(new|added|replac\w*|introduc\w*|built|install\w*|convert\w*|creat\w*|construct\w*|instead|now|become|became|turned|developed|opened|open)\b"
-_LESS = r"\b(smaller|reduc\w*|shrunk|decreas\w*|less|narrow\w*|fewer|half|cut|lost|moved|relocat\w*|removed|disappear\w*)\b"
-_SAME = r"\b(unchanged|same|remain\w*|stay\w*|not (been )?changed|kept|did not change|no change|still)\b"
+_UP = r"\b(rose|rise|rises|rising|risen|increas\w*|grew|grow\w*|climb\w*|went up|doubl\w*|tripl\w*|surg\w*|jump\w*|gain\w*|improv\w*|more|higher|up|boost\w*|reach\w*|got to|getting to|expand\w*|popular)\b"
+_DOWN = r"\b(fell|fall\w*|decreas\w*|declin\w*|drop\w*|dropp\w*|reduc\w*|went down|shr[au]nk|plung\w*|dwindl\w*|less|lower|lost|lose|dip\w*|fewer|only|down|slump\w*|collaps\w*)\b"
+_STABLE = r"\b(stable|steady|stayed|stays|remain\w*|fluctuat\w*|little change|constant|similar|unchanged|slightly|barely|not change|not changed|did not change much|didn't change|nearly the same|about the same|almost the same|same)\b"
+_NEW = r"\b(new|added|replac\w*|introduc\w*|built|install\w*|convert\w*|creat\w*|construct\w*|instead|now|become|became|turned|developed|opened|open|has|have|there is|there are|include\w*|stands?|appear\w*|put|made|where)\b"
+_LESS = r"\b(smaller|reduc\w*|shrunk|decreas\w*|less|narrow\w*|fewer|half|cut|lost|moved|relocat\w*|removed|disappear\w*|small|shrink\w*|limited|gone)\b"
+_SAME = r"\b(unchanged|same|remain\w*|stay\w*|not (been )?changed|kept|did not (change|move)|didn't (change|move)|not (change|move)\w*|no change|still|as before|identical)\b"
 
 
 def kp(pid, en, mn, *pats):
@@ -98,16 +98,16 @@ def _step(pid, en, mn, pat):
 KEY = {
     1: ([kp("tv", "TV viewing fell (14 to 6 hours)", "Зурагт үзэх хугацаа буурсан (14-өөс 6 цаг)", r"\b(tv|television)\b", _DOWN),
          kp("net", "Internet use rose sharply (2 to 19 hours)", "Интернэт хэрэглээ огцом өссөн (2-оос 19 цаг)", r"\binternet\b", _UP),
-         kp("sport", "Sport stayed roughly stable (6-8 hours)", "Спорт ойролцоогоор тогтвортой байсан (6-8 цаг)", r"\bsport\b", _STABLE),
-         kp("read", "Reading fell (5 to 2 hours)", "Ном унших хугацаа буурсан (5-аас 2 цаг)", r"\breading\b", _DOWN),
+         kp("sport", "Sport stayed roughly stable (6-8 hours)", "Спорт ойролцоогоор тогтвортой байсан (6-8 цаг)", r"\bsports?\b", _STABLE),
+         kp("read", "Reading fell (5 to 2 hours)", "Ном унших хугацаа буурсан (5-аас 2 цаг)", r"\b(reading|read|books)\b", _DOWN),
          kp("cross", "Internet overtook TV around 2010", "Интернэт 2010 орчим зурагтыг гүйцсэн", r"\b2010\b", r"\b(same|equal|overtook|overtaken|surpass\w*|exceed\w*|level|11|caught up|passed|more than)\b")],
         [14, 13, 11, 8, 6, 2, 6, 11, 16, 19, 7, 6, 8, 5, 4, 3, 20]),
     2: ([kp("cafe", "A cafe replaced part of the book area", "Кафе номын талбайн нэг хэсгийг сольсон", r"\b(cafe|café)\b", _NEW),
-         kp("comp", "A computer zone replaced the old reading area", "Компьютерийн бүс хуучин уншлагын талбайг сольсон", r"\bcomputer\b", _NEW),
+         kp("comp", "A computer zone replaced the old reading area", "Компьютерийн бүс хуучин уншлагын талбайг сольсон", r"\bcomputers?\b", _NEW),
          kp("recep", "Reception became smaller", "Хүлээн авах хэсэг жижиг болсон", r"\breception\b", _LESS),
-         kp("shelves", "Book shelves were reduced", "Номын тавиур цөөрсөн", r"\b(book ?shelves|books|shelving)\b", _LESS),
+         kp("shelves", "Book shelves were reduced", "Номын тавиур цөөрсөн", r"\b(book ?shelves|shelves|shelf|shelving|books|bookshelves)\b", _LESS),
          kp("toilets", "The toilets did not change", "Бие засах газар өөрчлөгдөөгүй", r"\btoilets?\b", _SAME)], []),
-    3: ([_step("collect", "Bottles are collected", "Савыг цуглуулна", r"\bcollect\w*"), _step("sort", "Sorted by colour", "Өнгөөр нь ялгана", r"\b(sort\w*|colou?r)\b"),
+    3: ([_step("collect", "Bottles are collected", "Савыг цуглуулна", r"\b(collect\w*|gather\w*|bins?|brought|taken from)\b"), _step("sort", "Sorted by colour", "Өнгөөр нь ялгана", r"\b(sort\w*|colou?r)\b"),
          _step("crush", "Crushed into small pieces", "Жижиг хэсэг болгон бутлана", r"\b(crush\w*|smash\w*|broken|small pieces)\b"),
          _step("clean", "Cleaned and filtered", "Цэвэрлэж шүүнэ", r"\b(clean\w*|filter\w*|wash\w*)\b"),
          _step("melt", "Melted in a furnace at 1,500 degrees", "Зууханд 1,500 градуст хайлуулна", r"\b(melt\w*|furnace|heated)\b"),
@@ -116,8 +116,8 @@ KEY = {
     4: ([kp("lang", "Languages rose (18% to 24%)", "Хэл суралцагч өссөн (18%-иас 24%)", r"\blanguages?\b", _UP),
          kp("comp", "Computing fell (25% to 17%)", "Компьютер буурсан (25%-иас 17%)", r"\bcomputing\b", _DOWN),
          kp("cook", "Cooking more than doubled (9% to 21%)", "Хоол хийх хоёр дахин илүү өссөн (9%-иас 21%)", r"\bcooking\b", _UP),
-         kp("bus", "Business skills rose to the highest figure (30%)", "Бизнесийн ур чадвар хамгийн өндөр болсон (30%)", r"\bbusiness\b", _UP),
-         kp("top", "Computing was highest in 2010 and business in 2022", "2010-д компьютер, 2022-д бизнес тэргүүлсэн", r"\b(highest|most popular|largest|greatest|top|peak\w*)\b")],
+         kp("bus", "Business skills rose to the highest figure (30%)", "Бизнесийн ур чадвар хамгийн өндөр болсон (30%)", r"\bbusiness\b", _UP + "|\\b(biggest|largest|highest|top|most)\\b"),
+         kp("top", "Computing was highest in 2010 and business in 2022", "2010-д компьютер, 2022-д бизнес тэргүүлсэн", r"\b(highest|most popular|largest|biggest|greatest|top|peak\w*|main|leading)\b")],
         [18, 25, 9, 22, 24, 17, 21, 30, 40]),
     5: ([kp("coal", "Coal fell from 52% to 12%", "Нүүрс 52%-иас 12% болж буурсан", r"\bcoal\b", _DOWN),
          kp("ren", "Renewables rose from 6% to 40%", "Сэргээгдэх эрчим хүч 6%-иас 40% болж өссөн", r"\brenewables?\b", _UP),
@@ -125,15 +125,15 @@ KEY = {
          kp("gas", "Gas rose slightly (28% to 31%)", "Хий бага зэрэг өссөн (28%-иас 31%)", r"\bgas\b", _UP + "|" + _STABLE),
          kp("nuc", "Nuclear rose slightly (14% to 17%)", "Цөмийн эрчим хүч бага зэрэг өссөн (14%-иас 17%)", r"\bnuclear\b", _UP + "|" + _STABLE)],
         [52, 28, 14, 6, 12, 31, 17, 40, 100]),
-    6: ([kp("super", "A supermarket replaced the farm", "Ферм дээр супермаркет баригдсан", r"\bsupermarket\b", _NEW),
+    6: ([kp("super", "A supermarket replaced the farm", "Ферм дээр супермаркет баригдсан", r"\bsupermarkets?\b", _NEW),
          kp("flats", "Flats replaced some houses", "Зарим байшинг орон сууцаар сольсон", r"\bflats?\b", _NEW),
-         kp("road", "The main road was widened", "Гол зам өргөссөн", r"\broad\b", r"\b(widen\w*|wider|broader|expanded|enlarged)\b"),
+         kp("road", "The main road was widened", "Гол зам өргөссөн", r"\broad\b", r"\b(widen\w*|wider|broader|expanded|enlarged|bigger|larger|more lanes)\b"),
          kp("park", "A car park replaced the fields", "Талбайн оронд зогсоол бий болсон", r"\bcar ?park\b", _NEW),
          kp("wood", "The woodland did not change", "Ойн хэсэг өөрчлөгдөөгүй", r"\b(woodland|wood|forest)\b", _SAME)], [1990]),
     7: ([kp("coal", "Coal or wood fell sharply (45% to 4%)", "Нүүрс, мод огцом буурсан (45%-иас 4%)", r"\b(coal|wood)\b", _DOWN),
          kp("gas", "Gas rose to a peak (55% in 2010) then fell", "Хий 2010-д дээд цэгтээ (55%) хүрээд буурсан", r"\bgas\b", _UP + "|" + _DOWN),
          kp("elec", "Electricity rose (20% to 38%)", "Цахилгаан өссөн (20%-иас 38%)", r"\belectric\w*", _UP),
-         kp("pump", "Heat pumps appeared and reached 9%", "Дулааны насос гарч ирээд 9% болсон", r"\bheat ?pumps?\b", r"\b(rose|rise|increas\w*|grew|appear\w*|introduc\w*|9|from (zero|nothing)|began)\b"),
+         kp("pump", "Heat pumps appeared and reached 9%", "Дулааны насос гарч ирээд 9% болсон", r"\bheat ?pumps?\b", r"\b(rose|rise|increas\w*|grew|appear\w*|introduc\w*|9|from (zero|nothing)|began|more|use\w*|exist\w*|popular|started)\b"),
          kp("peak", "Gas was the most common type from 1990", "1990 оноос хий хамгийн түгээмэл болсон", r"\bgas\b", r"\b(most|highest|largest|dominant|popular|common|leading|peak\w*|55|52)\b")],
         [45, 30, 16, 8, 4, 42, 52, 55, 48, 20, 24, 28, 31, 38, 0, 1, 3, 9, 60]),
     8: ([_step("pick", "Pods are picked by hand", "Тосгуурыг гараар түүнэ", r"\bpick\w*|harvest\w*"), _step("ferment", "Beans are fermented for a week", "Үрийг долоо хоног исгэнэ", r"\bferment\w*"),
@@ -146,7 +146,7 @@ KEY = {
          kp("leis", "Leisure spending is higher in City B (120 v 90)", "Чөлөөт цагийн зардал B хотод өндөр (120 vs 90)", r"\bleisure\b", r"\b(higher|more|120|90|than|greater)\b"),
          kp("books", "Books are the smallest cost in both cities", "Ном хамгийн бага зардал", r"\bbooks?\b", r"\b(lowest|least|smallest|40|55|small|minimal|less)\b")],
         [420, 180, 60, 90, 40, 310, 200, 95, 120, 55, 500]),
-    10: ([kp("hotel", "A hotel was built where the fishing village was", "Загасчдын тосгоны оронд зочид буудал баригдсан", r"\bhotel\b", _NEW),
+    10: ([kp("hotel", "A hotel was built where the fishing village was", "Загасчдын тосгоны оронд зочид буудал баригдсан", r"\bhotels?\b", _NEW),
           kp("harbour", "A harbour was added", "Боомт нэмэгдсэн", r"\b(harbou?r|port|marina)\b", _NEW),
           kp("carpark", "A car park was built", "Автомашины зогсоол баригдсан", r"\bcar ?park\b", _NEW),
           kp("forest", "The forest became smaller", "Ой жижгэрсэн", r"\b(forest|woodland)\b", _LESS),

@@ -22,6 +22,7 @@ POSITION_RX = re.compile(r"\b(i (strongly |partly |completely |totally )?(agree|
 EXAMPLE_RX = re.compile(r"\b(for example|for instance|such as|e\.g\.|a good example|take .* for example)\b", re.I)
 LINKING_RX = re.compile(r"\b(firstly|secondly|moreover|furthermore|in addition|however|on the other hand|as a result|therefore|for example|for instance|in conclusion|whereas|although)\b", re.I)
 SEQUENCE_RX = re.compile(r"\b(first|firstly|then|next|after that|following this|finally|subsequently|once|before|after|at this stage|the final stage)\b", re.I)
+FOLLOW_RX = re.compile(r"\s*(it|this|that|they|these|those|by|in|then|after|later|however|but|while|whereas|over|from|at|during|until|its|their|the figure|the number|the percentage)\b", re.I)
 NUM_RX = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?")
 
 
@@ -79,7 +80,9 @@ def data_report(text: str, part: dict) -> dict | None:
     covered, missed = [], []
     for kp in points:
         pats = [re.compile(p, re.I) for p in kp["all"]]
-        hit = any(all(p.search(s) for p in pats) for s in sents)
+        # a feature may be named in one sentence and described in the next ("Coal was ... 52%. By 2023 it was only 12%.")
+        windows = sents + [f"{a} {b}" for a, b in zip(sents, sents[1:]) if FOLLOW_RX.match(b)]
+        hit = any(all(p.search(w) for p in pats) for w in windows)
         (covered if hit else missed).append(kp)
     nums = {str(n) for n in part.get("figure_numbers", [])}
     wrong = []
