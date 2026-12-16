@@ -56,7 +56,11 @@ def test_phrases_need_membership_or_trial_and_courses_show_locks(client, seeded,
     u.trial_ends_at = datetime.now(UTC) - timedelta(minutes=1)
     db.commit()
     r = client.get("/api/v1/phrases", headers=h)
-    assert r.status_code == 402 or r.json()["error"]["code"] == "subscription_required"
+    assert r.status_code == 200
+    ts = r.json()["topics"]
+    assert [t["locked"] for t in ts[:3]] == [False, False, True] and all(t["locked"] for t in ts[2:])
+    assert client.get("/api/v1/phrases/shop", headers=h).status_code == 200
+    assert client.get("/api/v1/phrases/hotel", headers=h).status_code == 402
     cs = client.get("/api/v1/courses", headers=h).json()
     assert all(c["subscription_locked"] for c in cs)
 
