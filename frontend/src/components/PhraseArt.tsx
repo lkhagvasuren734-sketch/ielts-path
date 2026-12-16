@@ -32,8 +32,8 @@ const Street = () => (<g>
 const Tree = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (<g transform={`translate(${x} ${y}) scale(${s})`}>{R(-5, -34, 10, 34, K.brown)}{C(0, -50, 24, K.green)}{C(-14, -38, 15, "#66b57f")}</g>);
 const Person = ({ x, y, c = K.blue, hair = "#4b3426", s = 1, flip = false }: { x: number; y: number; c?: string; hair?: string; s?: number; flip?: boolean }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-    {R(-9, -24, 7, 24, K.dark)}{R(2, -24, 7, 24, K.dark)}{R(-12, -56, 24, 36, c, 6)}{R(-17, -54, 6, 24, c, 3)}{R(11, -54, 6, 24, c, 3)}
-    {C(0, -68, 11, K.skin)}{P("M-11 -70c0-14 22-14 22 0c-6-6-16-6-22 0z", hair)}
+    <ellipse cx="0" cy="1" rx="20" ry="4" fill="#000" opacity=".12" stroke="none" />{R(-9, -24, 7, 24, K.dark)}{R(2, -24, 7, 24, K.dark)}{R(-12, -56, 24, 36, c, 6)}{R(-17, -54, 6, 24, c, 3)}{R(11, -54, 6, 24, c, 3)}
+    {C(0, -68, 11, K.skin)}<circle cx="-4" cy="-68" r="1.4" fill={G} stroke="none" /><circle cx="4" cy="-68" r="1.4" fill={G} stroke="none" /><path d="M-3 -63q3 3 6 0" {...ln} strokeWidth={1.2} />{P("M-11 -70c0-14 22-14 22 0c-6-6-16-6-22 0z", hair)}
   </g>);
 const Win = ({ x, y, w = 36, h = 30, c = K.sky }: { x: number; y: number; w?: number; h?: number; c?: string }) => (<g>{R(x, y, w, h, c)}{L(`M${x + w / 2} ${y}v${h}M${x} ${y + h / 2}h${w}`)}</g>);
 const Door = ({ x, y, w = 40, h = 60, c = K.brown }: { x: number; y: number; w?: number; h?: number; c?: string }) => (<g>{R(x, y, w, h, c)}{C(x + w - 8, y + h / 2, 2.5, K.yellow)}</g>);
@@ -78,7 +78,10 @@ export const SCENES: Record<string, ReactElement[]> = {
     stage(<In wall="#e9eef2" />, R(110, 32, 180, 76, K.white), L("M126 56h90M126 76h120"), C(262, 54, 10, K.red), Table({ x: 90, y: 150, w: 220, c: K.dark }) as never, Person({ x: 120, y: 200, c: K.green }) as never, Person({ x: 200, y: 200, c: K.blue }) as never, Person({ x: 280, y: 200, c: K.orange, hair: "#222" }) as never),
   ],
   hotel: [
-    stage(<Out />, R(100, 30, 200, 145, K.brown), [0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={118 + c * 62} y={44 + r * 28} width="40" height="20" fill={K.yellow} {...o} />)), R(168, 138, 64, 37, K.red), Sign({ x: 150, y: 14, w: 100, text: "HOTEL", c: K.teal }) as never, Person({ x: 330, y: 215, c: K.purple }) as never, Box({ x: 300, y: 200, w: 26, h: 22 }) as never),
+    stage(<Out />, R(40, 70, 320, 105, K.cream), R(40, 58, 320, 16, K.brown), R(150, 30, 100, 30, K.brown), Sign({ x: 160, y: 34, w: 80, text: "HOTEL", c: K.teal }) as never,
+      [0, 1].map((r) => [0, 1, 2, 3, 4, 5, 6].map((c) => (c === 3 ? null : <rect key={`${r}${c}`} x={54 + c * 44} y={84 + r * 38} width="30" height="24" fill={K.yellow} {...o} />))),
+      P("M150 128h100v12H150z", K.red), R(160, 140, 80, 35, K.sky), L("M200 140v35"), R(136, 128, 6, 47, K.grey), R(258, 128, 6, 47, K.grey),
+      Tree({ x: 20, y: 195, s: 0.9 }) as never, Tree({ x: 380, y: 195, s: 0.9 }) as never, Car({ x: 40, y: 226, c: K.blue, s: 0.5 }) as never, Person({ x: 300, y: 232, c: K.purple }) as never, Box({ x: 322, y: 212, w: 26, h: 22 }) as never),
     stage(<In />, Counter({ x: 120, y: 140, w: 170, h: 60, c: K.brown }) as never, R(150, 50, 110, 56, K.cream), [0, 1, 2, 3].map((i) => <circle key={i} cx={170 + i * 24} cy={78} r="5" fill={K.yellow} {...o} />), C(200, 130, 7, K.yellow), Person({ x: 205, y: 140, c: K.teal, hair: "#222" }) as never, Person({ x: 60, y: 235, c: K.blue }) as never, Box({ x: 90, y: 215, w: 40, h: 28, c: K.orange }) as never),
     stage(<In wall="#f4e4e0" floor="#c9a98a" />, Bed({ x: 120, y: 190 }) as never, Win({ x: 290, y: 40, w: 70, h: 80 }) as never, Lamp({ x: 90, y: 160 }) as never, Lamp({ x: 300, y: 190 }) as never, R(30, 60, 50, 70, K.cream), C(55, 95, 12, K.sky)),
   ],
@@ -94,7 +97,7 @@ export const SCENES: Record<string, ReactElement[]> = {
   ],
   taxi: [
     stage(<Street />, Car({ x: 70, y: 214, s: 1.3 }) as never, R(125, 140, 62, 16, K.red, 3), T(156, 153, "TAXI", 11, "#fff"), Person({ x: 330, y: 236, c: K.blue }) as never, Box({ x: 296, y: 216, w: 28, h: 22 }) as never, Tree({ x: 372, y: 160, s: 0.8 }) as never),
-    stage(<g><rect width="400" height="260" fill="#6c7682" /><rect x="0" y="0" width="400" height="120" fill={K.sky} /><rect x="0" y="110" width="400" height="14" fill={K.dark} stroke="none" /></g>, R(40, 130, 320, 130, K.dark, 8), C(300, 190, 44, K.dark), C(300, 190, 36, K.grey), Person({ x: 110, y: 260, c: K.orange, s: 1.4 }) as never, Person({ x: 230, y: 260, c: K.blue, s: 1.4 }) as never, L("M20 20l60 50M380 20l-60 50")),
+    stage(<g><rect width="400" height="260" fill={K.dark} /><rect x="30" y="20" width="340" height="120" rx="14" fill={K.sky} {...o} /><rect x="30" y="96" width="340" height="44" fill="#8f98a2" /><path d="M30 118H370" stroke="#fff" strokeWidth="3" strokeDasharray="16 12" fill="none" /><rect x="260" y="56" width="50" height="40" fill={K.cream} {...o} /></g>, R(0, 150, 400, 110, "#3f464f"), C(300, 196, 44, "none"), <circle key="w" cx="300" cy="196" r="40" fill="none" stroke={G} strokeWidth="9" />, L("M300 196v40M264 196h72"), R(70, 160, 70, 100, K.brown, 10), Person({ x: 105, y: 250, c: K.orange, s: 1.2 }) as never, R(160, 150, 80, 12, K.yellow, 3), T(200, 160, "TAXI", 10, G)),
     stage(<Street />, Car({ x: 40, y: 214, s: 1.2 }) as never, R(250, 40, 110, 110, K.cream), [0, 1].map((r) => [0, 1].map((c) => <rect key={`${r}${c}`} x={262 + c * 46} y={54 + r * 36} width="34" height="26" fill={K.sky} {...o} />)), Person({ x: 220, y: 236, c: K.green }) as never, Bubble({ x: 160, y: 118, w: 64, text: "THANKS" }) as never, R(236, 226, 28, 14, K.green, 2)),
   ],
   station: [
@@ -164,7 +167,9 @@ export const SCENES: Record<string, ReactElement[]> = {
     stage(<In wall="#f6e3d9" />, [K.pink, K.blue, K.green, K.orange].map((c, i) => <g key={i}>{Person({ x: 70 + i * 86, y: 220, c, s: 1.2 }) as never}</g>), [0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={30 + i * 58} y={30 + (i % 2) * 14} width="14" height="26" fill={[K.red, K.yellow, K.blue][i % 3]} {...o} />)),
   ],
   apartment: [
-    stage(<Out />, R(100, 20, 200, 155, K.orange), [0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={116 + c * 62} y={34 + r * 34} width="40" height="24" fill={K.sky} {...o} />)), Door({ x: 184, y: 140, w: 32, h: 35, c: K.dark }) as never, Sign({ x: 130, y: 0, w: 140, text: "FOR RENT", c: K.red }) as never, Tree({ x: 50, y: 195 }) as never, Tree({ x: 350, y: 195 }) as never),
+    stage(<Out ground="#b9c2c9" />, R(120, 10, 160, 165, K.orange), [0, 1, 2, 3].map((r) => [0, 1].map((c) => (<g key={`${r}${c}`}>{R(134 + c * 74, 24 + r * 38, 52, 30, K.sky)}{R(130 + c * 74, 54 + r * 38, 60, 6, K.grey)}</g>))),
+      R(184, 140, 32, 35, K.dark), R(20, 90, 80, 85, K.cream), [0, 1].map((r) => <rect key={r} x={30} y={102 + r * 34} width="22" height="20" fill={K.sky} {...o} />), R(300, 60, 80, 115, K.pink), [0, 1, 2].map((r) => <rect key={r} x={312} y={72 + r * 32} width="22" height="20" fill={K.yellow} {...o} />),
+      R(215, 118, 62, 18, K.red, 3), T(246, 131, "FOR RENT", 9, "#fff"), L("M246 118v-14"), C(60, 226, 9, K.yellow), L("M69 226h28M90 226v8M97 226v6"), Tree({ x: 350, y: 232, s: 0.8 }) as never, Person({ x: 150, y: 236, c: K.green }) as never),
     stage(<In wall="#f3e8d9" />, R(60, 120, 180, 56, K.teal, 8), R(60, 100, 180, 28, K.teal, 8), Win({ x: 270, y: 30, w: 90, h: 80 }) as never, R(260, 140, 20, 36, K.brown), Person({ x: 320, y: 240, c: K.dark }) as never, Person({ x: 110, y: 240, c: K.red }) as never, R(80, 40, 60, 40, K.yellow, 3)),
     stage(<In wall="#f4eadb" />, Table({ x: 90, y: 150, w: 220 }) as never, R(120, 134, 50, 16, K.white, 2), L("M126 142h36"), C(250, 146, 8, K.yellow), L("M250 146h22M268 146v8M262 146v6"), Person({ x: 90, y: 205, c: K.red }) as never, Person({ x: 320, y: 205, c: K.dark }) as never),
   ],
