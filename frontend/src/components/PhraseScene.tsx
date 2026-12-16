@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { SCENES } from "./PhraseArt";
 
 /** One topic = a short story of 3-4 pencil pictures. `progress` (0..1) says how far through the sentences we are, so the
@@ -9,8 +10,11 @@ export function PhraseScene({ scene, progress = 0, className = "" }: { scene: st
   const stages = SCENES[scene] ?? SCENES.shop;
   const active = Math.min(stages.length - 1, Math.floor(progress * stages.length));
   const id = `pc-${scene}`;
+  // Real pictures win over the drawings: put /practical/<scene>-<n>.webp in the public folder (n = 1, 2, 3 ...).
+  const [loaded, setLoaded] = useState<Record<number, boolean>>({});
   return (
-    <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
+    <div className={`overflow-hidden ${className}`} aria-hidden="true">
+    <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
       <defs>
         <filter id={id} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="w" />
@@ -34,5 +38,13 @@ export function PhraseScene({ scene, progress = 0, className = "" }: { scene: st
       <rect width="400" height="260" fill={`url(#${id}-weave)`} />
       <rect width="400" height="260" fill="#ffb347" opacity="0.10" style={{ mixBlendMode: "multiply" }} />
     </svg>
+    {stages.map((_, i) => (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img key={i} src={`/practical/${scene}-${i + 1}.webp`} alt="" loading={i === 0 ? "eager" : "lazy"}
+        onLoad={() => setLoaded((l) => ({ ...l, [i]: true }))} onError={() => setLoaded((l) => ({ ...l, [i]: false }))}
+        className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000"
+        style={{ opacity: loaded[i] && i === active ? 1 : 0 }} />
+    ))}
+    </div>
   );
 }
