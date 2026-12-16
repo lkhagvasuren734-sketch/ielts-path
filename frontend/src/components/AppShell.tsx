@@ -12,6 +12,7 @@ import { useMe } from "@/lib/me";
 const NAV: { href: string; key: DictKey; icon: string }[] = [
   { href: "/dashboard", key: "nav.dashboard", icon: "dashboard" },
   { href: "/learning", key: "nav.learning", icon: "learning" },
+  { href: "/practical", key: "nav.practical", icon: "speaking" },
   { href: "/grammar", key: "nav.grammar", icon: "grammar" },
   { href: "/vocabulary", key: "nav.vocabulary", icon: "vocabulary" },
   { href: "/writing", key: "nav.writing", icon: "writing" },

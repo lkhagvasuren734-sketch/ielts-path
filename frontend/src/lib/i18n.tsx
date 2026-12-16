@@ -10,6 +10,7 @@ const dict = {
   "nav.vocabulary": { en: "Vocabulary", mn: "Үгсийн сан" },
   "nav.writing": { en: "Writing", mn: "Бичих" },
   "nav.listening": { en: "Listening", mn: "Сонсох" },
+  "nav.practical": { en: "Practical English", mn: "Хэрэглээний англи" },
   "nav.speaking": { en: "Speaking", mn: "Ярих" },
   "nav.reading": { en: "Reading", mn: "Унших" },
   "nav.ielts": { en: "IELTS Practice", mn: "IELTS дасгал" },

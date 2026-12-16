@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.errors import AppError, not_found
-from app.models import Exercise, ExerciseAudio, IeltsAudio, IeltsTest
+from app.models import Exercise, ExerciseAudio, IeltsAudio, IeltsTest, SpeechClip
 
 log = logging.getLogger(__name__)
 ENDPOINT = "https://texttospeech.googleapis.com/v1/text:synthesize"
@@ -284,6 +284,74 @@ def exercise_ids_with_audio(db: Session, ids: list) -> set:
     return set(db.scalars(select(ExerciseAudio.exercise_id).where(ExerciseAudio.exercise_id.in_(ids))).all())
 
 
+PHRASE_SLUG = "phrases"  # pseudo-slug: the sentence cards of "Practical English"
+PHRASE_VOICES = {"a": "en-GB-Chirp3-HD-Aoede", "b": "en-GB-Chirp3-HD-Charon"}  # visitor (female) / staff (male)
+
+
+def phrase_key(text: str, who: str) -> str:
+    return hashlib.sha256(f"phrase|{PHRASE_VOICES.get(who, PHRASE_VOICES['a'])}|{text}".encode()).hexdigest()
+
+
+def _all_phrases() -> list[tuple[str, str]]:
+    from app.seed.phrases_data import TOPICS
+    return [(en, who) for t in TOPICS for en, _mn, who in t["sentences"]]
+
+
+def phrase_keys_ready(db: Session) -> set[str]:
+    return set(db.scalars(select(SpeechClip.key).where(SpeechClip.kind == "phrase")).all())
+
+
+def phrase_status(db: Session) -> dict:
+    have = phrase_keys_ready(db)
+    items = _all_phrases()
+    ready = sum(1 for en, who in items if phrase_key(en, who) in have)
+    return {"total": len(items), "ready": ready, "none": len(items) - ready, "error": _errors.get(PHRASE_SLUG)}
+
+
+def generate_for_phrases(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
+    settings = get_settings()
+    if not settings.google_tts_api_key:
+        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
+    key = settings.google_tts_api_key.get_secret_value()
+    own = client is None
+    client = client or httpx.Client(timeout=60)
+    made = skipped = failed = 0
+    try:
+        have = set() if force else phrase_keys_ready(db)
+        for en, who in _all_phrases():
+            k = phrase_key(en, who)
+            if k in have:
+                skipped += 1
+                continue
+            try:
+                data = _synthesize(client, key, PHRASE_VOICES.get(who, PHRASE_VOICES["a"]), en, pause=False)
+            except AppError as e:
+                failed += 1
+                _errors[PHRASE_SLUG] = str(e)
+                continue
+            row = db.scalar(select(SpeechClip).where(SpeechClip.key == k))
+            if row:
+                row.data = data
+            else:
+                db.add(SpeechClip(key=k, kind="phrase", data=data))
+            db.commit()
+            have.add(k)
+            made += 1
+        if not failed:
+            _errors.pop(PHRASE_SLUG, None)
+    finally:
+        if own:
+            client.close()
+    return {"made": made, "skipped": skipped, "failed": failed}
+
+
+def get_clip(db: Session, key: str) -> bytes:
+    c = db.scalar(select(SpeechClip).where(SpeechClip.key == key))
+    if not c:
+        raise not_found("Audio")
+    return c.data
+
+
 def run_in_background(slug: str | None, force: bool) -> bool:
     """Start generation on a worker thread with its own DB session. False if one is already running."""
     from app.db.session import SessionLocal
@@ -296,6 +364,8 @@ def run_in_background(slug: str | None, force: bool) -> bool:
             with SessionLocal() as db:
                 if slug == LESSON_SLUG:
                     generate_for_lessons(db, None, force)
+                elif slug == PHRASE_SLUG:
+                    generate_for_phrases(db, None, force)
                 else:
                     generate(db, slug, force)
         finally:
@@ -319,7 +389,7 @@ def status(db: Session) -> dict:
                           "kb": (a[1] or 0) // 1024 if a else 0})
         if parts:
             rows.append({"slug": t.slug, "title": t.title, "parts": parts, "error": _errors.get(t.slug)})
-    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db)}
+    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "phrases": phrase_status(db)}
 
 
 def get_audio(db: Session, slug: str, part: int) -> bytes:

@@ -5,7 +5,7 @@ import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { Badge, errText, Notice, Section, useMn } from "./common";
 
-type St = { configured: boolean; running: boolean; lessons: { total: number; ready: number; stale: number; none: number; chars: number; kb: number; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
+type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; lessons: { total: number; ready: number; stale: number; none: number; chars: number; kb: number; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
 
 export default function IeltsAudio() {
   const { mn, t } = useMn();
@@ -31,6 +31,13 @@ export default function IeltsAudio() {
         <span className="text-xs text-slate-500">{`${st.lessons.chars} ${t("тэмдэгт", "chars")}, ${st.lessons.kb} KB`}</span>
         {st.lessons.error && <span className="text-red-600">{st.lessons.error}</span>}
         <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("lessons", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
+        <span className="font-medium">{t("Хэрэглээний англи: өгүүлбэрийн карт", "Practical English: sentence cards")}</span>
+        <Badge tone="green">{`ready ${st.phrases.ready}/${st.phrases.total}`}</Badge>
+        {st.phrases.none > 0 && <Badge tone="slate">{`none ${st.phrases.none}`}</Badge>}
+        {st.phrases.error && <span className="text-red-600">{st.phrases.error}</span>}
+        <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("phrases", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
       </div>
       <ul className="mt-3 space-y-2 text-sm">
         {st.tests.map((x) => (
