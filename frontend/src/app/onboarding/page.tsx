@@ -63,7 +63,7 @@ function Onboarding() {
         <h1 className="mt-8 mb-4 text-2xl font-bold text-navy-900">{mn ? "Таны суралцах төлөвлөгөө" : "Your learning plan"}</h1>
         <GoalPlanView />
         <div className="mt-8 flex justify-end">
-          <button className="btn-accent" onClick={() => router.replace(done.profile?.placement_required ? "/placement" : "/dashboard")}>{mn ? "Эхлэх" : "Start learning"}</button>
+          <button className="btn-accent" onClick={() => router.replace(done.profile?.placement_required ? "/level-test" : "/dashboard")}>{mn ? "Эхлэх" : "Start learning"}</button>
         </div>
       </div>
     );

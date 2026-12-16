@@ -39,7 +39,7 @@ export default function LessonPage() {
         <ErrorNote message={msg} />
         {error.code === "subscription_required" && <Link href="/membership" className="btn-accent">{t("trial.subscribe")}</Link>}
         {error.code === "level_locked" && <Link href="/learning" className="btn-primary">{lang === "mn" ? "Сургалт руу буцах" : "Back to courses"}</Link>}
-        {error.code === "placement_required" && <Link href="/placement" className="btn-primary">{lang === "mn" ? "Шалгалт эхлүүлэх" : "Start placement test"}</Link>}
+        {error.code === "placement_required" && <Link href="/level-test" className="btn-primary">{lang === "mn" ? "Шалгалт эхлүүлэх" : "Start placement test"}</Link>}
         <button className="btn-ghost" onClick={() => router.back()}>{t("common.back")}</button>
       </div>
     );

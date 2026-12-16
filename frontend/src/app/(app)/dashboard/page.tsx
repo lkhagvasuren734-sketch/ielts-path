@@ -54,7 +54,7 @@ export default function DashboardPage() {
             <p className="font-semibold text-navy-900">{mn ? "Түвшин тогтоох шалгалтаа өгнө үү" : "Take your placement test"}</p>
             <p className="text-sm text-navy-700">{mn ? "Дүрэм, бичих, сонсох — ~30 минут. Үр дүнгээр таны хувийн суралцах зам гарна." : "Grammar, writing, listening — about 30 minutes. Your personal learning path is built from the results."}</p>
           </div>
-          <Link href="/placement" className="btn-primary shrink-0">{mn ? "Эхлүүлэх" : "Start"}</Link>
+          <Link href="/level-test" className="btn-primary shrink-0">{mn ? "Эхлүүлэх" : "Start"}</Link>
         </div>
       )}
 
@@ -90,7 +90,7 @@ export default function DashboardPage() {
             </Link>
           )}
           {d.reassessment_due && (
-            <Link href="/placement" className="card flex items-center justify-between gap-3 p-4">
+            <Link href="/level-test" className="card flex items-center justify-between gap-3 p-4">
               <span><span className="block font-semibold text-navy-900">{mn ? "Дахин үнэлгээ өгөх цаг боллоо" : "Time to reassess"}</span>
                 <span className="text-sm text-slate-600">{mn ? "Шинэ үр дүнгээр таны зам шинэчлэгдэнэ." : "Your path updates with the new results."}</span></span>
               <span>→</span>

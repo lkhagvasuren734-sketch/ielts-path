@@ -26,7 +26,7 @@ export default function ProgressPage() {
       </div>
       <div className="flex flex-wrap gap-3">
         <Link href="/review" className="btn-outline">{mn ? "Алдаагаа засах" : "Review my mistakes"}</Link>
-        <Link href="/placement" className="btn-outline">{mn ? "Дахин үнэлгээ өгөх" : "Retake assessment"}</Link>
+        <Link href="/level-test" className="btn-outline">{mn ? "Дахин үнэлгээ өгөх" : "Retake assessment"}</Link>
       </div>
       <WeeklyReport />
       <section className="card space-y-4 p-5">

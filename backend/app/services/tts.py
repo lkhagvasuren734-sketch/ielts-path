@@ -345,6 +345,45 @@ def generate_for_phrases(db: Session, client: httpx.Client | None = None, force:
     return {"made": made, "skipped": skipped, "failed": failed}
 
 
+LEVELTEST_SLUG = "leveltest"
+
+
+def generate_for_leveltest(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
+    from app.services import level_test
+    settings = get_settings()
+    if not settings.google_tts_api_key:
+        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
+    key = settings.google_tts_api_key.get_secret_value()
+    own = client is None
+    client = client or httpx.Client(timeout=60)
+    made = skipped = failed = 0
+    try:
+        have = set(db.scalars(select(SpeechClip.key).where(SpeechClip.kind == "leveltest")).all())
+        for k, script in level_test.level_scripts():
+            if k in have and not force:
+                skipped += 1
+                continue
+            try:
+                data, _v = synthesize_part({"transcript": script, "voices": {}, "parser": 2}, key, client)
+            except AppError as e:
+                failed += 1
+                _errors[LEVELTEST_SLUG] = str(e)
+                continue
+            row = db.scalar(select(SpeechClip).where(SpeechClip.key == k))
+            if row:
+                row.data = data
+            else:
+                db.add(SpeechClip(key=k, kind="leveltest", data=data))
+            db.commit()
+            made += 1
+        if not failed:
+            _errors.pop(LEVELTEST_SLUG, None)
+    finally:
+        if own:
+            client.close()
+    return {"made": made, "skipped": skipped, "failed": failed}
+
+
 def get_clip(db: Session, key: str) -> bytes:
     c = db.scalar(select(SpeechClip).where(SpeechClip.key == key))
     if not c:
@@ -366,6 +405,8 @@ def run_in_background(slug: str | None, force: bool) -> bool:
                     generate_for_lessons(db, None, force)
                 elif slug == PHRASE_SLUG:
                     generate_for_phrases(db, None, force)
+                elif slug == LEVELTEST_SLUG:
+                    generate_for_leveltest(db, None, force)
                 else:
                     generate(db, slug, force)
         finally:
@@ -389,7 +430,7 @@ def status(db: Session) -> dict:
                           "kb": (a[1] or 0) // 1024 if a else 0})
         if parts:
             rows.append({"slug": t.slug, "title": t.title, "parts": parts, "error": _errors.get(t.slug)})
-    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "phrases": phrase_status(db)}
+    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "phrases": phrase_status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}
 
 
 def get_audio(db: Session, slug: str, part: int) -> bytes:

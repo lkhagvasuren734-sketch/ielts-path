@@ -62,7 +62,7 @@ export default function ProfilePage() {
             </button>
           ))}
         </div>
-        <Link href="/placement" className="mt-4 inline-block text-sm font-semibold text-sage-700 hover:underline">
+        <Link href="/level-test" className="mt-4 inline-block text-sm font-semibold text-sage-700 hover:underline">
           {mn ? "Түвшин тогтоох шалгалт өгөх →" : "Take the placement test →"}
         </Link>
       </section>
