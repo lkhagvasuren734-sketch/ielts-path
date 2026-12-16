@@ -4,16 +4,29 @@ import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import { PhraseCards, type Phrase } from "@/components/PhraseCards";
 import { Spinner } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
 type Topic = { slug: string; title: string; title_mn: string; scene: string; sentences: Phrase[] };
+
+
+function NeedMember({ mn }: { mn: boolean }) {
+  return (
+    <div className="card mx-auto max-w-lg p-6 text-center">
+      <p className="text-lg font-semibold text-navy-900">🔒 {mn ? "Гишүүнчлэл шаардлагатай" : "Membership required"}</p>
+      <p className="mt-2 text-sm text-slate-600">{mn ? "Хэрэглээний англи хэл нь аль ч түвшний гишүүн бүрт, мөн 24 цагийн үнэгүй хугацаанд нээлттэй." : "Practical English is open to members of every level and during the 24-hour free trial."}</p>
+      <Link href="/membership" className="btn-accent mt-4 inline-block">{mn ? "Багц сонгох" : "Choose a plan"}</Link>
+    </div>
+  );
+}
 
 export default function TopicPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const { pick } = useI18n();
   const [topic, setTopic] = useState<Topic | null>(null);
-  useEffect(() => { api.get<Topic>(`/phrases/${slug}`).then(setTopic); }, [slug]);
+  const [locked, setLocked] = useState(false);
+  useEffect(() => { api.get<Topic>(`/phrases/${slug}`).then(setTopic).catch((e) => { if (e instanceof ApiError && e.code === "subscription_required") setLocked(true); }); }, [slug]);
+  if (locked) return <NeedMember mn={pick("", "mn") === "mn"} />;
   if (!topic) return <Spinner />;
   return (
     <div>

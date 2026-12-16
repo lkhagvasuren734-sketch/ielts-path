@@ -153,7 +153,7 @@ def sync_level(db: Session, course: Course, order: list[str], units: dict[str, d
     grammar_qs = _exam_questions(content, per_module) + exam_extra
     sections = SECTIONS.get(level.value)
     nxt = {"A0": "A1", "A1": "A2", "A2": "B1", "B1": "B2", "B2": "C1", "C1": "C2"}.get(level.value)
-    title, title_mn = f"{level.value} level exam", f"{level.value} түвшний шалгалт"
+    title, title_mn = f"{level.value} level-up exam", f"{level.value} түвшин ахих шалгалт"
     if sections:
         four = "reading" in sections
         desc = (("Four parts: grammar, reading, listening and writing." if four else "Three parts: grammar, listening and writing.")
@@ -174,6 +174,8 @@ def sync_level(db: Session, course: Course, order: list[str], units: dict[str, d
         db.flush()
     exam.order_index = len(order)
     lesson = exam.lessons[0]
+    exam.title, exam.title_mn = title, title_mn
+    lesson.title, lesson.title_mn = title, title_mn
     exam.description, exam.description_mn = desc, desc_mn
     lesson.summary, lesson.summary_mn = desc, desc_mn
     lesson.estimated_minutes = 60 if sections else 30

@@ -52,6 +52,7 @@ class CourseSummary(ORMModel):
     lesson_count: int = 0
     completed_lessons: int = 0
     level_locked: bool = False
+    subscription_locked: bool = False
     estimated_minutes: int = 0
 
 

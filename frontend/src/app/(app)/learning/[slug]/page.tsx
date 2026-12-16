@@ -53,6 +53,12 @@ export default function CoursePage() {
           </p>
         )}
       </div>
+      {course.subscription_locked && (
+        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700" role="status">
+          {lang === "mn" ? "🔒 Энэ түвшин таны багцад ороогүй байна. " : "🔒 This level is not in your plan. "}
+          <Link href="/membership" className="font-semibold text-sage-700 hover:underline">{lang === "mn" ? "Багц сонгох →" : "Choose a plan →"}</Link>
+        </div>
+      )}
       {course.level_locked && (
         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
           {lang === "mn" ? "🔒 Энэ түвшин одоогоор хаалттай. Өмнөх түвшний шалгалтад тэнцэх эсвэл түвшин тогтоох шалгалт өгснөөр нээгдэнэ." : "🔒 This level is locked. It opens when you pass the previous level exam or the placement test."}
@@ -64,7 +70,7 @@ export default function CoursePage() {
           <section key={m.id} className={`card p-5 ${m.slug === "level-exam" ? "ring-2 ring-sage-400" : ""}`}>
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-sage-600">{m.slug === "level-exam" ? (lang === "mn" ? "Түвшний шалгалт" : "Level exam") : `Unit ${mi + 1}`}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-sage-600">{m.slug === "level-exam" ? (lang === "mn" ? "Түвшин ахих шалгалт" : "Level-up exam") : `Unit ${mi + 1}`}</p>
                 <h2 className="text-lg font-semibold text-navy-900">{pick(m.title, m.title_mn)}</h2>
                 <p className="mt-0.5 text-sm text-slate-600">{pick(m.description, m.description_mn)}</p>
               </div>

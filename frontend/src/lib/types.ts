@@ -55,7 +55,7 @@ export interface ModuleOut {
 export interface CourseSummary {
   id: string; slug: string; title: string; title_mn: string | null; description: string | null;
   description_mn: string | null; track: "general_english" | "ielts_academic"; cefr_level: CEFR; order_index: number;
-  module_count: number; lesson_count: number; completed_lessons: number; level_locked: boolean; estimated_minutes: number;
+  module_count: number; lesson_count: number; completed_lessons: number; level_locked: boolean; subscription_locked?: boolean; estimated_minutes: number;
 }
 
 export interface CourseDetail extends CourseSummary { modules: ModuleOut[] }

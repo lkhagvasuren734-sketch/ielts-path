@@ -106,7 +106,7 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
         "description": course.description, "description_mn": course.description_mn, "track": course.track,
         "cefr_level": course.cefr_level, "order_index": course.order_index, "module_count": len(modules),
         "lesson_count": len(lessons), "completed_lessons": total_done, "modules": modules,
-        "level_locked": level_locked, "estimated_minutes": sum(l.estimated_minutes or 0 for l in lessons),
+        "level_locked": level_locked, "subscription_locked": user.role != Role.admin and not access.covers(course_scope(course)), "estimated_minutes": sum(l.estimated_minutes or 0 for l in lessons),
     }
 
 

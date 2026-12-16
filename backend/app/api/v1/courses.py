@@ -6,9 +6,10 @@ from sqlalchemy import func, select
 from app.api.deps import DB, CurrentUser
 from app.core.errors import AppError
 from app.models import Course, Lesson, LessonProgress, Module
-from app.models.enums import CEFRLevel, ProgressStatus, Skill, Track
+from app.models.enums import CEFRLevel, ProgressStatus, Role, Skill, Track
 from app.schemas.content import CourseDetail, CourseSummary, LessonDetail
-from app.services.levels import course_level_locked
+from app.services.access import get_access_state
+from app.services.levels import course_level_locked, course_scope
 from app.services import curriculum, mn_policy
 
 router = APIRouter(tags=["courses"])
@@ -22,6 +23,7 @@ def list_courses(user: CurrentUser, db: DB, track: Track | None = None, level: C
     if level:
         q = q.where(Course.cefr_level == level)
     courses = db.scalars(q.order_by(Course.track, Course.order_index)).all()
+    access = get_access_state(db, user)
     ids = [c.id for c in courses]
     counts = dict(db.execute(
         select(Module.course_id, func.count(Lesson.id)).join(Lesson, Lesson.module_id == Module.id)
@@ -42,6 +44,7 @@ def list_courses(user: CurrentUser, db: DB, track: Track | None = None, level: C
     for c in courses:
         item = CourseSummary.model_validate(c)
         item.level_locked, item.estimated_minutes = course_level_locked(user, c), int(minutes.get(c.id) or 0)
+        item.subscription_locked = user.role != Role.admin and not access.covers(course_scope(c))
         item.lesson_count, item.module_count, item.completed_lessons = counts.get(c.id, 0), mods.get(c.id, 0), done.get(c.id, 0)
         out.append(item)
     return out
