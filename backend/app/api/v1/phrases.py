@@ -8,7 +8,7 @@ from app.core.errors import subscription_required
 from app.services import tts
 from app.services.access import get_access_state
 
-FREE_TOPICS = 2  # the first two topics are open to everybody; the rest are for members
+FREE_TOPICS = {"shop", "airport"}  # open to everybody (At the mall, At the airport); the rest are for members
 
 router = APIRouter(prefix="/phrases", tags=["phrases"])
 
@@ -24,7 +24,7 @@ def _topic(t: dict, have: set[str] | None = None) -> dict:
 @router.get("")
 def topics(user: CurrentUser, db: DB) -> dict:
     member = get_access_state(db, user).has_premium
-    return {"topics": [{**_topic(t), "locked": not member and i >= FREE_TOPICS} for i, t in enumerate(TOPICS)]}
+    return {"topics": [{**_topic(t), "locked": not member and t["slug"] not in FREE_TOPICS} for t in TOPICS]}
 
 
 @router.get("/{slug}")
@@ -33,7 +33,7 @@ def topic(slug: str, user: CurrentUser, db: DB) -> dict:
     if idx is None:
         raise not_found("Topic")
     t = TOPICS[idx]
-    if idx >= FREE_TOPICS and not get_access_state(db, user).has_premium:
+    if slug not in FREE_TOPICS and not get_access_state(db, user).has_premium:
         raise subscription_required()
     return _topic(t, tts.phrase_keys_ready(db))
 
