@@ -74,15 +74,15 @@ export function PhraseCards({ scene, phrases, mn = true }: { scene: string; phra
   const isQuestion = p.en.trim().endsWith("?");
   return (
     <div className="mx-auto w-full max-w-xl select-none">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-amber-900/10 bg-[#f6f0e4] shadow-lg sm:aspect-[4/5]"
+      <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-amber-900/10 bg-[#fbe9c6] shadow-lg sm:aspect-[4/5]"
         onClick={onTap} onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 50) { go(dx < 0 ? 1 : -1); e.preventDefault(); } }}
         role="button" tabIndex={0} aria-label="Sentence card">
         <PhraseScene scene={scene} progress={phrases.length > 1 ? i / phrases.length : 0} className="absolute inset-0 h-[62%] w-full" />
         {/* the picture dissolves into the text area: a blur that grows towards the bottom plus a paper-coloured fade */}
         <div className="pointer-events-none absolute inset-x-0 top-[28%] h-[36%] backdrop-blur-md [mask-image:linear-gradient(to_bottom,transparent,black_70%)]" />
-        <div className="pointer-events-none absolute inset-x-0 top-[34%] h-[34%] bg-gradient-to-b from-transparent to-[#f6f0e4]" />
-        <div className="absolute inset-x-0 bottom-0 top-[56%] flex flex-col items-center justify-start gap-3 bg-[#f6f0e4] px-6 pt-4 text-center">
+        <div className="pointer-events-none absolute inset-x-0 top-[34%] h-[34%] bg-gradient-to-b from-transparent to-[#fbe9c6]" />
+        <div className="absolute inset-x-0 bottom-0 top-[56%] flex flex-col items-center justify-start gap-3 bg-[#fbe9c6] px-6 pt-4 text-center">
           <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${p.voice === "b" ? "bg-sky-100 text-sky-800" : "bg-rose-100 text-rose-800"}`}>
             {isQuestion ? "?" : "•"} {p.voice === "b" ? "B" : "A"}
           </span>
