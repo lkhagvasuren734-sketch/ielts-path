@@ -4,7 +4,7 @@ from tests.test_exam_versions import _student
 
 
 def test_ten_topics_with_at_least_twenty_sentences_each():
-    assert len(TOPICS) == 10
+    assert len(TOPICS) == 25
     for t in TOPICS:
         assert len(t["sentences"]) >= 20, t["slug"]
         assert all(en.strip() and mn.strip() and who in ("a", "b") for en, mn, who in t["sentences"])
@@ -36,7 +36,7 @@ def test_question_followed_by_answer_in_other_voice_for_pairs():
 def test_phrase_api(client, seeded, db):
     h, _ = _student(client, db)
     r = client.get("/api/v1/phrases", headers=h)
-    assert r.status_code == 200 and len(r.json()["topics"]) == 10
+    assert r.status_code == 200 and len(r.json()["topics"]) == 25
     d = client.get("/api/v1/phrases/shop", headers=h).json()
     assert d["sentences"][0]["en"].startswith("Excuse me") and d["sentences"][0]["has_audio"] is False
     assert client.get("/api/v1/phrases/nope", headers=h).status_code == 404

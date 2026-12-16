@@ -3,7 +3,7 @@ Each sentence is (English, Mongolian, voice). Voice "a" is the visitor / custome
 voice "b" is the other person (male voice), so every question and its answer are read by two different voices."""
 
 TOPICS = [
-    dict(slug="shop", title="At the shop", title_mn="Дэлгүүрт", scene="shop", sentences=[
+    dict(slug="shop", title="At the mall", title_mn="Худалдааны төвд", scene="shop", sentences=[
         ("Excuse me, which aisle is the milk in?", "Уучлаарай, сүү хэддүгээр эгнээнд байна вэ?", "a"),
         ("It's in aisle five, next to the eggs.", "Тав дахь эгнээнд, өндөгний дэргэд байна.", "b"),
         ("Do you have this in a larger size?", "Үүнийг том размертай нь байна уу?", "a"),
@@ -123,7 +123,7 @@ TOPICS = [
         ("Do you have anything to declare?", "Мэдүүлэх зүйл байна уу?", "b"),
         ("No, I have nothing to declare.", "Үгүй, мэдүүлэх зүйл алга.", "a"),
     ]),
-    dict(slug="taxi", title="In a taxi", title_mn="Таксинд", scene="taxi", sentences=[
+    dict(slug="taxi", title="Taking a taxi", title_mn="Таксинд", scene="taxi", sentences=[
         ("Hello. Where to, please?", "Сайн байна уу. Хаашаа явах вэ?", "b"),
         ("To the central railway station, please.", "Төв галт тэрэгний буудал руу явна уу.", "a"),
         ("How long will it take to get there?", "Тийшээ очоход хэр удах вэ?", "a"),
@@ -243,3 +243,7 @@ TOPICS = [
         ("Thank you for helping me today.", "Өнөөдөр надад тусалсанд баярлалаа.", "a"),
     ]),
 ]
+
+from app.seed.phrases_more import MORE  # noqa: E402
+
+TOPICS = TOPICS + MORE

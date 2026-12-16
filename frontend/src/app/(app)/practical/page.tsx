@@ -23,7 +23,8 @@ export default function PracticalPage() {
           <Link key={t.slug} href={`/practical/${t.slug}`} className="card group overflow-hidden transition hover:shadow-md">
             <div className="relative h-36"><PhraseScene scene={t.scene} className="h-full w-full" /></div>
             <div className="p-4">
-              <h3 className="font-semibold text-navy-900">{pick(t.title, t.title_mn)}</h3>
+              <h3 className="font-semibold text-navy-900">{t.title}</h3>
+              <p className="text-sm text-slate-600">{t.title_mn}</p>
               <p className="text-sm text-slate-500">{t.count} {pick("sentences", "өгүүлбэр")}</p>
             </div>
           </Link>
