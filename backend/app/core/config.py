@@ -31,6 +31,7 @@ class Settings(BaseSettings):
 
     # Trial and membership defaults (admin can override in the DB)
     trial_hours: int = 24
+    trial_enabled: bool = False  # the free offer is the first lesson of every level; set TRIAL_ENABLED=true for a timed trial
     membership_price_mnt: int = 70000
     membership_days: int = 30
 

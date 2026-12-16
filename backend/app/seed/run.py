@@ -94,7 +94,7 @@ def seed_plans_and_settings(db: Session) -> None:
             db.add(SubscriptionPlan(code=code, name_en=en, name_mn=mn, price_mnt=price, duration_days=180 if code in SIX_MONTH_PLANS else s.membership_days, is_active=True))
     if db.get(AppSetting, "trial_hours") is None:
         set_setting(db, "trial_hours", s.trial_hours, description="Length of the free trial for new users, in hours")
-        set_setting(db, "trial_enabled", True, description="Give new users a free trial on registration")
+        set_setting(db, "trial_enabled", s.trial_enabled, description="Give new users a free trial on registration")
 
 
 def seed_general(db: Session) -> None:
@@ -305,6 +305,21 @@ PRACTICE_PREFIXES = {"listening-practice": ("Listening", "Сонсох"), "speak
                      "writing-practice": ("Writing", "Бичих")}
 
 
+def apply_free_model(db: Session) -> None:
+    """Free access = the first lesson of every course (level). Runs on every start: it only fills gaps, so lessons an admin
+    opened or closed later are left alone. The old 24-hour trial is switched off once (an admin can turn it on again)."""
+    from app.models import Course
+    if db.get(AppSetting, "free_model_v2") is None:
+        set_setting(db, "trial_enabled", False, description="Give new users a free trial on registration")
+        set_setting(db, "free_model_v2", True, description="Free access is the first lesson of every level")
+    for course in db.scalars(select(Course)):
+        lessons = [l for m in sorted(course.modules, key=lambda m: m.order_index) if m.is_published
+                   for l in sorted(m.lessons, key=lambda l: l.order_index) if l.is_published]
+        if lessons and not any(not l.is_premium for l in lessons):
+            lessons[0].is_premium = False
+    db.commit()
+
+
 def prefix_practice_titles(db: Session) -> None:
     """Older lessons (slug <skill>-practice) get the same kind-first title as the unit lessons."""
     from sqlalchemy import text
@@ -389,6 +404,7 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         simplify_low_level_tfng(db)
         normalize_lesson_titles(db)
         prefix_practice_titles(db)
+        apply_free_model(db)
         rename_names_in_database(db)
         from app.seed.grammar_patches import apply_grammar_patches
         apply_grammar_patches(db)

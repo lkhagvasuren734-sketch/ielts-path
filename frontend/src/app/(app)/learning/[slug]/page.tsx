@@ -55,7 +55,7 @@ export default function CoursePage() {
       </div>
       {course.subscription_locked && (
         <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700" role="status">
-          {lang === "mn" ? "🔒 Энэ түвшин таны багцад ороогүй байна. " : "🔒 This level is not in your plan. "}
+          {lang === "mn" ? "🔒 Эхний хичээл үнэгүй. Бусад хичээл төлбөр төлж нээгдэнэ. " : "🔒 The first lesson is free. The other lessons open after payment. "}
           <Link href="/membership" className="font-semibold text-sage-700 hover:underline">{lang === "mn" ? "Багц сонгох →" : "Choose a plan →"}</Link>
         </div>
       )}
@@ -101,7 +101,9 @@ export default function CoursePage() {
                 );
                 return (
                   <li key={l.id} className="min-w-0">
-                    {l.locked ? (
+                    {l.locked && l.lock_reason === "subscription_required" ? (
+                      <Link href="/membership" title={t("lesson.locked.subscription_required")} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 opacity-80 transition hover:opacity-100">{inner}</Link>
+                    ) : l.locked ? (
                       <div className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 opacity-80" aria-disabled>{inner}</div>
                     ) : (
                       <Link href={`/lesson/${l.id}`} className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 transition hover:border-navy-300 hover:shadow-sm">{inner}</Link>

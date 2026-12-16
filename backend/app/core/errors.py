@@ -63,7 +63,7 @@ def forbidden(msg: str = "You do not have permission to do this") -> AppError:
 def subscription_required() -> AppError:
     return AppError(
         "subscription_required",
-        "Your free trial has ended. Subscribe to continue premium lessons. Your progress is saved.",
+        "This lesson opens after payment. The first lesson of every level is free. Your progress is saved.",
         402,
-        "Үнэгүй туршилтын хугацаа дууссан. Хичээлээ үргэлжлүүлэхийн тулд гишүүнчлэл авна уу. Таны ахиц хадгалагдсан.",
+        "Төлбөр төлж хичээл нээгдэнэ. Түвшин бүрийн эхний хичээл үнэгүй. Таны ахиц хадгалагдсан.",
     )

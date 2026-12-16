@@ -49,7 +49,7 @@ const dict = {
   "common.error": { en: "Something went wrong. Please try again.", mn: "Алдаа гарлаа. Дахин оролдоно уу." },
   "common.saved": { en: "Saved", mn: "Хадгалагдлаа" },
   "lesson.locked.complete_previous": { en: "Complete the previous lesson first", mn: "Өмнөх хичээлээ дуусгана уу" },
-  "lesson.locked.subscription_required": { en: "Membership required", mn: "Гишүүнчлэл шаардлагатай" },
+  "lesson.locked.subscription_required": { en: "Opens after payment", mn: "Төлбөр төлж хичээл нээгдэнэ" },
   "lesson.locked.level_locked": { en: "Pass the previous level exam first", mn: "Өмнөх түвшний шалгалтад тэнцэнэ үү" },
   "lesson.locked.placement_required": { en: "Take the placement test first", mn: "Эхлээд түвшин тогтоох шалгалт өгнө үү" },
   "lesson.check": { en: "Check answers", mn: "Хариулт шалгах" },

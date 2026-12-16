@@ -4,6 +4,7 @@ import secrets
 os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://ielts:ielts@localhost:5432/ielts_path_test")
 os.environ.setdefault("JWT_SECRET", secrets.token_urlsafe(48))
 os.environ["ENVIRONMENT"] = "test"
+os.environ["TRIAL_ENABLED"] = "true"  # most tests expect the timed trial; the free-first-lesson model has its own test
 os.environ["AUTH_RATE_LIMIT_PER_MINUTE"] = "1000"
 
 import pytest  # noqa: E402

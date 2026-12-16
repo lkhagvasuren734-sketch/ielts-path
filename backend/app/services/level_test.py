@@ -336,8 +336,13 @@ def submit(db: Session, user: User, attempt_id: uuid.UUID, answers: dict) -> Lev
     return a
 
 
-def result_payload(a: LevelTestAttempt) -> dict:
-    return {"id": a.id, "submitted_at": a.submitted_at, **a.result}
+def result_payload(a: LevelTestAttempt, detailed: bool = True) -> dict:
+    """Everyone sees the overall level. The skill levels and the written feedback are for members (detailed=True)."""
+    r = a.result
+    if detailed:
+        return {"id": a.id, "submitted_at": a.submitted_at, "locked": False, **r}
+    keep = ("overall", "overall_index", "english_only", "disclaimer_en", "disclaimer_mn", "method")
+    return {"id": a.id, "submitted_at": a.submitted_at, "locked": True, **{k: r[k] for k in keep if k in r}}
 
 
 # ---------- audio ----------

@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 from app.api.deps import DB, CurrentUser
 from app.core.errors import not_found
 from app.services import level_test, tts
+from app.services.access import get_access_state
 
 router = APIRouter(prefix="/level-test", tags=["level-test"])
 
@@ -38,7 +39,8 @@ def attempt(attempt_id: uuid.UUID, user: CurrentUser, db: DB) -> dict:
 
 @router.post("/attempts/{attempt_id}/submit")
 def submit(attempt_id: uuid.UUID, data: SubmitIn, user: CurrentUser, db: DB) -> dict:
-    return level_test.result_payload(level_test.submit(db, user, attempt_id, data.model_dump()))
+    a = level_test.submit(db, user, attempt_id, data.model_dump())
+    return level_test.result_payload(a, get_access_state(db, user).has_premium)
 
 
 @router.get("/results/{attempt_id}")
@@ -46,7 +48,7 @@ def result(attempt_id: uuid.UUID, user: CurrentUser, db: DB) -> dict:
     a = level_test.get_attempt(db, user, attempt_id)
     if a.status != "submitted":
         raise not_found("Result")
-    return level_test.result_payload(a)
+    return level_test.result_payload(a, get_access_state(db, user).has_premium)
 
 
 @router.get("/audio/{key}")

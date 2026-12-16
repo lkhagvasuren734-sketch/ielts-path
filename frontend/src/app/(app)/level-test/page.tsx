@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SpeakingInput } from "@/components/lesson/SpeakingInput";
 import { PageHeader, Spinner } from "@/components/ui";
@@ -13,7 +14,7 @@ type Listening = { id: string; audio: string; has_audio: boolean; turns?: { spea
 type Content = { variant: number; section_minutes: number; reading: Reading[]; listening: Listening[]; writing: { prompt: string; prompt_mn: string; min_words: number };
   speaking: { prompt: string; prompt_mn: string }[] };
 type Para = { en: string; mn: string };
-type Result = { id: string; overall: string; overall_index: number; english_only: boolean;
+type Result = { id: string; overall: string; overall_index: number; english_only: boolean; locked?: boolean;
   skills: Record<string, { level: string; index: number; borderline?: boolean }>; feedback: Record<string, Para[]>; summary: Para[]; disclaimer_en: string; disclaimer_mn: string };
 type Status = { available: boolean; in_progress: string | null; next_available_at: string | null; last_result_id: string | null; section_minutes: number };
 
@@ -114,7 +115,14 @@ function ResultView({ r }: { r: Result }) {
         <p className="mt-1 text-5xl font-bold">{r.overall}</p>
         <p className="mt-1 text-sm text-navy-200">{pick("An estimate from this short test.", "Энэ богино шалгалтаас гарсан тооцоолол.")}</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      {r.locked && (
+        <div className="card p-5 text-center">
+          <p className="font-semibold text-navy-900">🔒 {pick("The detailed breakdown is for members", "Дэлгэрэнгүй задаргаа гишүүдэд нээлттэй")}</p>
+          <p className="mt-1 text-sm text-slate-600">{pick("Members see the level of each skill (Listening, Reading, Writing, Speaking) and written feedback on strong and weak parts.", "Гишүүд чадвар бүрийн (сонсох, унших, бичих, ярих) түвшин болон хүчтэй, сул талын тайлбарыг харна.")}</p>
+          <Link href="/membership" className="btn-accent mt-3 inline-block">{pick("Choose a plan", "Багц сонгох")}</Link>
+        </div>
+      )}
+      {!r.locked && <div className="grid gap-4 sm:grid-cols-2">
         {SECTIONS.map((s) => (
           <div key={s} className="card p-5">
             <div className="flex items-baseline justify-between">
@@ -125,11 +133,11 @@ function ResultView({ r }: { r: Result }) {
             <P list={r.feedback[s] ?? []} />
           </div>
         ))}
-      </div>
-      <div className="card p-5">
+      </div>}
+      {!r.locked && <div className="card p-5">
         <h3 className="font-semibold text-navy-900">{pick("What to do next", "Дараа нь юу хийх вэ")}</h3>
         <P list={r.summary} />
-      </div>
+      </div>}
       <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{lang === "mn" && showMn ? r.disclaimer_mn : r.disclaimer_en}{showMn && lang !== "mn" ? ` ${r.disclaimer_mn}` : ""}</p>
     </div>
   );

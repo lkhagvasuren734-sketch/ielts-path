@@ -66,3 +66,25 @@ def test_level_exam_is_called_level_up_exam(client, seeded, db):
     from app.models import Module
     titles = {m.title for m in db.scalars(select(Module).where(Module.slug == "level-exam"))}
     assert titles and all("level-up exam" in t for t in titles)
+
+
+def test_free_first_lesson_and_level_test_overall_only_for_non_members(client, seeded, db):
+    from datetime import UTC, datetime, timedelta
+    from app.seed import run as seed_run
+    from app.models import Lesson, Module
+    from sqlalchemy import select
+    seed_run.apply_free_model(db)  # also switches the timed trial off, as on a real start
+    h, u = _student(client, db)
+    u.trial_ends_at = datetime.now(UTC) - timedelta(minutes=1)
+    db.commit()
+    # the first lesson of every level is free, the others ask for payment
+    tree = client.get("/api/v1/courses/general-a1", headers=h).json()
+    lessons = [l for m in tree["modules"] if m["slug"] != "level-exam" for l in m["lessons"]]
+    assert lessons[0]["locked"] is False
+    assert any(l["lock_reason"] == "subscription_required" for l in lessons[1:])
+    assert client.get(f"/api/v1/lessons/{lessons[1]['id']}", headers=h).status_code == 402
+    # the level test is free for everybody, but a non-member only sees the overall level
+    s = client.post("/api/v1/level-test/start", headers=h).json()
+    r = client.post(f"/api/v1/level-test/attempts/{s['id']}/submit", headers=h, json={"reading": {}, "listening": {}}).json()
+    assert r["locked"] is True and r["overall"] and "skills" not in r and "feedback" not in r and "summary" not in r
+    assert client.get(f"/api/v1/level-test/results/{s['id']}", headers=h).json()["locked"] is True
