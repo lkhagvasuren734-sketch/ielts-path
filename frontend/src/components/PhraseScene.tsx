@@ -8,7 +8,10 @@ import { SCENES } from "./PhraseArt";
  * into each other and slowly zoom in. */
 export function PhraseScene({ scene, progress = 0, className = "" }: { scene: string; progress?: number; className?: string }) {
   const stages = SCENES[scene] ?? SCENES.shop;
-  const active = Math.min(stages.length - 1, Math.floor(progress * stages.length));
+  // Real pictures: 3 per topic (4 for "kids"). The drawings are only the fallback while a picture has not loaded.
+  const n = scene === "kids" ? 4 : 3;
+  const active = Math.min(n - 1, Math.floor(progress * n));
+  const svgActive = Math.min(stages.length - 1, Math.floor((active / n) * stages.length));
   const id = `pc-${scene}`;
   // Real pictures win over the drawings: put /practical/<scene>-<n>.webp in the public folder (n = 1, 2, 3 ...).
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
@@ -32,13 +35,13 @@ export function PhraseScene({ scene, progress = 0, className = "" }: { scene: st
       <rect width="400" height="260" fill="#fbe9c6" />
       <g filter={`url(#${id})`}>
         {stages.map((s, i) => (
-          <g key={i} style={{ opacity: i === active ? 1 : 0, transformOrigin: "200px 130px", transform: i === active ? "scale(1)" : i < active ? "scale(1.12)" : "scale(0.94)", transition: "opacity 900ms ease, transform 1400ms ease" }}>{s}</g>
+          <g key={i} style={{ opacity: i === svgActive ? 1 : 0, transformOrigin: "200px 130px", transform: i === svgActive ? "scale(1)" : i < svgActive ? "scale(1.12)" : "scale(0.94)", transition: "opacity 900ms ease, transform 1400ms ease" }}>{s}</g>
         ))}
       </g>
       <rect width="400" height="260" fill={`url(#${id}-weave)`} />
       <rect width="400" height="260" fill="#ffb347" opacity="0.10" style={{ mixBlendMode: "multiply" }} />
     </svg>
-    {stages.map((_, i) => (
+    {Array.from({ length: n }, (_, i) => (
       // eslint-disable-next-line @next/next/no-img-element
       <img key={i} src={`/practical/${scene}-${i + 1}.webp`} alt="" loading={i === 0 ? "eager" : "lazy"}
         onLoad={() => setLoaded((l) => ({ ...l, [i]: true }))} onError={() => setLoaded((l) => ({ ...l, [i]: false }))}
