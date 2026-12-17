@@ -37,7 +37,7 @@ export function Spinner({ label }: { label?: string }) {
   );
 }
 
-export function ProgressBar({ value, color = "bg-sage-500", label }: { value: number; color?: string; label?: string }) {
+export function ProgressBar({ value, color = "bg-sky-500", label }: { value: number; color?: string; label?: string }) {
   const v = Math.max(0, Math.min(100, value));
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(v)}

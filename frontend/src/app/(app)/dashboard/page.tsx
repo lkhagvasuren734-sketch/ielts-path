@@ -58,22 +58,24 @@ export default function DashboardPage() {
         </div>
       )}
 
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-6">
       {/* Next recommended lesson */}
       {d.next_lesson && (
         <section className="card overflow-hidden">
-          <div className="flex flex-col gap-4 bg-gradient-to-br from-navy-800 to-navy-950 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 bg-navy-800 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-sage-300">{mn ? "Таны дараагийн санал болгож буй хичээл" : "Your next recommended lesson"}</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-sky-100">{mn ? "Таны дараагийн санал болгож буй хичээл" : "Your next recommended lesson"}</p>
               <h2 className="mt-1 text-xl font-bold">{pick(d.next_lesson.title, d.next_lesson.title_mn)}</h2>
               <p className="text-sm text-navy-200">{pick(d.next_lesson.module_title, d.next_lesson.module_title_mn)} · {d.next_lesson.estimated_minutes} {t("common.minutes")}</p>
-              <p className="mt-2 text-xs text-sage-200">{{
+              <p className="mt-2 text-xs text-sky-100">{{
                 extra_practice: mn ? "Энэ хичээлийг дахин давтах шаардлагатай" : "Extra practice: you didn't pass this one yet",
                 weak_skill: mn ? "Таны сул чадварыг хөгжүүлнэ" : "Chosen to strengthen your weakest skill",
                 next_in_course: mn ? "Сургалтын дараагийн алхам" : "Next step in your course",
                 exam_plan: mn ? "Түвшний шалгалтын хариунаас гаргасан төлөвлөгөөний дагуу" : "From the plan built from your level exam",
               }[d.next_lesson.reason] ?? ""}</p>
             </div>
-            <Link href={`/lesson/${d.next_lesson.id}`} className="btn shrink-0 bg-sage-500 text-white hover:bg-sage-400">{t("common.continue")} →</Link>
+            <Link href={`/lesson/${d.next_lesson.id}`} className="btn shrink-0 bg-white text-navy-800 hover:bg-sky-50">{t("common.continue")} →</Link>
           </div>
         </section>
       )}
@@ -99,7 +101,45 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="card p-5">
+        <div className="mb-4 flex items-center justify-between">
+          <h3 className="font-semibold text-navy-900">{mn ? "Чадварын түвшин" : "Skill profile"}</h3>
+          {d.weakest_skill && <span className="chip bg-coral-100 text-coral-500">{mn ? "Сул тал" : "Focus"}: {t(`nav.${d.weakest_skill}` as DictKey)}</span>}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SKILLS.map((s) => {
+            const v = d.skill_scores[s];
+            return (
+              <div key={s} className={`rounded-xl p-3 ${d.weakest_skill === s ? "bg-coral-100" : "bg-slate-50"}`}>
+                <div className="mb-2 flex items-center justify-between text-sm">
+                  <span className={`font-medium ${SKILL_STYLE[s].color}`}>{t(`nav.${s}` as DictKey)}</span>
+                  <span className="font-semibold text-slate-700">{v === null ? "—" : `${Math.round(v)}%`}</span>
+                </div>
+                <ProgressBar value={v ?? 0} color={d.weakest_skill === s ? "bg-coral-500" : "bg-sky-500"} />
+              </div>
+            );
+          })}
+        </div>
+        {Object.values(d.skill_scores).every((v) => v === null) && (
+          <p className="mt-4 text-sm text-slate-500">{mn ? "Хичээл, шалгалт өгөх тусам чадварын оноо тань энд харагдана." : "Your skill scores appear here as you complete lessons and assessments."}</p>
+        )}
+      </section>
+        </div>
+        <aside className="space-y-4">
+          <section className="card p-5">
+            <div className="flex items-center justify-between"><h3 className="font-bold text-navy-900">{mn ? "Өнөөдрийн ахиц" : "Today's progress"}</h3></div>
+            <div className="mt-4 flex items-center gap-5">
+              <svg viewBox="0 0 36 36" className="h-24 w-24 shrink-0 -rotate-90" aria-hidden>
+                <circle cx="18" cy="18" r="15.5" fill="none" stroke="#e2e8f0" strokeWidth="3.5" />
+                <circle cx="18" cy="18" r="15.5" fill="none" stroke="#1ea1ed" strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${Math.min(100, goalPct) * 0.974} 97.4`} />
+              </svg>
+              <div>
+                <p className="text-3xl font-bold text-navy-900">{Math.min(100, Math.round(goalPct))}%</p>
+                <p className="text-sm text-slate-500">{d.today_minutes} / {d.daily_goal_minutes} {t("common.minutes")}</p>
+              </div>
+            </div>
+          </section>
+      <div className="grid grid-cols-2 gap-3">
         <Stat label={mn ? "Одоогийн түвшин" : "Current level"} value={levelName(d.current_level, lang)} />
         <Stat label={mn ? "Зорилтот IELTS" : "Target IELTS band"} value={d.target_band ?? "—"} />
         <Stat label={mn ? "Суралцсан өдөр дараалан" : "Learning streak"} value={`${d.streak} ${mn ? "өдөр" : d.streak === 1 ? "day" : "days"}`} icon="flame" />
@@ -108,16 +148,11 @@ export default function DashboardPage() {
 
       {d.gamification && <XpCard g={d.gamification} />}
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <section className="card p-5">
-          <h3 className="font-semibold text-navy-900">{mn ? "Өнөөдрийн зорилго" : "Today's goal"}</h3>
-          <p className="mt-3 text-3xl font-bold text-navy-900">{d.today_minutes}<span className="text-base font-medium text-slate-500"> / {d.daily_goal_minutes} {t("common.minutes")}</span></p>
-          <div className="mt-3"><ProgressBar value={goalPct} /></div>
-        </section>
+      <div className="space-y-4">
         <section className="card p-5">
           <h3 className="font-semibold text-navy-900">{pick(d.course.title, d.course.title_mn)}</h3>
           <p className="mt-3 text-3xl font-bold text-navy-900">{d.completed_lessons}<span className="text-base font-medium text-slate-500"> / {d.total_lessons} {mn ? "хичээл" : "lessons"}</span></p>
-          <div className="mt-3"><ProgressBar value={d.total_lessons ? (d.completed_lessons / d.total_lessons) * 100 : 0} color="bg-navy-600" /></div>
+          <div className="mt-3"><ProgressBar value={d.total_lessons ? (d.completed_lessons / d.total_lessons) * 100 : 0} color="bg-sky-500" /></div>
           <p className="mt-2 text-xs text-slate-500">{d.remaining_lessons} {mn ? "хичээл үлдсэн" : "lessons remaining"}</p>
         </section>
         <section className="card p-5">
@@ -127,29 +162,8 @@ export default function DashboardPage() {
         </section>
       </div>
 
-      <section className="card p-5">
-        <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-semibold text-navy-900">{mn ? "Чадварын түвшин" : "Skill profile"}</h3>
-          {d.weakest_skill && <span className="chip bg-amber-soft text-amber-800">{mn ? "Сул тал" : "Focus"}: {t(`nav.${d.weakest_skill}` as DictKey)}</span>}
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILLS.map((s) => {
-            const v = d.skill_scores[s];
-            return (
-              <div key={s} className={`rounded-xl p-3 ${d.weakest_skill === s ? "bg-amber-soft" : "bg-slate-50"}`}>
-                <div className="mb-2 flex items-center justify-between text-sm">
-                  <span className={`font-medium ${SKILL_STYLE[s].color}`}>{t(`nav.${s}` as DictKey)}</span>
-                  <span className="font-semibold text-slate-700">{v === null ? "—" : `${Math.round(v)}%`}</span>
-                </div>
-                <ProgressBar value={v ?? 0} color={d.weakest_skill === s ? "bg-amber-500" : "bg-sage-500"} />
-              </div>
-            );
-          })}
-        </div>
-        {Object.values(d.skill_scores).every((v) => v === null) && (
-          <p className="mt-4 text-sm text-slate-500">{mn ? "Хичээл, шалгалт өгөх тусам чадварын оноо тань энд харагдана." : "Your skill scores appear here as you complete lessons and assessments."}</p>
-        )}
-      </section>
+        </aside>
+      </div>
     </div>
   );
 }
