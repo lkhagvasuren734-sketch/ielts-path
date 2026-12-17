@@ -4,6 +4,7 @@ from fastapi import APIRouter, Response
 from app.api.deps import DB, CurrentUser
 from app.core.errors import not_found
 from app.seed.phrases_data import TOPICS
+from app.seed.phrases_scenes import SCENE_PLAN
 from app.core.errors import subscription_required
 from app.services import tts
 from app.services.access import get_access_state
@@ -16,8 +17,15 @@ router = APIRouter(prefix="/phrases", tags=["phrases"])
 def _topic(t: dict, have: set[str] | None = None) -> dict:
     out = {"slug": t["slug"], "title": t["title"], "title_mn": t["title_mn"], "scene": t["scene"], "count": len(t["sentences"])}
     if have is not None:
-        out["sentences"] = [{"en": en, "mn": mn, "voice": who, "audio": tts.phrase_key(en, who), "has_audio": tts.phrase_key(en, who) in have}
-                            for en, mn, who in t["sentences"]]
+        plan = SCENE_PLAN.get(t["slug"]) or [(0, "")]
+        starts = [a for a, _ in plan]
+
+        def pic(i: int) -> int:  # which picture goes with sentence i
+            return max(k for k, a in enumerate(starts) if a <= i)
+
+        out["pictures"] = len(plan)
+        out["sentences"] = [{"en": en, "mn": mn, "voice": who, "audio": tts.phrase_key(en, who), "has_audio": tts.phrase_key(en, who) in have,
+                             "pic": pic(i)} for i, (en, mn, who) in enumerate(t["sentences"])]
     return out
 
 

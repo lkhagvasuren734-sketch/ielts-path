@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PhraseScene } from "./PhraseScene";
 
-export type Phrase = { en: string; mn: string; voice: string; audio: string; has_audio: boolean };
+export type Phrase = { en: string; mn: string; voice: string; audio: string; has_audio: boolean; pic?: number };
 
 /** One sentence at a time. Tap the middle to hear it again, the right side for the next card, the left side for the
  * previous one (arrow keys and swiping work too). A question and its answer are read by two different voices. */
-export function PhraseCards({ scene, phrases, mn = true }: { scene: string; phrases: Phrase[]; mn?: boolean }) {
+export function PhraseCards({ scene, phrases, pictures, mn = true }: { scene: string; phrases: Phrase[]; pictures?: number; mn?: boolean }) {
   const [i, setI] = useState(0);
   const [started, setStarted] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -78,7 +78,7 @@ export function PhraseCards({ scene, phrases, mn = true }: { scene: string; phra
         onClick={onTap} onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 50) { go(dx < 0 ? 1 : -1); e.preventDefault(); } }}
         role="button" tabIndex={0} aria-label="Sentence card">
-        <PhraseScene scene={scene} progress={phrases.length > 1 ? i / phrases.length : 0} className="absolute inset-0 h-[62%] w-full" />
+        <PhraseScene scene={scene} progress={phrases.length > 1 ? i / phrases.length : 0} pic={p.pic} pictures={pictures} className="absolute inset-0 h-[62%] w-full" />
         {/* the picture dissolves into the text area: a blur that grows towards the bottom plus a paper-coloured fade */}
         <div className="pointer-events-none absolute inset-x-0 top-[28%] h-[36%] backdrop-blur-md [mask-image:linear-gradient(to_bottom,transparent,black_70%)]" />
         <div className="pointer-events-none absolute inset-x-0 top-[34%] h-[34%] bg-gradient-to-b from-transparent to-[#fbe9c6]" />

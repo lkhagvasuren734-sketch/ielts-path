@@ -6,15 +6,21 @@ import { SCENES } from "./PhraseArt";
 /** One topic = a short story of 3-4 pencil pictures. `progress` (0..1) says how far through the sentences we are, so the
  * picture changes from the outside to the inside and then to the action while the cards move on. The pictures dissolve
  * into each other and slowly zoom in. */
-export function PhraseScene({ scene, progress = 0, className = "" }: { scene: string; progress?: number; className?: string }) {
+export function PhraseScene({ scene, progress = 0, pic, pictures, className = "" }: { scene: string; progress?: number; pic?: number; pictures?: number; className?: string }) {
   const stages = SCENES[scene] ?? SCENES.shop;
-  // Real pictures: 3 per topic (4 for "kids"). The drawings are only the fallback while a picture has not loaded.
-  const n = scene === "kids" ? 4 : 3;
-  const active = Math.min(n - 1, Math.floor(progress * n));
+  // Each sentence has its own picture (pic of pictures): /practical/v2/<scene>-<n>.webp. Until that picture exists we show the
+  // older 3-picture set (/practical/<scene>-<n>.webp) and finally the drawings.
+  const old = scene === "kids" ? 4 : 3;
+  const n = pictures && pictures > 0 ? pictures : old;
+  const active = pic != null ? Math.min(n - 1, Math.max(0, pic)) : Math.min(n - 1, Math.floor(progress * n));
+  const oldActive = Math.min(old - 1, Math.floor((active / n) * old));
   const svgActive = Math.min(stages.length - 1, Math.floor((active / n) * stages.length));
   const id = `pc-${scene}`;
   // Real pictures win over the drawings: put /practical/<scene>-<n>.webp in the public folder (n = 1, 2, 3 ...).
-  const [loaded, setLoaded] = useState<Record<number, boolean>>({});
+  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
+  const urls = [`/practical/v2/${scene}-${active + 1}.webp`, `/practical/${scene}-${oldActive + 1}.webp`];
+  const next = active + 1 < n ? `/practical/v2/${scene}-${active + 2}.webp` : null;
+  const shown = loaded[urls[0]] ? urls[0] : loaded[urls[1]] ? urls[1] : null;
   return (
     <div className={`overflow-hidden ${className}`} aria-hidden="true">
     <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
@@ -41,12 +47,10 @@ export function PhraseScene({ scene, progress = 0, className = "" }: { scene: st
       <rect width="400" height="260" fill={`url(#${id}-weave)`} />
       <rect width="400" height="260" fill="#ffb347" opacity="0.10" style={{ mixBlendMode: "multiply" }} />
     </svg>
-    {Array.from({ length: n }, (_, i) => (
+    {[...urls, ...(next ? [next] : [])].map((u) => (
       // eslint-disable-next-line @next/next/no-img-element
-      <img key={i} src={`/practical/${scene}-${i + 1}.webp`} alt="" loading={i === 0 ? "eager" : "lazy"}
-        onLoad={() => setLoaded((l) => ({ ...l, [i]: true }))} onError={() => setLoaded((l) => ({ ...l, [i]: false }))}
-        className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000"
-        style={{ opacity: loaded[i] && i === active ? 1 : 0 }} />
+      <img key={u} src={u} alt="" onLoad={() => setLoaded((l) => ({ ...l, [u]: true }))} onError={() => setLoaded((l) => ({ ...l, [u]: false }))}
+        className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700" style={{ opacity: u === shown ? 1 : 0 }} />
     ))}
     </div>
   );
