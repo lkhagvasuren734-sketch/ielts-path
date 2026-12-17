@@ -18,9 +18,11 @@ export default function Landing() {
   useEffect(() => { api.get<Plan[]>("/billing/plans").then(setPlans).catch(() => {}); }, []);
   const monthly = plans.filter((p) => !p.months || p.months === 1);
 
-  const strip = [
-    t("A1–C2 foundations", "A1–C2 суурь"), t("Adaptive practice", "Хувийн дасгал"),
-    t("Mongolian support", "Монгол тайлбар"), t("IELTS Academic practice", "IELTS Академик бэлтгэл"),
+  const features = [
+    [t("Adaptive learning path", "Хувийн суралцах зам"), t("Your path is built from your placement results and updated as you learn — more practice where you are weakest.", "Түвшин тогтоох шалгалтын үр дүнгээр зам тань гарч, суралцах явцад шинэчлэгдэнэ — сул талдаа илүү дасгал.")],
+    [t("Real foundations", "Бат бөх суурь"), t("Structured General English from A1 to C2: grammar, vocabulary, writing, listening and speaking.", "A1-ээс C2 хүртэл системтэй ерөнхий англи хэл: дүрэм, үгсийн сан, бичих, сонсох, ярих.")],
+    [t("IELTS Academic preparation", "IELTS Академик бэлтгэл"), t("All four skills with IELTS question types and estimated band feedback (not an official score).", "Дөрвөн чадвар, IELTS-ийн асуултын төрлүүд, ойролцоо онооны үнэлгээ (албан ёсны оноо биш).")],
+    [t("Explanations in Mongolian", "Монгол тайлбартай"), t("Learn in English, with clear Mongolian explanations whenever you need them.", "Англиар суралцаж, хэрэгтэй үедээ Монгол хэлээр тодорхой тайлбар авна.")],
   ];
   const courses = [
     { img: "/practical/v2/airport-1.webp", tag: "A1–B2", en: ["Practical English", "Build confidence in real-life situations: travelling, shopping, work and everyday conversation.", "Everyday English"],
@@ -30,22 +32,10 @@ export default function Landing() {
     { img: "/practical/v2/office-3.webp", tag: "B1–C2", en: ["IELTS Preparation", "Prepare for Academic IELTS with question types, skill-building exercises and estimated feedback.", "Exam skills"],
       mn: ["IELTS бэлтгэл", "Асуултын төрөл, чадвар хөгжүүлэх дасгал, ойролцоо онооны үнэлгээгээр Академик IELTS-д бэлтгэнэ.", "Шалгалтын чадвар"], href: "/ielts-tests" },
   ];
-  const steps = [
-    [t("Start at the right level", "Зөв түвшнээс эхэл"), t("Choose a starting level, or take the free level test: grammar, writing, listening and speaking.", "Түвшнээ сонго, эсвэл үнэгүй түвшин тогтоох шалгалт (дүрэм, бичих, сонсох, ярих) өг.")],
-    [t("Follow a personalised plan", "Хувийн төлөвлөгөөгөө дага"), t("Build a stronger general English foundation and focus on the skills you need most.", "Ерөнхий англи хэлний суурь чадвараа бэхжүүлж, хамгийн их хэрэгтэй чадвар дээрээ төвлөр.")],
-    [t("Prepare for IELTS with confidence", "IELTS-д итгэлтэй бэлтгэ"), t("Pass the B1 exam to open IELTS lessons, learn the question types and review your progress.", "B1 шалгалтаа давж IELTS хичээлээ нээж, асуултын төрлүүдийг сурч, ахицаа хянаарай.")],
-  ];
   const module = [
     t("Grammar explanation", "Дүрмийн тайлбар"), t("Grammar practice", "Дүрмийн дасгал"), t("Writing", "Бичих"),
     t("Listening", "Сонсох"), t("Speaking", "Ярих"), t("Review & quiz", "Давтлага ба шалгалт"),
   ];
-  const faq = [
-    [t("Is IELTS Path suitable for beginners?", "Эхлэн суралцагчдад тохирох уу?"), t("Yes. A1–A2 lessons are open to every member and start from the basics, with Mongolian explanations.", "Тийм. A1–A2 хичээлүүд бүх гишүүнд нээлттэй, суурь мэдлэгээс эхэлж Монгол тайлбартай.")],
-    [t("What is free?", "Юу үнэгүй вэ?"), t("The first lesson of every level, two Practical English topics (mall and airport) and the level test are free with a registered account.", "Түвшин бүрийн 1-р хичээл, Хэрэглээний англи хэлний хоёр сэдэв (худалдааны төв, онгоцны буудал), түвшин тогтоох шалгалт бүртгэлтэй хэрэглэгчид үнэгүй.")],
-    [t("Will the platform give me an official IELTS score?", "Албан ёсны IELTS оноо өгөх үү?"), t("No. Estimated results help you practise, but only an official IELTS test gives an official score.", "Үгүй. Ойролцоо үнэлгээ нь дадлагад тусална, албан ёсны оноог зөвхөн IELTS шалгалт өгнө.")],
-    [t("Is there automatic payment?", "Автомат төлбөр суутгах уу?"), t("No. Every payment is a new, explicit choice by you.", "Үгүй. Төлбөр бүрийг та өөрөө шинээр, ухамсартайгаар хийнэ.")],
-  ];
-
   return (
     <div className="bg-white text-navy-900">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -58,26 +48,26 @@ export default function Landing() {
           </nav>
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageToggle compact />
-            <Link href="/login" className="hidden px-2 text-sm font-semibold hover:text-sky-600 sm:inline-block">{t("Log in", "Нэвтрэх")}</Link>
-            <Link href="/register" className="btn-primary">{t("Get started", "Эхлэх")}</Link>
+            <Link href="/login" className="hidden px-2 text-sm font-semibold hover:text-sky-600 sm:inline-block">{t("Sign in", "Нэвтрэх")}</Link>
+            <Link href="/register" className="btn-primary">{t("Start free", "Үнэгүй эхлэх")}</Link>
           </div>
         </div>
       </header>
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 lg:grid-cols-[.92fr_1.08fr] lg:pt-16">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-sky-600">{t("English learning & IELTS preparation", "Англи хэл сурах ба IELTS бэлтгэл")}</p>
+          <span className="chip bg-sky-50 text-sky-700">{t("First lesson of every level is free", "Түвшин бүрийн 1-р хичээл үнэгүй")}</span>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-            {mn ? "Эхлээд жинхэнэ англи хэл." : "Real English first."}
-            <span className="block text-sky-600">{mn ? "Дараа нь IELTS." : "IELTS next."}</span>
+            {mn ? "Эхлээд жинхэнэ англи хэлээ," : "Real English first."}
+            <span className="block text-sky-600">{mn ? "дараа нь IELTS." : "Then IELTS."}</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-            {t("Build a strong English foundation with a learning plan that adapts to your level and prepares you for IELTS when you're ready.",
-              "Таны түвшинд зохицдог суралцах төлөвлөгөөгөөр англи хэлний бат суурь тавьж, бэлэн болмогц IELTS-д бэлтгэнэ.")}
+            {t("Mock tests alone won't get you a high score. IELTS Path builds your fundamental skills and prepares you for IELTS on a personal path.",
+              "Зөвхөн жишиг шалгалт давтаад өндөр оноо авахгүй. IELTS Path таны суурь чадварыг хөгжүүлж, хувийн замаар IELTS-д бэлтгэнэ.")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/register" className="btn-primary px-6 py-3 text-base">{t("Find my learning path", "Суралцах замаа олох")}</Link>
-            <a href="#courses" className="btn-outline px-6 py-3 text-base">{t("Explore courses", "Хичээлүүдийг үзэх")}</a>
+            <Link href="/register" className="btn-primary px-6 py-3 text-base">{t("Create free account", "Үнэгүй бүртгүүлэх")}</Link>
+            <Link href="/login" className="btn-outline px-6 py-3 text-base">{t("Sign in", "Нэвтрэх")}</Link>
           </div>
           <p className="mt-4 flex flex-wrap items-center gap-2 text-sm font-medium text-slate-500">
             <span className="text-sage-600">✓</span>{t("First lesson of every level is free", "Түвшин бүрийн 1-р хичээл үнэгүй")}
@@ -124,8 +114,10 @@ export default function Landing() {
       </section>
 
       <section className="border-y border-slate-200 bg-navy-50/60">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 py-5 text-sm font-semibold text-navy-900 md:grid-cols-4">
-          {strip.map((s) => <p key={s} className="flex items-center justify-center gap-2 text-center"><span className="text-sky-600">●</span>{s}</p>)}
+        <div className="mx-auto grid max-w-6xl gap-4 px-5 py-8 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map(([h, body]) => (
+            <div key={h} className="card p-5"><h3 className="font-semibold text-navy-900">{h}</h3><p className="mt-1.5 text-sm text-slate-600">{body}</p></div>
+          ))}
         </div>
       </section>
 
@@ -162,18 +154,9 @@ export default function Landing() {
       <section id="journey" className="bg-navy-50/70 py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-sky-600">{t("A plan that fits you", "Танд тохирсон төлөвлөгөө")}</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight">{t("A smarter path to your goal.", "Зорилгодоо хүрэх ухаалаг зам.")}</h2>
-            <p className="mt-3 text-slate-600">{t("Instead of repeating mock tests, make steady progress through meaningful learning.", "Жишиг шалгалтыг давтахын оронд утга учиртай суралцаж тогтвортой ахиц гарга.")}</p>
-            <ol className="mt-8 space-y-5">
-              {steps.map(([h, p], i) => (
-                <li key={h} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-bold text-navy-800 shadow-sm">{i + 1}</span>
-                  <div><p className="font-semibold">{h}</p><p className="text-sm text-slate-600">{p}</p></div>
-                </li>
-              ))}
-            </ol>
-            <Link href="/register" className="btn-primary mt-8 px-6 py-3 text-base">{t("Find my learning path", "Суралцах замаа олох")}</Link>
+            <h2 className="text-3xl font-bold tracking-tight">{t("Every module, six steps", "Модуль бүр 6 алхамтай")}</h2>
+            <p className="mt-3 text-slate-600">{t("Grammar explanation, exercises, writing, listening, speaking and a short revision check.", "Дүрмийн тайлбар, дасгал, бичих, сонсох, ярих, богино давтлага ба шалгалт.")}</p>
+            <Link href="/register" className="btn-primary mt-8 px-6 py-3 text-base">{t("Create free account", "Үнэгүй бүртгүүлэх")}</Link>
           </div>
           <div className="card p-6">
             <div className="flex items-start justify-between">
@@ -196,8 +179,7 @@ export default function Landing() {
       <section id="pricing" className="mx-auto max-w-6xl px-5 py-20">
         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-sky-600">{t("Membership", "Гишүүнчлэл")}</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight">{t("Choose learning, without the pressure.", "Дарамтгүйгээр суралцахаа сонго.")}</h2>
+            <h2 className="text-3xl font-bold tracking-tight">{t("IELTS PATH membership", "IELTS PATH гишүүнчлэл")}</h2>
             <p className="mt-3 text-slate-600">{t("The first lesson of every level is free. Pay only for the levels you need, renew when you're ready, and get 20% off when you pay for 6 months.", "Түвшин бүрийн 1-р хичээл үнэгүй. Хэрэгтэй түвшнийхээ төлбөрийг л төлж, бэлэн болмогц сунгана. 6 сараар төлбөл 20% хөнгөлөлт.")}</p>
           </div>
           <div className="card p-6">
@@ -217,24 +199,10 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="bg-navy-50/70 py-20">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[.8fr_1.2fr]">
-          <h2 className="text-3xl font-bold tracking-tight">{t("Frequently asked questions", "Түгээмэл асуултууд")}</h2>
-          <div className="space-y-3">
-            {faq.map(([q, a]) => (
-              <details key={q} className="card group px-5 py-4">
-                <summary className="cursor-pointer list-none font-semibold text-navy-800 marker:hidden">▸ {q}</summary>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <footer className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
         <Logo />
         <div className="text-xs text-slate-500">
-          <p>{t("IELTS Path is an independent preparation platform. Estimated assessment results are not official IELTS scores.", "IELTS Path нь IELTS-ийн албан ёсны байгууллага биш бие даасан бэлтгэлийн платформ. Ойролцоо үнэлгээ нь албан ёсны IELTS оноо биш.")}</p>
+          <p>{t("IELTS Path is not affiliated with the official IELTS partners. AI band estimates are not official IELTS scores.", "IELTS Path нь IELTS-ийн албан ёсны байгууллага биш. AI-ийн онооны тооцоо албан ёсны IELTS оноо биш.")}</p>
           <p className="mt-1">© IELTS Path · <Link href="/terms" className="underline">{t("Terms", "Нөхцөл")}</Link> · <Link href="/privacy" className="underline">{t("Privacy", "Нууцлал")}</Link></p>
         </div>
       </footer>
