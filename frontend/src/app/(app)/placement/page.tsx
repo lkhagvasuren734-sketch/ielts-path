@@ -86,7 +86,7 @@ export default function PlacementPage() {
           <ol className="mt-5 grid gap-3 sm:grid-cols-3">
             {a.sections.map((s, i) => (
               <li key={s.id} className="rounded-2xl bg-slate-50 p-4">
-                <span className="text-xs font-bold text-sage-600">{i + 1}</span>
+                <span className="text-xs font-bold text-sky-600">{i + 1}</span>
                 <p className="font-semibold text-navy-900">{mn ? SECTION_MN[s.section] ?? s.title : s.title}</p>
                 <p className="text-xs text-slate-500">{s.questions.length} {mn ? "асуулт" : "questions"}</p>
               </li>

@@ -121,7 +121,7 @@ export default function ExamResultPage() {
 
         {weeks.map((w) => (
           <div key={w} className="mt-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-sage-600">{mn ? `${w}-р долоо хоног` : `Week ${w}`}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-sky-600">{mn ? `${w}-р долоо хоног` : `Week ${w}`}</p>
             <ul className="mt-2 divide-y divide-slate-100">
               {r.plan.items.filter((i) => i.week === w).map((i) => {
                 const st = SKILL_STYLE[i.skill] || SKILL_STYLE.grammar;

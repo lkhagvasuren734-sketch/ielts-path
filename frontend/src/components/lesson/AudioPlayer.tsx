@@ -87,7 +87,7 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedCho
         <div className="flex items-center gap-1" role="group" aria-label="Speed">
           {[0.5, 0.75, 1].map((v) => (
             <button key={v} type="button" disabled={playing} onClick={() => setSpeed(v)}
-              className={`rounded-full border px-3 py-1 text-sm ${speed === v ? "border-sage-700 bg-sage-700 text-white" : "border-slate-300 bg-white text-slate-700"}`}>{v}x</button>
+              className={`rounded-full border px-3 py-1 text-sm ${speed === v ? "border-navy-800 bg-navy-800 text-white" : "border-slate-300 bg-white text-slate-700"}`}>{v}x</button>
           ))}
         </div>
       )}

@@ -94,7 +94,7 @@ function Clip({ item, plays, onPlay }: { item: Listening; plays: number; onPlay:
 function SkillBar({ level, idx }: { level: string; idx: number }) {
   return (
     <div className="mt-2 flex gap-1">
-      {LEVELS.map((l, i) => <span key={l} className={`h-2 flex-1 rounded-full ${i < idx ? "bg-sage-500" : "bg-slate-200"}`} title={l} />)}
+      {LEVELS.map((l, i) => <span key={l} className={`h-2 flex-1 rounded-full ${i < idx ? "bg-sky-500" : "bg-slate-200"}`} title={l} />)}
       <span className="sr-only">{level}</span>
     </div>
   );

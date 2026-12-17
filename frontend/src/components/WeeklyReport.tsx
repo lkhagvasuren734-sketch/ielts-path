@@ -58,7 +58,7 @@ export function WeeklyReport() {
               return (
                 <div key={d.date} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                   <span className="text-[11px] text-slate-500">{d.minutes || ""}</span>
-                  <div className={`w-full rounded-t-md ${reached ? "bg-sage-500" : d.minutes ? "bg-navy-400" : "bg-slate-100"}`}
+                  <div className={`w-full rounded-t-md ${reached ? "bg-sky-500" : d.minutes ? "bg-navy-400" : "bg-slate-100"}`}
                     style={{ height: `${Math.max(4, (d.minutes / max) * 100)}%` }} title={`${d.minutes} min`} />
                   <span className="text-[11px] text-slate-500">{fmt(d.date, { weekday: "short" })}</span>
                 </div>

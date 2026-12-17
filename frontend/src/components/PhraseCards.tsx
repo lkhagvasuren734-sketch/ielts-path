@@ -74,7 +74,7 @@ export function PhraseCards({ scene, phrases, pictures, mn = true }: { scene: st
   const isQuestion = p.en.trim().endsWith("?");
   return (
     // The picture keeps its 4:3 shape; the card is only as wide as the screen height allows, so picture, text and buttons fit one screen.
-    <div className="mx-auto select-none" style={{ width: "min(100%, max(20rem, calc((100dvh - 22.5rem) * 1.3333)))" }}>
+    <div className="mx-auto select-none" style={{ width: "min(100%, max(20rem, calc((100dvh - 25rem) * 1.3333)))" }}>
       <div className="overflow-hidden rounded-3xl border border-amber-900/10 bg-[#fbe9c6] shadow-lg"
         onClick={onTap} onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 50) { go(dx < 0 ? 1 : -1); e.preventDefault(); } }}

@@ -75,7 +75,7 @@ function Onboarding() {
       <ol className="mt-8 flex gap-2" aria-label="Steps">
         {steps.map((s, i) => (
           <li key={s} className="flex-1">
-            <div className={`h-1.5 rounded-full ${i <= step ? "bg-sage-500" : "bg-slate-200"}`} />
+            <div className={`h-1.5 rounded-full ${i <= step ? "bg-sky-500" : "bg-slate-200"}`} />
             <span className={`mt-1.5 block text-xs font-medium ${i === step ? "text-navy-800" : "text-slate-400"}`}>{s}</span>
           </li>
         ))}

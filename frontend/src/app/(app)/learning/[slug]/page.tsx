@@ -37,7 +37,7 @@ export default function CoursePage() {
       <Link href="/learning" className="text-sm font-medium text-slate-500 hover:text-navy-800">← {t("nav.learning")}</Link>
       <div className="card mt-3 overflow-hidden">
         <div className="bg-navy-900 p-6 text-white">
-          <span className="chip bg-sage-500 text-white">{course.cefr_level}</span>
+          <span className="chip bg-navy-800 text-white">{course.cefr_level}</span>
           <h1 className="mt-2 text-2xl font-bold">{pick(course.title, course.title_mn)}</h1>
           <p className="mt-1 max-w-2xl text-sm text-navy-200">{pick(course.description, course.description_mn)}</p>
         </div>
@@ -70,7 +70,7 @@ export default function CoursePage() {
           <section key={m.id} className={`card p-5 ${m.slug === "level-exam" ? "ring-2 ring-sage-400" : ""}`}>
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-sage-600">{m.slug === "level-exam" ? (lang === "mn" ? "Түвшин ахих шалгалт" : "Level-up exam") : `Unit ${mi + 1}`}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-sky-600">{m.slug === "level-exam" ? (lang === "mn" ? "Түвшин ахих шалгалт" : "Level-up exam") : `Unit ${mi + 1}`}</p>
                 <h2 className="text-lg font-semibold text-navy-900">{pick(m.title, m.title_mn)}</h2>
                 <p className="mt-0.5 text-sm text-slate-600">{pick(m.description, m.description_mn)}</p>
               </div>

@@ -21,7 +21,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
         </p>
       </div>
       <div className="relative hidden overflow-hidden bg-navy-900 lg:block">
-        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sage-500/20 blur-3xl" />
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sky-500/25 blur-3xl" />
         <div className="absolute -bottom-32 left-10 h-96 w-96 rounded-full bg-navy-500/30 blur-3xl" />
         <div className="relative flex h-full flex-col justify-end p-14 text-white">
           <p className="text-3xl font-semibold leading-snug">

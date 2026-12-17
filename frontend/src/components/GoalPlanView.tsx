@@ -68,7 +68,7 @@ export default function GoalPlanView() {
             {Object.entries(plan.ielts.split_percent).map(([k, v]) => (
               <div key={k}>
                 <div className="flex justify-between text-sm"><span>{mn ? SKILL_MN[k] : k[0].toUpperCase() + k.slice(1)}</span><span>{v}% · ~{hours(plan.ielts!.minutes * v / 100)} {mn ? "цаг" : "h"}</span></div>
-                <div className="h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-sage-500" style={{ width: `${v * 2.5}%` }} /></div>
+                <div className="h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-sky-500" style={{ width: `${v * 2.5}%` }} /></div>
               </div>
             ))}
           </div>

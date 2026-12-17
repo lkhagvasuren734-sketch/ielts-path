@@ -55,7 +55,7 @@ export default function PlacementResult() {
                 <span className="font-medium text-slate-800">{t(`nav.${s}` as DictKey)}{r.weakest_skill === s && <span className="chip ml-2 bg-amber-soft text-amber-800">{mn ? "Хамгийн сул" : "Weakest"}</span>}</span>
                 <span className="font-semibold">{Math.round(v.score)}%</span>
               </div>
-              <ProgressBar value={v.score} color={r.weakest_skill === s ? "bg-amber-500" : "bg-sage-500"} />
+              <ProgressBar value={v.score} color={r.weakest_skill === s ? "bg-coral-500" : "bg-sky-500"} />
             </div>
           ))}
           {r.report.writing_method === "automatic_rubric" && (

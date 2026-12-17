@@ -34,7 +34,7 @@ export default function ProgressPage() {
         {Object.entries(d.skill_scores).map(([s, v]) => (
           <div key={s}>
             <div className="mb-1 flex justify-between text-sm"><span className={`font-medium ${SKILL_STYLE[s]?.color}`}>{t(`nav.${s}` as DictKey)}</span><span>{v === null ? "—" : `${Math.round(v)}%`}</span></div>
-            <ProgressBar value={v ?? 0} color={d.weakest_skill === s ? "bg-amber-500" : "bg-sage-500"} />
+            <ProgressBar value={v ?? 0} color={d.weakest_skill === s ? "bg-coral-500" : "bg-sky-500"} />
           </div>
         ))}
       </section>
