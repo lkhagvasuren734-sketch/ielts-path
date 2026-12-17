@@ -50,8 +50,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh lg:flex">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-5 lg:flex">
-        <Logo className="px-2" />
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-4 lg:flex">
+        <Logo className="px-2 pb-1" />
         <nav className="mt-6 flex-1 space-y-4 overflow-y-auto pr-1" aria-label="Main">
           {GROUPS.map((g) => {
             const items = nav.filter((n) => g.hrefs.includes(n.href));
