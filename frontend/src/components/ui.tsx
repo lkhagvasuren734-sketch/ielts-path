@@ -6,13 +6,9 @@ import { useI18n } from "@/lib/i18n";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`flex items-center gap-2 font-bold text-navy-900 ${className}`} aria-label="IELTS Path home">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden>
-        <rect width="32" height="32" rx="9" fill="#1b2d54" />
-        <path d="M8 23 L14 13 L18 18 L24 9" stroke="#4cb482" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="24" cy="9" r="2.4" fill="#fff" />
-      </svg>
-      <span className="text-lg tracking-tight">IELTS <span className="text-sage-600">Path</span></span>
+    <Link href="/" className={`flex items-center ${className}`} aria-label="IELTS Path home">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.png" alt="IELTS Path" className="h-9 w-auto" />
     </Link>
   );
 }
