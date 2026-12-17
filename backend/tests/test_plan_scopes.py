@@ -46,3 +46,21 @@ def test_seed_renames_the_old_b1_c2_plan_without_crashing(client, seeded, db):
     db.commit()
     codes = [x.code for x in db.scalars(select(SubscriptionPlan))]
     assert "b2c2_6m" in codes and "b1c2_6m" not in codes and codes.count("b2c2_6m") == 1
+
+
+def test_seed_syncs_plan_prices_to_the_price_list(db):
+    """A price change in PLAN_ROWS must reach a database that already has the plans."""
+    from sqlalchemy import select
+
+    from app.models import SubscriptionPlan
+    from app.seed.run import PLAN_ROWS, seed_plans_and_settings
+
+    seed_plans_and_settings(db)
+    db.commit()
+    p = db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == "b2plus"))
+    p.price_mnt = 70000
+    db.commit()
+    seed_plans_and_settings(db)
+    db.commit()
+    db.refresh(p)
+    assert p.price_mnt == dict((c, pr) for c, _, _, pr in PLAN_ROWS)["b2plus"] == 69900

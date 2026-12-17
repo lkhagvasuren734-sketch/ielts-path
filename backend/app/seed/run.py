@@ -90,8 +90,12 @@ def seed_plans_and_settings(db: Session) -> None:
         old.price_mnt = six_month_price("b2c2_6m")
         db.flush()  # sessions here don't autoflush: make the new code visible to the lookups below
     for code, en, mn, price in PLAN_ROWS:
-        if not db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == code)):
+        plan = db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == code))
+        if plan is None:
             db.add(SubscriptionPlan(code=code, name_en=en, name_mn=mn, price_mnt=price, duration_days=180 if code in SIX_MONTH_PLANS else s.membership_days, is_active=True))
+        else:  # the price list in PLAN_ROWS is the source of truth: a price change reaches an existing database on the next start
+            plan.name_en, plan.name_mn, plan.price_mnt = en, mn, price
+            plan.is_active = True
     if db.get(AppSetting, "trial_hours") is None:
         set_setting(db, "trial_hours", s.trial_hours, description="Length of the free trial for new users, in hours")
         set_setting(db, "trial_enabled", s.trial_enabled, description="Give new users a free trial on registration")
