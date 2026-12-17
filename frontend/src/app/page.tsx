@@ -15,6 +15,8 @@ export default function Landing() {
   const mn = lang === "mn";
   const t = (en: string, m: string) => (mn ? m : en);
   const [plans, setPlans] = useState<Plan[]>([]);
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => { api.get("/auth/me").then(() => setSignedIn(true)).catch(() => {}); }, []);
   useEffect(() => { api.get<Plan[]>("/billing/plans").then(setPlans).catch(() => {}); }, []);
   const monthly = plans.filter((p) => !p.months || p.months === 1);
 
@@ -48,8 +50,14 @@ export default function Landing() {
           </nav>
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageToggle compact />
-            <Link href="/login" className="hidden px-2 text-sm font-semibold hover:text-sky-600 sm:inline-block">{t("Sign in", "Нэвтрэх")}</Link>
-            <Link href="/register" className="btn-primary">{t("Start free", "Үнэгүй эхлэх")}</Link>
+            {signedIn ? (
+              <Link href="/dashboard" className="btn-primary">{t("Go to dashboard", "Хянах самбар руу")}</Link>
+            ) : (
+              <>
+                <Link href="/login" className="hidden px-2 text-sm font-semibold hover:text-sky-600 sm:inline-block">{t("Sign in", "Нэвтрэх")}</Link>
+                <Link href="/register" className="btn-primary">{t("Start free", "Үнэгүй эхлэх")}</Link>
+              </>
+            )}
           </div>
         </div>
       </header>

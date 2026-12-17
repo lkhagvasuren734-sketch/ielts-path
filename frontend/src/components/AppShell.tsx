@@ -51,7 +51,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh lg:flex">
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-4 lg:flex">
-        <Logo className="px-2 pb-1" />
+        <Logo className="px-2 pb-1" href="/dashboard" />
         <nav className="mt-6 flex-1 space-y-4 overflow-y-auto pr-1" aria-label="Main">
           {GROUPS.map((g) => {
             const items = nav.filter((n) => g.hrefs.includes(n.href));
@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="min-w-0 flex-1">
         {/* Mobile top bar */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
-          <Logo />
+          <Logo href="/dashboard" />
           <LanguageToggle compact />
         </header>
         <header className="sticky top-0 z-20 hidden items-center justify-end gap-4 border-b border-slate-200 bg-white/90 px-10 py-2.5 backdrop-blur lg:flex">
