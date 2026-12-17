@@ -73,8 +73,8 @@ export function PhraseCards({ scene, phrases, mn = true }: { scene: string; phra
   if (!p) return null;
   const isQuestion = p.en.trim().endsWith("?");
   return (
-    <div className="mx-auto w-full max-w-xl select-none">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-amber-900/10 bg-[#fbe9c6] shadow-lg sm:aspect-[4/5]"
+    <div className="mx-auto flex w-full max-w-xl select-none flex-col" style={{ height: "max(26rem, calc(100dvh - 13rem))" }}>
+      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-3xl border border-amber-900/10 bg-[#fbe9c6] shadow-lg"
         onClick={onTap} onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 50) { go(dx < 0 ? 1 : -1); e.preventDefault(); } }}
         role="button" tabIndex={0} aria-label="Sentence card">
@@ -94,7 +94,7 @@ export function PhraseCards({ scene, phrases, mn = true }: { scene: string; phra
         {i > 0 && <span className="absolute left-2 top-1/2 text-2xl text-slate-400/70">‹</span>}
         {i < phrases.length - 1 && <span className="absolute right-2 top-1/2 text-2xl text-slate-400/70">›</span>}
       </div>
-      <div className="mt-4 flex items-center justify-between gap-3">
+      <div className="mt-3 flex shrink-0 items-center justify-between gap-3">
         <button className="btn-secondary" disabled={i === 0} onClick={() => go(-1)}>← Өмнөх</button>
         <button className="btn-primary" onClick={() => { setStarted(true); void speak(p); }}>🔊 Дахин сонсох</button>
         <button className="btn-secondary" disabled={i === phrases.length - 1} onClick={() => go(1)}>Дараах →</button>

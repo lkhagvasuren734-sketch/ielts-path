@@ -4,8 +4,8 @@ voice "b" is the other person (male voice), so every question and its answer are
 
 TOPICS = [
     dict(slug="shop", title="At the mall", title_mn="Худалдааны төвд", scene="shop", sentences=[
-        ("Excuse me, which aisle is the milk in?", "Уучлаарай, сүү хэддүгээр эгнээнд байна вэ?", "a"),
-        ("It's in aisle five, next to the eggs.", "Тав дахь эгнээнд, өндөгний дэргэд байна.", "b"),
+        ("Excuse me, where is the shoe shop?", "Уучлаарай, гутлын дэлгүүр хаана байдаг вэ?", "a"),
+        ("It's on the second floor, next to the escalator.", "Хоёр дахь давхарт, дамжлагат шатны дэргэд байна.", "b"),
         ("Do you have this in a larger size?", "Үүнийг том размертай нь байна уу?", "a"),
         ("Let me check in the back for you.", "Би агуулахаас шалгаад өгье.", "b"),
         ("How much is this jacket?", "Энэ хүрэм хэд вэ?", "a"),
