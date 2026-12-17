@@ -28,11 +28,20 @@ const NAV: { href: string; key: DictKey; icon: string }[] = [
   { href: "/membership", key: "nav.membership", icon: "membership" },
   { href: "/profile", key: "nav.profile", icon: "profile" },
 ];
+
+// Sidebar sections, as in the redesign: Learn / Skills / IELTS / My progress / Account.
+const GROUPS: { en: string; mn: string; hrefs: string[] }[] = [
+  { en: "Learn", mn: "Суралцах", hrefs: ["/dashboard", "/learning", "/practical", "/level-test"] },
+  { en: "Skills", mn: "Чадвар", hrefs: ["/grammar", "/vocabulary", "/writing", "/listening", "/speaking"] },
+  { en: "IELTS preparation", mn: "IELTS бэлтгэл", hrefs: ["/ielts", "/ielts-tests"] },
+  { en: "My progress", mn: "Миний ахиц", hrefs: ["/progress", "/goal-plan", "/levels"] },
+  { en: "Account", mn: "Бүртгэл", hrefs: ["/feedback", "/membership", "/profile", "/admin"] },
+];
 const MOBILE_PRIMARY = ["/dashboard", "/learning", "/vocabulary", "/ielts"];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { me, logout } = useMe();
   const [moreOpen, setMoreOpen] = useState(false);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -43,18 +52,28 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-5 lg:flex">
         <Logo className="px-2" />
-        <nav className="mt-8 flex-1 space-y-0.5 overflow-y-auto" aria-label="Main">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                isActive(n.href) ? "bg-navy-800 text-white" : "text-slate-600 hover:bg-slate-100 hover:text-navy-900"}`}>
-              <Icon name={n.icon} className="h-5 w-5 shrink-0" />
-              {t(n.key)}
-            </Link>
-          ))}
+        <nav className="mt-6 flex-1 space-y-4 overflow-y-auto pr-1" aria-label="Main">
+          {GROUPS.map((g) => {
+            const items = nav.filter((n) => g.hrefs.includes(n.href));
+            if (!items.length) return null;
+            return (
+              <div key={g.en}>
+                <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">{lang === "mn" ? g.mn : g.en}</p>
+                <div className="space-y-0.5">
+                  {items.map((n) => (
+                    <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
+                      className={`relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                        isActive(n.href) ? "bg-sky-50 text-navy-800 before:absolute before:inset-y-1.5 before:-left-1 before:w-1 before:rounded-full before:bg-sky-500" : "text-slate-600 hover:bg-slate-100 hover:text-navy-900"}`}>
+                      <Icon name={n.icon} className={`h-5 w-5 shrink-0 ${isActive(n.href) ? "text-sky-600" : ""}`} />
+                      {t(n.key)}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </nav>
         <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
-          <LanguageToggle />
           {me && (
             <div className="flex items-center justify-between gap-2 px-1">
               <div className="min-w-0">
@@ -73,6 +92,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Logo />
           <LanguageToggle compact />
         </header>
+        <header className="sticky top-0 z-20 hidden items-center justify-end gap-4 border-b border-slate-200 bg-white/90 px-10 py-2.5 backdrop-blur lg:flex">
+          <span className="text-xs text-slate-500">{new Date().toLocaleDateString(lang === "mn" ? "mn-MN" : "en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>
+          <LanguageToggle compact />
+          <Link href="/profile" aria-label="Profile" className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-50 text-sm font-bold text-navy-800">{(me?.user.full_name || "A").trim().charAt(0).toUpperCase()}</Link>
+        </header>
         <TrialBanner />
         <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">{children}</main>
       </div>
@@ -81,7 +105,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Main">
         {NAV.filter((n) => MOBILE_PRIMARY.includes(n.href)).map((n) => (
           <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
-            className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive(n.href) ? "text-navy-800" : "text-slate-500"}`}>
+            className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive(n.href) ? "text-sky-600" : "text-slate-500"}`}>
             <Icon name={n.icon} className="h-6 w-6" />
             <span className="truncate">{t(n.key)}</span>
           </Link>
@@ -100,7 +124,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="grid grid-cols-3 gap-2">
               {nav.filter((n) => !MOBILE_PRIMARY.includes(n.href)).map((n) => (
                 <Link key={n.href} href={n.href} onClick={() => setMoreOpen(false)}
-                  className={`flex flex-col items-center gap-1.5 rounded-2xl p-3 text-xs font-medium ${isActive(n.href) ? "bg-navy-800 text-white" : "bg-slate-50 text-slate-700"}`}>
+                  className={`flex flex-col items-center gap-1.5 rounded-2xl p-3 text-xs font-medium ${isActive(n.href) ? "bg-sky-50 text-navy-800 ring-1 ring-sky-400" : "bg-slate-50 text-slate-700"}`}>
                   <Icon name={n.icon} className="h-6 w-6" />
                   {t(n.key)}
                 </Link>
