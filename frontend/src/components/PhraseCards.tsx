@@ -73,28 +73,28 @@ export function PhraseCards({ scene, phrases, pictures, mn = true }: { scene: st
   if (!p) return null;
   const isQuestion = p.en.trim().endsWith("?");
   return (
-    <div className="mx-auto flex w-full max-w-xl select-none flex-col" style={{ height: "max(26rem, calc(100dvh - 13rem))" }}>
-      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-3xl border border-amber-900/10 bg-[#fbe9c6] shadow-lg"
+    // The picture keeps its 4:3 shape; the card is only as wide as the screen height allows, so picture, text and buttons fit one screen.
+    <div className="mx-auto select-none" style={{ width: "min(100%, max(20rem, calc((100dvh - 22.5rem) * 1.3333)))" }}>
+      <div className="overflow-hidden rounded-3xl border border-amber-900/10 bg-[#fbe9c6] shadow-lg"
         onClick={onTap} onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 50) { go(dx < 0 ? 1 : -1); e.preventDefault(); } }}
         role="button" tabIndex={0} aria-label="Sentence card">
-        <PhraseScene scene={scene} progress={phrases.length > 1 ? i / phrases.length : 0} pic={p.pic} pictures={pictures} className="absolute inset-0 h-[62%] w-full" />
-        {/* the picture dissolves into the text area: a blur that grows towards the bottom plus a paper-coloured fade */}
-        <div className="pointer-events-none absolute inset-x-0 top-[28%] h-[36%] backdrop-blur-md [mask-image:linear-gradient(to_bottom,transparent,black_70%)]" />
-        <div className="pointer-events-none absolute inset-x-0 top-[34%] h-[34%] bg-gradient-to-b from-transparent to-[#fbe9c6]" />
-        <div className="absolute inset-x-0 bottom-0 top-[56%] flex flex-col items-center justify-start gap-3 bg-[#fbe9c6] px-6 pt-4 text-center">
+        <div className="relative aspect-[4/3] w-full">
+          <PhraseScene scene={scene} progress={phrases.length > 1 ? i / phrases.length : 0} pic={p.pic} pictures={pictures} className="absolute inset-0 h-full w-full" />
+          {!started && <div className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-black/55 px-5 py-2 text-base font-semibold text-white">▶ Дарж эхлүүлэх</span></div>}
+          <span className="absolute left-3 top-3 rounded-full bg-white/85 px-2 py-0.5 text-xs font-medium text-slate-700">{i + 1} / {phrases.length}</span>
+          {i > 0 && <span className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2 text-2xl leading-8 text-slate-600">‹</span>}
+          {i < phrases.length - 1 && <span className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2 text-2xl leading-8 text-slate-600">›</span>}
+        </div>
+        <div className="flex h-[9.5rem] flex-col items-center justify-center gap-2 border-t border-amber-900/10 bg-[#fdf3dc] px-5 text-center">
           <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${p.voice === "b" ? "bg-sky-100 text-sky-800" : "bg-rose-100 text-rose-800"}`}>
             {isQuestion ? "?" : "•"} {p.voice === "b" ? "B" : "A"}
           </span>
-          <p className="text-2xl font-semibold leading-snug text-slate-900 sm:text-3xl">{p.en}</p>
-          {mn && <p className="text-base leading-snug text-slate-600 sm:text-lg">{p.mn}</p>}
+          <p className="text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{p.en}</p>
+          {mn && <p className="text-sm leading-snug text-slate-600 sm:text-base">{p.mn}</p>}
         </div>
-        {!started && <div className="absolute inset-0 flex items-center justify-center bg-black/35 text-lg font-semibold text-white">▶ Дарж эхлүүлэх</div>}
-        <span className="absolute left-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-xs font-medium text-slate-700">{i + 1} / {phrases.length}</span>
-        {i > 0 && <span className="absolute left-2 top-1/2 text-2xl text-slate-400/70">‹</span>}
-        {i < phrases.length - 1 && <span className="absolute right-2 top-1/2 text-2xl text-slate-400/70">›</span>}
       </div>
-      <div className="mt-3 flex shrink-0 items-center justify-between gap-3">
+      <div className="mt-3 flex items-center justify-between gap-3">
         <button className="btn-secondary" disabled={i === 0} onClick={() => go(-1)}>← Өмнөх</button>
         <button className="btn-primary" onClick={() => { setStarted(true); void speak(p); }}>🔊 Дахин сонсох</button>
         <button className="btn-secondary" disabled={i === phrases.length - 1} onClick={() => go(1)}>Дараах →</button>
