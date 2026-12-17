@@ -20,10 +20,12 @@ export function PhraseScene({ scene, progress = 0, pic, pictures, className = ""
   const [loaded, setLoaded] = useState<Record<string, boolean>>({});
   const urls = [`/practical/v2/${scene}-${active + 1}.webp`, `/practical/${scene}-${oldActive + 1}.webp`];
   const next = active + 1 < n ? `/practical/v2/${scene}-${active + 2}.webp` : null;
+  // The drawings only appear when no picture exists, so the page never flashes a different picture first.
+  const noPicture = urls.every((u) => loaded[u] === false);
   const shown = loaded[urls[0]] ? urls[0] : loaded[urls[1]] ? urls[1] : null;
   return (
-    <div className={`overflow-hidden ${className}`} aria-hidden="true">
-    <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+    <div className={`overflow-hidden bg-[#fbe9c6] ${className}`} aria-hidden="true">
+    <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full transition-opacity duration-500" style={{ opacity: noPicture ? 1 : 0 }}>
       <defs>
         <filter id={id} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="w" />
