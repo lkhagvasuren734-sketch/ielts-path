@@ -31,7 +31,7 @@ export function TrialBanner() {
     const mn = lang === "mn";
     return (
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-amber-soft px-4 py-2 text-center text-sm text-amber-900">
-        <span className="font-medium">{mn ? `${me.user.email} хаяг руу баталгаажуулах холбоос илгээсэн. Имэйлээ баталгаажуулснаар үнэгүй туршилт эхэлнэ.` : `We sent a verification link to ${me.user.email}. Your free trial starts once you verify.`}</span>
+        <span className="font-medium">{mn ? `${me.user.email} хаяг руу баталгаажуулах холбоос илгээсэн. Имэйлээ баталгаажуулна уу. Үнэгүй хичээлээ баталгаажуулахгүйгээр ч үргэлжлүүлж болно.` : `We sent a verification link to ${me.user.email}. Please confirm your email. You can still open your free lessons meanwhile.`}</span>
         <button className="font-semibold underline underline-offset-2 disabled:opacity-60" disabled={sent}
           onClick={() => { api.post("/auth/resend-verification").then(() => setSent(true)).catch(() => setSent(false)); }}>
           {sent ? (mn ? "Илгээгдлээ" : "Sent") : mn ? "Дахин илгээх" : "Resend"}

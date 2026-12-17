@@ -58,6 +58,8 @@ def lesson_lock(user: User, lesson: Lesson, prev: Lesson | None, progress: dict,
         return "subscription_required"
     if p and p.status != ProgressStatus.not_started:
         return None  # always allow reviewing lessons already started/completed (while access lasts)
+    if not lesson.is_premium and prev is None:
+        return None  # a free first lesson is open to every signed-in user, whatever their placement or level lock
     if placement_required:
         return "placement_required"
     if level_locked:
