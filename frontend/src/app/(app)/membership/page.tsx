@@ -105,7 +105,7 @@ export default function MembershipPage() {
           )}
           <dl className="grid grid-cols-2 gap-4 p-6 sm:grid-cols-4">
             {[[mn ? "Үнэ" : "Price", `${p.price_mnt.toLocaleString("en-US")} ₮`], [mn ? "Хугацаа" : "Duration", mn ? `${p.duration_days} хоног` : `${p.duration_days} days`],
-              [mn ? "Сунгалт" : "Renewal", mn ? "Сар бүр (гараар)" : "Monthly (manual)"], [mn ? "Туршилт" : "Trial", mn ? `${p.trial_hours} цаг` : `${p.trial_hours} hours`]].map(([k, v]) => (
+              [mn ? "Сунгалт" : "Renewal", mn ? "Сар бүр (гараар)" : "Monthly (manual)"], [mn ? "Үнэгүй" : "Free", mn ? "Түвшин бүрийн 1-р хичээл" : "First lesson of every level"]].map(([k, v]) => (
               <div key={k}><dt className="text-xs text-slate-500">{k}</dt><dd className="font-semibold text-navy-900">{v}</dd></div>
             ))}
           </dl>
