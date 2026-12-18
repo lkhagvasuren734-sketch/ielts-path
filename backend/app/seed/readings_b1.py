@@ -18,11 +18,11 @@ READINGS = {
         [M("When did Tuul buy her first camera?", ["in 2015", "in 2018", "last year"], "in 2015"), M("How many countries has she visited?", ["more than twenty", "ten", "three"], "more than twenty"),
          M("What did she win last year?", ["a national prize", "a camera", "a trip"], "a national prize"), TF("Her studio has already received orders.", "True"), G("She realised it was her career in ___.", "2018")]),
     "b1-present-perfect-continuous": ("Training for a marathon",
-        "Bold has been training for the Ulaanbaatar marathon for six months. He has been running four times a week, and he has been eating more carefully. 'I'm tired because I've been getting up at five o'clock,' he says. "
-        "His coach, who has been working with him since March, is pleased. 'He has been improving steadily.' Bold's knee has been hurting recently, so he has been resting more and swimming instead. "
-        "His family has been supporting him all the way. 'My wife has been cooking healthy meals, and my children have been cheering me up,' he says. The race is in two weeks, and Bold feels ready.",
-        [M("How long has Bold been training?", ["six months", "two weeks", "a year"], "six months"), M("Why is his knee a problem?", ["It has been hurting.", "He broke it.", "It is swollen from a fall."], "It has been hurting."),
-         M("What has he been doing instead of running?", ["swimming", "cycling", "nothing"], "swimming"), TF("The race is next year.", "False"), G("Bold's wife has been cooking ___ meals.", "healthy")]),
+        "Owen has been training for the Ulaanbaatar marathon for six months. He has been running four times a week, and he has been eating more carefully. 'I'm tired because I've been getting up at five o'clock,' he says. "
+        "His coach, who has been working with him since March, is pleased. 'He has been improving steadily.' Owen's knee has been hurting recently, so he has been resting more and swimming instead. "
+        "His family has been supporting him all the way. 'My wife has been cooking healthy meals, and my children have been cheering me up,' he says. The race is in two weeks, and Owen feels ready.",
+        [M("How long has Owen been training?", ["six months", "two weeks", "a year"], "six months"), M("Why is his knee a problem?", ["It has been hurting.", "He broke it.", "It is swollen from a fall."], "It has been hurting."),
+         M("What has he been doing instead of running?", ["swimming", "cycling", "nothing"], "swimming"), TF("The race is next year.", "False"), G("Owen's wife has been cooking ___ meals.", "healthy")]),
     "b1-past-perfect": ("The surprise party",
         "When Sara got home on Friday evening, the house was dark and quiet. She thought everyone had forgotten her birthday. She had spent the whole day at work, and nobody had phoned her. "
         "She was feeling sad when she opened the door. Suddenly, the lights came on, and about twenty people shouted 'Happy birthday!' Her sister had invited all her friends and had prepared a big cake. "
@@ -36,11 +36,11 @@ READINGS = {
         [M("What did the grandfather use to do in the morning?", ["look after sheep", "go to school by bus", "watch TV"], "look after sheep"), M("How far did he walk to school?", ["twelve kilometres", "two kilometres", "twenty kilometres"], "twelve kilometres"),
          TF("He used to have a lot of toys.", "False"), M("When does he get up now?", ["at five", "at nine", "at noon"], "at five"), G("'Old ___ die hard,' he laughs.", "habits")]),
     "b1-state-activity-verbs": ("A phone shop",
-        "Nara works in a phone shop. She knows a lot about every model, and she understands what customers want. Today a man is asking about a new phone. 'I don't like this one,' he says. 'It seems too big.' "
-        "Nara is showing him a smaller model. 'This one belongs to our best range. It costs a bit more, but I think it's worth it.' The man is thinking about the price. "
-        "'I need to see the camera.' Nara is taking a photo of the shop to show him. 'It looks great, doesn't it?' The man smiles. 'I'm having a difficult time choosing, but I love this one!'",
-        [M("What does Nara know a lot about?", ["phone models", "cars", "computers"], "phone models"), M("What does the man think about the first phone?", ["It seems too big.", "It is cheap.", "It is broken."], "It seems too big."),
-         TF("The smaller phone costs less.", "False"), M("What is Nara doing now?", ["taking a photo", "answering the phone", "writing a note"], "taking a photo"), G("The man says, 'I'm having a difficult time ___.'", "choosing")]),
+        "Megan works in a phone shop. She knows a lot about every model, and she understands what customers want. Today a man is asking about a new phone. 'I don't like this one,' he says. 'It seems too big.' "
+        "Megan is showing him a smaller model. 'This one belongs to our best range. It costs a bit more, but I think it's worth it.' The man is thinking about the price. "
+        "'I need to see the camera.' Megan is taking a photo of the shop to show him. 'It looks great, doesn't it?' The man smiles. 'I'm having a difficult time choosing, but I love this one!'",
+        [M("What does Megan know a lot about?", ["phone models", "cars", "computers"], "phone models"), M("What does the man think about the first phone?", ["It seems too big.", "It is cheap.", "It is broken."], "It seems too big."),
+         TF("The smaller phone costs less.", "False"), M("What is Megan doing now?", ["taking a photo", "answering the phone", "writing a note"], "taking a photo"), G("The man says, 'I'm having a difficult time ___.'", "choosing")]),
     "b1-articles-pronouns-reflexive": ("Learning to be independent",
         "When I was sixteen, I decided to teach myself to cook. My parents were away, so I made myself a simple dinner. I burnt myself on the hot pan, and I cut myself with a knife! "
         "A neighbour, who lives next door, heard me shouting and came to help. 'Don't worry,' she said. 'We all hurt ourselves in the kitchen.' She showed me how to hold a knife safely. "
@@ -66,11 +66,11 @@ READINGS = {
         [M("Where will the writer be working next year?", ["in London", "in Berlin", "in Lisbon"], "in London"), M("Where will the sister be studying?", ["in Berlin", "in Portugal", "in London"], "in Berlin"),
          M("What will the writer be doing at nine tomorrow?", ["sitting in a lecture", "sleeping", "travelling"], "sitting in a lecture"), TF("The sister will be in Portugal in July.", "True"), G("The parents will be ___ them.", "visiting")]),
     "b1-future-forms-review": ("A new life in the countryside",
-        "'We've decided: we're going to move to the countryside,' says Tuya. 'We're selling our flat next month, and the removal van is coming on the fifteenth.' "
+        "'We've decided: we're going to move to the countryside,' says Ruby. 'We're selling our flat next month, and the removal van is coming on the fifteenth.' "
         "Her husband will start his new job in September. The train leaves at seven, so he'll get up at six. 'I think it will be quiet there,' she says. 'Perhaps I will learn to grow vegetables. "
         "I'm sure we'll miss the city at first, but I know we'll be happier. The children are going to start a new school, so they'll make new friends. Look at those dark clouds! It's going to rain, so let's go inside.'",
         [M("When is the removal van coming?", ["on the fifteenth", "next year", "in September"], "on the fifteenth"), M("When will the husband start his job?", ["in September", "next month", "tomorrow"], "in September"),
-         TF("Tuya is certain the children will be unhappy.", "False"), M("What is going to happen soon?", ["It's going to rain.", "The train will leave.", "The school will close."], "It's going to rain."), G("The family is going to move to the ___.", "countryside")]),
+         TF("Ruby is certain the children will be unhappy.", "False"), M("What is going to happen soon?", ["It's going to rain.", "The train will leave.", "The school will close."], "It's going to rain."), G("The family is going to move to the ___.", "countryside")]),
     "conditionals": ("If I could change the past",
         "'If I had studied harder, I would have gone to a better university,' says Zoe. 'If I won the lottery, I'd buy a house for my parents.' He also says, 'If I lived near the sea, I would swim every day.' "
         "Zoe is thirty and works in a bank. He often thinks about his life. 'If I hadn't missed that bus, I wouldn't have met my wife,' he says with a smile. 'She was on the same bus, and we started talking.' "
@@ -96,11 +96,11 @@ READINGS = {
         [M("What does the tourist want to find?", ["the museum", "a restaurant", "a hotel"], "the museum"), M("How much is a ticket?", ["a thousand tugrik", "five hundred", "five thousand"], "a thousand tugrik"),
          TF("The clerk knows the time of the next bus.", "False"), M("What does the clerk give the tourist?", ["a map", "a ticket", "a book"], "a map"), G("The tourist wonders if he'll need a ___ ticket.", "return")]),
     "b1-question-tags": ("A quiet evening",
-        "'It's a lovely evening, isn't it?' says Bat. 'You don't mind the cold, do you?' His wife smiles. 'No, I don't. We can sit outside for a while, can't we?' "
+        "'It's a lovely evening, isn't it?' says Jake. 'You don't mind the cold, do you?' His wife smiles. 'No, I don't. We can sit outside for a while, can't we?' "
         "They bring two cups of tea to the garden. 'You've turned off the lights, haven't you?' 'Yes, I have.' 'And the children are asleep, aren't they?' 'They went to bed an hour ago, didn't they?' "
-        "Bat looks at the stars. 'You like this place, don't you?' 'I love it,' she says. 'We should stay here for ever, shouldn't we?' They laugh and finish their tea. 'Tomorrow will be sunny, won't it?' 'I hope so!'",
+        "Jake looks at the stars. 'You like this place, don't you?' 'I love it,' she says. 'We should stay here for ever, shouldn't we?' They laugh and finish their tea. 'Tomorrow will be sunny, won't it?' 'I hope so!'",
         [M("What are they drinking?", ["tea", "coffee", "juice"], "tea"), M("Where are they sitting?", ["in the garden", "in the kitchen", "in the car"], "in the garden"),
-         TF("The children are awake.", "False"), M("What does Bat look at?", ["the stars", "the TV", "a book"], "the stars"), G("'Tomorrow will be sunny, ___ it?'", "won't")]),
+         TF("The children are awake.", "False"), M("What does Jake look at?", ["the stars", "the TV", "a book"], "the stars"), G("'Tomorrow will be sunny, ___ it?'", "won't")]),
     "b1-relative-clauses": ("My neighbourhood",
         "I live in a neighbourhood which is famous for its markets. The street where I live is full of small shops, and the woman who owns the bakery makes the best bread in the city. "
         "The man whose dog barks every morning lives next door. He's very friendly, which makes it easy to forgive the noise. There is a park, which has a playground, where children play after school. "

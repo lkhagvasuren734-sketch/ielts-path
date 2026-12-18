@@ -53,7 +53,7 @@ OBJECT_PRONOUNS = dict(
     tips=[("Remember: subject pronouns come before the verb (I, he, she). Object pronouns come after it (me, him, her).", "Эзэн төлөөний үг үйл үгийн өмнө, тусагдахуун нь дараа орно.")],
     mcq=[M("I love my parents. I call ___ every week.", ["them", "they", "their"], "them"), M("This is Ella. Do you know ___?", ["her", "she", "hers"], "her"),
          M("Please help ___. I can't open this door.", ["me", "I", "my"], "me"), M("We are late. Wait for ___!", ["us", "we", "our"], "us"),
-         M("Bat is my friend. I play football with ___.", ["him", "he", "his"], "him"), M("Where is my phone? I can't find ___.", ["it", "its", "he"], "it"),
+         M("Jake is my friend. I play football with ___.", ["him", "he", "his"], "him"), M("Where is my phone? I can't find ___.", ["it", "its", "he"], "it"),
          M("The children are noisy. Tell ___ to be quiet.", ["them", "they", "their"], "them"), M("Is that James? Yes, look at ___!", ["him", "he", "his"], "him")],
     gaps=[G("I like Saraa. I often talk to ___.", "her"), G("These shoes are small. I don't like ___.", "them"),
           G("My teacher is nice. Everybody likes ___.", "her"), G("Come with ___! (me and my friend)", "us")],
@@ -64,8 +64,8 @@ OBJECT_PRONOUNS = dict(
     speak=[("Talk about a good friend. What do you do with him or her?", "Сайн найзынхаа тухай ярина уу. Тэр хүнтэйгээ юу хийдэг вэ?"), ("Who helps you? How do they help you?", "Танд хэн тусалдаг вэ? Яаж тусалдаг вэ?")],
     check=[M("Where's Naraa? I want to speak to ___.", ["her", "she", "hers"], "her"), M("My neighbours are friendly. I like ___.", ["them", "they", "their"], "them"),
            M("Please listen to ___!", ["me", "I", "my"], "me"), M("We love the teacher and he teaches ___ well.", ["us", "we", "our"], "us"),
-           G("I can see Bat. Can you see ___?", "him"), G("This is my book. Please give it to ___. (I)", "me"),
-           F("They invite we every year.", ["They invite us every year."]), T("Replace the words: Tuya loves her cat. → Tuya loves ___.", ["it", "her", "Tuya loves it."])],
+           G("I can see Jake. Can you see ___?", "him"), G("This is my book. Please give it to ___. (I)", "me"),
+           F("They invite we every year.", ["They invite us every year."]), T("Replace the words: Ruby loves her cat. → Ruby loves ___.", ["it", "her", "Ruby loves it."])],
 )
 
 PREPOSITIONS = dict(

@@ -5,10 +5,10 @@ from app.seed.builder import tfng as TF
 
 LISTEN = {
     "a0-hello-be": ("Meeting a new student",
-        "Teacher: Hello! I'm Mrs Green. What's your name? Boy: Hello, Mrs Green. My name is Bat. Teacher: Nice to meet you, Bat. Where are you from? Boy: I'm from Mongolia. I'm twelve years old. "
-        "Teacher: Welcome to our class. This is Anna. She is from England. Anna: Hi, Bat! Boy: Hi, Anna. Nice to meet you.",
-        [M("What is the teacher's name?", ["Mrs Green", "Anna", "Bat"], "Mrs Green"), M("Where is the new student from?", ["Mongolia", "England", "Russia"], "Mongolia"),
-         M("How old is Bat?", ["twelve", "ten", "fifteen"], "twelve"), TF("Anna is from England.", "True"), G("Bat is ___ years old.", ["twelve", "12"])]),
+        "Teacher: Hello! I'm Mrs Green. What's your name? Boy: Hello, Mrs Green. My name is Jake. Teacher: Nice to meet you, Jake. Where are you from? Boy: I'm from Mongolia. I'm twelve years old. "
+        "Teacher: Welcome to our class. This is Anna. She is from England. Anna: Hi, Jake! Boy: Hi, Anna. Nice to meet you.",
+        [M("What is the teacher's name?", ["Mrs Green", "Anna", "Jake"], "Mrs Green"), M("Where is the new student from?", ["Mongolia", "England", "Russia"], "Mongolia"),
+         M("How old is Jake?", ["twelve", "ten", "fifteen"], "twelve"), TF("Anna is from England.", "True"), G("Jake is ___ years old.", ["twelve", "12"])]),
     "a0-be-questions": ("At the airport",
         "Officer: Good morning. What's your name, please? Woman: I'm Maria Lopez. Officer: Where are you from, Maria? Woman: I'm from Spain. Officer: Are you a student? "
         "Woman: No, I'm not. I'm a doctor. Officer: Is this your first visit? Woman: Yes, it is. Officer: Enjoy your stay in Ulaanbaatar.",
@@ -35,19 +35,19 @@ LISTEN = {
         [M("What time does Dad get up?", ["6:00", "7:00", "8:00"], "6:00"), M("How does his sister go to school?", ["by bus", "on foot", "by car"], "by bus"),
          M("What does Grandma do every morning?", ["works in the garden", "watches TV", "goes shopping"], "works in the garden"), TF("The boy leaves at eight.", "True"), G("Dad drinks ___ and reads the news.", "coffee")]),
     "a0-can-like-ing": ("A new hobby",
-        "Nara: Hi Bold! Can you swim? Bold: Yes, I can. I swim every Saturday. Can you, Nara? Nara: No, I can't, but I can ride a bike. I like riding in the park. Bold: I don't like cycling. I love playing the guitar. "
-        "Nara: Can you sing too? Bold: No, I can't. I hate singing! Nara: Let's go swimming on Saturday. I want to learn. Bold: Great. I can teach you.",
-        [M("What can Nara do?", ["ride a bike", "swim", "play the guitar"], "ride a bike"), M("What does Bold love doing?", ["playing the guitar", "singing", "cycling"], "playing the guitar"),
-         M("What do they decide to do on Saturday?", ["go swimming", "go cycling", "play music"], "go swimming"), TF("Bold can sing.", "False"), G("Nara wants to learn to ___.", "swim")]),
+        "Megan: Hi Owen! Can you swim? Owen: Yes, I can. I swim every Saturday. Can you, Megan? Megan: No, I can't, but I can ride a bike. I like riding in the park. Owen: I don't like cycling. I love playing the guitar. "
+        "Megan: Can you sing too? Owen: No, I can't. I hate singing! Megan: Let's go swimming on Saturday. I want to learn. Owen: Great. I can teach you.",
+        [M("What can Megan do?", ["ride a bike", "swim", "play the guitar"], "ride a bike"), M("What does Owen love doing?", ["playing the guitar", "singing", "cycling"], "playing the guitar"),
+         M("What do they decide to do on Saturday?", ["go swimming", "go cycling", "play music"], "go swimming"), TF("Owen can sing.", "False"), G("Megan wants to learn to ___.", "swim")]),
     "a0-present-continuous": ("A phone call",
         "Mia: Hello, Sam? What are you doing? Sam: Hi, Mia! I'm watching a film. My brother is cooking dinner, and my parents are visiting friends. Mia: Is it raining there? Sam: Yes, it is, and my sister is playing in the kitchen. "
         "Mia: I'm sitting in the park. The sun is shining. Sam: Lucky you! Are you reading? Mia: No, I'm not. I'm listening to music. Sam: I'm coming to the park in ten minutes.",
         [M("What is Sam doing?", ["watching a film", "cooking dinner", "reading"], "watching a film"), M("What is the weather like where Mia is?", ["sunny", "rainy", "snowy"], "sunny"),
          M("What is Mia doing?", ["listening to music", "reading", "swimming"], "listening to music"), TF("Sam's parents are at home.", "False"), G("Sam is coming to the park in ___ minutes.", ["ten", "10"])]),
     "a0-was-were": ("Where were you?",
-        "Mum: Where were you yesterday, Tuya? Girl: I was at my friend's house. Mum: Was Anu there too? Girl: Yes, she was. We were in the garden because it was sunny. Mum: Was your brother with you? "
+        "Mum: Where were you yesterday, Ruby? Girl: I was at my friend's house. Mum: Was Ella there too? Girl: Yes, she was. We were in the garden because it was sunny. Mum: Was your brother with you? "
         "Girl: No, he wasn't. He was at school. Mum: Were you hungry? Girl: Yes, we were! We were very hungry, so we ate a lot of cake.",
-        [M("Where was Tuya yesterday?", ["at a friend's house", "at school", "at the park"], "at a friend's house"), M("Why were they in the garden?", ["It was sunny.", "It was cold.", "It was late."], "It was sunny."),
+        [M("Where was Ruby yesterday?", ["at a friend's house", "at school", "at the park"], "at a friend's house"), M("Why were they in the garden?", ["It was sunny.", "It was cold.", "It was late."], "It was sunny."),
          M("Where was her brother?", ["at school", "in the garden", "at home"], "at school"), TF("They were hungry.", "True"), G("They ate a lot of ___.", "cake")]),
     "a0-past-simple-regular": ("What did you do?",
         "Teacher: What did you do at the weekend, Ben? Ben: I visited my grandmother on Saturday. We cooked soup together, and I watched TV. Teacher: Did you walk to her house? "
@@ -55,9 +55,9 @@ LISTEN = {
         [M("Who did Ben visit?", ["his grandmother", "his teacher", "his friend"], "his grandmother"), M("What did they cook?", ["soup", "cake", "rice"], "soup"),
          M("What did he do on Sunday?", ["cleaned his room", "visited a friend", "went to school"], "cleaned his room"), TF("Ben walked all the way to her house.", "False"), G("He waited ten ___ at the bus stop.", "minutes")]),
     "a0-past-simple-irregular": ("My weekend",
-        "Noah: Hi Nara! How was your weekend? Nara: It was good, Noah. I went to the city with my cousin. We saw a film and had lunch in a café. Noah: What did you eat? Nara: I ate pasta, and she had a sandwich. "
-        "Then we bought some shoes. Noah: Did you take the bus home? Nara: No, we took a taxi because it was late. Noah: I did nothing. I just slept!",
-        [M("Where did Nara go?", ["to the city", "to the mountains", "to school"], "to the city"), M("What did Nara eat?", ["pasta", "a sandwich", "rice"], "pasta"),
+        "Noah: Hi Megan! How was your weekend? Megan: It was good, Noah. I went to the city with my cousin. We saw a film and had lunch in a café. Noah: What did you eat? Megan: I ate pasta, and she had a sandwich. "
+        "Then we bought some shoes. Noah: Did you take the bus home? Megan: No, we took a taxi because it was late. Noah: I did nothing. I just slept!",
+        [M("Where did Megan go?", ["to the city", "to the mountains", "to school"], "to the city"), M("What did Megan eat?", ["pasta", "a sandwich", "rice"], "pasta"),
          M("How did they get home?", ["by taxi", "by bus", "on foot"], "by taxi"), TF("Noah went to the city too.", "False"), G("They bought some ___.", "shoes")]),
     "a0-going-to": ("Weekend plans",
         "Mia: What are you going to do this weekend, Noah? Noah: I'm going to visit my uncle, Mia. Then I'm going to play football. Mia: Is it going to rain? Noah: No, it isn't. It's going to be sunny. "

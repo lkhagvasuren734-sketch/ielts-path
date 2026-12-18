@@ -7,10 +7,10 @@ BANK = {
 "A0": [
  ("m", "My sister ___ a nurse.", "is", "am", "are"), ("m", "___ your name Aruna?", "Is", "Are", "Am"),
  ("g", "We ___ from Mongolia. (be)", "are"), ("m", "Look at ___ bags over there. They are Tom's.", "those", "that", "this"),
- ("m", "How much ___ this hat?", "is", "are", "do"), ("g", "That is Bold's car. It is ___ car. (he)", "his"),
+ ("m", "How much ___ this hat?", "is", "are", "do"), ("g", "That is Owen's car. It is ___ car. (he)", "his"),
  ("m", "She ___ coffee every morning.", "drinks", "drink", "drinking"), ("g", "They ___ football on Sundays. (play)", "play"),
  ("m", "My brother ___ in a bank.", "works", "work", "working"), ("f", "He don't like fish.", "He doesn't like fish.|He does not like fish."),
- ("m", "I ___ swim, but I can't dance.", "can", "am", "do"), ("g", "Zaya is ___ a letter now. (write)", "writing"),
+ ("m", "I ___ swim, but I can't dance.", "can", "am", "do"), ("g", "Fiona is ___ a letter now. (write)", "writing"),
  ("m", "What ___ you doing?", "are", "do", "is"), ("m", "We ___ at the cinema last night.", "were", "was", "are"),
  ("g", "I ___ a lovely film yesterday. (see)", "saw"), ("m", "She ___ to the market on Friday.", "walked", "walk", "walking"),
  ("f", "I goed to school by bus.", "I went to school by bus."), ("m", "We are ___ to visit Japan next year.", "going", "go", "went"),

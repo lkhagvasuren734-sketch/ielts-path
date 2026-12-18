@@ -9,12 +9,12 @@ LISTEN = {
         "Darkhan: I think so. I'm in class 7B. Ryan: Me too! The teacher is Mr Hall. He's very kind. Darkhan: Great. Is the school big? Ryan: Yes, it is. The library is on the second floor. Let me show you.",
         [M("Where is Darkhan from?", ["Ulaanbaatar", "Darkhan city", "London"], "Ulaanbaatar"), M("Which class are they in?", ["7B", "7A", "8B"], "7B"),
          M("Where is the library?", ["on the second floor", "on the first floor", "next to the gym"], "on the second floor"), TF("The teacher is kind.", "True"), G("The teacher's name is Mr ___.", "Hall")]),
-    "present-simple": ("A day in Bolor's life",
-        "Reporter: Bolor, tell us about your day. Bolor: I get up at half past six. I have breakfast with my mother, and then I take the bus to work. Reporter: What do you do? "
-        "Bolor: I work in a bank. I start at nine, and I finish at five. Reporter: Do you eat lunch at the office? Bolor: No, I don't. I usually eat in a small café near the bank. "
-        "In the evening I cook dinner and watch a film. Reporter: Do you ever go out? Bolor: On Fridays I meet my friends.",
-        [M("How does Bolor go to work?", ["by bus", "on foot", "by car"], "by bus"), M("Where does she usually eat lunch?", ["in a café", "at the office", "at home"], "in a café"),
-         M("When does she meet her friends?", ["on Fridays", "on Sundays", "every evening"], "on Fridays"), TF("Bolor finishes work at five.", "True"), G("Bolor works in a ___.", "bank")]),
+    "present-simple": ("A day in Isabel's life",
+        "Reporter: Isabel, tell us about your day. Isabel: I get up at half past six. I have breakfast with my mother, and then I take the bus to work. Reporter: What do you do? "
+        "Isabel: I work in a bank. I start at nine, and I finish at five. Reporter: Do you eat lunch at the office? Isabel: No, I don't. I usually eat in a small café near the bank. "
+        "In the evening I cook dinner and watch a film. Reporter: Do you ever go out? Isabel: On Fridays I meet my friends.",
+        [M("How does Isabel go to work?", ["by bus", "on foot", "by car"], "by bus"), M("Where does she usually eat lunch?", ["in a café", "at the office", "at home"], "in a café"),
+         M("When does she meet her friends?", ["on Fridays", "on Sundays", "every evening"], "on Fridays"), TF("Isabel finishes work at five.", "True"), G("Isabel works in a ___.", "bank")]),
     "present-continuous": ("What's happening?",
         "Tom: Hi Ann, are you at home? Ann: No, I'm at the station. The train is arriving now. What are you doing, Tom? Tom: I'm cooking. My cousins are watching TV, and the dog is sleeping. "
         "Ann: It's very noisy here. People are shouting because the train is late. Tom: Are you waiting for Lisa? Ann: Yes, she's coming from Erdenet. Oh, I can see her! She's waving. Tom: Good. Bring her here.",
@@ -26,11 +26,11 @@ LISTEN = {
         [M("What did Leo do on Saturday?", ["played basketball", "went shopping", "stayed at home"], "played basketball"), M("What did Leo eat?", ["noodles", "salad", "pizza"], "noodles"),
          M("Why did he stay in on Sunday?", ["It rained.", "He was tired.", "He was ill."], "It rained."), TF("Leo paid by card.", "False"), G("On Sunday he read a ___.", "book")]),
     "a1-comparatives-superlatives": ("Which phone?",
-        "Assistant: Good afternoon. Are you looking for a phone? Girl: Yes, I'm Nara, and I want something cheap. Assistant: This one is cheaper than that one, but the screen is smaller. "
-        "Nara: Which phone is the best? Assistant: The silver one is the best, and it's also the most expensive. Nara: How much is it? Assistant: Nine hundred thousand tugrik. Nara: That's too much. "
+        "Assistant: Good afternoon. Are you looking for a phone? Girl: Yes, I'm Megan, and I want something cheap. Assistant: This one is cheaper than that one, but the screen is smaller. "
+        "Megan: Which phone is the best? Assistant: The silver one is the best, and it's also the most expensive. Megan: How much is it? Assistant: Nine hundred thousand tugrik. Megan: That's too much. "
         "I'll take the cheaper one. Is the battery good? Assistant: Yes, it's bigger than the old model.",
-        [M("What does Nara want?", ["a cheap phone", "the best phone", "a big phone"], "a cheap phone"), M("Which phone is the most expensive?", ["the silver one", "the cheaper one", "the old model"], "the silver one"),
-         M("What does Nara decide to buy?", ["the cheaper one", "the silver one", "the old model"], "the cheaper one"), TF("The silver phone costs nine hundred thousand.", "True"), G("The battery is ___ than the old model.", "bigger")]),
+        [M("What does Megan want?", ["a cheap phone", "the best phone", "a big phone"], "a cheap phone"), M("Which phone is the most expensive?", ["the silver one", "the cheaper one", "the old model"], "the silver one"),
+         M("What does Megan decide to buy?", ["the cheaper one", "the silver one", "the old model"], "the cheaper one"), TF("The silver phone costs nine hundred thousand.", "True"), G("The battery is ___ than the old model.", "bigger")]),
     "a1-going-to": ("Tomorrow's plans",
         "Dan: Are you free tomorrow, Mia? Mia: No, Dan, I'm going to help my grandmother. She's going to paint the kitchen, and I'm going to clean the windows. Dan: Sounds like hard work! "
         "Mia: It is, but we're going to have a big lunch afterwards. Dan: What's she going to cook? Mia: She's going to make dumplings. Dan: I'm going to visit the museum with my brother. "
@@ -74,7 +74,7 @@ LISTEN = {
         [M("How many sisters has Mia got?", ["two", "one", "three"], "two"), M("What has Mia's brother got?", ["a hamster", "a cat", "a dog"], "a hamster"),
          M("What has the boy got?", ["a dog", "a cat", "a goldfish"], "a dog"), TF("The boy's dog has got a name.", "False"), G("The dog is ___ years old.", ["two", "2"])]),
     "a1-question-words": ("The new student form",
-        "Secretary: Hello. I need to ask you some questions. What's your name? Boy: Batbayar. Secretary: How do you spell that? Boy: B-A-T-B-A-Y-A-R. Secretary: Where do you live? Boy: In Bayanzurkh district. "
+        "Secretary: Hello. I need to ask you some questions. What's your name? Boy: Chris. Secretary: How do you spell that? Boy: B-A-T-B-A-Y-A-R. Secretary: Where do you live? Boy: In Bayanzurkh district. "
         "Secretary: When is your birthday? Boy: On the third of June. Secretary: Who is your teacher? Boy: Ms Reed. Secretary: Why do you want to join the club? Boy: Because I love music. Secretary: How old are you? Boy: Fourteen.",
         [M("Where does the boy live?", ["in Bayanzurkh district", "in the city centre", "in Darkhan"], "in Bayanzurkh district"), M("When is his birthday?", ["3 June", "13 June", "3 July"], "3 June"),
          M("Why does he want to join the club?", ["He loves music.", "His friends are there.", "He is bored."], "He loves music."), TF("The boy is fifteen.", "False"), G("His teacher is Ms ___.", "Reed")]),

@@ -29,7 +29,7 @@ B1_PRESENT_PERFECT = dict(
              mcq("They haven't finished ___.", ["already", "yet", "ever"], "yet"),
              mcq("He ___ his keys, so he can't get in.", ["lost", "has lost", "loses"], "has lost")],
         completion=[gap("I ___ (never / be) to Europe.", ["have never been", "'ve never been"]),
-                    gap("How long ___ you ___ (know) Bat? (two words, e.g. 'have known')", ["have known"]),
+                    gap("How long ___ you ___ (know) Jake? (two words, e.g. 'have known')", ["have known"]),
                     gap("She has studied English ___ six years.", "for")],
         correction=[fix("I have finished my homework last night.", ["I finished my homework last night."]),
                     fix("He has wrote three books.", ["He has written three books."])],

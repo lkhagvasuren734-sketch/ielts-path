@@ -53,9 +53,9 @@ READING = {
          TF("The writer bought a new light.", "True"), M("What is difficult about cycling?", ["the lock", "rain", "the distance"], "rain")]),
        ("a volunteer weekend", "сайн дурын амралтын өдрүүд",
         "Every second Saturday, a group of students cleans the river bank in our town. They start at eight o'clock and work for three hours. The city council gives them bags and gloves, and a local cafe provides free tea. "
-        "Last time, sixty people came, which is the largest group so far. They collected almost two hundred bags of rubbish. The organiser, Nara, says that anybody can join, even children, "
+        "Last time, sixty people came, which is the largest group so far. They collected almost two hundred bags of rubbish. The organiser, Megan, says that anybody can join, even children, "
         "but they must come with an adult. The next clean-up will be on the 14th.",
-        [M("How often do the students clean the river bank?", ["every Saturday", "every second Saturday", "every month"], "every second Saturday"), M("Who gives the volunteers tea?", ["the council", "a cafe", "Nara"], "a cafe"),
+        [M("How often do the students clean the river bank?", ["every Saturday", "every second Saturday", "every month"], "every second Saturday"), M("Who gives the volunteers tea?", ["the council", "a cafe", "Megan"], "a cafe"),
          G("Sixty people came ___ time.", ["last"]), TF("Children can join without an adult.", "False"), M("When is the next clean-up?", ["on the 4th", "on the 14th", "on the 24th"], "on the 14th")])],
 "B1": [("a town festival", "хотын баяр",
         "The town of Khovd is preparing for its annual winter festival, which attracts visitors from all over the region. This year there will be an ice-sculpture competition, a market selling local crafts and, for the first time, a concert "
@@ -120,7 +120,7 @@ LISTENING = {
         [M("What kind of film is it?", ["a comedy", "a horror film", "a cartoon"], "a comedy"), M("What time does the film start?", ["6:30", "7:00", "8:00"], "7:00"),
          G("They will meet outside the ___.", ["cinema"]), TF("Maya cannot come.", "False"), M("What will they eat after the film?", ["pizza", "rice", "ice cream"], "pizza")])],
 "A2": [("changing a hotel booking", "захиалга өөрчлөх",
-        "Receptionist: Hello, Grand Hotel. How can I help? Guest: Hi, I have a room booked for the twelfth of June, but I need to change it. Receptionist: What is your name, please? Guest: Batbayar Dorj. "
+        "Receptionist: Hello, Grand Hotel. How can I help? Guest: Hi, I have a room booked for the twelfth of June, but I need to change it. Receptionist: What is your name, please? Guest: Chris James. "
         "Receptionist: Yes, I can see it. A single room for two nights. Guest: I'd like to arrive on the fourteenth instead, and stay for three nights. Receptionist: That's possible, but the price is higher on weekends. "
         "It will be ninety dollars a night instead of seventy. Guest: That's fine. Can I still have breakfast? Receptionist: Yes, it is included. Guest: Thank you.",
         [M("What does the guest want to change?", ["the room type", "the dates", "the hotel"], "the dates"), M("How many nights does he want now?", ["two", "three", "five"], "three"),

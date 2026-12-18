@@ -176,7 +176,7 @@ CAMBRIDGE_A2 = {
     "shopping_tech_misc": [
         ('online', 'adjective', 'connected to the internet', 'онлайн', 'I shop online.', '/ˈɔːˌnlaɪn/'),
         ('internet', 'noun', 'the worldwide computer network', 'интернет', 'We use the internet every day.', '/ˈɪntəˌnet/'),
-        ('message', 'noun', 'words you send to someone', 'мессеж', 'I got a message from Bat.', '/ˈmesədʒ/'),
+        ('message', 'noun', 'words you send to someone', 'мессеж', 'I got a message from Jake.', '/ˈmesədʒ/'),
         ('thousand', 'number', '1,000', 'мянга', 'A thousand people came.', '/ˈθaʊzənd/'),
         ('million', 'number', '1,000,000', 'сая', 'A million tugriks is a lot.', '/ˈmɪljən/'),
         ('several', 'determiner', 'more than two but not many', 'хэд хэдэн', "I've seen it several times.", '/ˈsevrəl/'),

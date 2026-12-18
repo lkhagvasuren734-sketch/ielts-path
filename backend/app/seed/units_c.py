@@ -14,7 +14,7 @@ CLEFT = dict(
     examples=[("It's not the money that matters, it's the experience.", "Мөнгө биш, туршлага л чухал."), ("What surprised me most was how friendly people were.", "Намайг хамгийн их гайхшруулсан нь хүмүүсийн найрсаг байдал."),
               ("It was my grandmother who taught me to cook.", "Надад хоол хийхийг заасан хүн бол эмээ."), ("The reason why I moved is that I found a job.", "Нүүсэн шалтгаан маань ажил олсонд бий.")],
     mistakes=[("What I need it is more time.", "What I need is more time.", "No extra 'it'.", "Илүү 'it' хэрэггүй."),
-              ("It was Bat which helped me.", "It was Bat who helped me.", "People → who/that.", "Хүн → who/that."),
+              ("It was Jake which helped me.", "It was Jake who helped me.", "People → who/that.", "Хүн → who/that."),
               ("All what I want is peace.", "All I want is peace.", "'All', not 'all what'.", "'all what' биш.")],
     tips=[("Clefts are great in IELTS Speaking to sound natural and emphatic: What I really enjoy is…", "IELTS Speaking-д онцлон ярихад тохиромжтой.")],
     mcq=[M("___ was Saraa who won the prize.", ["It", "What", "That"], "It"), M("What I don't understand ___ why he left.", ["is", "it is", "was it"], "is"),

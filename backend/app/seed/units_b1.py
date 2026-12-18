@@ -116,7 +116,7 @@ PAST_PERFECT = dict(
     check=[M("The shop ___ when I got there.", ["had closed", "has closed", "closes"], "had closed"), M("I ___ my keys, so I couldn't get in.", ["had lost", "have lost", "lose"], "had lost"),
            M("She told me she ___ the book.", ["had read", "has read", "reads"], "had read"), M("___ they eaten before they came?", ["Have", "Had", "Did"], "Had"),
            G("By the time the ambulance arrived, he ___ (stop) breathing.", ["had stopped"]), G("We ___ (never / see) the sea before that trip.", ["had never seen"]),
-           F("I had saw the film before.", ["I had seen the film before."]), M("Which happened first? 'When I arrived, Bat had left.'", ["Bat left", "I arrived"], "Bat left")],
+           F("I had saw the film before.", ["I had seen the film before."]), M("Which happened first? 'When I arrived, Jake had left.'", ["Jake left", "I arrived"], "Jake left")],
 )
 
 USED_TO = dict(
@@ -197,7 +197,7 @@ FUTURE_REVIEW = dict(
             "will — одоо шийдсэн, амлалт, бодол. going to — төлөвлөгөө, нотолгоотой таамаглал. Одоо үргэлжилж буй — тохиролцоо. Одоо энгийн — хуваарь. Ирээдүй үргэлжилсэн — ирээдүйн агшинд үргэлжилж буй."),
            ("Time clauses", "After when, as soon as, before, after, until, use a present tense for the future: I'll call you when I arrive (not 'when I will arrive').",
             "when, as soon as, before, after, until-ийн дараа ирээдүйг одоо цагаар: I'll call you when I arrive.")],
-    form=[("I'll help you. (decision now)", "Би тусалъя."), ("I'm going to study medicine. (plan)", "Би анагаах ухаан сурна."), ("I'm meeting Bat at 6. (arrangement)", "6-д Баттай уулзана.")],
+    form=[("I'll help you. (decision now)", "Би тусалъя."), ("I'm going to study medicine. (plan)", "Би анагаах ухаан сурна."), ("I'm meeting Jake at 6. (arrangement)", "6-д Баттай уулзана.")],
     examples=[("The bus leaves at 6:45, so we'll have to hurry.", "Автобус 6:45-д хөдлөх тул яарах хэрэгтэй."), ("As soon as I finish, I'll send it.", "Дуусмагцаа илгээнэ."),
               ("Look at that traffic! We're going to be late.", "Түгжрэлийг хар! Бид хоцорно."), ("I think you'll love this book.", "Энэ ном чамд таалагдана гэж бодож байна.")],
     mistakes=[("I'll call you when I will get home.", "I'll call you when I get home.", "Present tense after 'when'.", "'when'-ийн дараа одоо цаг."),
@@ -281,7 +281,7 @@ REPORTED = dict(
     gaps=[G("'I work in a bank.' → He said he ___ in a bank.", "worked"), G("'We are tired.' → They said they ___ tired.", "were"),
           G("She ___ (tell) us she would be late.", "told"), G("'I have finished.' → He said he ___ finished.", "had")],
     fixes=[F("He said me he was busy.", ["He told me he was busy.", "He said he was busy."]), F("She said she will help us.", ["She said she would help us."])],
-    trans=[T("Report: 'I don't like coffee,' said Bat.", ["Bat said he didn't like coffee.", "Bat said that he didn't like coffee."])],
+    trans=[T("Report: 'I don't like coffee,' said Jake.", ["Jake said he didn't like coffee.", "Jake said that he didn't like coffee."])],
     write=("Report a conversation you had recently with a friend or family member. Write 6 reported statements.",
            "Саяхан найз эсвэл гэр бүлийнхэнтэйгээ хийсэн яриагаа шууд бус яриагаар 6 өгүүлбэрт дамжуулна уу.", 60),
     speak=[("Tell me about some news you heard recently. What did people say?", "Саяхан сонссон мэдээнийхээ тухай ярина уу. Хүмүүс юу гэж хэлсэн бэ?"),
@@ -367,7 +367,7 @@ DEDUCTION = dict(
     summary_mn="Одоогийн талаар хэр итгэлтэй байгаагаа илэрхийлэх.",
     rules=[("must = I'm sure it's true", "He's been working all day. He must be tired.", "must — үнэн гэдэгт итгэлтэй: Тэр ядарсан байх ёстой."),
            ("might / may / could = maybe", "She isn't answering. She might be busy / She could be asleep.", "might/may/could — магадгүй."),
-           ("can't = I'm sure it's not true", "That can't be Bat — he's in London. (Not 'mustn't be'.)", "can't — үнэн биш гэдэгт итгэлтэй. 'mustn't' хэрэглэхгүй.")],
+           ("can't = I'm sure it's not true", "That can't be Jake — he's in London. (Not 'mustn't be'.)", "can't — үнэн биш гэдэгт итгэлтэй. 'mustn't' хэрэглэхгүй.")],
     form=[("must / might / can't + base verb", "must/might/can't + үндсэн хэлбэр"), ("must be + -ing: She must be sleeping.", "үргэлжилж буй үйлд: must be + -ing")],
     examples=[("You must be hungry after the long journey.", "Урт замын дараа өлссөн байх."), ("The keys might be in the car.", "Түлхүүр машинд байж магадгүй."),
               ("It can't be midnight already!", "Шөнө дунд болчихсон байж таарахгүй!"), ("They must be living abroad now.", "Тэд одоо гадаадад амьдарч байгаа бололтой.")],
@@ -386,7 +386,7 @@ DEDUCTION = dict(
     speak=[("Your friend didn't come to class today. What might be the reason?", "Найз тань өнөөдөр хичээлдээ ирээгүй. Шалтгаан юу байж болох вэ?"),
            ("Guess the job of someone you see often but don't know.", "Байнга хардаг ч таньдаггүй хүнийхээ ажлыг таамаглана уу.")],
     check=[M("He's yawning. He ___ be sleepy.", ["must", "can't"], "must"), M("That ___ be the right address. There's no house here.", ["must", "can't", "might"], "can't"),
-           M("Where's Bat? — I don't know. He ___ be at the gym.", ["might", "must", "can't"], "might"), M("She's crying. She ___ be very upset.", ["must", "can't", "mustn't"], "must"),
+           M("Where's Jake? — I don't know. He ___ be at the gym.", ["might", "must", "can't"], "might"), M("She's crying. She ___ be very upset.", ["must", "can't", "mustn't"], "must"),
            G("You ___ be serious! (sure not true)", ["can't", "cannot"]), G("Don't eat it — it ___ be poisonous. (maybe)", ["might", "may", "could"]),
            F("It mustn't be true — he never lies. (sure not)", ["It can't be true — he never lies."]), T("Rewrite with 'might': Maybe she is ill.", ["She might be ill."])],
 )

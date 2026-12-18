@@ -45,10 +45,10 @@ PAST_SIMPLE = dict(
            M("What did they cook?", ["fish and rice", "meat and potatoes", "soup"], "meat and potatoes"), TF("The weather was rainy.", "False"),
            G("James took a lot of ___.", "photos")]),
     listen=("What did you do?",
-            "Ann: Hi Bat! What did you do at the weekend? Bat: On Saturday I visited my grandparents. We had lunch together and I helped my grandfather in the garden. "
-            "Ann: Nice! And on Sunday? Bat: I stayed at home. I didn't go out because it rained. I watched a film and I read a book. Ann: Which film did you watch? Bat: A funny one about a dog.",
-            [M("Who did Bat visit on Saturday?", ["his friends", "his grandparents", "his teacher"], "his grandparents"), M("What did Bat do on Sunday?", ["He went to the park.", "He stayed at home.", "He went shopping."], "He stayed at home."),
-             TF("It was sunny on Sunday.", "False"), M("What was the film about?", ["a dog", "a cat", "a car"], "a dog"), G("Bat helped his grandfather in the ___.", "garden")]),
+            "Ann: Hi Jake! What did you do at the weekend? Jake: On Saturday I visited my grandparents. We had lunch together and I helped my grandfather in the garden. "
+            "Ann: Nice! And on Sunday? Jake: I stayed at home. I didn't go out because it rained. I watched a film and I read a book. Ann: Which film did you watch? Jake: A funny one about a dog.",
+            [M("Who did Jake visit on Saturday?", ["his friends", "his grandparents", "his teacher"], "his grandparents"), M("What did Jake do on Sunday?", ["He went to the park.", "He stayed at home.", "He went shopping."], "He stayed at home."),
+             TF("It was sunny on Sunday.", "False"), M("What was the film about?", ["a dog", "a cat", "a car"], "a dog"), G("Jake helped his grandfather in the ___.", "garden")]),
     check=[M("We ___ to Darkhan last year.", ["went", "goed", "go"], "went"), M("She ___ me yesterday.", ["called", "calls", "calling"], "called"),
            M("I ___ eat meat. I'm vegetarian.", ["didn't", "don't did", "wasn't"], "didn't"), G("___ they come to the party? No, they didn't.", "Did"),
            G("He ___ (have) a big breakfast this morning.", "had"), F("She didn't visited us.", ["She didn't visit us."]),
@@ -94,10 +94,10 @@ COMPARATIVES = dict(
            M("Which has faster trains?", ["Tokyo", "Ulaanbaatar", "We don't know"], "Tokyo"), TF("Ana thinks Tokyo is the best city.", "False"),
            G("Food in Tokyo is more ___.", "expensive")]),
     listen=("Which phone?",
-            "Seller: Can I help you? Nara: Yes, I want a new phone. Seller: This one is the cheapest, but it is a bit slow. This one is more expensive, and it is faster. This is the most expensive, and it has the best camera. "
-            "Nara: I like the second one. It is cheaper than the third one and better than the first one. Seller: Good choice!",
+            "Seller: Can I help you? Megan: Yes, I want a new phone. Seller: This one is the cheapest, but it is a bit slow. This one is more expensive, and it is faster. This is the most expensive, and it has the best camera. "
+            "Megan: I like the second one. It is cheaper than the third one and better than the first one. Seller: Good choice!",
             [M("Which phone is the cheapest?", ["the first", "the second", "the third"], "the first"), M("Which phone has the best camera?", ["the first", "the second", "the third"], "the third"),
-             M("Which phone does Nara choose?", ["the first", "the second", "the third"], "the second"), TF("The first phone is faster than the second.", "False"),
+             M("Which phone does Megan choose?", ["the first", "the second", "the third"], "the second"), TF("The first phone is faster than the second.", "False"),
              G("The third phone is the most ___.", "expensive")]),
     check=[M("Elephants are ___ than horses.", ["bigger", "more big", "biggest"], "bigger"), M("This is the ___ film I know.", ["funniest", "funnier", "most funny"], "funniest"),
            M("A car is ___ than a bicycle.", ["more expensive", "expensiver", "most expensive"], "more expensive"), G("Her English is ___ (good) than mine.", "better"),
@@ -135,10 +135,10 @@ GOING_TO = dict(
            "Ирэх амралт эсвэл ирэх жилийн төлөвлөгөөнийхөө тухай 6 өгүүлбэр бичнэ үү. going to-г дөрөв буюу түүнээс олон удаа, нэг үгүйсгэл өгүүлбэр ашигла.", 50),
     speak=[("What are you going to do this weekend?", "Энэ амралтаар юу хийх вэ?"), ("What are you going to do after you finish your English course?", "Англи хэлний курсээ дуусгаад юу хийх вэ?")],
     read=("Plans for the summer",
-          "Tuya is eighteen and she is going to finish school in June. In July she is going to work in her uncle's shop. She isn't going to take a holiday this year because she wants to save money. "
-          "In September she is going to start university. She is going to study English and she hopes to teach one day. Her brother Bold is going to visit her in autumn.",
-          [M("When is Tuya going to finish school?", ["in June", "in July", "in September"], "in June"), M("Where is she going to work in July?", ["in a school", "in her uncle's shop", "in a bank"], "in her uncle's shop"),
-           TF("Tuya is going to take a long holiday.", "False"), M("What is she going to study?", ["English", "law", "music"], "English"), G("Her brother is going to visit her in ___.", "autumn")]),
+          "Ruby is eighteen and she is going to finish school in June. In July she is going to work in her uncle's shop. She isn't going to take a holiday this year because she wants to save money. "
+          "In September she is going to start university. She is going to study English and she hopes to teach one day. Her brother Owen is going to visit her in autumn.",
+          [M("When is Ruby going to finish school?", ["in June", "in July", "in September"], "in June"), M("Where is she going to work in July?", ["in a school", "in her uncle's shop", "in a bank"], "in her uncle's shop"),
+           TF("Ruby is going to take a long holiday.", "False"), M("What is she going to study?", ["English", "law", "music"], "English"), G("Her brother is going to visit her in ___.", "autumn")]),
     listen=("Tomorrow's plans",
             "Mum: What are you going to do tomorrow, Sara? Sara: In the morning I'm going to clean my room. Then I'm going to meet Ella at the library. We're going to study for the test. "
             "Mum: And in the evening? Sara: We aren't going to stay at the library. We're going to go to the cinema. Mum: OK, but don't come home late. Sara: I won't.",

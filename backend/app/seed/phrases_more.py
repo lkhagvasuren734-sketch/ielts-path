@@ -144,7 +144,7 @@ a|Do you have anything free on Thursday?|Пүрэв гарагт сул цаг �
 b|Let me check. We have a space at three o'clock.|Би шалгая. Гурван цагт сул цаг байна.
 a|That's perfect. Could you put me down for that?|Яг тохиромжтой. Намайг тэр цагт бүртгээрэй.
 b|May I have your name and phone number?|Таны нэр, утасны дугаарыг авч болох уу?
-a|My name is Bat, and my number is 9911 2233.|Миний нэр Бат, дугаар 9911 2233.
+a|My name is Jake, and my number is 9911 2233.|Миний нэр Бат, дугаар 9911 2233.
 a|Could I speak to Mr Brown, please?|Ноён Браунтай ярьж болох уу?
 b|I'm afraid he is in a meeting at the moment.|Харамсалтай нь тэр одоо хурал дээр байна.
 b|Would you like to leave a message?|Зурвас үлдээх үү?

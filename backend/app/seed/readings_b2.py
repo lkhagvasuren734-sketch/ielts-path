@@ -89,11 +89,11 @@ READINGS = {
         [M("Where would Paul be living if he had accepted the job?", ["in Canada", "in the UK", "in Korea"], "in Canada"), M("What does his wife say about staying?", ["They have a house and her mother nearby.", "They are poor.", "She regrets it."], "They have a house and her mother nearby."),
          TF("The daughter wishes they had gone to Canada.", "False"), M("What would Paul have asked for if he weren't stubborn?", ["a better salary", "a new house", "a holiday"], "a better salary"), G("'If I were a different person, I wouldn't have made that ___,' says Paul.", "decision")]),
     "b2-wish-if-only": ("Wishes",
-        "Everyone has wishes. Tuya wishes she lived in a bigger flat, and her husband wishes he didn't have to work on Saturdays. Their son wishes he could play the drums, but the neighbours wish he wouldn't. "
-        "'If only I had more free time,' says Tuya. 'I wish I had learned to drive when I was younger.' Her husband regrets not buying a car last year. 'I wish I had listened to you.' "
+        "Everyone has wishes. Ruby wishes she lived in a bigger flat, and her husband wishes he didn't have to work on Saturdays. Their son wishes he could play the drums, but the neighbours wish he wouldn't. "
+        "'If only I had more free time,' says Ruby. 'I wish I had learned to drive when I was younger.' Her husband regrets not buying a car last year. 'I wish I had listened to you.' "
         "Their daughter wishes the weather were warmer. 'If only it would stop snowing!' she says. Grandfather, however, has a different view. 'I wish you would stop complaining and enjoy what you have,' he says. "
         "'When I was young, I wished for much less.'",
-        [M("What does Tuya wish?", ["She lived in a bigger flat.", "She had a car.", "She worked less."], "She lived in a bigger flat."), M("What does the husband wish?", ["He didn't have to work on Saturdays.", "He had more money.", "He lived abroad."], "He didn't have to work on Saturdays."),
+        [M("What does Ruby wish?", ["She lived in a bigger flat.", "She had a car.", "She worked less."], "She lived in a bigger flat."), M("What does the husband wish?", ["He didn't have to work on Saturdays.", "He had more money.", "He lived abroad."], "He didn't have to work on Saturdays."),
          TF("The neighbours wish the son would play the drums.", "False"), M("What does the grandfather want?", ["people to stop complaining", "more snow", "a new car"], "people to stop complaining"), G("'If only it would stop ___!' says the daughter.", "snowing")]),
     "b2-be-used-to": ("Settling in",
         "When Olivia moved to Seoul, she wasn't used to eating spicy food, and she couldn't get used to the crowded underground. Now, two years later, she has got used to both. "
@@ -103,12 +103,12 @@ READINGS = {
         [M("What wasn't Olivia used to at first?", ["spicy food", "cold weather", "long hours"], "spicy food"), M("What is she still not used to?", ["the humid summers", "the underground", "walking"], "the humid summers"),
          TF("Her sister studies in Seoul.", "False"), M("What is hardest for them to get used to?", ["the time difference", "the food", "the language"], "the time difference"), G("The sister is used to ___ in the snow.", "cycling")]),
     "b2-past-modals-deduction": ("Who took the cake?",
-        "When Fiona came home, the birthday cake had disappeared. 'It can't have been the dog,' she said. 'He was outside all day.' 'It might have been Bat,' said her mother. 'He came while we were out.' "
-        "'It can't have been Bat. He doesn't like sweet things,' said Fiona. They noticed chocolate on the carpet. 'Somebody must have carried the cake through the living room,' her mother said. "
+        "When Fiona came home, the birthday cake had disappeared. 'It can't have been the dog,' she said. 'He was outside all day.' 'It might have been Jake,' said her mother. 'He came while we were out.' "
+        "'It can't have been Jake. He doesn't like sweet things,' said Fiona. They noticed chocolate on the carpet. 'Somebody must have carried the cake through the living room,' her mother said. "
         "Then they heard a noise from under the table. It was the cat, sitting on the missing cake! 'She must have jumped on the table when we left the window open,' Fiona said. "
         "Her mother sighed. 'We should have closed it. We'll have to buy another cake.'",
         [M("What had disappeared?", ["the birthday cake", "a pizza", "a book"], "the birthday cake"), M("Why can't it have been the dog?", ["He was outside all day.", "He was asleep.", "He doesn't eat cake."], "He was outside all day."),
-         M("Who had taken the cake?", ["the cat", "Bat", "the dog"], "the cat"), TF("Fiona thinks Bat took it.", "False"), G("Somebody must have carried the cake through the ___.", "living room")]),
+         M("Who had taken the cake?", ["the cat", "Jake", "the dog"], "the cat"), TF("Fiona thinks Jake took it.", "False"), G("Somebody must have carried the cake through the ___.", "living room")]),
     "b2-verbs-of-the-senses": ("A strange restaurant",
         "The restaurant looked ordinary from outside, but inside it smelled wonderful. The soup tasted of garlic and herbs, and the bread felt warm and soft. 'This sounds like a good idea,' my friend said, hearing music from the kitchen. "
         "The waiter seemed nervous. 'Everything looks delicious,' I told him. The meat smelled slightly burnt, though. I tasted it carefully. It tasted strange, a bit like smoke. "

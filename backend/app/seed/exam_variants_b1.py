@@ -17,7 +17,7 @@ LISTEN = [
      "Receptionist: Good afternoon, Blue Sky Hotel. Guest: Hello, I'd like to book a double room for three nights from the fifth of May. "
      "Receptionist: Certainly. A double room is eighty dollars a night, and breakfast costs an extra eight dollars per person. Guest: Is there "
      "a room with a view of the mountains? Receptionist: Yes, on the fourth floor, but it's ten dollars more. Guest: That's fine. Could I also "
-     "have a taxi from the airport? Receptionist: Of course, I'll arrange it. May I have your name? Guest: Tuya Adam.",
+     "have a taxi from the airport? Receptionist: Of course, I'll arrange it. May I have your name? Guest: Ruby Adam.",
      [M("How many nights does the guest want?", ["two", "three", "five"], "three"),
       M("How much is a double room a night?", ["sixty dollars", "eighty dollars", "ninety dollars"], "eighty dollars"),
       M("What costs ten dollars more?", ["breakfast", "a taxi", "a mountain view"], "a mountain view"),
@@ -74,7 +74,7 @@ LISTEN = [
       TF("About twelve people are coming.", "True"),
       G("They will meet at two o'clock on ___.", ["Saturday"])]),
     ("a phone message about a lost bag", "алдсан цүнхний тухай утасны мэдээ",
-     "Hello, this is a message for Mr Ganzorig. We have found a black leather bag at the bus station. Inside there is a laptop, a blue notebook "
+     "Hello, this is a message for Mr Frank. We have found a black leather bag at the bus station. Inside there is a laptop, a blue notebook "
      "and a set of keys with a small red tag. We think it is yours because your name is written in the notebook. The lost property office is "
      "open from nine to four, Monday to Friday. Please bring some identification, such as your passport, when you come.",
      [M("Where was the bag found?", ["at the bus station", "at the airport", "in a taxi"], "at the bus station"),

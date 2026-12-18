@@ -76,7 +76,7 @@ REPORTING_VERBS = dict(
           G("We congratulated him ___ passing his exams.", "on"), G("The rain prevented us ___ going out.", "from")],
     fixes=[F("The teacher suggested us to read more.", ["The teacher suggested that we read more.", "The teacher suggested that we should read more.", "The teacher suggested reading more."]),
            F("They blamed me of the mistake.", ["They blamed me for the mistake."])],
-    trans=[T("Report with 'admit': 'Yes, I took your pen,' said Bat. → Bat admitted ___", ["taking my pen", "Bat admitted taking my pen.", "that he had taken my pen", "having taken my pen"]),
+    trans=[T("Report with 'admit': 'Yes, I took your pen,' said Jake. → Jake admitted ___", ["taking my pen", "Jake admitted taking my pen.", "that he had taken my pen", "having taken my pen"]),
            T("Report with 'urge': 'Please vote!' she told us. → She urged ___", ["us to vote", "She urged us to vote."])],
     write=("Write a short news report about a disagreement (e.g. between a company and local residents). Use at least six different reporting verbs correctly.",
            "Маргааны тухай (жишээ нь компани ба оршин суугчдын) товч мэдээ бичнэ үү. 6-аас доошгүй өөр мэдээлэх үйл үг зөв хэрэглэнэ.", 120),
@@ -95,7 +95,7 @@ CONCESSION = dict(
     summary_mn="Санааг нарийн эсрэгцүүлэх: although, despite, whereas, while, albeit, much as, Tired as I was…",
     rules=[("Conjunctions vs prepositions", "although / even though / while + clause: Although it was cold, we swam. despite / in spite of + noun or -ing: Despite the cold, we swam.",
             "although + өгүүлбэр; despite / in spite of + нэр үг эсвэл -ing."),
-           ("Contrast two facts", "whereas / while compare two different facts: Bat likes tea, whereas his wife prefers coffee.", "Хоёр баримтыг харьцуулах: whereas, while."),
+           ("Contrast two facts", "whereas / while compare two different facts: Jake likes tea, whereas his wife prefers coffee.", "Хоёр баримтыг харьцуулах: whereas, while."),
            ("Formal and emphatic forms", "albeit + adjective/phrase (= although): a small, albeit important, change. Much as I like him, … "
             "Adjective + as/though + subject + verb: Tired as she was, she kept working.", "albeit, much as, Tired as she was…")],
     form=[("Even though he studied hard, he failed.", "Хичээнгүй сурсан ч тэр уначихсан."), ("In spite of having a map, we got lost.", "Газрын зурагтай байсан ч төөрсөн."),

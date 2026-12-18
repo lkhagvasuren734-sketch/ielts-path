@@ -186,7 +186,7 @@ WILL = dict(
 PRES_CONT_FUTURE = dict(
     slug="a2-present-continuous-future", title="Present Continuous for future arrangements", title_mn="Ирээдүйн тохиролцоонд одоо үргэлжилж буй цаг",
     topic="present_continuous_future",
-    summary="Talk about fixed arrangements: I'm meeting Bat at 6.", summary_mn="Тохиролцсон уулзалт, хуваарь: I'm meeting Bat at 6.",
+    summary="Talk about fixed arrangements: I'm meeting Jake at 6.", summary_mn="Тохиролцсон уулзалт, хуваарь: I'm meeting Jake at 6.",
     rules=[("Arrangements", "Use the Present Continuous with a future time for fixed arrangements with other people: I'm having dinner with my boss on Friday.",
             "Бусадтай тохиролцсон, цаг товлосон ирээдүйн үйлд одоо үргэлжилж буй цаг + ирээдүйн цагийн үг."),
            ("Timetables", "For timetables use the Present Simple: The train leaves at 7:15. The film starts at 8.",
@@ -343,7 +343,7 @@ PP_EXPERIENCE = dict(
     speak=[("Ask and answer: Have you ever…? (travelled abroad, cooked for 10 people, won a prize)", "Have you ever…? асуулт асууж, хариулаарай."),
            ("What is the most interesting place you have been to?", "Таны очиж байсан хамгийн сонирхолтой газар аль вэ?")],
     check=[M("Have you ever ___ a horse?", ["rode", "ridden", "ride"], "ridden"), M("I ___ that book. It was great.", ["have read", "have readed", "has read"], "have read"),
-           M("She ___ been to Europe.", ["has never", "never has", "have never"], "has never"), M("I ___ Bat last week.", ["have met", "met"], "met"),
+           M("She ___ been to Europe.", ["has never", "never has", "have never"], "has never"), M("I ___ Jake last week.", ["have met", "met"], "met"),
            G("___ he ever won a medal?", "Has"), G("They've ___ (see) the Naadam festival many times.", "seen"),
            F("I have went to Khuvsgul.", ["I have been to Khuvsgul.", "I've been to Khuvsgul."]), M("Where is Ella? — She's ___ to the shop.", ["been", "gone"], "gone")],
 )

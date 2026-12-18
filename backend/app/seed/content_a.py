@@ -31,7 +31,7 @@ A1_SENTENCES = dict(
              mcq("The books ___ on the table.", ["is", "are", "am"], "are", "'Books' is plural.", "'Books' олон тоо."),
              mcq("Choose the correct sentence.", ["She is an engineer.", "She engineer.", "She is engineer."], "She is an engineer.",
                  "Subject + be + a/an + job.", "Эзэн + be + a/an + мэргэжил.")],
-        completion=[gap("My name ___ Bat.", "is", "Name is singular → is.", "Name ганц тоо → is."),
+        completion=[gap("My name ___ Jake.", "is", "Name is singular → is.", "Name ганц тоо → is."),
                     gap("They ___ at home now.", "are", "They + are.", "They-тэй are."),
                     gap("It ___ (not) cold today.", ["isn't", "is not"], "Negative: is not / isn't.", "Үгүйсгэл: is not / isn't.")],
         correction=[fix("He are my friend.", ["He is my friend.", "He's my friend."], "He + is.", "He-тэй is."),
@@ -174,10 +174,10 @@ A1_PRESENT_CONTINUOUS = dict(
                  prompt_mn="Хүн олонтой цэцэрлэгт хүрээлэнд байна гэж төсөөл. Хүмүүс яг одоо юу хийж байгаа тухай 5 өгүүлбэр бич.",
                  tasks=[dict(prompt="Describe what people are doing in the park (5 sentences).", min_words=30)]),
     listening=dict(title="A phone call", title_mn="Утасны яриа",
-                   transcript="Mum: Hello, Tuya? Where are you?\nTuya: Hi Mum. I'm at the library. I'm studying for my English test.\n"
+                   transcript="Mum: Hello, Ruby? Where are you?\nTuya: Hi Mum. I'm at the library. I'm studying for my English test.\n"
                               "Mum: Is your brother with you?\nTuya: No, he isn't. He's playing basketball with his friends.\n"
                               "Mum: OK. I'm cooking dinner now. Come home at seven.\nTuya: Sure. See you later!",
-                   questions=[mcq("Where is Tuya?", ["at home", "at the library", "at school"], "at the library"),
+                   questions=[mcq("Where is Ruby?", ["at home", "at the library", "at school"], "at the library"),
                               mcq("What is her brother doing?", ["studying", "playing basketball", "cooking"], "playing basketball"),
                               gap("Mum is cooking ___.", "dinner")]),
     speaking=dict(title="What's happening?", title_mn="Юу болж байна?",
@@ -274,7 +274,7 @@ A2_COMPARATIVES = dict(
         completion=[gap("Everest is ___ (high) mountain in the world.", "the highest"),
                     gap("My new phone is ___ (good) than my old one.", "better")],
         correction=[fix("He is more older than his sister.", ["He is older than his sister."])],
-        transformation=[transform("Rewrite with 'not as ... as': Bat is taller than James.", ["James is not as tall as Bat.", "James isn't as tall as Bat."])],
+        transformation=[transform("Rewrite with 'not as ... as': Jake is taller than James.", ["James is not as tall as Jake.", "James isn't as tall as Jake."])],
     ),
     writing=dict(title="Compare two cities", title_mn="Хоёр хотыг харьцуулах",
                  prompt="Compare two cities you know (60–80 words). Use at least four comparative or superlative forms.",

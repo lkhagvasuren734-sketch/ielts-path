@@ -163,7 +163,7 @@ REQUESTS = dict(
 SOCIAL = dict(
     slug="a1-ee-social", title="Everyday English: social expressions", title_mn="Өдөр тутмын англи: нийгмийн хэллэгүүд", topic="everyday_social",
     summary="Greet people, say thank you, sorry and goodbye: Nice to meet you! How are you? See you later!", summary_mn="Мэндлэх, талархах, уучлал гуйх, баяртай хэлэх: Nice to meet you! See you later!",
-    rules=[("Meeting people", "Hello / Hi. How are you? I'm fine, thanks. And you? Nice to meet you. Nice to meet you too. This is my friend, Bat.", "Hello. How are you? I'm fine, thanks. Nice to meet you."),
+    rules=[("Meeting people", "Hello / Hi. How are you? I'm fine, thanks. And you? Nice to meet you. Nice to meet you too. This is my friend, Jake.", "Hello. How are you? I'm fine, thanks. Nice to meet you."),
            ("Thanks, sorry, please", "Thank you. / Thanks a lot. You're welcome. / No problem. Sorry! / I'm sorry. That's OK. / Don't worry. Excuse me. Pardon?", "Thank you / You're welcome. Sorry / That's OK. Excuse me. Pardon?"),
            ("Saying goodbye", "Goodbye. / Bye. See you later. / See you tomorrow. / See you on Monday. Have a nice day! You too! Good night.", "Goodbye. See you later. Have a nice day! You too!")],
     form=[("Hi! How are you? I'm fine, thanks.", "Сайн уу! Сайн байна уу? Сайн, баярлалаа."), ("Nice to meet you. This is my sister.", "Танилцсандаа баяртай байна. Энэ миний эгч."),
@@ -184,10 +184,10 @@ SOCIAL = dict(
            "Намбайн үдэшлэг дээр анх уулзсан хоёр хүний 8 мөр харилцан яриа бичнэ үү. Nice to meet you, How are you?, Thank you, Sorry, баяртай хэллэгүүдийг ашигла.", 45),
     speak=[("Introduce yourself to a new classmate. Say hello, ask how they are and say goodbye.", "Шинэ ангийнхантайгаа танилц. Мэндэл, сайн байгаа эсэхийг асуу, баяртай хэл."), ("Your friend says 'Happy birthday!' How do you answer? What do you say when you leave?", "Найз чинь 'Төрсөн өдрийн мэнд!' гэвэл яаж хариулах вэ? Явахдаа юу гэх вэ?")],
     read=("At a party",
-          "Peter arrives at Nara's party. 'Hi, Nara! Happy birthday!' 'Thank you, Peter! How are you?' 'I'm fine, thanks. And you?' 'I'm great. This is my cousin, Ana.' 'Nice to meet you, Ana.' 'Nice to meet you too.' "
+          "Peter arrives at Megan's party. 'Hi, Megan! Happy birthday!' 'Thank you, Peter! How are you?' 'I'm fine, thanks. And you?' 'I'm great. This is my cousin, Ana.' 'Nice to meet you, Ana.' 'Nice to meet you too.' "
           "Later Peter says, 'Sorry, I have to go.' 'That's OK. Thanks for coming!' 'You're welcome. See you on Monday!' 'See you! Have a good weekend!' 'You too!'",
-          [M("Whose party is it?", ["Nara's", "Peter's", "Ana's"], "Nara's"), M("Who is Ana?", ["Nara's cousin", "Peter's sister", "a teacher"], "Nara's cousin"),
-           TF("Peter stays until the end.", "False"), M("When will Peter see Nara again?", ["on Monday", "tomorrow", "on Sunday"], "on Monday"), G("'Have a good ___!' 'You too!'", "weekend")]),
+          [M("Whose party is it?", ["Megan's", "Peter's", "Ana's"], "Megan's"), M("Who is Ana?", ["Megan's cousin", "Peter's sister", "a teacher"], "Megan's cousin"),
+           TF("Peter stays until the end.", "False"), M("When will Peter see Megan again?", ["on Monday", "tomorrow", "on Sunday"], "on Monday"), G("'Have a good ___!' 'You too!'", "weekend")]),
     listen=("Meeting the neighbours",
             "Woman: Hello! Are you the new neighbour? Man: Yes, I am. I'm Tom. Nice to meet you. Woman: Nice to meet you too. I'm Sara. How are you? Man: I'm fine, thanks. And you? "
             "Woman: Very well. Sorry, what's your name again? Pardon? Man: Tom. T-O-M. Woman: Welcome, Tom. If you need anything, just ask. Man: Thank you very much. Woman: You're welcome. See you soon!",

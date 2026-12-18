@@ -410,7 +410,7 @@ PAST_MODALS = dict(
     mcq=[M("She didn't answer. She ___ asleep.", ["must have been", "must be been", "can't have been"], "must have been"),
          M("He ___ the email — I sent it to the wrong address.", ["can't have received", "must have received"], "can't have received"),
          M("I'm not sure. They ___ taken a taxi.", ["might have", "must have", "can't have"], "might have"), M("You must have ___ very proud.", ["be", "been", "being"], "been"),
-         M("Bat ___ the cake. He was at work all day.", ["can't have eaten", "must have eaten"], "can't have eaten"),
+         M("Jake ___ the cake. He was at work all day.", ["can't have eaten", "must have eaten"], "can't have eaten"),
          M("The window's broken. Someone ___ it.", ["must have broken", "can't have broken"], "must have broken")],
     gaps=[G("She looks happy. She ___ have passed the exam. (sure)", "must"), G("He ___ have seen us — it was too dark. (sure not)", ["can't", "couldn't"]),
           G("I ___ have left my phone in the taxi. (maybe)", ["might", "may", "could"]), G("They must have ___ (forget) about the meeting.", "forgotten")],

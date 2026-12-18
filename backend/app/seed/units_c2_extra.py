@@ -190,7 +190,7 @@ VERB_PATTERNS = dict(
            "Бага байхад гэр, сургуулийн тань ямар дүрэм байсан бэ? Том хүмүүс танд юу хийлгэдэг, юу зөвшөөрдөг, юунд ятгадаг байсан бэ?", 150),
     speak=[("What did your parents make you do that you're grateful for now?", "Эцэг эх тань танд юу хийлгэдэг байсанд одоо талархдаг вэ?"),
            ("When did you last have something repaired or made for you?", "Хамгийн сүүлд хэзээ юм засуулж, хийлгэсэн бэ?")],
-    check=[M("The film made me ___.", ["cry", "to cry", "crying"], "cry"), M("Can you get Tuya ___ me back?", ["to call", "call", "calling"], "to call"),
+    check=[M("The film made me ___.", ["cry", "to cry", "crying"], "cry"), M("Can you get Ruby ___ me back?", ["to call", "call", "calling"], "to call"),
            M("I'm having my teeth ___ tomorrow.", ["checked", "check", "to check"], "checked"), M("I heard the baby ___ all night.", ["crying", "to cry", "cried"], "crying"),
            G("They wouldn't let us ___ (take) photos.", "take"), G("He was made ___ (apologise) to the class.", "to apologise"),
            F("She let me to use her phone.", ["She let me use her phone."]), T("Rewrite with 'got': I persuaded Ella to join us. → I got ___", ["Ella to join us", "I got Ella to join us."])],

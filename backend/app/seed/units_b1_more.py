@@ -32,13 +32,13 @@ REPORTED_Q = dict(
            "Ажлын ярилцлагыг төсөөлнө үү. Ярилцлага авагчийн асуусан асуулт, өгсөн зааврыг дамжуулсан 6 өгүүлбэр бичнэ үү (She asked me why I wanted the job. She told me to wait outside).", 70),
     speak=[("Think of a recent conversation. What did the other person ask you?", "Саяхан хийсэн ярианаасаа сана. Нөгөө хүн чамаас юу асуусан бэ?"), ("What did your teacher or boss tell you to do this week?", "Энэ долоо хоногт багш эсвэл дарга чинь юу хийхийг чамд хэлсэн бэ?")],
     read=("The interview",
-          "Last Thursday Dulmaa went for a job interview at a travel company. The manager asked her where she had studied and whether she had worked abroad. She said she had studied tourism in Ulaanbaatar and that she had worked in a hotel in Seoul for a year. "
-          "Then the manager asked what she thought was the most important quality for a travel agent. Dulmaa answered that it was patience. At the end the manager told her to wait outside for ten minutes. When she came back, she was asked to start on Monday.",
-          [M("What did the manager ask first?", ["where she had studied", "how old she was", "what she ate"], "where she had studied"), M("Where had Dulmaa worked abroad?", ["in a hotel in Seoul", "in a bank in Tokyo", "in a school in Berlin"], "in a hotel in Seoul"),
-           M("What did Dulmaa say was most important?", ["patience", "money", "speed"], "patience"), TF("She was told to start on Friday.", "False"), G("The manager told her to wait ___ for ten minutes.", "outside")]),
+          "Last Thursday Grace went for a job interview at a travel company. The manager asked her where she had studied and whether she had worked abroad. She said she had studied tourism in Ulaanbaatar and that she had worked in a hotel in Seoul for a year. "
+          "Then the manager asked what she thought was the most important quality for a travel agent. Grace answered that it was patience. At the end the manager told her to wait outside for ten minutes. When she came back, she was asked to start on Monday.",
+          [M("What did the manager ask first?", ["where she had studied", "how old she was", "what she ate"], "where she had studied"), M("Where had Grace worked abroad?", ["in a hotel in Seoul", "in a bank in Tokyo", "in a school in Berlin"], "in a hotel in Seoul"),
+           M("What did Grace say was most important?", ["patience", "money", "speed"], "patience"), TF("She was told to start on Friday.", "False"), G("The manager told her to wait ___ for ten minutes.", "outside")]),
     listen=("What did the doctor say?",
-            "Mum: What did the doctor say, Bat? Bat: She asked me how long I had had the cough. I said it had started a week ago. She asked if I was taking any medicine. I said no. "
-            "Then she told me to rest for three days and to drink plenty of water. She also told me not to go to school until Monday. Mum: Did she ask you to come back? Bat: Yes, she asked me to come back in a week.",
+            "Mum: What did the doctor say, Jake? Jake: She asked me how long I had had the cough. I said it had started a week ago. She asked if I was taking any medicine. I said no. "
+            "Then she told me to rest for three days and to drink plenty of water. She also told me not to go to school until Monday. Mum: Did she ask you to come back? Jake: Yes, she asked me to come back in a week.",
             [M("What did the doctor ask about the cough?", ["how long he had had it", "where he got it", "who gave it"], "how long he had had it"), M("What did she tell him to do?", ["rest and drink water", "run every day", "eat chocolate"], "rest and drink water"),
              M("When can he go back to school?", ["on Monday", "tomorrow", "in a month"], "on Monday"), TF("The doctor gave him medicine.", "False"), G("She asked him to come back in a ___.", "week")]),
     check=[M("'Where is the station?' → He asked me where the station ___.", ["was", "is", "were"], "was"), M("'Are you tired?' → She asked ___ I was tired.", ["if", "that", "what"], "if"),
@@ -55,7 +55,7 @@ MAY_MIGHT = dict(
            ("Present and past possibility", "Now: She might be asleep. Past: He may have forgotten. They might have missed the bus. (might / may + have + past participle)", "Одоо: She might be asleep. Өнгөрсөн: He may have forgotten (may / might + have + past participle).")],
     form=[("It might snow tonight.", "Өнөө шөнө цас орж магадгүй."), ("I may not go to the gym today.", "Би өнөөдөр заал руу явахгүй байж магадгүй."),
           ("They could be at the cinema.", "Тэд кино театрт байж магадгүй."), ("She might have lost her phone.", "Тэр утсаа гээсэн байж магадгүй.")],
-    examples=[("Take an umbrella. It might rain later.", "Шүхэр аваарай. Хожим бороо орж магадгүй."), ("I'm not sure where Bat is. He may be at work.", "Бат хаана байгааг сайн мэдэхгүй байна. Тэр ажил дээрээ байж магадгүй."),
+    examples=[("Take an umbrella. It might rain later.", "Шүхэр аваарай. Хожим бороо орж магадгүй."), ("I'm not sure where Jake is. He may be at work.", "Бат хаана байгааг сайн мэдэхгүй байна. Тэр ажил дээрээ байж магадгүй."),
               ("The shop is closed. They might have gone home early.", "Дэлгүүр хаалттай байна. Тэд эрт харьсан байж магадгүй.")],
     mistakes=[("It maybe rain.", "It may rain. / Maybe it will rain.", "may is a verb; maybe is an adverb.", "may нь үйл үг, maybe нь дайвар үг."), ("She might to come.", "She might come.", "No 'to' after modals.", "Модалын дараа to байхгүй."),
               ("He might went home.", "He might have gone home.", "might + have + past participle.", "might + have + past participle.")],
@@ -71,11 +71,11 @@ MAY_MIGHT = dict(
     write=("Write 6 sentences about your plans or the future: what might happen next year, next month or this weekend. Use may, might and could, and one negative (might not).",
            "Төлөвлөгөөнийхөө эсвэл ирээдүйн тухай 6 өгүүлбэр бичнэ үү: ирэх жил, сар, энэ амралтаар юу болж магадгүй вэ. may, might, could, мөн нэг үгүйсгэл (might not) ашигла.", 60),
     speak=[("What might you do next weekend? You are not sure yet.", "Ирэх амралтаар юу хийж магадгүй вэ? Одоохондоо мэдэхгүй."), ("Your friend is late. What might have happened?", "Найз чинь оройтож байна. Юу болсон байж магадгүй вэ?")],
-    read=("Where is Tuya?",
-          "Tuya didn't come to class today. Her friends talk about it. 'She might be ill,' says Nara. 'She was coughing yesterday.' Bold thinks she may have missed the bus. 'The buses are late when it snows,' he says. "
-          "Ana says it could be something else: Tuya's brother is getting married this week, so she might be helping her family. Their teacher doesn't know the reason. 'We may hear from her later,' she says. 'She might not have her phone with her.'",
-          [M("Why does Nara think Tuya is absent?", ["She might be ill.", "She is on holiday.", "She has a test."], "She might be ill."), M("What does Bold think?", ["She may have missed the bus.", "She is at the cinema.", "She moved house."], "She may have missed the bus."),
-           M("What is happening in Tuya's family?", ["her brother's wedding", "a birthday", "a funeral"], "her brother's wedding"), TF("The teacher knows exactly why she is absent.", "False"), G("The teacher says they may ___ from her later.", "hear")]),
+    read=("Where is Ruby?",
+          "Ruby didn't come to class today. Her friends talk about it. 'She might be ill,' says Megan. 'She was coughing yesterday.' Owen thinks she may have missed the bus. 'The buses are late when it snows,' he says. "
+          "Ana says it could be something else: Ruby's brother is getting married this week, so she might be helping her family. Their teacher doesn't know the reason. 'We may hear from her later,' she says. 'She might not have her phone with her.'",
+          [M("Why does Megan think Ruby is absent?", ["She might be ill.", "She is on holiday.", "She has a test."], "She might be ill."), M("What does Owen think?", ["She may have missed the bus.", "She is at the cinema.", "She moved house."], "She may have missed the bus."),
+           M("What is happening in Ruby's family?", ["her brother's wedding", "a birthday", "a funeral"], "her brother's wedding"), TF("The teacher knows exactly why she is absent.", "False"), G("The teacher says they may ___ from her later.", "hear")]),
     listen=("Weekend plans",
             "Ann: What are you doing this weekend, Tom? Tom: I'm not sure. I might go hiking if the weather is nice. It could be cold, though. Ann: The forecast says it may snow on Sunday. "
             "Tom: Then I might stay at home and watch films. Or I could visit my parents. Ann: I may not be free on Saturday, but I could meet you on Sunday evening. Tom: Great. I might cook dinner.",

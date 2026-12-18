@@ -140,7 +140,7 @@ CAMBRIDGE_B1 = {
         ('software', 'noun', 'programs for a computer', 'программ хангамж', 'I need new software.', '/ˈsɔːˌftwe/'),
         ('sign up', 'phrasal verb', 'to join or register', 'бүртгүүлэх', 'Sign up for our newsletter.', '/ˈsaɪn ˈʌp/'),
         ('switch off', 'phrasal verb', 'to stop a machine working', 'унтраах', 'Please switch off your phone.', '/ˈswɪtʃ ˈɔːf/'),
-        ('text message', 'noun', 'a short written message on a phone', 'мессеж', 'I got a text message from Bat.', '/ˈtekst ˈmesədʒ/'),
+        ('text message', 'noun', 'a short written message on a phone', 'мессеж', 'I got a text message from Jake.', '/ˈtekst ˈmesədʒ/'),
     ],
     "travel": [
         ('airline', 'noun', 'a company that flies planes', 'агаарын тээврийн компани', 'Which airline are you flying with?', '/ˈeˌlaɪn/'),

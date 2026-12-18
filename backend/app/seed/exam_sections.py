@@ -12,7 +12,7 @@ B1 = dict(
     listening=dict(
         title="Part 2 · Listening: a new sports centre", title_mn="2-р хэсэг · Сонсгол: шинэ спорт төв",
         transcript=(
-            "Presenter: Good morning and welcome to City Radio. Today I'm talking to Rachel Batbold, the manager of the new "
+            "Presenter: Good morning and welcome to City Radio. Today I'm talking to Rachel Morgan, the manager of the new "
             "Sky Sports Centre, which opened last month in the Khan-Uul district. Rachel, how has the first month been?\n"
             "Rachel: Really busy! We expected about two hundred members in the first month, but over five hundred people have "
             "joined already. The swimming pool has been the most popular part, especially in the evenings.\n"

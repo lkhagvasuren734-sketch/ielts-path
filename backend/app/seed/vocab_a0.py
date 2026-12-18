@@ -23,7 +23,7 @@ def W(word, pos, en, mn, ex):
 
 A0_VOCAB = {
     "greetings": [
-        W("hello", "exclamation", "a word you say when you meet someone", "сайн уу", "Hello, my name is Bat."),
+        W("hello", "exclamation", "a word you say when you meet someone", "сайн уу", "Hello, my name is Jake."),
         W("goodbye", "exclamation", "a word you say when you leave", "баяртай", "Goodbye, see you tomorrow."),
         W("please", "adverb", "a polite word when you ask for something", "гуйя", "Water, please."),
         W("thanks", "exclamation", "a short way to say thank you", "баярлалаа", "Thanks for your help."),

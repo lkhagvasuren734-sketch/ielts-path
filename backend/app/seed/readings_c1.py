@@ -134,10 +134,10 @@ READINGS = {
         [M("How far is the village from the capital?", ["two hours by car", "ten minutes", "a day"], "two hours by car"), M("Who trains on Saturdays?", ["a boys' football team", "a women's choir", "the farmers"], "a boys' football team"),
          TF("The village leader's house has one storey.", "False"), M("What is never unusual at the grandmother's table?", ["a three-course meal", "fast food", "silence"], "a three-course meal"), G("A twenty-minute ___ away is a ten-hectare field.", "walk")]),
     "c1-ellipsis-substitution": ("Choosing a gift",
-        "'Which one do you prefer?' Tuya asked, pointing at two scarves. 'The blue one,' I said. 'I'd like to buy one too, but I can't afford to.' "
-        "'Neither can I,' she replied. 'Shall we ask Bat? He might know.' 'I think so.' We walked to the shop, where Bat was repairing a clock. "
+        "'Which one do you prefer?' Ruby asked, pointing at two scarves. 'The blue one,' I said. 'I'd like to buy one too, but I can't afford to.' "
+        "'Neither can I,' she replied. 'Shall we ask Jake? He might know.' 'I think so.' We walked to the shop, where Jake was repairing a clock. "
         "'Do you know a good place for presents?' 'I do. There is one near the station, if you don't mind walking.' 'I don't.' "
-        "He smiled. 'And so do I, actually; I'll join you after lunch.' We bought a scarf and a book, and Tuya wrapped both. 'I wanted to,' she said, 'and now I have.'",
-        [M("Which scarf does the writer prefer?", ["the blue one", "the red one", "the green one"], "the blue one"), M("Where is Bat?", ["in a shop repairing a clock", "at the station", "at home"], "in a shop repairing a clock"),
+        "He smiled. 'And so do I, actually; I'll join you after lunch.' We bought a scarf and a book, and Ruby wrapped both. 'I wanted to,' she said, 'and now I have.'",
+        [M("Which scarf does the writer prefer?", ["the blue one", "the red one", "the green one"], "the blue one"), M("Where is Jake?", ["in a shop repairing a clock", "at the station", "at home"], "in a shop repairing a clock"),
          TF("There is a good place for presents near the station.", "True"), M("What did they buy?", ["a scarf and a book", "a clock", "a bag"], "a scarf and a book"), G("'Neither can I,' she ___.", "replied")]),
 }
