@@ -8,10 +8,11 @@ from app.seed.phrases_scenes import SCENE_PLAN
 from app.core.errors import subscription_required
 from app.services import tts
 from app.services.access import get_access_state
+from app.api.english_only import EnglishOnlyRoute
 
 FREE_TOPICS = {"shop", "airport"}  # open to everybody (At the mall, At the airport); the rest are for members
 
-router = APIRouter(prefix="/phrases", tags=["phrases"])
+router = APIRouter(route_class=EnglishOnlyRoute, prefix="/phrases", tags=["phrases"])
 
 
 def _topic(t: dict, have: set[str] | None = None) -> dict:

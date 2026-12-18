@@ -11,8 +11,9 @@ from app.models import AIFeedback, Answer, Question, SpeakingAttempt, WritingSub
 from app.models.enums import AIFeedbackTarget
 from app.services import ai_feedback, grading, learning_engine
 from app.services.activity import record_activity
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(tags=["review"])
+router = APIRouter(route_class=EnglishOnlyRoute, tags=["review"])
 
 
 class RetryIn(BaseModel):

@@ -2,7 +2,7 @@ import uuid
 from typing import Annotated
 
 import jwt
-from fastapi import Depends
+from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
@@ -21,7 +21,7 @@ def _unauthorized(msg: str = "Not authenticated") -> AppError:
     return AppError("unauthorized", msg, 401, "Нэвтрэх шаардлагатай")
 
 
-def get_current_user(db: DB, creds: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]) -> User:
+def get_current_user(request: Request, db: DB, creds: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]) -> User:
     if creds is None or creds.scheme.lower() != "bearer":
         raise _unauthorized()
     try:
@@ -36,6 +36,8 @@ def get_current_user(db: DB, creds: Annotated[HTTPAuthorizationCredentials | Non
     if sid and user.active_session_id and str(user.active_session_id) != sid and user.role != Role.admin:
         raise AppError("session_replaced", "This account was signed in on another device. Please sign in again.", 401,
                        "Таны хаягаар өөр төхөөрөмж дээр нэвтэрсэн тул энэ холболт хаагдлаа. Дахин нэвтэрнэ үү.")
+    from app.services import mn_policy
+    request.state.english_only = mn_policy.student_english_only(user)  # read by EnglishOnlyRoute
     return user
 
 

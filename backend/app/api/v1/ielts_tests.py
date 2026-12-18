@@ -8,8 +8,9 @@ from app.core.errors import AppError
 from app.services import ielts_tests, tts
 from app.services.access import get_access_state
 from app.services.levels import ielts_level_locked
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(prefix="/ielts-tests", tags=["ielts-tests"])
+router = APIRouter(route_class=EnglishOnlyRoute, prefix="/ielts-tests", tags=["ielts-tests"])
 
 
 class SubmitIn(BaseModel):

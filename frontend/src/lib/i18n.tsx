@@ -77,12 +77,14 @@ const dict = {
 
 export type DictKey = keyof typeof dict;
 
-type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: DictKey, vars?: Record<string, string | number>) => string;
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; locked: boolean; setLocked: (v: boolean) => void; t: (k: DictKey, vars?: Record<string, string | number>) => string;
              pick: (en?: string | null, mn?: string | null) => string };
 const I18nContext = createContext<Ctx | null>(null);
 
 export function I18nProvider({ children, initial = "mn" }: { children: ReactNode; initial?: Lang }) {
-  const [lang, setLangState] = useState<Lang>(initial);
+  const [chosen, setLangState] = useState<Lang>(initial);
+  const [locked, setLocked] = useState(false); // B2+ students: the server sends no Mongolian, and the interface stays English too
+  const lang: Lang = locked ? "en" : chosen;
   useEffect(() => {
     const saved = window.localStorage.getItem("ip_lang");
     if (saved === "en" || saved === "mn") setLangState(saved);
@@ -95,7 +97,7 @@ export function I18nProvider({ children, initial = "mn" }: { children: ReactNode
     return s;
   }, [lang]);
   const pick = useCallback((en?: string | null, mn?: string | null) => (lang === "mn" ? mn || en : en || mn) ?? "", [lang]);
-  return <I18nContext.Provider value={{ lang, setLang, t, pick }}>{children}</I18nContext.Provider>;
+  return <I18nContext.Provider value={{ lang, setLang, locked, setLocked, t, pick }}>{children}</I18nContext.Provider>;
 }
 
 export function useI18n() {

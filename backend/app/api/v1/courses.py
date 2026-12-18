@@ -11,8 +11,9 @@ from app.schemas.content import CourseDetail, CourseSummary, LessonDetail
 from app.services.access import get_access_state
 from app.services.levels import course_level_locked, course_scope
 from app.services import curriculum, mn_policy
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(tags=["courses"])
+router = APIRouter(route_class=EnglishOnlyRoute, tags=["courses"])
 
 
 @router.get("/courses", response_model=list[CourseSummary])

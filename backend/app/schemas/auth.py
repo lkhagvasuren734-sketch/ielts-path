@@ -117,3 +117,4 @@ class MeOut(BaseModel):
     has_password: bool
     has_google: bool
     email_enabled: bool = False
+    english_only: bool = False

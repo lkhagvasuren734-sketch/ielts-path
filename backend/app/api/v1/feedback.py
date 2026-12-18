@@ -13,8 +13,9 @@ from app.models import FeedbackMessage, User
 from app.models.enums import NotificationType
 from app.services.access import utcnow
 from app.services.notifications import notify
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(tags=["feedback"])
+router = APIRouter(route_class=EnglishOnlyRoute, tags=["feedback"])
 
 
 class FeedbackIn(BaseModel):

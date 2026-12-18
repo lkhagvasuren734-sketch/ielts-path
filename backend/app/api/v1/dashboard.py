@@ -2,8 +2,9 @@ from fastapi import APIRouter
 
 from app.api.deps import DB, CurrentUser
 from app.services.dashboard import build_dashboard
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(tags=["dashboard"])
+router = APIRouter(route_class=EnglishOnlyRoute, tags=["dashboard"])
 
 
 @router.get("/dashboard")

@@ -11,7 +11,7 @@ import type { Me } from "@/lib/types";
 
 export default function ProfilePage() {
   const { me, reload } = useMe();
-  const { t, lang, setLang } = useI18n();
+  const { t, lang, setLang, locked } = useI18n();
   const mn = lang === "mn";
   const [form, setForm] = useState(() => ({
     full_name: me?.user.full_name ?? "", target_band: me?.profile?.target_band ?? "6.5",
@@ -72,7 +72,7 @@ export default function ProfilePage() {
           <label className="label" htmlFor="n">{t("auth.name")}</label>
           <input id="n" className="input" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} />
         </div>
-        <div>
+        {!locked && <div>
           <span className="label">{mn ? "Интерфейсийн хэл" : "Interface language"}</span>
           <div className="flex gap-2">
             {(["mn", "en"] as const).map((l) => (
@@ -82,7 +82,7 @@ export default function ProfilePage() {
               </button>
             ))}
           </div>
-        </div>
+        </div>}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="b">{mn ? "Зорилтот IELTS оноо" : "Target IELTS band"}</label>

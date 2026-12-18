@@ -9,8 +9,9 @@ from app.core.errors import not_found
 from app.models import AssessmentAttempt, AssessmentResult
 from app.models.enums import AttemptStatus
 from app.services import placement
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(prefix="/placement", tags=["placement"])
+router = APIRouter(route_class=EnglishOnlyRoute, prefix="/placement", tags=["placement"])
 
 
 class PlacementAnswer(BaseModel):

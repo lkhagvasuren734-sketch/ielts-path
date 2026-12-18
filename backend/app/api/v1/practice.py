@@ -6,8 +6,9 @@ from app.api.deps import DB, CurrentUser
 from app.schemas.practice import ExerciseResult, ExerciseSubmitIn
 from app.services import ai_feedback
 from app.services.practice import submit_exercise
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(tags=["practice"])
+router = APIRouter(route_class=EnglishOnlyRoute, tags=["practice"])
 
 
 @router.post("/exercises/{exercise_id}/submit", response_model=ExerciseResult)

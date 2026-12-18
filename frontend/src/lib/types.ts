@@ -38,6 +38,7 @@ export interface Me {
   has_password: boolean;
   has_google: boolean;
   email_enabled?: boolean;
+  english_only?: boolean;
 }
 
 export interface LessonSummary {

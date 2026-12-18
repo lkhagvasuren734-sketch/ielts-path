@@ -7,8 +7,9 @@ from app.api.deps import DB, CurrentUser
 from app.core.errors import not_found
 from app.services import level_test, tts
 from app.services.access import get_access_state
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(prefix="/level-test", tags=["level-test"])
+router = APIRouter(route_class=EnglishOnlyRoute, prefix="/level-test", tags=["level-test"])
 
 
 class SubmitIn(BaseModel):

@@ -4,8 +4,9 @@ from pydantic import BaseModel, Field
 
 from app.api.deps import DB, CurrentUser, PremiumUser
 from app.services import goal_plan, reports, study_plan
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(tags=["plan"])
+router = APIRouter(route_class=EnglishOnlyRoute, tags=["plan"])
 
 
 class PlanIn(BaseModel):

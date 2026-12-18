@@ -5,8 +5,9 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import DB, CurrentUser
 from app.services import level_exam
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(tags=["level-exams"])
+router = APIRouter(route_class=EnglishOnlyRoute, tags=["level-exams"])
 
 
 @router.get("/level-exams/results")

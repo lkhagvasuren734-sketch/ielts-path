@@ -6,8 +6,9 @@ from pydantic import BaseModel, Field
 from app.api.deps import DB, PremiumUser
 from app.models.enums import VocabStatus
 from app.services import vocabulary
+from app.api.english_only import EnglishOnlyRoute
 
-router = APIRouter(prefix="/vocabulary", tags=["vocabulary"])
+router = APIRouter(route_class=EnglishOnlyRoute, prefix="/vocabulary", tags=["vocabulary"])
 
 
 class ReviewIn(BaseModel):

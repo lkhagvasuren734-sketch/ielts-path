@@ -13,12 +13,13 @@ export function MeProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Me | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  const { setLang } = useI18n();
+  const { setLang, setLocked } = useI18n();
 
   const reload = useCallback(async () => {
     try {
       const m = await api.get<Me>("/auth/me");
       setMe(m);
+      setLocked(!!m.english_only);
       if (!window.localStorage.getItem("ip_lang")) setLang(m.user.preferred_language);
       return m;
     } catch (e) {
@@ -30,7 +31,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, [router, setLang]);
+  }, [router, setLang, setLocked]);
 
   const logout = useCallback(async () => {
     await api.auth("logout").catch(() => undefined);

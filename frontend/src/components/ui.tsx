@@ -14,7 +14,8 @@ export function Logo({ className = "", href = "/" }: { className?: string; href?
 }
 
 export function LanguageToggle({ compact = false }: { compact?: boolean }) {
-  const { lang, setLang } = useI18n();
+  const { lang, setLang, locked } = useI18n();
+  if (locked) return null; // B2+ students: English only
   return (
     <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-semibold" role="group" aria-label="Language">
       {(["mn", "en"] as const).map((l) => (
