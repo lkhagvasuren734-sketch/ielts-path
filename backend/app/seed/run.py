@@ -250,7 +250,7 @@ def _content_hash() -> str:
     import hashlib
     from pathlib import Path
     h = hashlib.sha256()
-    for f in sorted(Path(__file__).parent.glob("*.py")):
+    for f in sorted([*Path(__file__).parent.glob("*.py"), *Path(__file__).parent.glob("*.json")]):
         h.update(f.name.encode())
         h.update(f.read_bytes())
     h.update((os.environ.get("ADMIN_EMAIL") or "").encode())
@@ -437,6 +437,8 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         rename_names_in_database(db)
         from app.seed.grammar_patches import apply_grammar_patches
         apply_grammar_patches(db)
+        from app.seed.v4_units import import_v4_units
+        import_v4_units(db)
         apply_mongolian_review(db)
         if create_admin:
             ensure_admin(db)

@@ -40,7 +40,11 @@ def _split(full):
 
 
 def _build():
+    from app.seed.v4_mocks import build_tests  # sets 11 and 12: the two original full mocks
     tests = []
+    for full in build_tests():
+        tests.append(full)
+        tests.extend(_split(full))
     for n in sorted(SETS):
         ext = next(m for m in EXT if n in m.L)
         s = SETS[n]

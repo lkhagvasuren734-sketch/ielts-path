@@ -42,15 +42,15 @@ def _keys(slug):
     return out
 
 
-def test_ten_sets_four_skills_two_timed_parts_each():
-    assert len(TESTS) == 150
+def test_twelve_sets_four_skills_two_timed_parts_each():
+    assert len(TESTS) == 180
     split = [t for t in TESTS if "-part-" in t["slug"]]
-    assert len(split) == 110 and all(len(t["content"]["parts"]) == 1 for t in split)
+    assert len(split) == 132 and all(len(t["content"]["parts"]) == 1 for t in split)
     for t in [t for t in TESTS if "-part-" not in t["slug"]]:
         parts = t["content"]["parts"]
         want = {"listening": 4, "reading": 3, "writing": 2, "speaking": 2}[t["skill"]]
         assert len(parts) == want and all(p["minutes"] > 0 for p in parts) and t["minutes"] == sum(p["minutes"] for p in parts)
-    for n in range(1, 11):
+    for n in range(1, 13):
         by = {t["skill"]: t for t in TESTS if t["content"]["set"] == n and "-part-" not in t["slug"]}
         assert set(by) == {"listening", "reading", "writing", "speaking"}
         assert [p["minutes"] for p in by["reading"]["content"]["parts"]] == [20, 20, 20]
@@ -63,7 +63,7 @@ def test_ten_sets_four_skills_two_timed_parts_each():
 def test_list_and_hidden_answer_key(client, seeded):
     h = auth_headers(register(client))
     tests = client.get(BASE, headers=h).json()
-    assert len(tests) == 150 and {t["skill"] for t in tests} == {"listening", "reading", "writing", "speaking"}
+    assert len(tests) == 180 and {t["skill"] for t in tests} == {"listening", "reading", "writing", "speaking"}
     assert next(t for t in tests if t["slug"] == "set-01-reading")["part_minutes"] == [20, 20, 20]
     body = client.get(f"{BASE}/set-01-listening", headers=h).json()
     assert body["question_count"] == 40 and "transcript" not in str(body) and [p["minutes"] for p in body["parts"]] == [8, 8, 7, 7]
@@ -101,7 +101,7 @@ def test_listening_all_correct_then_mixed_with_review(client, seeded):
 
 def test_every_reading_and_listening_set_scores_full_marks_with_its_own_key(client, seeded):
     h = auth_headers(register(client))
-    for n in range(1, 11):
+    for n in range(1, 13):
         for sk in ("listening", "reading"):
             slug = f"set-{n:02d}-{sk}"
             r = client.post(f"{BASE}/{slug}/submit", headers=h, json={"answers": _keys(slug)}).json()
