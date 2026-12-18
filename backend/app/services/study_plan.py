@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import AppError, not_found
 from app.models import DailyLearningPlan, LearningActivity, LessonProgress, StudentVocabulary, User
 from app.models.enums import ProgressStatus
-from app.services import adaptive, learning_engine, level_exam
+from app.services import adaptive, learning_engine, level_exam, personalisation
 from app.services.access import utcnow
 from app.services.activity import local_today
 
@@ -72,20 +72,35 @@ def _scale(items: list[dict], total: int) -> list[dict]:
 
 def generate_items(db: Session, user: User, total: int) -> tuple[list[dict], list[str]]:
     scores = learning_engine.skill_profile(db, user)
-    weights = adaptive.focus_weights(scores)
-    focus = sorted(weights, key=weights.get, reverse=True)[:2]
-    recs = learning_engine.recommend(db, user, limit=8)
+    shares = adaptive.focus_weights(scores, personalisation.SKILLS)
+    focus = personalisation.priorities(scores)      # weakest first, at most three
+    recs = learning_engine.recommend(db, user, limit=12)
     due = db.scalar(select(func.count()).select_from(StudentVocabulary).where(
         StudentVocabulary.user_id == user.id, StudentVocabulary.due_at <= utcnow())) or 0
     mistakes = len(learning_engine.mistakes_for_review(db, user.id, limit=30))
 
+    def score_text(skill: str, rank: int | None) -> tuple[str, str]:
+        v = scores.get(skill)
+        if v is None:
+            return (f"{skill.capitalize()} has not been measured yet: this practice also finds your level.",
+                    f"{SKILL_MN[skill]}-ийн түвшинг хараахан хэмжээгүй: энэ дасгал түвшинг тань тодорхойлно.")
+        tag_en = f"priority {rank + 1}" if rank is not None else "keeping it strong"
+        tag_mn = f"тэргүүлэх {rank + 1}" if rank is not None else "түвшнээ хадгалах"
+        return (f"{skill.capitalize()} is at {v:.0f}%: {tag_en}.", f"{SKILL_MN[skill]} {v:.0f}%: {tag_mn}.")
+
+    def weight(skill: str, scale: float) -> int:  # time follows need: weaker skill, bigger share
+        return max(3, round(shares[skill] * scale))
+
     items: list[dict] = []
-    vocab_target = min(20, max(8, due))
+    vocab_prio = "vocabulary" in focus
+    vocab_target = min(30 if vocab_prio else 20, max(8, due))
+    v_en, v_mn = ("Spaced repetition keeps new words in long-term memory.", "Давтлага шинэ үгсийг удаан хугацаанд санахад тусална.")
+    if vocab_prio:
+        a_en, a_mn = score_text("vocabulary", focus.index("vocabulary"))
+        v_en, v_mn = f"{a_en} {v_en}", f"{a_mn} {v_mn}"
     items.append({**_practice_item("vocab", "vocabulary", 0, f"Vocabulary review ({vocab_target} cards)",
-                                   f"Үгсийн давтлага ({vocab_target} карт)",
-                                   "Spaced repetition keeps new words in long-term memory.",
-                                   "Давтлага шинэ үгсийг удаан хугацаанд санахад тусална.",
-                                   auto=True, target=vocab_target), "_w": 10})
+                                   f"Үгсийн давтлага ({vocab_target} карт)", v_en, v_mn,
+                                   auto=True, target=vocab_target), "_w": weight("vocabulary", 70) + (6 if vocab_prio else 0)})
     used: set[str] = set()
     if recs:
         main = recs[0]
@@ -106,33 +121,40 @@ def generate_items(db: Session, user: User, total: int) -> tuple[list[dict], lis
                       "title": it["title"], "title_mn": it["title_mn"],
                       "reason_en": f"{r.level} exam {label_en}: {it['reason_en']}", "reason_mn": f"{r.level} шалгалтын {label_mn}: {it['reason_mn']}",
                       "link": it["link"], "auto": True, "completed": False, "after": r.created_at.isoformat(), "_w": 15})
-    # One lesson for each focus (weakest) skill, if a lesson for it is available.
-    for n, skill in enumerate(focus):
-        if skill == "vocabulary":  # the vocabulary review already covers it: give it more time instead
-            items[0]["_w"] += 5
-            continue
+
+    def pick(skill: str) -> dict | None:
         l = next((r for r in recs if _skill(r) == skill and str(r["id"]) not in used), None)
-        why_en = f"{skill.capitalize()} is one of your weakest skills right now."
-        why_mn = f"{SKILL_MN[skill]} одоогоор таны сул чадваруудын нэг."
         if l:
             used.add(str(l["id"]))
-            items.append({**_lesson_item(f"focus_{n}", l, 0, why_en, why_mn), "_w": 10})
+        return l
+
+    # Priority skills (the weakest up to three): a lesson each, and the top ones also an extra practice block.
+    # Time is split by need, so a student weak in writing and listening gets a different day from one weak in grammar.
+    for n, skill in enumerate(focus):
+        if skill == "vocabulary":  # the vocabulary review already covers it (and is longer)
+            continue
+        why_en, why_mn = score_text(skill, n)
+        l = pick(skill)
+        if l:
+            items.append({**_lesson_item(f"focus_{n}", l, 0, why_en, why_mn), "_w": weight(skill, 70)})
         else:
             items.append({**_practice_item(f"focus_{n}", skill, 0, f"{skill.capitalize()} practice",
-                                           f"{SKILL_MN[skill]} дасгал", why_en, why_mn), "_w": 10})
-    # Keep the four IELTS skills ticking over, preferring ones not already covered.
+                                           f"{SKILL_MN[skill]} дасгал", why_en, why_mn), "_w": weight(skill, 70)})
+        if n < 2:
+            items.append({**_practice_item(f"boost_{n}", skill, 0, f"Extra {skill} practice",
+                                           f"Нэмэлт {SKILL_MN[skill].lower()} дасгал", why_en, why_mn), "_w": weight(skill, 40)})
+    # Every other skill still ticks over each day, with a smaller share.
     covered = {i["skill"] for i in items}
-    for skill, w in (("listening", 10), ("reading", 10), ("writing", 10), ("speaking", 5)):
+    for skill in ("listening", "reading", "writing", "speaking", "grammar"):
         if skill in covered:
             continue
-        l = next((r for r in recs if _skill(r) == skill and str(r["id"]) not in used), None)
-        why_en, why_mn = "Daily contact with every skill.", "Чадвар бүрийг өдөр бүр хөгжүүлэх."
+        why_en, why_mn = score_text(skill, None)
+        l = pick(skill)
         if l:
-            used.add(str(l["id"]))
-            items.append({**_lesson_item(f"skill_{skill}", l, 0, why_en, why_mn), "_w": w})
+            items.append({**_lesson_item(f"skill_{skill}", l, 0, why_en, why_mn), "_w": weight(skill, 40)})
         else:
             items.append({**_practice_item(f"skill_{skill}", skill, 0, f"{skill.capitalize()} practice",
-                                           f"{SKILL_MN[skill]} дасгал", why_en, why_mn), "_w": w})
+                                           f"{SKILL_MN[skill]} дасгал", why_en, why_mn), "_w": weight(skill, 40)})
         covered.add(skill)
     if mistakes:
         items.append({**_practice_item("mistakes", "grammar", 0, f"Review {min(mistakes, 10)} past mistakes",
@@ -143,7 +165,7 @@ def generate_items(db: Session, user: User, total: int) -> tuple[list[dict], lis
     # Short sessions keep only the highest-value items (5 min each at minimum).
     max_items = max(2, min(len(items), total // 8))
     if len(items) > max_items:
-        keep = [i for i in items if i["key"] in ("main_lesson", "exam_plan", "vocab", "focus_0")]
+        keep = [i for i in items if i["key"] in ("main_lesson", "exam_plan", "vocab", "focus_0", "boost_0", "focus_1")]
         rest = [i for i in items if i not in keep]
         items = (keep + rest)[:max_items]
     return _scale(items, total), focus

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DailyPlan } from "@/components/DailyPlan";
+import { SkillPriorities } from "@/components/SkillPriorities";
 import { XpCard, type Gamification } from "@/components/XpCard";
 import { Icon } from "@/components/icons";
 import { ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
@@ -80,6 +81,7 @@ export default function DashboardPage() {
         </section>
       )}
 
+      <SkillPriorities />
       <DailyPlan />
 
       {(d.repeated_mistakes.length > 0 || d.reassessment_due) && (
