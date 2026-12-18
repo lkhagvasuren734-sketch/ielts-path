@@ -7,7 +7,7 @@ export type Phrase = { en: string; mn: string; voice: string; audio: string; has
 
 /** One sentence at a time. Tap the middle to hear it again, the right side for the next card, the left side for the
  * previous one (arrow keys and swiping work too). A question and its answer are read by two different voices. */
-export function PhraseCards({ scene, phrases, pictures, mn = true }: { scene: string; phrases: Phrase[]; pictures?: number; mn?: boolean }) {
+export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slug?: string; scene: string; phrases: Phrase[]; pictures?: number; mn?: boolean }) {
   const [i, setI] = useState(0);
   const [started, setStarted] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -19,8 +19,16 @@ export function PhraseCards({ scene, phrases, pictures, mn = true }: { scene: st
     audio.current?.pause();
     if (typeof window !== "undefined") window.speechSynthesis?.cancel();
   };
-  const speak = useCallback(async (ph: Phrase) => {
+  const speak = useCallback(async (ph: Phrase, index: number) => {
     stop();
+    if (slug) {  // recorded human/studio voice files, when added: /practical/audio/<topic>-<NN>.mp3
+      try {
+        const a = new Audio(`/practical/audio/${slug}-${String(index + 1).padStart(2, "0")}.mp3`);
+        audio.current = a;
+        await a.play();
+        return;
+      } catch { /* no recording for this sentence: use the generated voice */ }
+    }
     try {
       if (ph.has_audio) {
         let url = cache.current.get(ph.audio);
@@ -43,9 +51,9 @@ export function PhraseCards({ scene, phrases, pictures, mn = true }: { scene: st
     u.rate = 0.9;
     u.pitch = ph.voice === "b" ? 0.8 : 1.15;
     synth.speak(u);
-  }, []);
+  }, [slug]);
 
-  useEffect(() => { if (started && p) void speak(p); }, [i, started, p, speak]);
+  useEffect(() => { if (started && p) void speak(p, i); }, [i, started, p, speak]);
   useEffect(() => () => { stop(); cache.current.forEach((u) => URL.revokeObjectURL(u)); }, []);
   // Warm the next card so the voice starts at once.
   useEffect(() => {
@@ -58,7 +66,7 @@ export function PhraseCards({ scene, phrases, pictures, mn = true }: { scene: st
 
   const go = useCallback((d: number) => { setStarted(true); setI((x) => Math.min(phrases.length - 1, Math.max(0, x + d))); }, [phrases.length]);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === " ") { e.preventDefault(); setStarted(true); void speak(phrases[i]); } };
+    const k = (e: KeyboardEvent) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === " ") { e.preventDefault(); setStarted(true); void speak(phrases[i], i); } };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [go, i, phrases, speak]);
@@ -68,7 +76,7 @@ export function PhraseCards({ scene, phrases, pictures, mn = true }: { scene: st
     const x = (e.clientX - r.left) / r.width;
     if (x > 0.7) go(1);
     else if (x < 0.3) go(-1);
-    else { setStarted(true); void speak(p); }
+    else { setStarted(true); void speak(p, i); }
   };
   if (!p) return null;
   const isQuestion = p.en.trim().endsWith("?");
@@ -96,7 +104,7 @@ export function PhraseCards({ scene, phrases, pictures, mn = true }: { scene: st
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
         <button className="btn-secondary" disabled={i === 0} onClick={() => go(-1)}>← Өмнөх</button>
-        <button className="btn-primary" onClick={() => { setStarted(true); void speak(p); }}>🔊 Дахин сонсох</button>
+        <button className="btn-primary" onClick={() => { setStarted(true); void speak(p, i); }}>🔊 Дахин сонсох</button>
         <button className="btn-secondary" disabled={i === phrases.length - 1} onClick={() => go(1)}>Дараах →</button>
       </div>
     </div>
