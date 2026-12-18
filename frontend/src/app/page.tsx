@@ -45,7 +45,7 @@ export default function Landing() {
           <Logo />
           <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
             <a href="#courses" className="hover:text-sky-600">{t("Courses", "Хичээлүүд")}</a>
-            <a href="#journey" className="hover:text-sky-600">{t("How it works", "Хэрхэн ажилладаг")}</a>
+            <a href="#system" className="hover:text-sky-600">{t("How it works", "Хэрхэн ажилладаг")}</a>
             <a href="#pricing" className="hover:text-sky-600">{t("Pricing", "Үнэ")}</a>
           </nav>
           <div className="flex items-center gap-2 sm:gap-3">
@@ -156,6 +156,26 @@ export default function Landing() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section id="system" className="mx-auto max-w-6xl px-5 py-20">
+        <h2 className="text-3xl font-bold tracking-tight">{t("New learning system", "Шинэ суралцах систем")}</h2>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {([
+            [t("Placement assessment", "Түвшин тогтоох шалгалт"), t("Identify the learner's starting point and weak skills.", "Суралцагчийн эхлэх түвшин, сул чадваруудыг тодорхойлно.")],
+            [t("Personalized learning plan", "Хувийн суралцах төлөвлөгөө"), t("Recommend lessons based on individual mistakes.", "Хувь хүний алдаан дээр суурилан хичээл санал болгоно.")],
+            [t("Learn", "Суралцах"), t("Grammar, vocabulary, explanations and examples.", "Дүрэм, үгсийн сан, тайлбар, жишээ.")],
+            [t("Practise", "Дадлага хийх"), t("Interactive exercises and realistic conversations.", "Интерактив дасгал, бодит нөхцөлтэй яриа.")],
+            [t("Apply", "Хэрэглэх"), t("Independent speaking and writing.", "Бие даан ярих, бичих.")],
+            [t("Feedback and review", "Санал хүсэлт ба давтлага"), t("Correct mistakes and review weak topics.", "Алдаагаа засаж, сул сэдвүүдээ давтана.")],
+          ] as const).map(([title, text], i) => (
+            <div key={title} className="card p-6">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sm font-bold text-sky-700">{i + 1}</span>
+              <h3 className="mt-4 text-lg font-bold">{title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{text}</p>
+            </div>
+          ))}
         </div>
       </section>
 
