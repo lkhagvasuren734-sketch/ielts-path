@@ -20,10 +20,13 @@ class Criterion(BaseModel):
 
 
 class Correction(BaseModel):
-    original: str
+    original: str  # an exact excerpt from the learner's own text
     corrected: str
     explanation_en: str
     explanation_mn: str
+    kind: Literal["error", "improvement", "uncertain"] = "error"  # a real error, a stylistic improvement, or a doubtful judgement
+    why_mn: str = ""  # Mongolian: why Mongolian speakers typically make this mistake (empty when it is not a typical one)
+    practice_en: str = ""  # one short new practice task on the same point, in a different context
 
 
 class WritingCriterion(Criterion):

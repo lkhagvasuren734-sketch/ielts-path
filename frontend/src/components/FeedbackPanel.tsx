@@ -5,7 +5,7 @@ import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
 type Criterion = { name: string; band: number; comment_en: string; comment_mn: string };
-type Correction = { original: string; corrected: string; explanation_en: string; explanation_mn: string };
+type Correction = { original: string; corrected: string; explanation_en: string; explanation_mn: string; kind?: "error" | "improvement" | "uncertain"; why_mn?: string; practice_en?: string };
 export type AIFeedbackData = {
   estimated_band: number; cefr_estimate: string; summary_en: string; summary_mn: string; criteria: Criterion[];
   strengths_en: string[]; strengths_mn: string[]; corrections: Correction[]; next_steps_en: string[]; next_steps_mn: string[];
@@ -117,6 +117,15 @@ export function FeedbackPanel({ kind, id, initial }: { kind: "writing" | "speaki
                   <li key={i} className="rounded-xl bg-slate-50 p-3">
                     <p><span className="text-red-700 line-through decoration-red-300">{c.original}</span> <span className="text-slate-400">→</span> <strong className="text-sage-700">{c.corrected}</strong></p>
                     <p className="mt-1 text-slate-600">{mn ? c.explanation_mn : c.explanation_en}</p>
+                    {c.kind && c.kind !== "error" && (
+                      <p className="mt-1 text-xs font-semibold text-slate-500">{c.kind === "improvement" ? (mn ? "Алдаа биш, сайжруулах санал" : "Not an error: a stylistic improvement") : (mn ? "Эргэлзээтэй: багшаас асуугаарай" : "Uncertain: ask a teacher")}</p>
+                    )}
+                    {mn && c.why_mn && (
+                      <p className="mt-2 rounded-lg bg-sky-50 px-3 py-2 text-slate-700"><span className="font-semibold text-sky-700">Яагаад ийм алдаа гардаг вэ? </span>{c.why_mn}</p>
+                    )}
+                    {c.practice_en && (
+                      <p className="mt-2 text-slate-700"><span className="font-semibold text-navy-900">{mn ? "Дадлага: " : "Try it: "}</span>{c.practice_en}</p>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -131,6 +140,7 @@ export function FeedbackPanel({ kind, id, initial }: { kind: "writing" | "speaki
           {ai.improved_version && (
             <details className="rounded-xl bg-sage-50 p-3">
               <summary className="cursor-pointer font-semibold text-sage-700">{mn ? "Сайжруулсан хувилбар" : "Improved version"}</summary>
+              <p className="mt-2 text-xs text-slate-500">{mn ? "Эхлээд алдаагаа өөрөө засаж бичээд, дараа нь үзээрэй." : "Try rewriting your text yourself first, then compare."}</p>
               <p className="mt-2 whitespace-pre-line text-slate-800">{ai.improved_version}</p>
             </details>
           )}

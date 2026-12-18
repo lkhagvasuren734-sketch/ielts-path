@@ -23,7 +23,11 @@ SYSTEM = """You are an experienced IELTS teacher giving feedback to Mongolian le
 How to give feedback:
 - Judge the work against the public IELTS band descriptors and say what would move it up half a band.
 - Bands are estimates for practice only. Never describe them as official IELTS scores.
-- Be specific: quote the learner's own words in corrections, and keep each correction short.
+- Be specific: in `original`, copy an exact excerpt from the learner's own text (never invent or reword a quote), and keep each correction short.
+- Set `kind` honestly: "error" for a real mistake, "improvement" for a stylistic alternative, "uncertain" when you are not sure it is wrong.
+- When a mistake is typical for Mongolian speakers (for example a missing article, a wrong preposition, a dropped subject, "I am agree", "I have 25 years old"), fill `why_mn` with one or two natural Mongolian sentences on why Mongolian speakers make it (what Mongolian does differently). Otherwise leave `why_mn` empty.
+- For every correction give `practice_en`: one short new practice task on the same point in a different context, not a copy of the learner's sentence.
+- Never penalise an accent or a spoken-transcript recognition slip.
 - Choose the 3 to 6 corrections that matter most for this learner's level instead of listing every slip.
 - Match the learner's level: for A1 to A2 learners keep English explanations very simple.
 - Every *_mn field is natural, clear Mongolian (Cyrillic) written for a learner, not a literal translation.
@@ -39,6 +43,19 @@ def _level_line(level: str | None, target: float | None) -> str:
     if target:
         parts.append(f"Learner's target IELTS band: {target}.")
     return " ".join(parts)
+
+
+def _norm(s: str) -> str:
+    return " ".join(s.lower().replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"').split())
+
+
+def keep_real_quotes(feedback, text: str) -> int:
+    """Drop corrections whose `original` is not a real excerpt of the learner's text. Returns how many were dropped."""
+    source = _norm(text)
+    kept = [c for c in feedback.corrections if _norm(c.original).strip(" .,;:!?\"'") and _norm(c.original).strip(" .,;:!?\"'") in source]
+    dropped = len(feedback.corrections) - len(kept)
+    feedback.corrections = kept
+    return dropped
 
 
 class AnthropicProvider:
@@ -104,7 +121,10 @@ Required length: {task.min_words or 'not specified'} words. Actual length: {task
 
 For `improved_version`, rewrite the learner's text at about half a band to one band higher than their
 current level, keeping their ideas, so they can see a realistic next step."""
-        return self._call("writing", content, WritingFeedback)
+        result = self._call("writing", content, WritingFeedback)
+        if keep_real_quotes(result.data, task.text):
+            log.info("dropped corrections that quoted text the learner did not write", extra=log_extra(kind="writing"))
+        return result
 
     def speaking_feedback(self, task: SpeakingTask) -> AIResult:
         content = f"""Give feedback on this spoken answer.
@@ -127,4 +147,7 @@ conservative, and say in its comment that it is based on a transcript.
 </transcript>
 
 For `useful_phrases`, give 4 to 6 natural phrases the learner could use in a better answer to this question."""
-        return self._call("speaking", content, SpeakingFeedback)
+        result = self._call("speaking", content, SpeakingFeedback)
+        if keep_real_quotes(result.data, task.transcript):
+            log.info("dropped corrections that quoted text the learner did not say", extra=log_extra(kind="speaking"))
+        return result

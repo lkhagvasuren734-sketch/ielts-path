@@ -260,3 +260,16 @@ def test_ielts_writing_is_tagged_as_ielts_task(client, db, seeded, fake_ai):
     client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h,
                 json={"answers": [{"question_id": q["id"], "text": essay} for q in ex["questions"]]})
     assert fake_ai.calls[-1].task_type == "ielts_task2" and fake_ai.calls[-1].min_words == 250
+
+
+def test_corrections_must_quote_the_learners_own_words():
+    from app.services.ai.anthropic_provider import keep_real_quotes
+    fb = _wfb()
+    fb.corrections = [
+        {"original": "he like", "corrected": "he likes", "explanation_en": "a", "explanation_mn": "а"},
+        {"original": "she were happy", "corrected": "she was happy", "explanation_en": "b", "explanation_mn": "б"},
+    ]
+    fb = WritingFeedback.model_validate(fb.model_dump())
+    assert keep_real_quotes(fb, "My brother he like football.") == 1  # the second quote was never written
+    assert [c.original for c in fb.corrections] == ["he like"]
+    assert fb.corrections[0].kind == "error" and fb.corrections[0].why_mn == "" and fb.corrections[0].practice_en == ""
