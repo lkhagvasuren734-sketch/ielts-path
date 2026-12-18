@@ -48,7 +48,7 @@ A0_VOCAB = {
         W("Japanese", "adjective", "from Japan", "япон", "I like Japanese food."),
         W("Korean", "adjective", "from Korea", "солонгос", "He is Korean."),
         W("American", "adjective", "from the United States", "америк", "My friend is American."),
-        W("from", "preposition", "a word for the place where someone starts or lives", "-аас, -ээс", "I am from Ulaanbaatar."),
+        W("from", "preposition", "a word for the place where someone starts or lives", "-аас, -ээс", "I am from Manchester."),
     ],
     "things_prices": [
         W("pen", "noun", "a thing you write with", "үзэг", "Can I use your pen?"),

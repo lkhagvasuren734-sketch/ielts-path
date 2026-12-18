@@ -95,10 +95,10 @@ LISTEN = {
          M("What might Leo do in the afternoon?", ["go to the gym", "visit his grandmother", "buy a ticket"], "go to the gym"),
          TF("Kate thinks the train will be empty.", "False"), G("Leo will pay her back ___.", "tomorrow")]),
     "conditionals": ("Weekend plans",
-        "Mia: What are you doing on Sunday, Noah? Noah: If the weather's good, I'll go to Khuvsgul with some friends. If it rains, I'll stay in and finish my project. "
+        "Mia: What are you doing on Sunday, Noah? Noah: If the weather's good, I'll go to Windermere with some friends. If it rains, I'll stay in and finish my project. "
         "Mia: And if you finish it early? Noah: If I finish early, I'll cook dinner for everyone. If I could choose, I'd spend a whole month there. Mia: What if you lost your job? "
         "Noah: If I lost my job, I'd probably be sad, but I'd look for something outdoors. Mia: Unless you win the lottery! Noah: Even then I'd stay in the same city. If I had the money, I'd buy a boat for the lake.",
-        [M("What will Noah do if it rains?", ["finish his project", "go to Khuvsgul", "cook dinner"], "finish his project"),
+        [M("What will Noah do if it rains?", ["finish his project", "go to Windermere", "cook dinner"], "finish his project"),
          M("What would Noah do if he could choose?", ["spend a month at the lake", "move abroad", "buy a flat"], "spend a month at the lake"),
          M("What would he buy with the money?", ["a boat", "a house", "a car"], "a boat"),
          TF("Noah would leave the city if he won the lottery.", "False"), G("If he finishes early, he will ___ dinner.", "cook")]),

@@ -11,7 +11,7 @@ LISTEN = {
          M("How old is Jake?", ["twelve", "ten", "fifteen"], "twelve"), TF("Anna is from England.", "True"), G("Jake is ___ years old.", ["twelve", "12"])]),
     "a0-be-questions": ("At the airport",
         "Officer: Good morning. What's your name, please? Woman: I'm Maria Lopez. Officer: Where are you from, Maria? Woman: I'm from Spain. Officer: Are you a student? "
-        "Woman: No, I'm not. I'm a doctor. Officer: Is this your first visit? Woman: Yes, it is. Officer: Enjoy your stay in Ulaanbaatar.",
+        "Woman: No, I'm not. I'm a doctor. Officer: Is this your first visit? Woman: Yes, it is. Officer: Enjoy your stay in Manchester.",
         [M("What is the woman's job?", ["a doctor", "a student", "a teacher"], "a doctor"), M("Where is she from?", ["Spain", "Italy", "Mexico"], "Spain"),
          M("Is it her first visit?", ["Yes, it is.", "No, it isn't.", "She doesn't say."], "Yes, it is."), TF("Maria is a student.", "False"), G("The officer says: Enjoy your ___.", "stay")]),
     "a0-this-that-prices": ("In a shop",
@@ -61,7 +61,7 @@ LISTEN = {
          M("How did they get home?", ["by taxi", "by bus", "on foot"], "by taxi"), TF("Noah went to the city too.", "False"), G("They bought some ___.", "shoes")]),
     "a0-going-to": ("Weekend plans",
         "Mia: What are you going to do this weekend, Noah? Noah: I'm going to visit my uncle, Mia. Then I'm going to play football. Mia: Is it going to rain? Noah: No, it isn't. It's going to be sunny. "
-        "What about you? Mia: I'm going to go to Khuvsgul with my family. We're going to swim and take photos. Noah: Lucky you! Mia: We're going to leave on Friday night.",
+        "What about you? Mia: I'm going to go to Windermere with my family. We're going to swim and take photos. Noah: Lucky you! Mia: We're going to leave on Friday night.",
         [M("What is Noah going to visit?", ["his uncle", "a museum", "a lake"], "his uncle"), M("What will the weather be like?", ["sunny", "rainy", "windy"], "sunny"),
          M("When is Mia's family going to leave?", ["Friday night", "Saturday morning", "Sunday"], "Friday night"), TF("Mia is going to stay at home.", "False"), G("Mia's family is going to swim and take ___.", "photos")]),
 }

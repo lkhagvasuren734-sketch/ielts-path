@@ -5,9 +5,9 @@ from app.seed.builder import tfng as TF
 
 LISTEN = {
     "be-and-basic-sentences": ("Meeting a new classmate",
-        "Ryan: Hi! I'm Ryan. Are you new here? Darkhan: Yes, I am. My name is Darkhan. I'm from Ulaanbaatar. Ryan: Oh, I'm from Darkhan city! What a funny thing. Are you in my class? "
-        "Darkhan: I think so. I'm in class 7B. Ryan: Me too! The teacher is Mr Hall. He's very kind. Darkhan: Great. Is the school big? Ryan: Yes, it is. The library is on the second floor. Let me show you.",
-        [M("Where is Darkhan from?", ["Ulaanbaatar", "Darkhan city", "London"], "Ulaanbaatar"), M("Which class are they in?", ["7B", "7A", "8B"], "7B"),
+        "Ryan: Hi! I'm Ryan. Are you new here? Bristol: Yes, I am. My name is Bristol. I'm from Manchester. Ryan: Oh, I'm from Bristol city! What a funny thing. Are you in my class? "
+        "Bristol: I think so. I'm in class 7B. Ryan: Me too! The teacher is Mr Hall. He's very kind. Bristol: Great. Is the school big? Ryan: Yes, it is. The library is on the second floor. Let me show you.",
+        [M("Where is Bristol from?", ["Manchester", "Bristol city", "London"], "Manchester"), M("Which class are they in?", ["7B", "7A", "8B"], "7B"),
          M("Where is the library?", ["on the second floor", "on the first floor", "next to the gym"], "on the second floor"), TF("The teacher is kind.", "True"), G("The teacher's name is Mr ___.", "Hall")]),
     "present-simple": ("A day in Isabel's life",
         "Reporter: Isabel, tell us about your day. Isabel: I get up at half past six. I have breakfast with my mother, and then I take the bus to work. Reporter: What do you do? "
@@ -17,9 +17,9 @@ LISTEN = {
          M("When does she meet her friends?", ["on Fridays", "on Sundays", "every evening"], "on Fridays"), TF("Isabel finishes work at five.", "True"), G("Isabel works in a ___.", "bank")]),
     "present-continuous": ("What's happening?",
         "Tom: Hi Ann, are you at home? Ann: No, I'm at the station. The train is arriving now. What are you doing, Tom? Tom: I'm cooking. My cousins are watching TV, and the dog is sleeping. "
-        "Ann: It's very noisy here. People are shouting because the train is late. Tom: Are you waiting for Lisa? Ann: Yes, she's coming from Erdenet. Oh, I can see her! She's waving. Tom: Good. Bring her here.",
+        "Ann: It's very noisy here. People are shouting because the train is late. Tom: Are you waiting for Lisa? Ann: Yes, she's coming from Leeds. Oh, I can see her! She's waving. Tom: Good. Bring her here.",
         [M("Where is Ann?", ["at the station", "at home", "at work"], "at the station"), M("What is Tom doing?", ["cooking", "watching TV", "sleeping"], "cooking"),
-         M("Where is Lisa coming from?", ["Erdenet", "Darkhan", "the city"], "Erdenet"), TF("The train is on time.", "False"), G("Tom's dog is ___.", "sleeping")]),
+         M("Where is Lisa coming from?", ["Leeds", "Bristol", "the city"], "Leeds"), TF("The train is on time.", "False"), G("Tom's dog is ___.", "sleeping")]),
     "a1-past-simple": ("What did you do?",
         "Anna: Hi Leo, did you have a good weekend? Leo: Yes, I did. On Saturday I met my friends, and we played basketball. Then we went to a restaurant. Anna: What did you eat? "
         "Leo: I had noodles, and my friend ordered a big salad. Anna: Did you pay by card? Leo: No, I paid cash. On Sunday I stayed at home. I didn't go out because it rained. Anna: What did you do? Leo: I read a book and called my parents.",
@@ -74,9 +74,9 @@ LISTEN = {
         [M("How many sisters has Mia got?", ["two", "one", "three"], "two"), M("What has Mia's brother got?", ["a hamster", "a cat", "a dog"], "a hamster"),
          M("What has the boy got?", ["a dog", "a cat", "a goldfish"], "a dog"), TF("The boy's dog has got a name.", "False"), G("The dog is ___ years old.", ["two", "2"])]),
     "a1-question-words": ("The new student form",
-        "Secretary: Hello. I need to ask you some questions. What's your name? Boy: Chris. Secretary: How do you spell that? Boy: B-A-T-B-A-Y-A-R. Secretary: Where do you live? Boy: In Bayanzurkh district. "
+        "Secretary: Hello. I need to ask you some questions. What's your name? Boy: Chris. Secretary: How do you spell that? Boy: B-A-T-B-A-Y-A-R. Secretary: Where do you live? Boy: In Camden district. "
         "Secretary: When is your birthday? Boy: On the third of June. Secretary: Who is your teacher? Boy: Ms Reed. Secretary: Why do you want to join the club? Boy: Because I love music. Secretary: How old are you? Boy: Fourteen.",
-        [M("Where does the boy live?", ["in Bayanzurkh district", "in the city centre", "in Darkhan"], "in Bayanzurkh district"), M("When is his birthday?", ["3 June", "13 June", "3 July"], "3 June"),
+        [M("Where does the boy live?", ["in Camden district", "in the city centre", "in Bristol"], "in Camden district"), M("When is his birthday?", ["3 June", "13 June", "3 July"], "3 June"),
          M("Why does he want to join the club?", ["He loves music.", "His friends are there.", "He is bored."], "He loves music."), TF("The boy is fifteen.", "False"), G("His teacher is Ms ___.", "Reed")]),
     "a1-adverbs-frequency": ("A healthy life",
         "Presenter: Today I'm speaking with Dr Ana about healthy habits. Doctor, do you always eat breakfast? Doctor: Always. I never skip it. I usually have porridge and fruit. Presenter: Do you exercise? "

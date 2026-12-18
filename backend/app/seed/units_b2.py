@@ -162,7 +162,7 @@ TENSES_REVIEW = dict(
     speak=[("Talk about your past, your present life and your future plans in two minutes.", "Өнгөрсөн, одоогийн амьдрал, ирээдүйн төлөвлөгөөгөө 2 минутад ярина уу."),
            ("Describe a project you are working on: what you have done, what you are doing and what you will have finished by next month.", "Хийж буй төслөө тайлбарлана уу.")],
     check=[M("She usually ___ to work, but today she ___ the bus.", ["walks / is taking", "is walking / takes"], "walks / is taking"),
-           M("I ___ my keys! I can't find them anywhere.", ["have lost", "lost", "had lost"], "have lost"), M("We ___ in Darkhan when I was a child.", ["lived", "have lived", "had been living"], "lived"),
+           M("I ___ my keys! I can't find them anywhere.", ["have lost", "lost", "had lost"], "have lost"), M("We ___ in Bristol when I was a child.", ["lived", "have lived", "had been living"], "lived"),
            M("By the time you get this, I ___.", ["will have left", "will leave", "leave"], "will have left"), M("He ___ for three hours when he finally stopped.", ["had been running", "has run", "was run"], "had been running"),
            G("How long ___ you been studying English?", "have"), G("At this time next week, we ___ (lie) on a beach.", ["will be lying", "'ll be lying"]),
            M("How many tenses does English have?", ["8", "12", "16"], "12")],

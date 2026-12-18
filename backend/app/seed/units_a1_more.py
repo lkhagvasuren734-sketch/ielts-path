@@ -8,8 +8,8 @@ from app.seed.builder import transform as T
 
 PAST_SIMPLE = dict(
     slug="a1-past-simple", title="Past simple: regular and irregular verbs", title_mn="Өнгөрсөн цаг: энгийн ба зөрүүтэй үйл үг", topic="past_simple",
-    summary="Talk about finished actions: I visited Erdenet last year. We went by bus. Did you enjoy it?",
-    summary_mn="Дууссан үйлдлийн тухай ярих: I visited Erdenet last year. We went by bus. Did you enjoy it?",
+    summary="Talk about finished actions: I visited Leeds last year. We went by bus. Did you enjoy it?",
+    summary_mn="Дууссан үйлдлийн тухай ярих: I visited Leeds last year. We went by bus. Did you enjoy it?",
     rules=[("Regular verbs", "Add -ed (or -d): work → worked, live → lived, study → studied, stop → stopped.",
             "Энгийн үйл үгэнд -ed (эсвэл -d) залгана: worked, lived, studied, stopped."),
            ("Irregular verbs", "Some verbs change: go → went, see → saw, have → had, buy → bought, eat → ate, take → took, come → came.",
@@ -18,7 +18,7 @@ PAST_SIMPLE = dict(
             "Хоёр төрлийн үйл үгэнд did / didn't + үндсэн хэлбэр: I didn't go. Did you see him? What did you buy?")],
     form=[("We visited my aunt on Sunday.", "Бид ням гарагт нагац эгч дээрээ очсон."), ("She went to the market.", "Тэр захад явсан."),
           ("I didn't see the film.", "Би киног үзээгүй."), ("Did they come by bus?", "Тэд автобусаар ирсэн үү?")],
-    examples=[("Last summer I travelled to Khuvsgul. We stayed in a ger and we ate fresh fish.", "Өнгөрсөн зун би Хөвсгөлд аялсан. Бид гэрт буудаллаж, шинэ загас идсэн."),
+    examples=[("Last summer I travelled to Windermere. We stayed in a ger and we ate fresh fish.", "Өнгөрсөн зун би Виндермирд аялсан. Бид гэрт буудаллаж, шинэ загас идсэн."),
               ("He didn't have breakfast, so he was hungry.", "Тэр өглөөний хоол идээгүй тул өлссөн."),
               ("What did you do yesterday? I met my friends and we played basketball.", "Өчигдөр юу хийсэн бэ? Найзуудтайгаа уулзаад сагсан бөмбөг тоглосон.")],
     mistakes=[("I goed to school.", "I went to school.", "go is irregular: went.", "go нь зөрүүтэй: went."),
@@ -38,10 +38,10 @@ PAST_SIMPLE = dict(
     write=("Write 6 to 8 sentences about your last holiday or last weekend. Say where you went, what you did, what you ate and who was with you. Use at least three irregular verbs.",
            "Өнгөрсөн амралт эсвэл амралтын өдрийн тухай 6-8 өгүүлбэр бичнэ үү. Хаана очсон, юу хийсэн, юу идсэн, хэн хамт байсныг бич. Зөрүүтэй гурваас доошгүй үйл үг ашигла.", 50),
     speak=[("What did you do last weekend?", "Өнгөрсөн амралтаар юу хийсэн бэ?"), ("Tell me about your last holiday. Where did you go and what did you see?", "Сүүлд амарсан аялалынхаа тухай ярь. Хаана очиж юу үзсэн бэ?")],
-    read=("A trip to Terelj",
-          "Last Saturday, James and his friends went to Terelj. They left Ulaanbaatar at eight o'clock and arrived at ten. The weather was sunny, so they walked in the mountains for three hours. "
+    read=("A trip to Snowdonia",
+          "Last Saturday, James and his friends went to Snowdonia. They left Manchester at eight o'clock and arrived at ten. The weather was sunny, so they walked in the mountains for three hours. "
           "At lunchtime they made a fire and cooked meat and potatoes. James took a lot of photos. In the evening they were tired, but they were very happy. They came home by bus and went to bed early.",
-          [M("When did they go to Terelj?", ["last Saturday", "last Sunday", "yesterday"], "last Saturday"), M("How did they come home?", ["by bus", "by car", "on foot"], "by bus"),
+          [M("When did they go to Snowdonia?", ["last Saturday", "last Sunday", "yesterday"], "last Saturday"), M("How did they come home?", ["by bus", "by car", "on foot"], "by bus"),
            M("What did they cook?", ["fish and rice", "meat and potatoes", "soup"], "meat and potatoes"), TF("The weather was rainy.", "False"),
            G("James took a lot of ___.", "photos")]),
     listen=("What did you do?",
@@ -49,7 +49,7 @@ PAST_SIMPLE = dict(
             "Ann: Nice! And on Sunday? Jake: I stayed at home. I didn't go out because it rained. I watched a film and I read a book. Ann: Which film did you watch? Jake: A funny one about a dog.",
             [M("Who did Jake visit on Saturday?", ["his friends", "his grandparents", "his teacher"], "his grandparents"), M("What did Jake do on Sunday?", ["He went to the park.", "He stayed at home.", "He went shopping."], "He stayed at home."),
              TF("It was sunny on Sunday.", "False"), M("What was the film about?", ["a dog", "a cat", "a car"], "a dog"), G("Jake helped his grandfather in the ___.", "garden")]),
-    check=[M("We ___ to Darkhan last year.", ["went", "goed", "go"], "went"), M("She ___ me yesterday.", ["called", "calls", "calling"], "called"),
+    check=[M("We ___ to Bristol last year.", ["went", "goed", "go"], "went"), M("She ___ me yesterday.", ["called", "calls", "calling"], "called"),
            M("I ___ eat meat. I'm vegetarian.", ["didn't", "don't did", "wasn't"], "didn't"), G("___ they come to the party? No, they didn't.", "Did"),
            G("He ___ (have) a big breakfast this morning.", "had"), F("She didn't visited us.", ["She didn't visit us."]),
            M("Which is irregular?", ["see → saw", "walk → walked", "play → played"], "see → saw"), M("three days ___", ["ago", "last", "before"], "ago")],
@@ -57,8 +57,8 @@ PAST_SIMPLE = dict(
 
 COMPARATIVES = dict(
     slug="a1-comparatives-superlatives", title="Comparatives and superlatives", title_mn="Харьцуулсан ба дээд зэрэг", topic="comparison",
-    summary="Compare things and people: Ulaanbaatar is bigger than Darkhan. It is the biggest city in Mongolia.",
-    summary_mn="Юмс, хүмүүсийг харьцуулах: Ulaanbaatar is bigger than Darkhan. It is the biggest city in Mongolia.",
+    summary="Compare things and people: Manchester is bigger than Bristol. It is the biggest city in Mongolia.",
+    summary_mn="Юмс, хүмүүсийг харьцуулах: Manchester is bigger than Bristol. It is the biggest city in Mongolia.",
     rules=[("Comparative: -er / more", "Short adjectives add -er: tall → taller, cheap → cheaper, big → bigger, easy → easier. Long adjectives use more: more expensive, more interesting. Then use than.",
             "Богино тэмдэг нэр -er залгана: taller, cheaper, bigger, easier. Урт тэмдэг нэр more авна: more expensive. Дараа нь than."),
            ("Superlative: the -est / the most", "Short adjectives: the tallest, the cheapest, the biggest. Long adjectives: the most expensive, the most interesting.",
@@ -87,11 +87,11 @@ COMPARATIVES = dict(
            "Хоёр хот, хоёр спорт эсвэл хоёр найзаа харьцуулан 6 өгүүлбэр бичнэ үү. Харьцуулсан гурваас, дээд зэрэг хоёроос доошгүй ашигла.", 50),
     speak=[("Which is better for you: summer or winter? Why?", "Зун, өвлийн аль нь танд илүү тохиромжтой вэ? Яагаад?"), ("Who is the tallest person in your family? Who is the youngest?", "Танай гэр бүлд хамгийн өндөр хүн хэн бэ? Хамгийн залуу нь хэн бэ?")],
     read=("Two cities",
-          "Tokyo and Ulaanbaatar are very different. Tokyo is much bigger: about fourteen million people live there, but only about one and a half million live in Ulaanbaatar. "
-          "Tokyo is also warmer in winter, and Ulaanbaatar is the coldest capital city in the world. Food in Tokyo is more expensive, but the trains are faster and cleaner. "
-          "Many people say the people in both cities are friendly. For Ana, Ulaanbaatar is the best city because her family lives there.",
-          [M("Which city is bigger?", ["Tokyo", "Ulaanbaatar", "They are the same"], "Tokyo"), M("Which city is colder in winter?", ["Tokyo", "Ulaanbaatar", "Neither"], "Ulaanbaatar"),
-           M("Which has faster trains?", ["Tokyo", "Ulaanbaatar", "We don't know"], "Tokyo"), TF("Ana thinks Tokyo is the best city.", "False"),
+          "Tokyo and Manchester are very different. Tokyo is much bigger: about fourteen million people live there, but only about one and a half million live in Manchester. "
+          "Tokyo is also warmer in winter, and Manchester is the coldest capital city in the world. Food in Tokyo is more expensive, but the trains are faster and cleaner. "
+          "Many people say the people in both cities are friendly. For Ana, Manchester is the best city because her family lives there.",
+          [M("Which city is bigger?", ["Tokyo", "Manchester", "They are the same"], "Tokyo"), M("Which city is colder in winter?", ["Tokyo", "Manchester", "Neither"], "Manchester"),
+           M("Which has faster trains?", ["Tokyo", "Manchester", "We don't know"], "Tokyo"), TF("Ana thinks Tokyo is the best city.", "False"),
            G("Food in Tokyo is more ___.", "expensive")]),
     listen=("Which phone?",
             "Seller: Can I help you? Megan: Yes, I want a new phone. Seller: This one is the cheapest, but it is a bit slow. This one is more expensive, and it is faster. This is the most expensive, and it has the best camera. "

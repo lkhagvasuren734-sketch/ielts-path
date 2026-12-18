@@ -77,7 +77,7 @@ PRONOUNS_CONJ = dict(
            ("Conditional and time conjunctions", "provided / providing that, as long as, on condition that, unless (= if not), in case, supposing, whereas, whilst, no sooner … than, hardly … when.", "provided that, as long as, unless, in case.")],
     form=[("I prefer the blue one.", "Би цэнхрийг нь илүүд үздэг."), ("Provided that you pay, you can stay.", "Төлбөрөө төлвөл байж болно."), ("Whoever called, tell them I'm out.", "Хэн залгасан ч гэсэн би гадаа гэж хэл.")],
     examples=[("Take whichever seat you like.", "Дуртай суудлаа ав."), ("The climate here is milder than that of the north.", "Энд ууртай нь хойдынхоос зөөлөн."), ("He taught himself to code.", "Тэр өөрөө кодлож сурсан."), ("Unless it rains, we'll go.", "Бороо ороогүй л бол бид явна.")],
-    mistakes=[("The weather in Ulaanbaatar is colder than Seoul.", "The weather in Ulaanbaatar is colder than that of Seoul.", "Compare like with like: that of.", "Адилыг адилтай харьцуул: that of."),
+    mistakes=[("The weather in Manchester is colder than Seoul.", "The weather in Manchester is colder than that of Seoul.", "Compare like with like: that of.", "Адилыг адилтай харьцуул: that of."),
               ("Unless you don't hurry, you'll be late.", "Unless you hurry, you'll be late.", "unless already means 'if not'.", "unless = if not, давхар үгүйсгэхгүй."),
               ("She sat behind herself.", "She sat behind her.", "No reflexive after a preposition of place.", "Газрын угтвар үгийн дараа reflexive биш.")],
     tips=[("Use 'whereas' or 'while' to contrast two facts in one sentence: Urban areas are crowded, whereas rural areas are empty.", "whereas, while хоёр баримтыг эсрэгцүүлнэ.")],

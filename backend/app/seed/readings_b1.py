@@ -11,14 +11,14 @@ READINGS = {
         [M("How long has Alice lived in Prague?", ["a year", "two years", "six months"], "a year"), M("What has she learned to cook?", ["Czech food", "sushi", "Mongolian dumplings"], "Czech food"),
          TF("She has visited every region.", "False"), M("What has she just done?", ["booked a ticket home", "found a job", "moved flat"], "booked a ticket home"), G("Her mother has called her every Sunday ___ she left.", "since")]),
     "b1-present-perfect-vs-past-simple": ("A career in photography",
-        "Tuul became interested in photography when she was fifteen. She bought her first camera in 2015, and she took her first professional photos two years later. "
+        "Nick became interested in photography when she was fifteen. She bought her first camera in 2015, and she took her first professional photos two years later. "
         "Since then she has worked for three magazines and has travelled to more than twenty countries. Last year she won a national prize for a picture of a snow leopard. "
         "'I have never been so proud,' she says. She has just opened her own studio, and she has already received several orders. 'When did you realise this was your career?' asks a reporter. "
         "'In 2018, when a newspaper published my photos on its front page.'",
-        [M("When did Tuul buy her first camera?", ["in 2015", "in 2018", "last year"], "in 2015"), M("How many countries has she visited?", ["more than twenty", "ten", "three"], "more than twenty"),
+        [M("When did Nick buy her first camera?", ["in 2015", "in 2018", "last year"], "in 2015"), M("How many countries has she visited?", ["more than twenty", "ten", "three"], "more than twenty"),
          M("What did she win last year?", ["a national prize", "a camera", "a trip"], "a national prize"), TF("Her studio has already received orders.", "True"), G("She realised it was her career in ___.", "2018")]),
     "b1-present-perfect-continuous": ("Training for a marathon",
-        "Owen has been training for the Ulaanbaatar marathon for six months. He has been running four times a week, and he has been eating more carefully. 'I'm tired because I've been getting up at five o'clock,' he says. "
+        "Owen has been training for the Manchester marathon for six months. He has been running four times a week, and he has been eating more carefully. 'I'm tired because I've been getting up at five o'clock,' he says. "
         "His coach, who has been working with him since March, is pleased. 'He has been improving steadily.' Owen's knee has been hurting recently, so he has been resting more and swimming instead. "
         "His family has been supporting him all the way. 'My wife has been cooking healthy meals, and my children have been cheering me up,' he says. The race is in two weeks, and Owen feels ready.",
         [M("How long has Owen been training?", ["six months", "two weeks", "a year"], "six months"), M("Why is his knee a problem?", ["It has been hurting.", "He broke it.", "It is swollen from a fall."], "It has been hurting."),

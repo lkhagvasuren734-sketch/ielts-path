@@ -38,7 +38,7 @@ def past_simple_rules(v3: bool) -> list[tuple[str, str, str]]:
     rules = [
         ("When do we use the Past Simple?",
          "We use the Past Simple for actions that are finished. We know when they happened, or the time is clear.\n"
-         "I visited my grandmother yesterday.\nShe lived in Darkhan in 2019.\nWe watched a film two days ago.\n"
+         "I visited my grandmother yesterday.\nShe lived in Bristol in 2019.\nWe watched a film two days ago.\n"
          "Time words: yesterday, last night, last week, last year, two days ago, in 2019, when I was a child.",
          "Past Simple нь дууссан үйлдэлд хэрэглэгдэнэ. Хэзээ болсон нь мэдэгдэж байдаг эсвэл ойлгогдоно: өчигдөр, өнгөрсөн долоо хоногт, 2 өдрийн өмнө, 2019 онд. "
          "Монголоор «-сан, -сэн, -лаа» гэж төгсөх өгүүлбэр үүнтэй таарна: Би өчигдөр эмээ дээрээ очсон."),

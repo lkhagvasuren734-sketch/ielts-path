@@ -20,7 +20,7 @@ CAMBRIDGE_B1 = {
         ('instructor', 'noun', 'a person who teaches a practical skill', 'зааварлагч', 'My driving instructor is patient.', '/ˌɪˈnstrʌktə/'),
         ('laboratory', 'noun', 'a room for scientific work', 'лаборатори', 'We did an experiment in the laboratory.', '/ˈlæbrəˌtɔːri/'),
         ('mathematics', 'noun', 'the study of numbers and shapes', 'математик', 'Mathematics is my favourite subject.', '/ˌmæθəˈmætɪks/'),
-        ('university', 'noun', 'a place where you study for a degree', 'их сургууль', 'He goes to university in Ulaanbaatar.', '/ˌjuːnəˈvɜːsəti/'),
+        ('university', 'noun', 'a place where you study for a degree', 'их сургууль', 'He goes to university in Manchester.', '/ˌjuːnəˈvɜːsəti/'),
     ],
     "entertainment_media": [
         ('audience', 'noun', 'the people watching a show', 'үзэгчид', 'The audience clapped loudly.', '/ˈɑːdiəns/'),
@@ -158,7 +158,7 @@ CAMBRIDGE_B1 = {
         ('reservation', 'noun', 'an arrangement to keep a place for you', 'захиалга', 'I made a reservation for two.', '/ˌrezəˈveɪʃən/'),
         ('route', 'noun', 'the way from one place to another', 'маршрут', 'What is the best route to the airport?', '/ˈruːt/'),
         ('suitcase', 'noun', 'a large bag for clothes when you travel', 'чемодан', 'My suitcase is very heavy.', '/ˈsuːˌtkeɪs/'),
-        ('trip', 'noun', 'a journey to a place and back', 'аялал', 'We went on a trip to Terelj.', '/ˈtrɪp/'),
+        ('trip', 'noun', 'a journey to a place and back', 'аялал', 'We went on a trip to Snowdonia.', '/ˈtrɪp/'),
         ('visa', 'noun', 'a document that lets you enter a country', 'виз', 'You need a visa for that country.', '/ˈviːzə/'),
         ('traffic lights', 'noun', 'red, amber and green lights for cars', 'гэрлэн дохио', 'Stop at the traffic lights.', '/ˈtræfɪk ˈlaɪts/'),
     ],

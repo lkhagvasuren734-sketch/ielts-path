@@ -17,7 +17,7 @@ A1_SENTENCES = dict(
          "Үгүйсгэл: be-ийн дараа 'not' нэмнэ (She isn't). Асуулт: be-г өгүүлбэрийн эхэнд гаргана (Are you ready?)."),
     ],
     examples=[("I am from Mongolia.", "Би Монголоос ирсэн."), ("She is a teacher.", "Тэр (эмэгтэй) багш."),
-              ("We are not tired.", "Бид ядраагүй байна."), ("Is Ulaanbaatar cold in winter?", "Улаанбаатар өвөлдөө хүйтэн үү?")],
+              ("We are not tired.", "Бид ядраагүй байна."), ("Is Manchester cold in winter?", "Манчестер өвөлдөө хүйтэн үү?")],
     mistakes=[("I student.", "I am a student.", "The verb 'be' is missing.", "'am' үйл үг дутуу байна."),
               ("She are my sister.", "She is my sister.", "Use 'is' with she.", "'she'-тэй 'is' хэрэглэнэ."),
               ("He is engineer.", "He is an engineer.", "Use a/an before a singular job.", "Ганц тооны мэргэжлийн өмнө a/an хэрэглэнэ.")],
@@ -41,13 +41,13 @@ A1_SENTENCES = dict(
     writing=dict(title="Introduce yourself", title_mn="Өөрийгөө танилцуулах",
                  prompt="Write 4–5 sentences about yourself: your name, where you are from, your job or school, and your family.",
                  prompt_mn="Өөрийнхөө тухай 4–5 өгүүлбэр бичнэ үү: нэр, хаанаас ирсэн, ажил эсвэл сургууль, гэр бүл.",
-                 model="My name is Saraa. I am from Darkhan. I am a student at a high school. My father is a driver and my mother is a nurse.",
+                 model="My name is Saraa. I am from Bristol. I am a student at a high school. My father is a driver and my mother is a nurse.",
                  tasks=[dict(prompt="Introduce yourself in 4–5 sentences.", prompt_mn="Өөрийгөө 4–5 өгүүлбэрээр танилцуулна уу.", min_words=25)]),
     listening=dict(title="Meeting a new classmate", title_mn="Шинэ ангийнхантай танилцах",
-                   transcript="Anna: Hi, I'm Anna. Are you new here?\nTemuujin: Yes, I am. My name is Ryan. I'm from Erdenet.\n"
+                   transcript="Anna: Hi, I'm Anna. Are you new here?\nTemuujin: Yes, I am. My name is Ryan. I'm from Leeds.\n"
                               "Anna: Nice to meet you, Ryan. Is this your first English class?\nTemuujin: No, it isn't. "
                               "It's my second class. My sister is a student here too.\nAnna: Oh, great! What's her name?\nTemuujin: Her name is Mary.",
-                   questions=[mcq("Where is Ryan from?", ["Ulaanbaatar", "Erdenet", "Darkhan"], "Erdenet"),
+                   questions=[mcq("Where is Ryan from?", ["Manchester", "Leeds", "Bristol"], "Leeds"),
                               mcq("Is it Ryan's first class?", ["Yes, it is.", "No, it isn't."], "No, it isn't."),
                               gap("Ryan's sister's name is ___.", "Mary")]),
     speaking=dict(title="Say hello", title_mn="Мэндлэх",
@@ -86,7 +86,7 @@ A1_PRESENT_SIMPLE = dict(
     tips=[("Time words: always, usually, often, sometimes, never, every day, on Mondays.",
            "Цаг заах үгс: always (үргэлж), usually (ихэвчлэн), often (байнга), sometimes (заримдаа), never (хэзээ ч үгүй).")],
     exercises=dict(
-        mcq=[mcq("My sister ___ in Ulaanbaatar.", ["live", "lives", "living"], "lives", "Sister = she → lives.", "Sister = she → lives."),
+        mcq=[mcq("My sister ___ in Manchester.", ["live", "lives", "living"], "lives", "Sister = she → lives.", "Sister = she → lives."),
              mcq("___ your parents speak English?", ["Do", "Does", "Are"], "Do", "Parents = they → Do.", "Parents = they → Do."),
              mcq("He ___ meat. He is a vegetarian.", ["don't eat", "doesn't eat", "doesn't eats"], "doesn't eat",
                  "He + doesn't + base verb.", "He + doesn't + үндсэн хэлбэр."),
@@ -111,7 +111,7 @@ A1_PRESENT_SIMPLE = dict(
                         dict(prompt="Write 3 sentences about the routine of a family member. Remember -s with he/she.",
                              prompt_mn="Гэр бүлийн нэг гишүүний өдрийн хуваарийн тухай 3 өгүүлбэр бичнэ үү. He/she-тэй -s-ийг санаарай.", min_words=20)]),
     listening=dict(title="A day in Isabel's life", title_mn="Изабелийн нэг өдөр",
-                   transcript="Hi, I'm Isabel. I'm a nurse at a hospital in Ulaanbaatar. I start work very early, at six thirty, "
+                   transcript="Hi, I'm Isabel. I'm a nurse at a hospital in Manchester. I start work very early, at six thirty, "
                               "so I get up at five. I don't eat breakfast at home. I usually buy a sandwich near the hospital. "
                               "My husband works at a school. He teaches maths. In the evening we cook together and we watch the news. "
                               "On Sundays we visit my parents in the countryside.",
@@ -204,7 +204,7 @@ A2_PAST_SIMPLE = dict(
         ("Questions and negatives", "Use did / didn't + base verb: Did you go? I didn't see him. Never 'didn't went'.",
          "Асуулт, үгүйсгэлд did / didn't + үндсэн хэлбэр: Did you go? I didn't see him. 'didn't went' гэж хэзээ ч болохгүй."),
     ],
-    examples=[("I visited Kharkhorin last summer.", "Би өнгөрсөн зун Хархоринд очсон."),
+    examples=[("I visited York last summer.", "Би өнгөрсөн зун Йоркд очсон."),
               ("We didn't have time.", "Бидэнд цаг байгаагүй."), ("Did you watch the Naadam?", "Чи Наадам үзсэн үү?")],
     mistakes=[("I didn't went to school.", "I didn't go to school.", "After didn't, use the base verb.", "Didn't-ийн дараа үндсэн хэлбэр."),
               ("Yesterday I go to the market.", "Yesterday I went to the market.", "Use the past form with 'yesterday'.", "'Yesterday'-тэй өнгөрсөн цаг."),
@@ -214,7 +214,7 @@ A2_PAST_SIMPLE = dict(
              mcq("She ___ her keys yesterday.", ["lose", "lost", "losed"], "lost"),
              mcq("___ you call your mother last night?", ["Do", "Did", "Were"], "Did"),
              mcq("I ___ the film. It was boring.", ["didn't like", "didn't liked", "not liked"], "didn't like"),
-             mcq("They ___ in Darkhan for five years, then they moved.", ["live", "lived", "living"], "lived")],
+             mcq("They ___ in Bristol for five years, then they moved.", ["live", "lived", "living"], "lived")],
         completion=[gap("He ___ (study) all night for the exam.", "studied"),
                     gap("We ___ (buy) a new car last month.", "bought"),
                     gap("I ___ (not / see) him at the party.", ["didn't see", "did not see"])],
@@ -227,11 +227,11 @@ A2_PAST_SIMPLE = dict(
                  prompt_mn="Сүүлийн амралтынхаа тухай 60–80 үгтэй догол мөр бичнэ үү. Хаашаа явсан, юу хийсэн, таалагдсан уу?",
                  tasks=[dict(prompt="Write about your last holiday (60–80 words).", min_words=60)]),
     listening=dict(title="A weekend trip", title_mn="Амралтын өдрийн аялал",
-                   transcript="Last weekend my friends and I drove to Terelj. We left the city at eight in the morning. The weather "
+                   transcript="Last weekend my friends and I drove to Snowdonia. We left the city at eight in the morning. The weather "
                               "was sunny but cold. We stayed in a ger camp and we rode horses in the afternoon. In the evening we "
                               "cooked khorkhog. I didn't sleep well because it was very cold at night, but it was a great trip. "
                               "We came back on Sunday afternoon.",
-                   questions=[mcq("Where did they go?", ["Terelj", "Khuvsgul", "Gobi"], "Terelj"),
+                   questions=[mcq("Where did they go?", ["Snowdonia", "Windermere", "Gobi"], "Snowdonia"),
                               mcq("What did they do in the afternoon?", ["went hiking", "rode horses", "went fishing"], "rode horses"),
                               tfng("The speaker slept very well.", "False"),
                               gap("They came back on ___ afternoon.", "Sunday")]),
@@ -244,7 +244,7 @@ A2_PAST_SIMPLE = dict(
               gap("She ___ (write) a letter to her grandmother.", "wrote"),
               fix("They didn't saw the sign.", ["They didn't see the sign.", "They did not see the sign."]),
               mcq("Past of 'think':", ["thinked", "thought", "thank"], "thought")],
-    vocab=[("trip", "noun", "a journey to a place and back", "аялал", "We went on a trip to Terelj.", "/trɪp/"),
+    vocab=[("trip", "noun", "a journey to a place and back", "аялал", "We went on a trip to Snowdonia.", "/trɪp/"),
            ("enjoy", "verb", "to get pleasure from something", "таашаах", "Did you enjoy the film?", "/ɪnˈdʒɔɪ/")],
 )
 
@@ -261,7 +261,7 @@ A2_COMPARATIVES = dict(
         ("Irregular and 'than'", "good → better → the best; bad → worse → the worst. Use 'than' to compare two things.",
          "good → better → the best; bad → worse → the worst. Хоёр зүйлийг харьцуулахад 'than' хэрэглэнэ."),
     ],
-    examples=[("Ulaanbaatar is colder than Seoul.", "Улаанбаатар Сөүлээс хүйтэн."),
+    examples=[("Manchester is colder than Seoul.", "Манчестер Сөүлээс хүйтэн."),
               ("This is the most beautiful lake in Mongolia.", "Энэ бол Монголын хамгийн үзэсгэлэнтэй нуур.")],
     mistakes=[("She is more tall than me.", "She is taller than me.", "Short adjective → -er.", "Богино тэмдэг нэр → -er."),
               ("It is the most cheapest.", "It is the cheapest.", "Don't use most and -est together.", "most ба -est-ийг хамт хэрэглэхгүй."),

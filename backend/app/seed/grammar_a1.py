@@ -139,7 +139,7 @@ DATA = {
          "go to school, come from Mongolia, go into the room, come out of the shop, walk through the park, go up / down the stairs, walk across the road.",
          "to (руу), from (-аас), into (дотогш), out of (гадагш), through (дундуур), up / down (дээш / доош), across (хөндлөн)."),
         ("Common mistakes",
-         "'I live at Ulaanbaatar' ✗ → in Ulaanbaatar ✓\n'on the morning' ✗ → in the morning ✓\n'at Monday' ✗ → on Monday ✓\n'I go to home' ✗ → I go home ✓",
+         "'I live at Manchester' ✗ → in Manchester ✓\n'on the morning' ✗ → in the morning ✓\n'at Monday' ✗ → on Monday ✓\n'I go to home' ✗ → I go home ✓",
          "Алдаа: in / on / at-ийг андуурах; go home-д to хэрэглэхгүй."),
     ],
     "a1-like-want-would-like": [

@@ -8,7 +8,7 @@ from app.seed.builder import transform as T
 PRESENT_IYOUWE = dict(
     slug="a0-present-simple-i-you-we", title="Present simple: I, you, we, they", title_mn="Одоо үргэлжлэх цаг: I, you, we, they", topic="present_simple_base",
     summary="Talk about food, likes and habits: I like tea. Do you eat meat?", summary_mn="Хоол, дуртай зүйл, зуршлаа ярих: I like tea. Do you eat meat?",
-    rules=[("Use", "Use the present simple for things you do often, things you like and facts: I drink tea every morning. We live in Ulaanbaatar.", "Байнга хийдэг, дуртай зүйл, баримтыг хэлэхэд одоо цагийг хэрэглэнэ."),
+    rules=[("Use", "Use the present simple for things you do often, things you like and facts: I drink tea every morning. We live in Manchester.", "Байнга хийдэг, дуртай зүйл, баримтыг хэлэхэд одоо цагийг хэрэглэнэ."),
            ("I, you, we, they + verb", "Use the base verb: I like rice. You eat eggs. They play football.", "Үйл үгийн үндсэн хэлбэрийг хэрэглэнэ: I like rice."),
            ("Negative and question", "Negative: I don't (do not) like fish. Question: Do you like fish? Yes, I do. / No, I don't.", "Үгүйсгэл: I don't like fish. Асуулт: Do you like fish? Yes, I do. / No, I don't.")],
     form=[("I like tea.", "Би цайнд дуртай."), ("We don't eat meat.", "Бид мах иддэггүй."), ("Do you drink milk?", "Чи сүү уудаг уу?")],
@@ -33,7 +33,7 @@ PRESENT_IYOUWE = dict(
             [M("What fruit does Owen like?", ["apples and bananas", "only oranges", "no fruit"], "apples and bananas"), M("What does Owen not like?", ["potatoes", "carrots", "apples"], "carrots"),
              TF("Ella likes potatoes.", "True"), G("Owen ___ potatoes.", ["loves", "likes"])]),
     check=[M("I ___ football on Saturday.", ["play", "plays", "playing"], "play"), M("We ___ tea. We like coffee.", ["don't drink", "doesn't drink", "no drink"], "don't drink"), M("___ you speak English?", ["Do", "Are", "Does"], "Do"),
-           G("They ___ (live) in Darkhan.", "live"), G("I ___ (not / like) cold milk.", ["don't like", "do not like"]), F("You eat rice?", ["Do you eat rice?"]),
+           G("They ___ (live) in Bristol.", "live"), G("I ___ (not / like) cold milk.", ["don't like", "do not like"]), F("You eat rice?", ["Do you eat rice?"]),
            M("Short answer: Do you like tea? (No)", ["No, I don't.", "No, I doesn't.", "No, I not."], "No, I don't."), M("Which is correct?", ["I don't like fish.", "I no like fish.", "I not like fish."], "I don't like fish.")],
 )
 

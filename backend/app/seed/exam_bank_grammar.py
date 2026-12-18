@@ -29,7 +29,7 @@ BANK = {
  ("g", "My parents ___ in a small village. (live)", "live"), ("m", "___ she like tea?", "Does", "Do", "Is"),
  ("m", "He is looking at ___.", "us", "we", "our"), ("g", "Can you give me ___ pen, please? (a / an)", "a"),
  ("f", "She is working never on Sundays.", "She never works on Sundays.|She never works on Sunday."),
- ("m", "Look! The children ___ in the garden.", "are playing", "play", "plays"), ("g", "It ___ in Ulaanbaatar every winter. (snow)", "snows"),
+ ("m", "Look! The children ___ in the garden.", "are playing", "play", "plays"), ("g", "It ___ in Manchester every winter. (snow)", "snows"),
  ("m", "I don't have ___ money today.", "any", "some", "a"), ("m", "We need ___ milk from the shop.", "some", "a", "many"),
  ("m", "Last Sunday we ___ to the lake.", "went", "go", "goed"), ("g", "She ___ her keys yesterday. (lose)", "lost"),
  ("f", "Did you went to the party?", "Did you go to the party?"), ("m", "This bag is ___ than that one.", "heavier", "heavy", "more heavy"),

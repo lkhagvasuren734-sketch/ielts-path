@@ -88,7 +88,7 @@ DATA = {
     ],
     "a0-present-simple-i-you-we": [
         ("What is the Present Simple?",
-         "We use it for habits, routines and things that are always true.\nI get up at seven.\nWe study English on Mondays.\nThey live in Ulaanbaatar.\nTime words: every day, on Mondays, in the morning, usually, always, never.",
+         "We use it for habits, routines and things that are always true.\nI get up at seven.\nWe study English on Mondays.\nThey live in Manchester.\nTime words: every day, on Mondays, in the morning, usually, always, never.",
          "Present Simple нь давтагддаг зуршил, өдөр тутмын ажил, байнга үнэн зүйлд хэрэглэгдэнэ. Хугацааны үгс: every day, on Mondays, in the morning."),
         ("Positive: the verb does not change",
          "With I, you, we, they use the base verb (no -s):\nI work. You work. We work. They work.\nI play football. They watch TV.",
@@ -168,7 +168,7 @@ DATA = {
     ],
     "a0-was-were": [
         ("was and were: the past of be",
-         "am / is → was\nare → were\nI was tired. He was at home. It was cold.\nYou were late. We were happy. They were in Darkhan.",
+         "am / is → was\nare → were\nI was tired. He was at home. It was cold.\nYou were late. We were happy. They were in Bristol.",
          "be-ийн өнгөрсөн хэлбэр: am, is → was; are → were. I / he / she / it → was; you / we / they → were."),
         ("Negatives and questions",
          "Negative: wasn't (was not), weren't (were not): I wasn't ready. They weren't at school.\nQuestion: Was she ill? — Yes, she was. / No, she wasn't. Were you at home? — Yes, I was.\nWhere were you yesterday? How was the film?",

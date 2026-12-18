@@ -143,10 +143,10 @@ LISTEN = {
          TF("Laura has climbed Mount Fuji.", "True"), G("Laura invites Mark to come next ___.", "summer")]),
     "a2-present-perfect-for-since": ("An old friendship",
         "Presenter: Today we meet two friends. Rose, how long have you known Helen? Rose: We've known each other since 2012. Helen: Yes, since our first day at university. "
-        "Presenter: Have you lived in the same city all this time? Helen: Rose has lived in Darkhan for ten years, but I've lived in London since March. Rose: We haven't seen each other for six months. "
+        "Presenter: Have you lived in the same city all this time? Helen: Rose has lived in Bristol for ten years, but I've lived in London since March. Rose: We haven't seen each other for six months. "
         "Presenter: Do you work together? Helen: We've worked for the same company for two years, but in different cities. Rose: And we've talked on the phone every Sunday since I moved.",
         [M("How long have they known each other?", ["since 2012", "for two years", "since March"], "since 2012"),
-         M("How long has Rose lived in Darkhan?", ["for ten years", "since March", "for six months"], "for ten years"),
+         M("How long has Rose lived in Bristol?", ["for ten years", "since March", "for six months"], "for ten years"),
          M("How often do they talk on the phone?", ["every Sunday", "every day", "once a month"], "every Sunday"),
          TF("They saw each other last week.", "False"), G("Helen has lived in London since ___.", ["March", "march"])]),
     "a2-passives": ("A museum guide",

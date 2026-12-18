@@ -5,9 +5,9 @@ from app.seed.builder import tfng as TF
 
 READINGS = {
     "be-and-basic-sentences": ("My name is Tomoko",
-        "Hello! My name is Tomoko. I am fourteen years old. I am from Japan, but I live in Ulaanbaatar now. My father is a teacher and my mother is a doctor. "
+        "Hello! My name is Tomoko. I am fourteen years old. I am from Japan, but I live in Manchester now. My father is a teacher and my mother is a doctor. "
         "I have a little brother. His name is Ken. He is six. We are students at an international school. Our school is big and our teachers are very kind. I like my new city.",
-        [M("How old is Tomoko?", ["twelve", "fourteen", "sixteen"], "fourteen"), M("Where does she live now?", ["in Tokyo", "in Seoul", "in Ulaanbaatar"], "in Ulaanbaatar"),
+        [M("How old is Tomoko?", ["twelve", "fourteen", "sixteen"], "fourteen"), M("Where does she live now?", ["in Tokyo", "in Seoul", "in Manchester"], "in Manchester"),
          M("What is her mother's job?", ["teacher", "doctor", "driver"], "doctor"), TF("Ken is her brother.", "True"), G("Tomoko and Ken are ___ at an international school.", "students")]),
     "a1-articles-plurals": ("A new flat",
         "Owen has a new flat in the city. It has a kitchen, a bathroom and two bedrooms. In the kitchen there is an old table and four chairs. There are two windows and a small balcony. "
@@ -51,9 +51,9 @@ READINGS = {
         [M("What time does Oyun get up?", ["6:00", "7:00", "5:00"], "6:00"), M("How does she go to work?", ["by bus", "by car", "on foot"], "by bus"),
          M("What does she do at lunch?", ["drinks tea", "sleeps", "goes shopping"], "drinks tea"), TF("She finishes work at four.", "False"), G("Oyun loves her job because she ___ people.", "helps")]),
     "a1-question-words": ("An interview with a young footballer",
-        "Reporter: Where do you come from? Player: I come from Darkhan. Reporter: When did you start playing football? Player: At age six. Reporter: Who is your favourite player? "
+        "Reporter: Where do you come from? Player: I come from Bristol. Reporter: When did you start playing football? Player: At age six. Reporter: Who is your favourite player? "
         "Player: Messi. Reporter: Why do you like him? Player: Because he is fast and clever. Reporter: What do you do on your free days? Player: I rest and play computer games. Reporter: How often do you train? Player: Six days a week.",
-        [M("Where does the player come from?", ["Darkhan", "Erdenet", "Ulaanbaatar"], "Darkhan"), M("When did he start playing?", ["at age six", "at age ten", "last year"], "at age six"),
+        [M("Where does the player come from?", ["Bristol", "Leeds", "Manchester"], "Bristol"), M("When did he start playing?", ["at age six", "at age ten", "last year"], "at age six"),
          M("Why does he like Messi?", ["He is fast and clever.", "He is tall.", "He is rich."], "He is fast and clever."), TF("He trains every day of the week.", "False"), G("He trains ___ days a week.", "six")]),
     "a1-adverbs-frequency": ("My weekly routine",
         "I always get up at seven. I usually walk to school with my friend. We often talk about music on the way. I sometimes have lunch in the school canteen, but I usually take sandwiches. "
@@ -93,7 +93,7 @@ READINGS = {
          TF("They need some bread.", "False"), M("How much oil is there?", ["a little", "a lot", "none"], "a little"), G("There aren't ___ tomatoes.", "many")]),
     "a1-was-were": ("My last holiday",
         "Last summer I was in the countryside with my family. The weather was great. It was sunny and warm every day. We weren't in a hotel; we were in a small ger. "
-        "My cousins were there, too. Where were they from? They were from Darkhan. The food was delicious and the views were beautiful. I wasn't tired in the evenings because I was happy. It was the best holiday!",
+        "My cousins were there, too. Where were they from? They were from Bristol. The food was delicious and the views were beautiful. I wasn't tired in the evenings because I was happy. It was the best holiday!",
         [M("Where was the writer last summer?", ["in the countryside", "in a city", "abroad"], "in the countryside"), M("Where did they stay?", ["in a ger", "in a hotel", "in a flat"], "in a ger"),
-         M("Where were the cousins from?", ["Darkhan", "Erdenet", "Seoul"], "Darkhan"), TF("The weather was bad.", "False"), G("The views were ___.", "beautiful")]),
+         M("Where were the cousins from?", ["Bristol", "Leeds", "Seoul"], "Bristol"), TF("The weather was bad.", "False"), G("The views were ___.", "beautiful")]),
 }

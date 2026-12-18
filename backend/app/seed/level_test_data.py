@@ -150,7 +150,7 @@ LISTENING = [  # variant -> list of (level, script, [questions])
         ("A1", "Girl: What do you like to eat? Boy: I like rice and chicken. Girl: I like pizza. Boy: Do you like fish? Girl: No, I don't.",
          [Q("What does the boy like?", ["rice and chicken", "pizza", "fish"], "rice and chicken", "The boy says: I like rice and chicken."),
           Q("Does the girl like fish?", ["No, she doesn't.", "Yes, she does.", "She doesn't say."], "No, she doesn't.", "The girl says: No, I don't.")]),
-        ("A2", "Announcer: Attention, please. The train to Darkhan will leave from platform four, not platform two. It will leave at ten past three, ten minutes later than planned. Passengers should buy tickets before boarding.",
+        ("A2", "Announcer: Attention, please. The train to Bristol will leave from platform four, not platform two. It will leave at ten past three, ten minutes later than planned. Passengers should buy tickets before boarding.",
          [Q("Which platform does the train leave from?", ["platform four", "platform two", "platform ten"], "platform four", "The announcer says platform four, not platform two."),
           Q("What time does the train leave?", ["3:10", "3:00", "3:20"], "3:10", "It leaves at ten past three, ten minutes later than planned.")]),
         ("B1", "Landlord: The flat is quiet, and the rent is three hundred pounds a month. Tenant: Does that include bills? Landlord: Water, yes, but you pay for electricity. Tenant: Is it possible to have a cat? "

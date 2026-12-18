@@ -78,7 +78,7 @@ SCENE_PLAN: dict[str, list[tuple[int, str]]] = {
 2|A timetable board at the stop showing every 10 minutes, a ticket machine nearby
 6|A ticket machine on the pavement and a driver's window, the woman buys a ticket for 1,000
 8|A train platform, the woman asks a guard about the airport, an arrows sign for change at the next station
-10|Platform 3 with a train to Darkhan and a departure clock 9:15
+10|Platform 3 with a train to Bristol and a departure clock 9:15
 12|Inside the train, the woman asks if the seat is taken, a man moves his bag
 14|Passengers watch the stops on a route display in the train, the museum stop is fourth
 18|A metro map on the wall beside the ticket office, the woman looks at it

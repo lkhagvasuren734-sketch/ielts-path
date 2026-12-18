@@ -28,7 +28,7 @@ PP_VS_PAST = dict(
          M("When ___ you arrive?", ["have", "did"], "did"), M("I ___ two exams so far this week.", ["have had", "had"], "have had")],
     gaps=[G("I ___ (know) Saraa since we were children.", ["have known", "'ve known"]), G("They ___ (move) here two years ago.", "moved"),
           G("___ you finished your homework yet?", "Have"), G("My grandfather ___ (die) in 2010.", "died")],
-    fixes=[F("I have been to Khovd last summer.", ["I went to Khovd last summer."]), F("She lives in Darkhan since 2019.", ["She has lived in Darkhan since 2019.", "She's lived in Darkhan since 2019."])],
+    fixes=[F("I have been to Cardiff last summer.", ["I went to Cardiff last summer."]), F("She lives in Bristol since 2019.", ["She has lived in Bristol since 2019.", "She's lived in Bristol since 2019."])],
     trans=[T("Rewrite with 'since': I moved here in 2021 and I still live here. → I have ___", ["lived here since 2021", "I have lived here since 2021."])],
     write=("Write a short biography of someone you know: what they have achieved (Present Perfect) and key moments with dates (Past Simple).",
            "Таньдаг хүнийхээ товч намтар бичнэ үү: юунд хүрсэн (одоо төгссөн) ба огноотой чухал үйл явдлууд (өнгөрсөн энгийн).", 70),
@@ -122,8 +122,8 @@ PAST_PERFECT = dict(
 USED_TO = dict(
     slug="b1-used-to", title="used to and would for past habits", title_mn="Өнгөрсний дадал: used to ба would", topic="used_to",
     summary="Talk about past habits and states that are no longer true.", summary_mn="Одоо үнэн биш болсон өнгөрсний дадал, төлөвийг ярих.",
-    rules=[("used to + base verb", "For past habits and states that are not true now: I used to live in Erdenet. She used to have long hair.",
-            "Одоо байхгүй болсон өнгөрсний дадал, төлөв: I used to live in Erdenet."),
+    rules=[("used to + base verb", "For past habits and states that are not true now: I used to live in Leeds. She used to have long hair.",
+            "Одоо байхгүй болсон өнгөрсний дадал, төлөв: I used to live in Leeds."),
            ("Negatives and questions", "didn't use to (no -d): I didn't use to like coffee. Did you use to play sport?",
             "Үгүйсгэл, асуултад 'use to' (-d-гүй): didn't use to, Did you use to…?"),
            ("would", "'would' can describe repeated past actions (not states): Every summer we would go to the countryside. Not: I would have a dog.",
@@ -132,7 +132,7 @@ USED_TO = dict(
           ("Did you use to live here?", "Чи энд амьдардаг байсан уу?")],
     examples=[("There used to be a cinema here.", "Энд кино театр байдаг байсан."), ("My grandfather used to be a herder.", "Өвөө маань малчин байсан."),
               ("On Sundays we would visit our grandparents.", "Ням гаригт бид өвөө эмээ дээрээ очдог байсан."), ("He didn't use to wear glasses.", "Тэр нүдний шил зүүдэггүй байсан.")],
-    mistakes=[("I use to live in Darkhan.", "I used to live in Darkhan.", "Positive → used to.", "Батлах → used to."),
+    mistakes=[("I use to live in Bristol.", "I used to live in Bristol.", "Positive → used to.", "Батлах → used to."),
               ("Did you used to play?", "Did you use to play?", "After did → use to.", "did-ийн дараа use to."),
               ("I am used to play football as a child.", "I used to play football as a child.", "'Be used to' is different.", "'Be used to' өөр утгатай.")],
     tips=[("For a single past action, use the Past Simple, not used to: I went to Japan in 2019 (once).", "Ганц удаагийн үйлд used to хэрэглэхгүй.")],
@@ -142,7 +142,7 @@ USED_TO = dict(
          M("There ___ a park here. Now it's a car park.", ["used to be", "would be", "use to be"], "used to be"), M("He ___ smoke, but he stopped.", ["used to", "would to", "uses to"], "used to")],
     gaps=[G("I ___ to have long hair.", "used"), G("Did you ___ to play outside a lot?", "use"), G("She didn't ___ to like spicy food.", "use"),
           G("Every winter we ___ build snowmen. (repeated action)", ["would", "used to"])],
-    fixes=[F("I use to go to school by bus when I was 10.", ["I used to go to school by bus when I was 10."]), F("Did you used to live in Ulaanbaatar?", ["Did you use to live in Ulaanbaatar?"])],
+    fixes=[F("I use to go to school by bus when I was 10.", ["I used to go to school by bus when I was 10."]), F("Did you used to live in Manchester?", ["Did you use to live in Manchester?"])],
     trans=[T("Rewrite with 'used to': I played chess a lot, but I don't now.", ["I used to play chess a lot.", "I used to play chess a lot, but I don't now."])],
     write=("Write about how your life or your town has changed in the last 10–15 years. Use used to, didn't use to and would.",
            "Сүүлийн 10–15 жилд амьдрал эсвэл хот тань хэрхэн өөрчлөгдсөнийг used to, didn't use to, would ашиглан бичнэ үү.", 70),
@@ -152,7 +152,7 @@ USED_TO = dict(
            M("This building ___ a school.", ["used to be", "would be", "use to be"], "used to be"), M("___ you use to walk to school?", ["Did", "Were", "Used"], "Did"),
            M("Every evening my grandfather ___ tell us old stories.", ["would", "was", "has"], "would"),
            G("We ___ to live in the countryside.", "used"), G("Did they ___ to have a dog?", "use"),
-           F("My father would have a beard.", ["My father used to have a beard."]), M("Which is NOT correct?", ["I would live in Darkhan.", "I used to live in Darkhan."], "I would live in Darkhan.")],
+           F("My father would have a beard.", ["My father used to have a beard."]), M("Which is NOT correct?", ["I would live in Bristol.", "I used to live in Bristol."], "I would live in Bristol.")],
 )
 
 FUTURE_CONT = dict(
@@ -274,7 +274,7 @@ REPORTED = dict(
     mistakes=[("She said me that she was ill.", "She told me that she was ill.", "say + person needs 'to'; use tell.", "Хүнд хандвал tell."),
               ("He said he will come.", "He said he would come.", "will → would.", "will → would."),
               ("She told that she was busy.", "She said that she was busy.", "tell needs a person.", "tell-д хүн заавал.")],
-    tips=[("If the statement is still true, the backshift is optional: He said he lives in Darkhan (he still does).", "Мэдээлэл одоо ч үнэн бол цаг ухраахгүй байж болно.")],
+    tips=[("If the statement is still true, the backshift is optional: He said he lives in Bristol (he still does).", "Мэдээлэл одоо ч үнэн бол цаг ухраахгүй байж болно.")],
     mcq=[M("'I am hungry.' → She said she ___ hungry.", ["is", "was", "has been"], "was"), M("'I'll call you.' → He said he ___ call me.", ["will", "would", "can"], "would"),
          M("She ___ me she was leaving.", ["said", "told", "say"], "told"), M("'I saw the film.' → He said he ___ the film.", ["had seen", "has seen", "sees"], "had seen"),
          M("'I can swim.' → She said she ___ swim.", ["can", "could", "would"], "could"), M("'I'm leaving tomorrow.' → He said he was leaving ___.", ["tomorrow", "the next day", "yesterday"], "the next day")],
@@ -312,7 +312,7 @@ RELATIVE = dict(
     mcq=[M("That's the girl ___ won the competition.", ["which", "who", "where"], "who"), M("I lost the watch ___ my father gave me.", ["who", "which", "where"], "which"),
          M("This is the hospital ___ I was born.", ["which", "where", "who"], "where"), M("He's the man ___ car was stolen.", ["who", "whose", "which"], "whose"),
          M("The pizza ___ we ordered was cold.", ["–", "who", "where"], "–"), M("Do you know anyone ___ speaks Japanese?", ["which", "who", "whose"], "who")],
-    gaps=[G("A dictionary is a book ___ explains words.", ["which", "that"]), G("Erdenet is the town ___ I grew up.", "where"),
+    gaps=[G("A dictionary is a book ___ explains words.", ["which", "that"]), G("Leeds is the town ___ I grew up.", "where"),
           G("I met a woman ___ son plays for the national team.", "whose"), G("The people ___ live upstairs are very noisy.", ["who", "that"])],
     fixes=[F("The teacher which taught me English was great.", ["The teacher who taught me English was great.", "The teacher that taught me English was great."]),
            F("The house that we bought it is old.", ["The house that we bought is old.", "The house we bought is old."])],
@@ -324,7 +324,7 @@ RELATIVE = dict(
     check=[M("The bus ___ goes to the airport leaves at 6.", ["who", "which", "where"], "which"), M("She's the singer ___ I told you about.", ["which", "who", "where"], "who"),
            M("That's the restaurant ___ we had our wedding.", ["where", "which", "who"], "where"), M("I know a boy ___ mother is a judge.", ["who", "whose", "which"], "whose"),
            G("The book ___ I borrowed is overdue.", ["that", "which"]), G("A pilot is someone ___ flies planes.", ["who", "that"]),
-           F("The girl which sits next to me is from Khovd.", ["The girl who sits next to me is from Khovd.", "The girl that sits next to me is from Khovd."]),
+           F("The girl which sits next to me is from Cardiff.", ["The girl who sits next to me is from Cardiff.", "The girl that sits next to me is from Cardiff."]),
            T("Join with 'where': This is the park. We play football there.", ["This is the park where we play football."])],
 )
 

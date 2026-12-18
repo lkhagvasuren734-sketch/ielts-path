@@ -5,14 +5,14 @@ from app.seed.builder import tfng as TF
 
 LISTEN = [
     ("a train announcement", "галт тэрэгний мэдэгдэл",
-     "Attention please. The train to Darkhan, which was due to leave at ten fifteen, has been delayed by twenty minutes because of a signal "
+     "Attention please. The train to Bristol, which was due to leave at ten fifteen, has been delayed by twenty minutes because of a signal "
      "problem. It will now leave from platform four instead of platform two. Passengers with tickets for the dining car should show them to "
-     "the staff at the door. We are sorry for the delay. The next train to Erdenet leaves at eleven thirty from platform one.",
+     "the staff at the door. We are sorry for the delay. The next train to Leeds leaves at eleven thirty from platform one.",
      [M("Why is the train late?", ["bad weather", "a signal problem", "too many passengers"], "a signal problem"),
-      M("Which platform does the Darkhan train use now?", ["platform one", "platform two", "platform four"], "platform four"),
+      M("Which platform does the Bristol train use now?", ["platform one", "platform two", "platform four"], "platform four"),
       M("Who should show a ticket to the staff?", ["all passengers", "dining car passengers", "children"], "dining car passengers"),
-      TF("The Erdenet train leaves at eleven thirty.", "True"),
-      G("The Darkhan train is delayed by ___ minutes.", ["twenty", "20"])]),
+      TF("The Leeds train leaves at eleven thirty.", "True"),
+      G("The Bristol train is delayed by ___ minutes.", ["twenty", "20"])]),
     ("booking a hotel room", "зочид буудлын өрөө захиалах",
      "Receptionist: Good afternoon, Blue Sky Hotel. Guest: Hello, I'd like to book a double room for three nights from the fifth of May. "
      "Receptionist: Certainly. A double room is eighty dollars a night, and breakfast costs an extra eight dollars per person. Guest: Is there "

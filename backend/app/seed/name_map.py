@@ -5,10 +5,17 @@ NAMES = {"Anu": "Ella", "Dorj": "James", "Gerel": "Zoe", "Temuulen": "Daniel", "
          "Khulan": "Olivia", "Enkhbat": "Adam", "Narantuya": "Helen", "Gantulga": "Luke", "Batbayar": "Chris", "Dolgor": "Clark",
          "Amar": "Alex", "Nomin": "Mary", "Bat": "Jake", "Bold": "Owen", "Tuya": "Ruby", "Nara": "Megan",
          "Dulmaa": "Grace", "Saruul": "Holly", "Ganzorig": "Frank", "Batbold": "Morgan"}
+
+# Mongolian places replaced by English-speaking ones (the country, nationality, Gobi and Naadam stay: they are facts, not settings)
+PLACES = {"the Tuul": "the Thames", "Tuul": "Nick", "Ulaanbaatar": "Manchester", "Darkhan": "Bristol", "Erdenet": "Leeds", "Khovd": "Cardiff",
+          "Bayanzurkh": "Camden", "Khuvsgul": "Windermere", "Terelj": "Snowdonia", "Kharkhorin": "York", "Choibalsan": "Oxford",
+          "Bogd Khan mountain": "Mount Snowdon"}
+NAMES.update(PLACES)
 TABLES = ("ielts_tests", "courses", "modules", "lessons", "lesson_content", "assessments", "exercises", "questions", "vocabulary")
 
 # Mongolian-text spellings of the same names (exact phrases, so words like гэрэл "light" or наран "sun" stay)
-PHRASES = [('Нара', 'Меган'), ('Батын', 'Жэйкийн'), ('Бат,', 'Жэйк,'), ('Миний нэр Бат', 'Миний нэр Жэйк'), ('Туяаг', 'Рубиг'),
+PHRASES = [('Улаанбаатар', 'Манчестер'), ('Дархан', 'Бристол'), ('Хөвсгөл', 'Виндермир'), ('Ховд', 'Кардифф'), ('Хархорин', 'Йорк'),
+          ('Нара', 'Меган'), ('Батын', 'Жэйкийн'), ('Бат,', 'Жэйк,'), ('Миний нэр Бат', 'Миний нэр Жэйк'), ('Туяаг', 'Рубиг'),
           ('Ану хэнд хэлсэн', 'Элла хэнд хэлсэн'),
           ('Түүний нэр Номин.', 'Түүний нэр Мэри.'),
           ('Тэмүүлэнгийн утас', 'Даниелийн утас'),

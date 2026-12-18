@@ -108,7 +108,7 @@ DATA = {
          "a / an = one, not specific: I saw a dog. She is an engineer.\nFirst mention, jobs, singular countable nouns. a before a consonant sound; an before a vowel sound.\nNot with plurals or uncountables: I need some advice (not 'an advice').",
          "a / an – ганц, тодорхойгүй: анх дурдах, ажил. Олон тоо, тоолдоггүйд хэрэглэхгүй."),
         ("the",
-         "the = specific, known to both people: The dog next door is noisy.\nUnique things: the sun, the Government. Superlatives: the best, the first. Rivers, seas, mountain ranges: the Tuul, the Pacific, the Alps.\nNo the: most names, languages, meals, sports: I play football. He speaks Mongolian. We have lunch at one.",
+         "the = specific, known to both people: The dog next door is noisy.\nUnique things: the sun, the Government. Superlatives: the best, the first. Rivers, seas, mountain ranges: the Thames, the Pacific, the Alps.\nNo the: most names, languages, meals, sports: I play football. He speaks Mongolian. We have lunch at one.",
          "the – хоёр тал мэддэг юм. Давхцаагүй зүйл, superlative, гол, далай. Нэр, хэл, хоол, спортод the хэрэглэхгүй."),
         ("Reflexive pronouns",
          "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves.\nUse when subject and object are the same: I cut myself. She looked at herself.\nFor emphasis: I made it myself. By myself = alone: He lives by himself.",

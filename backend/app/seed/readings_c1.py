@@ -120,11 +120,11 @@ READINGS = {
         [M("What should the team have done in the first half?", ["scored", "rested", "changed players"], "scored"), M("What did the coach say?", ["We should have kept calm.", "We played perfectly.", "The referee was wrong."], "We should have kept calm."),
          TF("The goalkeeper said he could have done more.", "False"), M("What do fans criticise?", ["changing the goalkeeper", "the stadium", "the ticket price"], "changing the goalkeeper"), G("'We ___ have panicked,' said the coach.", "needn't")]),
     "c1-formal-future": ("An announcement",
-        "The company is to open a new branch in Darkhan next spring. The director is due to attend the opening ceremony, which is expected to take place in April. "
+        "The company is to open a new branch in Bristol next spring. The director is due to attend the opening ceremony, which is expected to take place in April. "
         "Some 200 jobs are set to be created, and local suppliers are likely to benefit. The branch will be fitted with solar panels, in line with the firm's commitment to sustainability. "
         "Candidates are asked to submit applications by the end of March; interviews will be conducted in early April. The project is bound to attract attention, and the mayor is about to make a statement. "
         "The company is to publish further details shortly.",
-        [M("Where will the new branch be?", ["in Darkhan", "in Erdenet", "in Choibalsan"], "in Darkhan"), M("How many jobs will be created?", ["about 200", "about 20", "about 2,000"], "about 200"),
+        [M("Where will the new branch be?", ["in Bristol", "in Leeds", "in Oxford"], "in Bristol"), M("How many jobs will be created?", ["about 200", "about 20", "about 2,000"], "about 200"),
          TF("Interviews will be held in early April.", "True"), M("What will the branch have?", ["solar panels", "a gym", "a theatre"], "solar panels"), G("Candidates are asked to submit applications by the end of ___.", "March")]),
     "c1-compound-possessive-nouns": ("My grandmother's village",
         "My grandmother's village lies two hours from the capital by car. It is the kind of place where a farmer's day begins before the sun. "

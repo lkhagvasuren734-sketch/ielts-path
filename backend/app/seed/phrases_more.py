@@ -214,7 +214,7 @@ b|Here is your receipt. Thank you for shopping with us.|Энэ таны бари
 a|Hi, I'm Anna. Nice to meet you.|Сайн уу, би Анна. Танилцсандаа таатай байна.
 b|Nice to meet you too. I'm David.|Би ч бас танилцсандаа баяртай байна. Намайг Дэвид гэдэг.
 b|Where are you from?|Та хаанаас ирсэн бэ?
-a|I'm from Mongolia. I come from Ulaanbaatar.|Би Монголоос ирсэн. Улаанбаатараас.
+a|I'm from Mongolia. I come from Manchester.|Би Монголоос ирсэн. Манчестераас.
 b|Oh, that's interesting. How long have you been here?|Өө, сонирхолтой юм. Та энд хэр удаж байна?
 a|Only two months. I'm still getting used to it.|Ердөө хоёр сар. Би одоо л дасаж байна.
 b|What do you do?|Та ямар ажил хийдэг вэ?
