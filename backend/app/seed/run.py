@@ -38,7 +38,7 @@ from app.seed.content_a import A1_PRESENT_CONTINUOUS, A1_PRESENT_SIMPLE, A1_SENT
 from app.seed.content_b import B1_CONDITIONALS, B1_PRESENT_PERFECT, B2_COMPLEX_SENTENCES, C1_ADVANCED, C2_NUANCE
 from app.seed.content_ielts import ACADEMIC_VOCAB, IELTS_MODULES, PLACEMENT
 from app.services.auth import _bootstrap_user, find_user_by_email
-from app.services.settings_store import set_setting
+from app.services.settings_store import get_setting, set_setting
 
 log = logging.getLogger("seed")
 
@@ -324,6 +324,31 @@ def apply_free_model(db: Session) -> None:
     db.commit()
 
 
+def apply_mongolian_review(db: Session) -> int:
+    """Apply the reviewed Mongolian translations (app/seed/mn_review.json: exact old text -> corrected text) to stored content.
+    Matches whole column values only, so nothing else is touched. Runs again only when the correction list changes."""
+    import hashlib
+    import json
+    import pathlib
+    from sqlalchemy import text
+    raw = pathlib.Path(__file__).with_name("mn_review.json").read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if get_setting(db, "mn_review") == digest:
+        return 0
+    changed = 0
+    for u in json.loads(raw):
+        if u["t"] not in {"courses", "modules", "lessons", "lesson_content", "questions", "exercises", "vocabulary"}:
+            continue  # the list is data, but only these content tables may be written
+        sql = f"UPDATE {u['t']} SET {u['c']} = :n WHERE {u['c']} = :o"
+        if u.get("w"):
+            sql += " AND word = :w"
+        changed += db.execute(text(sql), {"n": u["n"], "o": u["o"], "w": u.get("w")}).rowcount or 0
+    set_setting(db, "mn_review", digest, description="Fingerprint of the Mongolian review corrections last applied")
+    db.commit()
+    log.info("mongolian review applied", extra=log_extra(rows=changed))
+    return changed
+
+
 def prefix_practice_titles(db: Session) -> None:
     """Older lessons (slug <skill>-practice) get the same kind-first title as the unit lessons."""
     from sqlalchemy import text
@@ -412,6 +437,7 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         rename_names_in_database(db)
         from app.seed.grammar_patches import apply_grammar_patches
         apply_grammar_patches(db)
+        apply_mongolian_review(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):
