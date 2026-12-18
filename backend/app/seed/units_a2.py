@@ -28,7 +28,7 @@ PAST_QUESTIONS = dict(
     gaps=[G("I ___ (not / see) her at the party.", ["didn't see", "did not see"]), G("When ___ you start learning English?", "did"),
           G("Did he ___ (pass) the exam?", "pass"), G("Why ___ you tell me?", ["didn't", "did not"])],
     fixes=[F("Did you went to school yesterday?", ["Did you go to school yesterday?"]), F("He didn't came.", ["He didn't come.", "He did not come."])],
-    trans=[T("Make a question: They visited York.", ["Did they visit York?"]), T("Make it negative: I lost my keys.", ["I didn't lose my keys.", "I did not lose my keys."])],
+    trans=[T("Make a question: They visited Rome.", ["Did they visit Rome?"]), T("Make it negative: I lost my keys.", ["I didn't lose my keys.", "I did not lose my keys."])],
     write=("Write an interview with a friend about their last weekend: 5 questions with 'did' and their answers.",
            "Найзаасаа өнгөрсөн амралтын өдрийн тухай 'did' ашиглан 5 асуулт асууж, хариултыг нь бичнэ үү.", 40),
     speak=[("What did you do last weekend? Where did you go?", "Өнгөрсөн амралтын өдөр юу хийж, хаашаа явсан бэ?"),
@@ -186,7 +186,7 @@ WILL = dict(
 PRES_CONT_FUTURE = dict(
     slug="a2-present-continuous-future", title="Present Continuous for future arrangements", title_mn="Ирээдүйн тохиролцоонд одоо үргэлжилж буй цаг",
     topic="present_continuous_future",
-    summary="Talk about fixed arrangements: I'm meeting Jake at 6.", summary_mn="Тохиролцсон уулзалт, хуваарь: I'm meeting Jake at 6.",
+    summary="Talk about fixed arrangements: I'm meeting Ben at 6.", summary_mn="Тохиролцсон уулзалт, хуваарь: I'm meeting Ben at 6.",
     rules=[("Arrangements", "Use the Present Continuous with a future time for fixed arrangements with other people: I'm having dinner with my boss on Friday.",
             "Бусадтай тохиролцсон, цаг товлосон ирээдүйн үйлд одоо үргэлжилж буй цаг + ирээдүйн цагийн үг."),
            ("Timetables", "For timetables use the Present Simple: The train leaves at 7:15. The film starts at 8.",
@@ -241,7 +241,7 @@ QUANTIFIERS = dict(
          M("We didn't take ___ photos.", ["much", "many"], "many"), M("She has ___ information about it.", ["many", "a few", "a lot of"], "a lot of")],
     gaps=[G("How ___ brothers do you have?", "many"), G("There isn't ___ time left.", "much"), G("I know a ___ words in Chinese.", "few"),
           G("Could you speak a ___ more slowly?", "little")],
-    fixes=[F("There are much cars in Manchester.", ["There are a lot of cars in Manchester.", "There are many cars in Manchester."]), F("I need a few advice.", ["I need a little advice.", "I need some advice."])],
+    fixes=[F("There are much cars in London.", ["There are a lot of cars in London.", "There are many cars in London."]), F("I need a few advice.", ["I need a little advice.", "I need some advice."])],
     trans=[T("Rewrite with 'a lot of': There are many shops here.", ["There are a lot of shops here."])],
     write=("Describe your city: what there is a lot of, what there isn't much/many of, and what it needs a few/a little more of.",
            "Хотоо тайлбарлана уу: юу их, юу бага, юу жаахан илүү хэрэгтэй вэ.", 40),
@@ -249,7 +249,7 @@ QUANTIFIERS = dict(
            ("Do you have many close friends or a few?", "Танд дотно найз олон уу, цөөн үү?")],
     check=[M("How ___ eggs are there?", ["much", "many"], "many"), M("There's ___ bread. Let's buy some.", ["little", "few", "many"], "little"),
            M("I've got ___ good ideas.", ["a few", "a little", "much"], "a few"), M("He doesn't drink ___ coffee.", ["many", "much"], "much"),
-           G("She has a ___ of friends in Bristol.", "lot"), G("Put a ___ sugar in it, not too much.", "little"),
+           G("She has a ___ of friends in Paris.", "lot"), G("Put a ___ sugar in it, not too much.", "little"),
            F("How many water do you drink?", ["How much water do you drink?"]), M("Choose the correct sentence.", ["There aren't much chairs.", "There aren't many chairs.", "There isn't many chairs."], "There aren't many chairs.")],
 )
 
@@ -343,9 +343,9 @@ PP_EXPERIENCE = dict(
     speak=[("Ask and answer: Have you ever…? (travelled abroad, cooked for 10 people, won a prize)", "Have you ever…? асуулт асууж, хариулаарай."),
            ("What is the most interesting place you have been to?", "Таны очиж байсан хамгийн сонирхолтой газар аль вэ?")],
     check=[M("Have you ever ___ a horse?", ["rode", "ridden", "ride"], "ridden"), M("I ___ that book. It was great.", ["have read", "have readed", "has read"], "have read"),
-           M("She ___ been to Europe.", ["has never", "never has", "have never"], "has never"), M("I ___ Jake last week.", ["have met", "met"], "met"),
+           M("She ___ been to Europe.", ["has never", "never has", "have never"], "has never"), M("I ___ Ben last week.", ["have met", "met"], "met"),
            G("___ he ever won a medal?", "Has"), G("They've ___ (see) the Naadam festival many times.", "seen"),
-           F("I have went to Windermere.", ["I have been to Windermere.", "I've been to Windermere."]), M("Where is Ella? — She's ___ to the shop.", ["been", "gone"], "gone")],
+           F("I have went to Brighton.", ["I have been to Brighton.", "I've been to Brighton."]), M("Where is Ella? — She's ___ to the shop.", ["been", "gone"], "gone")],
 )
 
 from app.seed import units_a2_extra, units_a2_more  # noqa: E402

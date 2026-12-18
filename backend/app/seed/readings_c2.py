@@ -13,10 +13,10 @@ READINGS = {
     "c2-unreal-past": ("If only I had listened",
         "It's high time the council did something about the river. Residents would rather it were cleaned before summer, and some behave as if the problem did not exist. "
         "Suppose the flooding of last year had happened in winter: the damage would have been far worse. If only the warnings had been taken seriously, many homes might have been saved. "
-        "One resident, Mr Jake, wishes he had moved his family earlier. 'I'd rather you didn't blame the weather,' he told the officials. 'It's time we admitted that we were simply unprepared.' "
+        "One resident, Mr Ben, wishes he had moved his family earlier. 'I'd rather you didn't blame the weather,' he told the officials. 'It's time we admitted that we were simply unprepared.' "
         "The council insists it acted as though every warning mattered.",
-        [M("What is 'high time'?", ["the council acting", "the summer", "the flood"], "the council acting"), M("What does Mr Jake wish?", ["he had moved earlier", "he had more money", "he lived elsewhere"], "he had moved earlier"),
-         TF("The flooding happened in winter.", "False"), M("What does Mr Jake say they were?", ["unprepared", "lucky", "careless with money"], "unprepared"), G("It's high time the council ___ something.", "did")]),
+        [M("What is 'high time'?", ["the council acting", "the summer", "the flood"], "the council acting"), M("What does Mr Ben wish?", ["he had moved earlier", "he had more money", "he lived elsewhere"], "he had moved earlier"),
+         TF("The flooding happened in winter.", "False"), M("What does Mr Ben say they were?", ["unprepared", "lucky", "careless with money"], "unprepared"), G("It's high time the council ___ something.", "did")]),
     "c2-advanced-conditionals": ("Provided that, unless, but for",
         "Had the committee consulted staff earlier, the plan might have succeeded. As it was, but for the generosity of one donor, the project would have collapsed altogether. "
         "Should the funding fall short again, the museum will close, unless the city steps in. The director says she will stay on provided that conditions improve; otherwise she would sooner resign. "

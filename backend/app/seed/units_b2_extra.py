@@ -233,7 +233,7 @@ QUANTIFIERS_NOUNS = dict(
     check=[M("She gave me some good ___.", ["advice", "advices", "an advice"], "advice"), M("___ of the two answers is correct.", ["Neither", "None", "No"], "Neither"),
            M("Every ___ must sign.", ["employee", "employees", "employees' "], "employee"), M("The police ___ looking for him.", ["are", "is", "has"], "are"),
            G("I haven't got ___ (much / many) money.", "much"), G("___ (all / every) the students passed.", "All"),
-           F("The news are surprising.", ["The news is surprising."]), T("Rewrite with 'both': Ella and Jake are teachers.", ["Both Ella and Jake are teachers.", "They are both teachers."])],
+           F("The news are surprising.", ["The news is surprising."]), T("Rewrite with 'both': Ella and Ben are teachers.", ["Both Ella and Ben are teachers.", "They are both teachers."])],
 )
 
 ARTICLES_B2 = dict(

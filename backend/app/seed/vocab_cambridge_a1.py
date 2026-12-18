@@ -47,7 +47,7 @@ CAMBRIDGE_A1 = {
         ('kid', 'noun', 'a child', 'хүүхэд', 'The kids are playing.', '/ˈkɪd/'),
         ('man', 'noun', 'an adult male person', 'эрэгтэй хүн', 'The man is tall.', '/ˈmæn/'),
         ('woman', 'noun', 'an adult female person', 'эмэгтэй хүн', 'The woman is my teacher.', '/ˈwʊmən/'),
-        ('friend', 'noun', 'a person you like and know well', 'найз', 'Jake is my friend.', '/ˈfrend/'),
+        ('friend', 'noun', 'a person you like and know well', 'найз', 'Ben is my friend.', '/ˈfrend/'),
         ('classmate', 'noun', 'a person in your class', 'ангийн хүүхэд', 'My classmate helps me.', '/ˈklæˌsmeɪt/'),
         ('grandma', 'noun', "your mother's or father's mother", 'эмээ', 'Grandma tells stories.', '/ˈɡrændmɑː/'),
         ('grandpa', 'noun', "your mother's or father's father", 'өвөө', 'Grandpa has a horse.', '/ˈɡræˌndpɑː/'),

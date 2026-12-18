@@ -29,7 +29,7 @@ B1_PRESENT_PERFECT = dict(
              mcq("They haven't finished ___.", ["already", "yet", "ever"], "yet"),
              mcq("He ___ his keys, so he can't get in.", ["lost", "has lost", "loses"], "has lost")],
         completion=[gap("I ___ (never / be) to Europe.", ["have never been", "'ve never been"]),
-                    gap("How long ___ you ___ (know) Jake? (two words, e.g. 'have known')", ["have known"]),
+                    gap("How long ___ you ___ (know) Ben? (two words, e.g. 'have known')", ["have known"]),
                     gap("She has studied English ___ six years.", "for")],
         correction=[fix("I have finished my homework last night.", ["I finished my homework last night."]),
                     fix("He has wrote three books.", ["He has written three books."])],
@@ -103,12 +103,12 @@ B1_CONDITIONALS = dict(
                  prompt_mn="100–120 үгээр бичнэ үү: Хэрэв хотынхоо нэг зүйлийг өөрчилж чаддаг бол юуг өөрчлөх байсан бэ, яагаад?",
                  tasks=[dict(prompt="If you could change one thing in your city... (100–120 words)", min_words=100)]),
     listening=dict(title="Weekend plans", title_mn="Амралтын төлөвлөгөө",
-                   transcript="Noah: What are you doing this weekend?\nMichelle: If the weather is good, I'll go to Mount Snowdon with my "
+                   transcript="Noah: What are you doing this weekend?\nMichelle: If the weather is good, I'll go to the mountains with my "
                               "colleagues.\nGanaa: And if it's bad?\nMichelle: Then I'll probably stay home and finish my report. "
-                              "Honestly, if I didn't have this report, I would go to Windermere for the whole week!",
-                   questions=[mcq("Where will Michelle go if the weather is good?", ["Windermere", "Mount Snowdon", "the office"], "Mount Snowdon"),
+                              "Honestly, if I didn't have this report, I would go to Brighton for the whole week!",
+                   questions=[mcq("Where will Michelle go if the weather is good?", ["Brighton", "the mountains", "the office"], "the mountains"),
                               mcq("What will she do if the weather is bad?", ["finish her report", "go shopping", "visit Noah"], "finish her report"),
-                              tfng("Michelle is going to Windermere this week.", "False")]),
+                              tfng("Michelle is going to Brighton this week.", "False")]),
     speaking=dict(title="Hypothetical questions", title_mn="Таамаглалын асуултууд",
                   prompts=[("If you could live in any country, where would you live and why?", "Хэрэв дурын улсад амьдарч чаддаг бол хаана амьдрах байсан бэ?"),
                            ("What will you do if you get your target IELTS score?", "Зорилтот IELTS оноогоо авбал юу хийх вэ?")]),
@@ -130,7 +130,7 @@ B2_COMPLEX_SENTENCES = dict(
          "Although the city is expensive, many people move there for work.",
          "although (хэдийгээр), whereas (харин), unless (хэрэв ...эс бол), so that (тулд) зэрэг холбоосоор гол болон туслах өгүүлбэрийг холбоно."),
         ("Relative clauses", "Use who/which/that/whose/where to add information: Students who practise daily improve faster. "
-         "Non-defining clauses use commas: Manchester, which is the capital, has over 1.6 million people.",
+         "Non-defining clauses use commas: London, which is the capital, has over 1.6 million people.",
          "who/which/that/whose/where-ээр мэдээлэл нэмнэ. Тодорхойлох бус тодотголд таслал хэрэглэж, 'that' хэрэглэхгүй."),
         ("Essay structure", "Introduction (paraphrase + thesis) → Body 1 (main idea + explanation + example) → Body 2 → Conclusion (restate position).",
          "Удиртгал (асуултыг өөрөөр илэрхийлэх + байр суурь) → Гол хэсэг 1 → Гол хэсэг 2 → Дүгнэлт."),
@@ -157,11 +157,11 @@ B2_COMPLEX_SENTENCES = dict(
                  tasks=[dict(prompt="Opinion essay: free university education (250+ words).", min_words=250)]),
     listening=dict(title="A lecture on urban growth", title_mn="Хотын өсөлтийн тухай лекц",
                    transcript="Good morning. Today we'll look at urbanisation in Central Asia. Although cities offer better access to jobs and "
-                              "education, rapid growth creates serious problems. In Manchester, for example, the population has more than "
+                              "education, rapid growth creates serious problems. In London, for example, the population has more than "
                               "doubled since 1990, whereas infrastructure has grown much more slowly. The ger districts, which now house "
                               "around half of the city's residents, often lack central heating, so households burn coal, which is the main "
                               "cause of winter air pollution.",
-                   questions=[mcq("What has happened to Manchester's population since 1990?", ["It has halved.", "It has more than doubled.", "It has stayed the same."], "It has more than doubled."),
+                   questions=[mcq("What has happened to London's population since 1990?", ["It has halved.", "It has more than doubled.", "It has stayed the same."], "It has more than doubled."),
                               gap("The ger districts house around ___ of the city's residents.", ["half", "50%", "one half"]),
                               mcq("What is the main cause of winter air pollution, according to the speaker?", ["traffic", "burning coal", "factories"], "burning coal")]),
     speaking=dict(title="Discuss a social issue", title_mn="Нийгмийн асуудал хэлэлцэх",

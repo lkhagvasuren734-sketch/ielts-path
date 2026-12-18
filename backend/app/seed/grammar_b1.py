@@ -315,7 +315,7 @@ DATA = {
     ],
     "b1-modals-deduction": [
         ("Deduction in the present",
-         "We use modals to say how sure we are.\nmust = I'm almost sure it's true: She must be at work. (her car is gone)\nmight / may / could = possible: He might be ill.\ncan't = I'm almost sure it's NOT true: That can't be Jake. He's in Japan.",
+         "We use modals to say how sure we are.\nmust = I'm almost sure it's true: She must be at work. (her car is gone)\nmight / may / could = possible: He might be ill.\ncan't = I'm almost sure it's NOT true: That can't be Ben. He's in Japan.",
          "must – бараг мөн; might / may / could – магадгүй; can't – бараг биш."),
         ("Not 'mustn't'",
          "The opposite of must (deduction) is can't, not mustn't:\nHe has just eaten, so he can't be hungry.\nmustn't = forbidden.",

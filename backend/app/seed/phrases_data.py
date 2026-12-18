@@ -157,7 +157,7 @@ TOPICS = [
         ("From the machine over there, or from the driver.", "Тэнд байгаа автомат, эсвэл жолоочоос авч болно.", "b"),
         ("Does this train go to the airport?", "Энэ галт тэрэг нисэх буудал руу явдаг уу?", "a"),
         ("No, you need to change at the next station.", "Үгүй ээ, дараагийн буудал дээр өөр галт тэргэнд суух хэрэгтэй.", "b"),
-        ("Which platform does the train to Bristol leave from?", "Бристол руу явах галт тэрэг аль тавцангаас хөдлөх вэ?", "a"),
+        ("Which platform does the train to Paris leave from?", "Парис руу явах галт тэрэг аль тавцангаас хөдлөх вэ?", "a"),
         ("It leaves from platform three at nine fifteen.", "Гуравдугаар тавцангаас 9 цаг 15 минутад хөдөлнө.", "b"),
         ("Is this seat taken?", "Энэ суудалд хүн байгаа юу?", "a"),
         ("No, please sit down.", "Үгүй, суугаарай.", "b"),

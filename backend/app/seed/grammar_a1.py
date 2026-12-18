@@ -9,7 +9,7 @@ DATA = {
          "Юмыг анх дурдахад болон ажил мэргэжил хэлэхэд a / an хэрэглэнэ."),
         ("the",
          "Use the when the listener knows which one:\nI have a cat. The cat is black. (we already know the cat)\nOpen the window, please. (there is one window)\nThe sun, the moon, the sky: only one.\n"
-         "No article with plurals in general: I like dogs. Or with names: Jake lives in Mongolia.",
+         "No article with plurals in general: I like dogs. Or with names: Ben lives in Mongolia.",
          "Ярьж буй хүн аль нь болохыг мэддэг үед the хэрэглэнэ: анх «a cat», дараа нь «the cat». Дэлхий дээр ганц зүйл: the sun, the moon. "
          "Ерөнхий олон тоонд (dogs), нэр, улсын нэрэнд (Mongolia) article хэрэглэхгүй."),
         ("Regular plurals",
@@ -50,7 +50,7 @@ DATA = {
          "After verbs: I know her. Help me! We see them every day.\nAfter prepositions: This is for you. Sit next to him. She is talking about us.\nAfter let's: Let's ask them.",
          "Үйл үгийн дараа (I know her), угтвар үгийн дараа (for you, next to him, about us)."),
         ("Why use pronouns?",
-         "To avoid repeating a noun:\nI have a sister. I love my sister. → I have a sister. I love her.\nBat is my friend. I often see Jake. → I often see him.",
+         "To avoid repeating a noun:\nI have a sister. I love my sister. → I have a sister. I love her.\nBat is my friend. I often see Ben. → I often see him.",
          "Нэр үгийг давтахгүйн тулд: I love my sister → I love her."),
         ("Common mistakes",
          "'I like she' ✗ → I like her ✓\n'Give it to I' ✗ → Give it to me ✓\n'Me and her went' ✗ → She and I went ✓\n'They are for we' ✗ → for us ✓",
@@ -139,7 +139,7 @@ DATA = {
          "go to school, come from Mongolia, go into the room, come out of the shop, walk through the park, go up / down the stairs, walk across the road.",
          "to (руу), from (-аас), into (дотогш), out of (гадагш), through (дундуур), up / down (дээш / доош), across (хөндлөн)."),
         ("Common mistakes",
-         "'I live at Manchester' ✗ → in Manchester ✓\n'on the morning' ✗ → in the morning ✓\n'at Monday' ✗ → on Monday ✓\n'I go to home' ✗ → I go home ✓",
+         "'I live at London' ✗ → in London ✓\n'on the morning' ✗ → in the morning ✓\n'at Monday' ✗ → on Monday ✓\n'I go to home' ✗ → I go home ✓",
          "Алдаа: in / on / at-ийг андуурах; go home-д to хэрэглэхгүй."),
     ],
     "a1-like-want-would-like": [

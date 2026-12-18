@@ -5,19 +5,19 @@ from app.seed.builder import tfng as TF
 
 LISTEN = [
     ("a train announcement", "галт тэрэгний мэдэгдэл",
-     "Attention please. The train to Bristol, which was due to leave at ten fifteen, has been delayed by twenty minutes because of a signal "
+     "Attention please. The train to Paris, which was due to leave at ten fifteen, has been delayed by twenty minutes because of a signal "
      "problem. It will now leave from platform four instead of platform two. Passengers with tickets for the dining car should show them to "
-     "the staff at the door. We are sorry for the delay. The next train to Leeds leaves at eleven thirty from platform one.",
+     "the staff at the door. We are sorry for the delay. The next train to New York leaves at eleven thirty from platform one.",
      [M("Why is the train late?", ["bad weather", "a signal problem", "too many passengers"], "a signal problem"),
-      M("Which platform does the Bristol train use now?", ["platform one", "platform two", "platform four"], "platform four"),
+      M("Which platform does the Paris train use now?", ["platform one", "platform two", "platform four"], "platform four"),
       M("Who should show a ticket to the staff?", ["all passengers", "dining car passengers", "children"], "dining car passengers"),
-      TF("The Leeds train leaves at eleven thirty.", "True"),
-      G("The Bristol train is delayed by ___ minutes.", ["twenty", "20"])]),
+      TF("The New York train leaves at eleven thirty.", "True"),
+      G("The Paris train is delayed by ___ minutes.", ["twenty", "20"])]),
     ("booking a hotel room", "зочид буудлын өрөө захиалах",
      "Receptionist: Good afternoon, Blue Sky Hotel. Guest: Hello, I'd like to book a double room for three nights from the fifth of May. "
      "Receptionist: Certainly. A double room is eighty dollars a night, and breakfast costs an extra eight dollars per person. Guest: Is there "
      "a room with a view of the mountains? Receptionist: Yes, on the fourth floor, but it's ten dollars more. Guest: That's fine. Could I also "
-     "have a taxi from the airport? Receptionist: Of course, I'll arrange it. May I have your name? Guest: Ruby Adam.",
+     "have a taxi from the airport? Receptionist: Of course, I'll arrange it. May I have your name? Guest: Anna Adam.",
      [M("How many nights does the guest want?", ["two", "three", "five"], "three"),
       M("How much is a double room a night?", ["sixty dollars", "eighty dollars", "ninety dollars"], "eighty dollars"),
       M("What costs ten dollars more?", ["breakfast", "a taxi", "a mountain view"], "a mountain view"),
@@ -74,7 +74,7 @@ LISTEN = [
       TF("About twelve people are coming.", "True"),
       G("They will meet at two o'clock on ___.", ["Saturday"])]),
     ("a phone message about a lost bag", "алдсан цүнхний тухай утасны мэдээ",
-     "Hello, this is a message for Mr Frank. We have found a black leather bag at the bus station. Inside there is a laptop, a blue notebook "
+     "Hello, this is a message for Mr Mike. We have found a black leather bag at the bus station. Inside there is a laptop, a blue notebook "
      "and a set of keys with a small red tag. We think it is yours because your name is written in the notebook. The lost property office is "
      "open from nine to four, Monday to Friday. Please bring some identification, such as your passport, when you come.",
      [M("Where was the bag found?", ["at the bus station", "at the airport", "in a taxi"], "at the bus station"),

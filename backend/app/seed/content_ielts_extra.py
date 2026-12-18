@@ -148,9 +148,9 @@ EXTRA_LESSONS: dict[str, list[dict]] = {
                       "(засгийн газар, сургууль, хувь хүн) ёстойг тайлбарла.", None)],
              exercises=[dict(title="Problem/solution essay", type=E.writing_task, skill=S.writing,
                              instr="Write at least 250 words.", instr_mn="Дор хаяж 250 үг бичнэ үү.",
-                             questions=[writing("Air pollution in many large cities, such as Manchester, is especially serious in winter. "
+                             questions=[writing("Air pollution in many large cities, such as London, is especially serious in winter. "
                                                 "What are the main causes of this problem, and what measures could be taken to solve it?",
-                                                "Манчестер зэрэг олон том хотод өвлийн агаарын бохирдол ялангуяа хүнд байдаг. Гол шалтгаан юу вэ, ямар арга хэмжээ авч болох вэ?",
+                                                "Лондон зэрэг олон том хотод өвлийн агаарын бохирдол ялангуяа хүнд байдаг. Гол шалтгаан юу вэ, ямар арга хэмжээ авч болох вэ?",
                                                 min_words=250)])]),
     ],
     "ielts-speaking": [

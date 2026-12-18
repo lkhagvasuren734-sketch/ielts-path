@@ -4,8 +4,8 @@ DATA = {
     "a0-hello-be": [
         ("What is 'be'?",
          "Be is the most important verb in English. We use it to say who we are, what we are like and where we are.\n"
-         "I am Jake. She is a doctor. We are students. It is cold.\nEnglish needs a verb in every sentence, so we always say am, is or are.",
-         "be нь англи хэлний хамгийн чухал үйл үг. Бид хэн болох, ямар байх, хаана байхаа хэлэхэд хэрэглэнэ. Монголоор «Би Бат» гэхэд үйл үг шаардлагагүй, харин англиар өгүүлбэр бүрд "
+         "I am Ben. She is a doctor. We are students. It is cold.\nEnglish needs a verb in every sentence, so we always say am, is or are.",
+         "be нь англи хэлний хамгийн чухал үйл үг. Бид хэн болох, ямар байх, хаана байхаа хэлэхэд хэрэглэнэ. Монголоор «Би Бен» гэхэд үйл үг шаардлагагүй, харин англиар өгүүлбэр бүрд "
          "үйл үг заавал байх ёстой тул am, is, are хэрэглэнэ."),
         ("am, is, are: which one?",
          "I → am\nhe / she / it → is\nyou / we / they → are\nExamples: I am happy. He is tall. They are friends.\n"
@@ -17,7 +17,7 @@ DATA = {
          "I'm from Mongolia. She's a teacher. We're at school.",
          "Ярианд, найзууддаа бичихдээ be-г товчилдог: I'm, he's, she's, it's, you're, we're, they're. Апостроф (') нь алга болсон үсгийг заана. Албан бичигт бүтнээр нь бичих нь элбэг."),
         ("Names, jobs, nationalities and feelings",
-         "Use be with:\nname: My name is Ruby.\njob: He is a driver.\ncountry: I am from Mongolia. / I am Mongolian.\nage: She is twelve.\nfeeling: We are tired.\n"
+         "Use be with:\nname: My name is Anna.\njob: He is a driver.\ncountry: I am from Mongolia. / I am Mongolian.\nage: She is twelve.\nfeeling: We are tired.\n"
          "Say a / an before a job: a teacher, an engineer. (a before consonant sound, an before vowel sound.)",
          "be-г нэр, ажил, улс, нас, мэдрэмжийн тухай ярихад хэрэглэнэ. Ажлын өмнө a / an тавина: a teacher, an engineer (гийгүүлэгчээр эхэлбэл a, эгшгээр эхэлбэл an). "
          "Англиар «Би арван хоёр настай» гэхдээ 'I have twelve' биш, 'I am twelve' гэнэ."),
@@ -40,7 +40,7 @@ DATA = {
          "is not → isn't; are not → aren't. There is no short form for 'am not' (we say I'm not).",
          "Үгүйсгэхдээ am / is / are-ийн дараа not тавина. is not → isn't, are not → aren't. «am not»-ыг товчилдоггүй: I'm not гэнэ."),
         ("Question words with be",
-         "What is your name? — Ruby.\nWhere are you from? — Mongolia.\nWho is he? — My brother.\nHow old are you? — I'm twelve.\nWhen is the lesson? — At nine.\n"
+         "What is your name? — Anna.\nWhere are you from? — Mongolia.\nWho is he? — My brother.\nHow old are you? — I'm twelve.\nWhen is the lesson? — At nine.\n"
          "Order: question word + am / is / are + person.",
          "Асуух үг (what, where, who, how old, when) + am / is / are + хүн. What is your name? Where are you from? Where is she? гэх мэтээр асууна."),
         ("Common mistakes",
@@ -77,18 +77,18 @@ DATA = {
          "Use his for a man or boy and her for a woman or girl. It depends on the owner, not the thing.\nBat has a dog. His dog is big.\nTuya has a dog. Her dog is small.",
          "his нь эрэгтэй эзэнд, her нь эмэгтэй эзэнд. Эзний хүйс чухал, эд зүйлийн хүйс чухал биш."),
         ("'s: whose is it?",
-         "Add 's to a name to show it belongs to that person:\nBat's bag = the bag of Jake\nMy mother's car\nThe teacher's book\nAsk: Whose bag is this? — It's Jake's.",
-         "Нэр дээр 's залгавал «...-ын, ...-ийн» гэсэн утга өгнө: Jake's bag = Батын цүнх. Whose гэж «хэний» гэж асууна: Whose bag is this? — It's Jake's."),
+         "Add 's to a name to show it belongs to that person:\nBat's bag = the bag of Ben\nMy mother's car\nThe teacher's book\nAsk: Whose bag is this? — It's Ben's.",
+         "Нэр дээр 's залгавал «...-ын, ...-ийн» гэсэн утга өгнө: Ben's bag = Бенийн цүнх. Whose гэж «хэний» гэж асууна: Whose bag is this? — It's Ben's."),
         ("Plural nouns and '",
          "With a plural noun ending in -s, add only ':\nmy parents' house, the students' books.\nIrregular plurals take 's: the children's toys.\nNote: it's = it is. its = belonging to it (no apostrophe).",
          "-s-ээр төгссөн олон тоонд зөвхөн ' тавина: the students' books. Дүрмийн бус олон тоонд 's: the children's toys. it's = it is, харин its (апострофгүй) = түүний."),
         ("Common mistakes",
-         "'Jake book' ✗ → Jake's book ✓\n'She is my sister. His name is Megan.' ✗ → Her name is Megan ✓\n'I like you book' ✗ → I like your book ✓\n'The dog wags it's tail' ✗ → its tail ✓",
+         "'Ben book' ✗ → Ben's book ✓\n'She is my sister. His name is Sarah.' ✗ → Her name is Sarah ✓\n'I like you book' ✗ → I like your book ✓\n'The dog wags it's tail' ✗ → its tail ✓",
          "Алдаа: 's орхих, his / her-ийг сольж хэлэх, your / you, its / it's-ийг андуурах."),
     ],
     "a0-present-simple-i-you-we": [
         ("What is the Present Simple?",
-         "We use it for habits, routines and things that are always true.\nI get up at seven.\nWe study English on Mondays.\nThey live in Manchester.\nTime words: every day, on Mondays, in the morning, usually, always, never.",
+         "We use it for habits, routines and things that are always true.\nI get up at seven.\nWe study English on Mondays.\nThey live in London.\nTime words: every day, on Mondays, in the morning, usually, always, never.",
          "Present Simple нь давтагддаг зуршил, өдөр тутмын ажил, байнга үнэн зүйлд хэрэглэгдэнэ. Хугацааны үгс: every day, on Mondays, in the morning."),
         ("Positive: the verb does not change",
          "With I, you, we, they use the base verb (no -s):\nI work. You work. We work. They work.\nI play football. They watch TV.",
@@ -168,7 +168,7 @@ DATA = {
     ],
     "a0-was-were": [
         ("was and were: the past of be",
-         "am / is → was\nare → were\nI was tired. He was at home. It was cold.\nYou were late. We were happy. They were in Bristol.",
+         "am / is → was\nare → were\nI was tired. He was at home. It was cold.\nYou were late. We were happy. They were in Paris.",
          "be-ийн өнгөрсөн хэлбэр: am, is → was; are → were. I / he / she / it → was; you / we / they → were."),
         ("Negatives and questions",
          "Negative: wasn't (was not), weren't (were not): I wasn't ready. They weren't at school.\nQuestion: Was she ill? — Yes, she was. / No, she wasn't. Were you at home? — Yes, I was.\nWhere were you yesterday? How was the film?",

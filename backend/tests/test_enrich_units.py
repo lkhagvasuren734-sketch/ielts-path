@@ -15,7 +15,7 @@ def test_units_have_objectives_warmup_and_review(seeded, db, client):
     first = sorted(unit.lessons, key=lambda l: l.order_index)[0]
     blocks = sorted(first.content_blocks, key=lambda b: b.order_index)
     assert [b.heading for b in blocks[:2]] == ["Learning objectives", "Warm-up"]
-    assert "I didn't went to school" in blocks[0].body_en and "I visited York last summer." in blocks[1].body_en
+    assert "I didn't went to school" in blocks[0].body_en and "I visited Rome last summer." in blocks[1].body_en
     assert len({b.order_index for b in blocks}) == len(blocks)
     review = next(l for l in unit.lessons if l.lesson_type == LessonType.revision)
     fix = next(e for e in review.exercises if e.title == "Find and fix")

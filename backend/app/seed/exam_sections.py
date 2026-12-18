@@ -12,7 +12,7 @@ B1 = dict(
     listening=dict(
         title="Part 2 · Listening: a new sports centre", title_mn="2-р хэсэг · Сонсгол: шинэ спорт төв",
         transcript=(
-            "Presenter: Good morning and welcome to City Radio. Today I'm talking to Rachel Morgan, the manager of the new "
+            "Presenter: Good morning and welcome to City Radio. Today I'm talking to Rachel Brown, the manager of the new "
             "Sky Sports Centre, which opened last month in the Khan-Uul district. Rachel, how has the first month been?\n"
             "Rachel: Really busy! We expected about two hundred members in the first month, but over five hundred people have "
             "joined already. The swimming pool has been the most popular part, especially in the evenings.\n"
@@ -137,7 +137,7 @@ C2 = dict(
             "better planning, not trying to halt a movement of people that has been going on for two centuries.\n"
             "Laura: I'm not suggesting we halt it. What I'm saying is that we should invest far more in smaller towns, so that "
             "moving to a megacity is a choice rather than the only option. Had governments done that thirty years ago, cities like "
-            "Manchester wouldn't be struggling with air pollution on the scale they are today."),
+            "London wouldn't be struggling with air pollution on the scale they are today."),
         questions=[
             M("What is Professor Hart's main position?", ["Cities should grow at any cost.", "Cities should grow, but with good planning.",
                                                           "City growth should be stopped."], "Cities should grow, but with good planning."),
@@ -149,7 +149,7 @@ C2 = dict(
             M("What does Hart concede?", ["Planning has often lagged behind reality.", "Cities use more energy than villages.",
                                           "Migration should be halted."], "Planning has often lagged behind reality."),
             G("Laura wants more investment in smaller ___.", "towns"),
-            M("What does Laura believe about Manchester?", ["Its pollution is mainly caused by industry.",
+            M("What does Laura believe about London?", ["Its pollution is mainly caused by industry.",
                                                                "Earlier investment in small towns would have reduced its problems.",
                                                                "It should stop growing immediately."],
               "Earlier investment in small towns would have reduced its problems."),
@@ -165,7 +165,7 @@ C2 = dict(
 A0 = dict(
     reading=dict(
         title="Part 2 · Reading: meet my family", title_mn="2-р хэсэг · Унших: миний гэр бүлтэй танилц",
-        passage=("Hello! My name is Mary and I am eleven. I live in Manchester with my mother, my father and my little brother. "
+        passage=("Hello! My name is Mary and I am eleven. I live in London with my mother, my father and my little brother. "
                  "My mother is a teacher. Her school is near our flat. My father is a driver. He gets up at five o'clock every day. "
                  "My brother is six and he likes football. I like music. I can play the piano, but I can't sing. "
                  "At the weekend we visit my grandmother. She makes very good dumplings."),

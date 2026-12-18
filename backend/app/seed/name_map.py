@@ -1,21 +1,23 @@
-"""Mongolian first names replaced by English ones in the general-English content (including Bat, Tuya, Bold and Nara). Used once on content that is already in the database; new content is written with the English names."""
+"""Mongolian first names replaced by English ones in the general-English content (including Bat, Tuya, Bold and Nara; below B1 the
+replacements are very common names). Used once on content that is already in the database; new content is written with the English names."""
 NAMES = {"Anu": "Ella", "Dorj": "James", "Gerel": "Zoe", "Temuulen": "Daniel", "Saran": "Lucy", "Bayar": "Peter", "Zaya": "Fiona",
          "Temuujin": "Ryan", "Bolor": "Isabel", "Ganbold": "White", "Ariuna": "Maya", "Tuvshin": "Henry", "Sarnai": "Nina",
          "Oyunaa": "Rachel", "Naran": "Leo", "Munkh": "Paul", "Enkhjin": "Alice", "Ganaa": "Noah", "Delgerma": "Laura",
          "Khulan": "Olivia", "Enkhbat": "Adam", "Narantuya": "Helen", "Gantulga": "Luke", "Batbayar": "Chris", "Dolgor": "Clark",
-         "Amar": "Alex", "Nomin": "Mary", "Bat": "Jake", "Bold": "Owen", "Tuya": "Ruby", "Nara": "Megan",
-         "Dulmaa": "Grace", "Saruul": "Holly", "Ganzorig": "Frank", "Batbold": "Morgan"}
-
-# Mongolian places replaced by English-speaking ones (the country, nationality, Gobi and Naadam stay: they are facts, not settings)
-PLACES = {"the Tuul": "the Thames", "Tuul": "Nick", "Ulaanbaatar": "Manchester", "Darkhan": "Bristol", "Erdenet": "Leeds", "Khovd": "Cardiff",
-          "Bayanzurkh": "Camden", "Khuvsgul": "Windermere", "Terelj": "Snowdonia", "Kharkhorin": "York", "Choibalsan": "Oxford",
-          "Bogd Khan mountain": "Mount Snowdon"}
+         "Amar": "Alex", "Nomin": "Mary",
+         "Bat": "Ben", "Bold": "John", "Tuya": "Anna", "Nara": "Sarah", "Dulmaa": "Jane", "Saruul": "Lisa", "Ganzorig": "Mike",
+         "Batbold": "Brown"}
+# Mongolian places replaced by very well-known cities (the country, nationality, Gobi and Naadam stay: they are facts, not settings).
+# "the Tuul" (river) must come before "Tuul" (a person) so the river is matched first.
+PLACES = {"the Tuul": "the Thames", "Tuul": "Tim", "Ulaanbaatar": "London", "Darkhan": "Paris", "Erdenet": "New York", "Khovd": "Sydney",
+          "Bayanzurkh": "Brooklyn", "Khuvsgul": "Brighton", "Terelj": "Scotland", "Kharkhorin": "Rome", "Choibalsan": "Cambridge",
+          "Bogd Khan mountain": "the mountains"}
 NAMES.update(PLACES)
 TABLES = ("ielts_tests", "courses", "modules", "lessons", "lesson_content", "assessments", "exercises", "questions", "vocabulary")
 
 # Mongolian-text spellings of the same names (exact phrases, so words like гэрэл "light" or наран "sun" stay)
-PHRASES = [('Улаанбаатар', 'Манчестер'), ('Дархан', 'Бристол'), ('Хөвсгөл', 'Виндермир'), ('Ховд', 'Кардифф'), ('Хархорин', 'Йорк'),
-          ('Нара', 'Меган'), ('Батын', 'Жэйкийн'), ('Бат,', 'Жэйк,'), ('Миний нэр Бат', 'Миний нэр Жэйк'), ('Туяаг', 'Рубиг'),
+PHRASES = [('Улаанбаатар', 'Лондон'), ('Дархан', 'Парис'), ('Хөвсгөл', 'Брайтон'), ('Ховд', 'Сидней'), ('Хархорин', 'Ром'),
+          ('Нара', 'Сара'), ('Батын', 'Бенийн'), ('Миний нэр Бат', 'Миний нэр Бен'), ('Туяаг', 'Анныг'),
           ('Ану хэнд хэлсэн', 'Элла хэнд хэлсэн'),
           ('Түүний нэр Номин.', 'Түүний нэр Мэри.'),
           ('Тэмүүлэнгийн утас', 'Даниелийн утас'),

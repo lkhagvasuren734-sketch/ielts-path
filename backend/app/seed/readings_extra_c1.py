@@ -38,6 +38,6 @@ EXTRA = {
         "The company has three other branches.", "Building work is likely to cause disruption on the main road."),
     "c1-compound-possessive-nouns": ("What I love most is the evenings. After the day's work, the villagers gather in the old schoolhouse, where somebody's grandson plays the horse-head fiddle. My grandmother's sister, who is ninety, still sings the songs her mother taught her. There is no cinema, no shopping centre, and no night life, yet I have never been bored there. Each summer I spend a month in my grandmother's house.",
         "The village has a hospital.", "The writer spends a month each summer in the village."),
-    "c1-ellipsis-substitution": ("At the station, the shop assistant suggested a leather wallet. 'It's lovely,' Ruby said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Ruby, and she was right. It was a good afternoon, and neither of us regretted the walk.",
-        "The gift was for Jake's birthday.", "They finally chose a small notebook."),
+    "c1-ellipsis-substitution": ("At the station, the shop assistant suggested a leather wallet. 'It's lovely,' Anna said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Anna, and she was right. It was a good afternoon, and neither of us regretted the walk.",
+        "The gift was for Ben's birthday.", "They finally chose a small notebook."),
 }

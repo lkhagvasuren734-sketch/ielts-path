@@ -23,7 +23,7 @@ def W(word, pos, en, mn, ex):
 
 A0_VOCAB = {
     "greetings": [
-        W("hello", "exclamation", "a word you say when you meet someone", "сайн уу", "Hello, my name is Jake."),
+        W("hello", "exclamation", "a word you say when you meet someone", "сайн уу", "Hello, my name is Ben."),
         W("goodbye", "exclamation", "a word you say when you leave", "баяртай", "Goodbye, see you tomorrow."),
         W("please", "adverb", "a polite word when you ask for something", "гуйя", "Water, please."),
         W("thanks", "exclamation", "a short way to say thank you", "баярлалаа", "Thanks for your help."),
@@ -48,7 +48,7 @@ A0_VOCAB = {
         W("Japanese", "adjective", "from Japan", "япон", "I like Japanese food."),
         W("Korean", "adjective", "from Korea", "солонгос", "He is Korean."),
         W("American", "adjective", "from the United States", "америк", "My friend is American."),
-        W("from", "preposition", "a word for the place where someone starts or lives", "-аас, -ээс", "I am from Manchester."),
+        W("from", "preposition", "a word for the place where someone starts or lives", "-аас, -ээс", "I am from London."),
     ],
     "things_prices": [
         W("pen", "noun", "a thing you write with", "үзэг", "Can I use your pen?"),

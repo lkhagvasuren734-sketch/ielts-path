@@ -20,7 +20,7 @@ CAMBRIDGE_B1 = {
         ('instructor', 'noun', 'a person who teaches a practical skill', 'зааварлагч', 'My driving instructor is patient.', '/ˌɪˈnstrʌktə/'),
         ('laboratory', 'noun', 'a room for scientific work', 'лаборатори', 'We did an experiment in the laboratory.', '/ˈlæbrəˌtɔːri/'),
         ('mathematics', 'noun', 'the study of numbers and shapes', 'математик', 'Mathematics is my favourite subject.', '/ˌmæθəˈmætɪks/'),
-        ('university', 'noun', 'a place where you study for a degree', 'их сургууль', 'He goes to university in Manchester.', '/ˌjuːnəˈvɜːsəti/'),
+        ('university', 'noun', 'a place where you study for a degree', 'их сургууль', 'He goes to university in London.', '/ˌjuːnəˈvɜːsəti/'),
     ],
     "entertainment_media": [
         ('audience', 'noun', 'the people watching a show', 'үзэгчид', 'The audience clapped loudly.', '/ˈɑːdiəns/'),
@@ -140,7 +140,7 @@ CAMBRIDGE_B1 = {
         ('software', 'noun', 'programs for a computer', 'программ хангамж', 'I need new software.', '/ˈsɔːˌftwe/'),
         ('sign up', 'phrasal verb', 'to join or register', 'бүртгүүлэх', 'Sign up for our newsletter.', '/ˈsaɪn ˈʌp/'),
         ('switch off', 'phrasal verb', 'to stop a machine working', 'унтраах', 'Please switch off your phone.', '/ˈswɪtʃ ˈɔːf/'),
-        ('text message', 'noun', 'a short written message on a phone', 'мессеж', 'I got a text message from Jake.', '/ˈtekst ˈmesədʒ/'),
+        ('text message', 'noun', 'a short written message on a phone', 'мессеж', 'I got a text message from Ben.', '/ˈtekst ˈmesədʒ/'),
     ],
     "travel": [
         ('airline', 'noun', 'a company that flies planes', 'агаарын тээврийн компани', 'Which airline are you flying with?', '/ˈeˌlaɪn/'),
@@ -158,7 +158,7 @@ CAMBRIDGE_B1 = {
         ('reservation', 'noun', 'an arrangement to keep a place for you', 'захиалга', 'I made a reservation for two.', '/ˌrezəˈveɪʃən/'),
         ('route', 'noun', 'the way from one place to another', 'маршрут', 'What is the best route to the airport?', '/ˈruːt/'),
         ('suitcase', 'noun', 'a large bag for clothes when you travel', 'чемодан', 'My suitcase is very heavy.', '/ˈsuːˌtkeɪs/'),
-        ('trip', 'noun', 'a journey to a place and back', 'аялал', 'We went on a trip to Snowdonia.', '/ˈtrɪp/'),
+        ('trip', 'noun', 'a journey to a place and back', 'аялал', 'We went on a trip to Scotland.', '/ˈtrɪp/'),
         ('visa', 'noun', 'a document that lets you enter a country', 'виз', 'You need a visa for that country.', '/ˈviːzə/'),
         ('traffic lights', 'noun', 'red, amber and green lights for cars', 'гэрлэн дохио', 'Stop at the traffic lights.', '/ˈtræfɪk ˈlaɪts/'),
     ],

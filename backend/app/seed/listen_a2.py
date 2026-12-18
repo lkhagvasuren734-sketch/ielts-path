@@ -103,13 +103,13 @@ LISTEN = {
          M("Where must bags be left?", ["in a locker", "at reception", "in the café"], "in a locker"),
          TF("Photos are allowed in the changing rooms.", "False"), G("Members mustn't use the heavy weights without a ___.", "trainer")]),
     "a2-should": ("A visit to the doctor",
-        "Doctor: So, Megan, what seems to be the problem? Megan: I have a terrible cold, and I can't sleep. Doctor: How long have you had it? Megan: Since Monday. Doctor: You should stay at home and drink a lot of water. "
-        "Megan: Should I take any medicine? Doctor: You shouldn't take strong medicine. A vitamin tablet is enough, and you should rest for two days. Megan: Should I go to school tomorrow? "
+        "Doctor: So, Sarah, what seems to be the problem? Sarah: I have a terrible cold, and I can't sleep. Doctor: How long have you had it? Sarah: Since Monday. Doctor: You should stay at home and drink a lot of water. "
+        "Sarah: Should I take any medicine? Doctor: You shouldn't take strong medicine. A vitamin tablet is enough, and you should rest for two days. Sarah: Should I go to school tomorrow? "
         "Doctor: No, you shouldn't. And you ought to keep warm. Come back on Friday if you don't feel better.",
-        [M("How long has Megan had the cold?", ["since Monday", "since Friday", "for a month"], "since Monday"),
+        [M("How long has Sarah had the cold?", ["since Monday", "since Friday", "for a month"], "since Monday"),
          M("What medicine does the doctor suggest?", ["a vitamin tablet", "strong medicine", "none at all"], "a vitamin tablet"),
-         M("When should Megan come back?", ["on Friday, if she is not better", "tomorrow", "next month"], "on Friday, if she is not better"),
-         TF("Megan should go to school tomorrow.", "False"), G("The doctor says she should drink a lot of ___.", "water")]),
+         M("When should Sarah come back?", ["on Friday, if she is not better", "tomorrow", "next month"], "on Friday, if she is not better"),
+         TF("Sarah should go to school tomorrow.", "False"), G("The doctor says she should drink a lot of ___.", "water")]),
     "a2-indefinite-possessive-pronouns": ("Whose is this?",
         "Teacher: Someone left a bag in the classroom. Is it yours, Tom? Tom: No, mine is here. Maybe it's hers. Girl: No, mine is red, and this one is blue. Teacher: Is anybody missing something? "
         "Girl: Nobody here, I think. Ask the other class. Tom: Wait, there's a name inside. Teacher: What does it say? Tom: It says Peter. Teacher: Peter is in room five. Everything inside belongs to him: the book, the pencils and the lunch box. "
@@ -143,10 +143,10 @@ LISTEN = {
          TF("Laura has climbed Mount Fuji.", "True"), G("Laura invites Mark to come next ___.", "summer")]),
     "a2-present-perfect-for-since": ("An old friendship",
         "Presenter: Today we meet two friends. Rose, how long have you known Helen? Rose: We've known each other since 2012. Helen: Yes, since our first day at university. "
-        "Presenter: Have you lived in the same city all this time? Helen: Rose has lived in Bristol for ten years, but I've lived in London since March. Rose: We haven't seen each other for six months. "
+        "Presenter: Have you lived in the same city all this time? Helen: Rose has lived in Paris for ten years, but I've lived in London since March. Rose: We haven't seen each other for six months. "
         "Presenter: Do you work together? Helen: We've worked for the same company for two years, but in different cities. Rose: And we've talked on the phone every Sunday since I moved.",
         [M("How long have they known each other?", ["since 2012", "for two years", "since March"], "since 2012"),
-         M("How long has Rose lived in Bristol?", ["for ten years", "since March", "for six months"], "for ten years"),
+         M("How long has Rose lived in Paris?", ["for ten years", "since March", "for six months"], "for ten years"),
          M("How often do they talk on the phone?", ["every Sunday", "every day", "once a month"], "every Sunday"),
          TF("They saw each other last week.", "False"), G("Helen has lived in London since ___.", ["March", "march"])]),
     "a2-passives": ("A museum guide",

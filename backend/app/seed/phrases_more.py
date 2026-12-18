@@ -144,7 +144,7 @@ a|Do you have anything free on Thursday?|Пүрэв гарагт сул цаг �
 b|Let me check. We have a space at three o'clock.|Би шалгая. Гурван цагт сул цаг байна.
 a|That's perfect. Could you put me down for that?|Яг тохиромжтой. Намайг тэр цагт бүртгээрэй.
 b|May I have your name and phone number?|Таны нэр, утасны дугаарыг авч болох уу?
-a|My name is Jake, and my number is 9911 2233.|Миний нэр Бат, дугаар 9911 2233.
+a|My name is Ben, and my number is 9911 2233.|Миний нэр Бен, дугаар 9911 2233.
 a|Could I speak to Mr Brown, please?|Ноён Браунтай ярьж болох уу?
 b|I'm afraid he is in a meeting at the moment.|Харамсалтай нь тэр одоо хурал дээр байна.
 b|Would you like to leave a message?|Зурвас үлдээх үү?
@@ -214,7 +214,7 @@ b|Here is your receipt. Thank you for shopping with us.|Энэ таны бари
 a|Hi, I'm Anna. Nice to meet you.|Сайн уу, би Анна. Танилцсандаа таатай байна.
 b|Nice to meet you too. I'm David.|Би ч бас танилцсандаа баяртай байна. Намайг Дэвид гэдэг.
 b|Where are you from?|Та хаанаас ирсэн бэ?
-a|I'm from Mongolia. I come from Manchester.|Би Монголоос ирсэн. Манчестераас.
+a|I'm from Mongolia. I come from London.|Би Монголоос ирсэн. Лондонаас.
 b|Oh, that's interesting. How long have you been here?|Өө, сонирхолтой юм. Та энд хэр удаж байна?
 a|Only two months. I'm still getting used to it.|Ердөө хоёр сар. Би одоо л дасаж байна.
 b|What do you do?|Та ямар ажил хийдэг вэ?

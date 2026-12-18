@@ -33,7 +33,7 @@ SPEAKING = {
 # Reading and listening for A1 and A2 (reading also B1-C2). Reading: (title, title_mn, passage, questions). Listening: (title, title_mn, script, questions).
 READING = {
 "A1": [("my town", "миний хот",
-        "I live in a small town called Leeds. It has a market, a school, a hospital and two parks. My house is near the market. Every morning I walk to work. "
+        "I live in a small town called New York. It has a market, a school, a hospital and two parks. My house is near the market. Every morning I walk to work. "
         "I work in a shop that sells shoes. The shop opens at nine and closes at six. On Saturdays I play basketball in the park with my friends. On Sundays I visit my aunt.",
         [M("Where does the writer work?", ["in a school", "in a shoe shop", "in a hospital"], "in a shoe shop"), M("When does the shop close?", ["at nine", "at six", "at twelve"], "at six"),
          M("What does the writer do on Saturdays?", ["plays basketball", "visits an aunt", "goes to work"], "plays basketball"), TF("The writer drives to work.", "False"),
@@ -53,12 +53,12 @@ READING = {
          TF("The writer bought a new light.", "True"), M("What is difficult about cycling?", ["the lock", "rain", "the distance"], "rain")]),
        ("a volunteer weekend", "сайн дурын амралтын өдрүүд",
         "Every second Saturday, a group of students cleans the river bank in our town. They start at eight o'clock and work for three hours. The city council gives them bags and gloves, and a local cafe provides free tea. "
-        "Last time, sixty people came, which is the largest group so far. They collected almost two hundred bags of rubbish. The organiser, Megan, says that anybody can join, even children, "
+        "Last time, sixty people came, which is the largest group so far. They collected almost two hundred bags of rubbish. The organiser, Sarah, says that anybody can join, even children, "
         "but they must come with an adult. The next clean-up will be on the 14th.",
-        [M("How often do the students clean the river bank?", ["every Saturday", "every second Saturday", "every month"], "every second Saturday"), M("Who gives the volunteers tea?", ["the council", "a cafe", "Megan"], "a cafe"),
+        [M("How often do the students clean the river bank?", ["every Saturday", "every second Saturday", "every month"], "every second Saturday"), M("Who gives the volunteers tea?", ["the council", "a cafe", "Sarah"], "a cafe"),
          G("Sixty people came ___ time.", ["last"]), TF("Children can join without an adult.", "False"), M("When is the next clean-up?", ["on the 4th", "on the 14th", "on the 24th"], "on the 14th")])],
 "B1": [("a town festival", "хотын баяр",
-        "The town of Cardiff is preparing for its annual winter festival, which attracts visitors from all over the region. This year there will be an ice-sculpture competition, a market selling local crafts and, for the first time, a concert "
+        "The town of Sydney is preparing for its annual winter festival, which attracts visitors from all over the region. This year there will be an ice-sculpture competition, a market selling local crafts and, for the first time, a concert "
         "in the main square. Organisers expect around 5,000 people, 1,000 more than last year, so the council has asked residents to leave their cars at home and use the free shuttle buses. Some shopkeepers are worried that the road closures "
         "will reduce their sales, but the mayor insists that the extra visitors will bring more money than the closures cost.",
         [M("What is new at this year's festival?", ["an ice-sculpture competition", "a concert in the square", "a craft market"], "a concert in the square"), M("Why are residents asked to leave their cars at home?", ["There are too many visitors.", "The roads will be closed to make space for the market.", "The shuttle buses are free."], "There are too many visitors."),

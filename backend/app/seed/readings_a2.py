@@ -6,10 +6,10 @@ from app.seed.builder import tfng as TF
 READINGS = {
     "past-simple": ("A weekend in the mountains",
         "Last weekend my friends and I went to the mountains. We left the city early on Saturday morning and arrived at noon. The sky was blue, so we decided to climb a hill. "
-        "It took us three hours, and we were very tired at the top. We took a lot of photos, ate our sandwiches and watched the clouds. On the way down, Owen fell and hurt his knee, but he didn't cry. "
+        "It took us three hours, and we were very tired at the top. We took a lot of photos, ate our sandwiches and watched the clouds. On the way down, John fell and hurt his knee, but he didn't cry. "
         "In the evening we made a fire and sang songs. On Sunday we packed our bags and came home. It was a short trip, but we all had a great time.",
         [M("When did they arrive?", ["at noon", "in the evening", "on Sunday"], "at noon"), M("How long did the climb take?", ["one hour", "three hours", "five hours"], "three hours"),
-         M("What happened to Owen?", ["He hurt his knee.", "He lost his bag.", "He got lost."], "He hurt his knee."), TF("They stayed in the mountains for a week.", "False"), G("In the evening they made a ___ and sang songs.", "fire")]),
+         M("What happened to John?", ["He hurt his knee.", "He lost his bag.", "He got lost."], "He hurt his knee."), TF("They stayed in the mountains for a week.", "False"), G("In the evening they made a ___ and sang songs.", "fire")]),
     "a2-past-simple-questions": ("An interview with a traveller",
         "Interviewer: When did you start travelling? Traveller: I started at nineteen, after school. Interviewer: Where did you go first? Traveller: I went to Vietnam. Interviewer: How long did you stay there? "
         "Traveller: About two months. Interviewer: Did you travel alone? Traveller: No, I didn't. I travelled with my brother. Interviewer: What did you like most? Traveller: The food! We ate noodles every day. "
@@ -54,11 +54,11 @@ READINGS = {
         [M("When is the writer meeting the English teacher?", ["on Monday", "on Tuesday", "on Friday"], "on Monday"), M("Who is arriving on Wednesday?", ["the writer's sister", "the writer's cousin", "the writer's uncle"], "the writer's sister"),
          M("What is the writer doing on Thursday?", ["staying at home", "going to the airport", "visiting the farm"], "staying at home"), TF("They are going to the farm on Friday.", "True"), G("On Tuesday evening the writer is having dinner with his ___.", "cousins")]),
     "comparatives-superlatives": ("The three brothers",
-        "Jake, James and Henry are brothers. Jake is the oldest. He is taller than James, but Henry is the tallest. Jake is more serious than his brothers, and James is funnier. "
-        "Henry is the youngest, but he is the best student in the family. James is a better football player than Jake, and he is faster than everybody. "
+        "Ben, James and Henry are brothers. Ben is the oldest. He is taller than James, but Henry is the tallest. Ben is more serious than his brothers, and James is funnier. "
+        "Henry is the youngest, but he is the best student in the family. James is a better football player than Ben, and he is faster than everybody. "
         "Their house is bigger than the neighbours' houses, and it has the most beautiful garden in the street. The brothers say their mother is the best cook in the world.",
-        [M("Who is the oldest?", ["Jake", "James", "Henry"], "Jake"), M("Who is the tallest?", ["Henry", "James", "Jake"], "Henry"),
-         M("Who is the best student?", ["Henry", "Jake", "James"], "Henry"), TF("James is slower than Jake.", "False"), G("Their mother is the best ___ in the world.", "cook")]),
+        [M("Who is the oldest?", ["Ben", "James", "Henry"], "Ben"), M("Who is the tallest?", ["Henry", "James", "Ben"], "Henry"),
+         M("Who is the best student?", ["Henry", "Ben", "James"], "Henry"), TF("James is slower than Ben.", "False"), G("Their mother is the best ___ in the world.", "cook")]),
     "a2-as-as-too-enough": ("Choosing a flat",
         "Ella is looking for a flat. The first flat is not big enough for her family. It has only one bedroom, and it is too small. The second one is as big as the first one, but it isn't as expensive. "
         "It is quite cheap, but it is too far from the school. 'It isn't close enough,' says her husband. The third flat is perfect. It is as large as a house, and the rent is cheap enough. "
@@ -78,17 +78,17 @@ READINGS = {
         [M("What must you wear in the sun?", ["a hat", "a uniform", "boots"], "a hat"), M("When do you have to be at breakfast?", ["by eight o'clock", "at nine", "at seven"], "by eight o'clock"),
          TF("You have to wear a uniform.", "False"), M("What must you do if you are ill?", ["tell a teacher", "swim", "stay silent"], "tell a teacher"), G("You mustn't use your ___ during lessons.", "phone")]),
     "a2-should": ("Advice from a doctor",
-        "Dr Holly gives advice to her patients. 'You should sleep at least eight hours,' she tells a tired student. 'You shouldn't drink coffee in the evening.' "
+        "Dr Lisa gives advice to her patients. 'You should sleep at least eight hours,' she tells a tired student. 'You shouldn't drink coffee in the evening.' "
         "To a man with a bad back, she says, 'You should do some gentle exercise, and you shouldn't sit for hours at your desk.' A child with a cold should stay at home and drink warm tea. "
         "'Should I take medicine?' asks the child's mother. 'Not yet,' says the doctor. 'He should rest first. If he has a fever tomorrow, you should call me.' Her advice is simple, and it works.",
         [M("What should the student do?", ["sleep at least eight hours", "drink more coffee", "study at night"], "sleep at least eight hours"), M("What shouldn't the man with the bad back do?", ["sit for hours", "walk", "swim"], "sit for hours"),
          M("What should the child drink?", ["warm tea", "cold juice", "milk"], "warm tea"), TF("The doctor says the child should take medicine now.", "False"), G("If he has a fever tomorrow, you should ___ me.", "call")]),
     "a2-indefinite-possessive-pronouns": ("The school bag mix-up",
-        "After the school trip, there are some bags on the bus, and nobody knows whose they are. 'Is this yours?' the teacher asks Megan. 'No, mine is blue.' Someone left a red jacket on the seat. "
+        "After the school trip, there are some bags on the bus, and nobody knows whose they are. 'Is this yours?' the teacher asks Sarah. 'No, mine is blue.' Someone left a red jacket on the seat. "
         "'Is it his?' 'No, it's hers.' The teacher opens a bag and finds a lunch box and a book. 'Does anybody know whose these are?' Everybody looks at each other. Nobody speaks. "
-        "At last Ruby says, 'They're ours! My brother and I left them this morning.' The teacher laughs. 'Everything has an owner,' she says. 'Next time, take everything you brought home.'",
-        [M("What colour is Megan's bag?", ["blue", "red", "black"], "blue"), M("Whose is the red jacket?", ["a girl's", "the teacher's", "Megan's"], "a girl's"),
-         M("Who owns the lunch box and the book?", ["Ruby and her brother", "the teacher", "Megan"], "Ruby and her brother"), TF("Everybody knows whose the bags are at the start.", "False"), G("'Everything has an ___,' says the teacher.", "owner")]),
+        "At last Anna says, 'They're ours! My brother and I left them this morning.' The teacher laughs. 'Everything has an owner,' she says. 'Next time, take everything you brought home.'",
+        [M("What colour is Sarah's bag?", ["blue", "red", "black"], "blue"), M("Whose is the red jacket?", ["a girl's", "the teacher's", "Sarah's"], "a girl's"),
+         M("Who owns the lunch box and the book?", ["Anna and her brother", "the teacher", "Sarah"], "Anna and her brother"), TF("Everybody knows whose the bags are at the start.", "False"), G("'Everything has an ___,' says the teacher.", "owner")]),
     "a2-defining-relative-clauses": ("My favourite places",
         "The café where I study is on Peace Avenue. It's a place that is quiet in the morning. The woman who works there knows my name and the coffee that I like. "
         "The park which is next to the café has a lake where children feed ducks. Near the park there is a bookshop that sells English books. The man who owns the bookshop gives me a discount "

@@ -120,11 +120,11 @@ READINGS = {
         [M("What should the team have done in the first half?", ["scored", "rested", "changed players"], "scored"), M("What did the coach say?", ["We should have kept calm.", "We played perfectly.", "The referee was wrong."], "We should have kept calm."),
          TF("The goalkeeper said he could have done more.", "False"), M("What do fans criticise?", ["changing the goalkeeper", "the stadium", "the ticket price"], "changing the goalkeeper"), G("'We ___ have panicked,' said the coach.", "needn't")]),
     "c1-formal-future": ("An announcement",
-        "The company is to open a new branch in Bristol next spring. The director is due to attend the opening ceremony, which is expected to take place in April. "
+        "The company is to open a new branch in Paris next spring. The director is due to attend the opening ceremony, which is expected to take place in April. "
         "Some 200 jobs are set to be created, and local suppliers are likely to benefit. The branch will be fitted with solar panels, in line with the firm's commitment to sustainability. "
         "Candidates are asked to submit applications by the end of March; interviews will be conducted in early April. The project is bound to attract attention, and the mayor is about to make a statement. "
         "The company is to publish further details shortly.",
-        [M("Where will the new branch be?", ["in Bristol", "in Leeds", "in Oxford"], "in Bristol"), M("How many jobs will be created?", ["about 200", "about 20", "about 2,000"], "about 200"),
+        [M("Where will the new branch be?", ["in Paris", "in New York", "in Cambridge"], "in Paris"), M("How many jobs will be created?", ["about 200", "about 20", "about 2,000"], "about 200"),
          TF("Interviews will be held in early April.", "True"), M("What will the branch have?", ["solar panels", "a gym", "a theatre"], "solar panels"), G("Candidates are asked to submit applications by the end of ___.", "March")]),
     "c1-compound-possessive-nouns": ("My grandmother's village",
         "My grandmother's village lies two hours from the capital by car. It is the kind of place where a farmer's day begins before the sun. "
@@ -134,10 +134,10 @@ READINGS = {
         [M("How far is the village from the capital?", ["two hours by car", "ten minutes", "a day"], "two hours by car"), M("Who trains on Saturdays?", ["a boys' football team", "a women's choir", "the farmers"], "a boys' football team"),
          TF("The village leader's house has one storey.", "False"), M("What is never unusual at the grandmother's table?", ["a three-course meal", "fast food", "silence"], "a three-course meal"), G("A twenty-minute ___ away is a ten-hectare field.", "walk")]),
     "c1-ellipsis-substitution": ("Choosing a gift",
-        "'Which one do you prefer?' Ruby asked, pointing at two scarves. 'The blue one,' I said. 'I'd like to buy one too, but I can't afford to.' "
-        "'Neither can I,' she replied. 'Shall we ask Jake? He might know.' 'I think so.' We walked to the shop, where Jake was repairing a clock. "
+        "'Which one do you prefer?' Anna asked, pointing at two scarves. 'The blue one,' I said. 'I'd like to buy one too, but I can't afford to.' "
+        "'Neither can I,' she replied. 'Shall we ask Ben? He might know.' 'I think so.' We walked to the shop, where Ben was repairing a clock. "
         "'Do you know a good place for presents?' 'I do. There is one near the station, if you don't mind walking.' 'I don't.' "
-        "He smiled. 'And so do I, actually; I'll join you after lunch.' We bought a scarf and a book, and Ruby wrapped both. 'I wanted to,' she said, 'and now I have.'",
-        [M("Which scarf does the writer prefer?", ["the blue one", "the red one", "the green one"], "the blue one"), M("Where is Jake?", ["in a shop repairing a clock", "at the station", "at home"], "in a shop repairing a clock"),
+        "He smiled. 'And so do I, actually; I'll join you after lunch.' We bought a scarf and a book, and Anna wrapped both. 'I wanted to,' she said, 'and now I have.'",
+        [M("Which scarf does the writer prefer?", ["the blue one", "the red one", "the green one"], "the blue one"), M("Where is Ben?", ["in a shop repairing a clock", "at the station", "at home"], "in a shop repairing a clock"),
          TF("There is a good place for presents near the station.", "True"), M("What did they buy?", ["a scarf and a book", "a clock", "a bag"], "a scarf and a book"), G("'Neither can I,' she ___.", "replied")]),
 }

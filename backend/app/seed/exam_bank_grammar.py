@@ -7,7 +7,7 @@ BANK = {
 "A0": [
  ("m", "My sister ___ a nurse.", "is", "am", "are"), ("m", "___ your name Aruna?", "Is", "Are", "Am"),
  ("g", "We ___ from Mongolia. (be)", "are"), ("m", "Look at ___ bags over there. They are Tom's.", "those", "that", "this"),
- ("m", "How much ___ this hat?", "is", "are", "do"), ("g", "That is Owen's car. It is ___ car. (he)", "his"),
+ ("m", "How much ___ this hat?", "is", "are", "do"), ("g", "That is John's car. It is ___ car. (he)", "his"),
  ("m", "She ___ coffee every morning.", "drinks", "drink", "drinking"), ("g", "They ___ football on Sundays. (play)", "play"),
  ("m", "My brother ___ in a bank.", "works", "work", "working"), ("f", "He don't like fish.", "He doesn't like fish.|He does not like fish."),
  ("m", "I ___ swim, but I can't dance.", "can", "am", "do"), ("g", "Fiona is ___ a letter now. (write)", "writing"),
@@ -29,7 +29,7 @@ BANK = {
  ("g", "My parents ___ in a small village. (live)", "live"), ("m", "___ she like tea?", "Does", "Do", "Is"),
  ("m", "He is looking at ___.", "us", "we", "our"), ("g", "Can you give me ___ pen, please? (a / an)", "a"),
  ("f", "She is working never on Sundays.", "She never works on Sundays.|She never works on Sunday."),
- ("m", "Look! The children ___ in the garden.", "are playing", "play", "plays"), ("g", "It ___ in Manchester every winter. (snow)", "snows"),
+ ("m", "Look! The children ___ in the garden.", "are playing", "play", "plays"), ("g", "It ___ in London every winter. (snow)", "snows"),
  ("m", "I don't have ___ money today.", "any", "some", "a"), ("m", "We need ___ milk from the shop.", "some", "a", "many"),
  ("m", "Last Sunday we ___ to the lake.", "went", "go", "goed"), ("g", "She ___ her keys yesterday. (lose)", "lost"),
  ("f", "Did you went to the party?", "Did you go to the party?"), ("m", "This bag is ___ than that one.", "heavier", "heavy", "more heavy"),
