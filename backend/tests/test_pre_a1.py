@@ -62,16 +62,16 @@ def test_passing_the_pre_a1_exam_opens_a1(client, db, seeded):
             db.add(LessonProgress(user_id=user.id, lesson_id=l.id, status=ProgressStatus.completed, attempts=1,
                                   time_spent_seconds=60, started_at=utcnow(), completed_at=utcnow()))
     db.commit()
-    exs = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"]
-    assert [e["skill"] for e in exs] == ["grammar", "reading", "listening", "writing"]
+    from tests.test_level_exam import _answer_all, _parts
+    p = _parts(client, h, exam)
+    assert list(p) == ["grammar", "reading", "listening", "writing", "speaking"]
     essay = ("My name is Ali and I am twelve years old. I live in Ulaanbaatar with my mother, my father and my sister. "
              "My father is a driver and my mother is a teacher. I like football and I can play the guitar. "
              "I go to school every day.")
-    for ex in exs[:3]:
-        client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h,
-                    json={"answers": [_correct(db, q) for q in ex["questions"]]})
-    r = client.post(f"/api/v1/exercises/{exs[3]['id']}/submit", headers=h,
-                    json={"answers": [{"question_id": exs[3]["questions"][0]["id"], "text": essay}]}).json()
+    speech = ("My name is Ali and I live in Ulaanbaatar. I have a mother, a father and a sister, and we live in a flat. In the morning I get up "
+              "and I go to school, and after school I play football with my friends. In the evening I do my homework and I watch TV. "
+              "I like my day because I can see my friends, and at the weekend I visit my grandmother.")
+    r = _answer_all(client, db, h, p, writing=essay, speech=speech)
     assert r["lesson_completed_now"] is True and r["level_up"] == "A1"
     db.expire_all()
     assert db.get(User, user.id).profile.current_level == "A1"

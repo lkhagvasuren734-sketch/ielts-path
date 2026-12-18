@@ -65,17 +65,15 @@ def test_passing_level_exam_moves_student_up(client, db, seeded):
             db.add(LessonProgress(user_id=user.id, lesson_id=l.id, status=ProgressStatus.completed, attempts=1,
                                   time_spent_seconds=60, started_at=utcnow(), completed_at=utcnow()))
     db.commit()
-    lesson = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()
-    ex = lesson["exercises"][0]
-    assert len(ex["questions"]) >= 30
-    # Fail first: only half right.
-    answers = [_correct(db, q) if i % 2 else {"question_id": q["id"], "key": "zz", "text": "zz"} for i, q in enumerate(ex["questions"])]
-    r = client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h, json={"answers": answers}).json()
+    from tests.test_level_exam import _answer_all, _parts
+    p = _parts(client, h, exam)
+    assert len(p["grammar"]["questions"]) >= 20 and set(p) == {"grammar", "reading", "listening", "writing", "speaking"}
+    # Fail first: every objective part wrong, a very short answer for writing and speaking.
+    r = _answer_all(client, db, h, p, writing="Short.", speech="Yes.", right=())
     assert r["lesson_completed_now"] is False
     assert client.get("/api/v1/courses/general-a2", headers=h).json()["level_locked"] is False
     # Retake and pass.
-    r = client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h,
-                    json={"answers": [_correct(db, q) for q in ex["questions"]]}).json()
+    r = _answer_all(client, db, h, p)
     assert r["lesson_completed_now"] is True and r["level_up"] == "A2"
     a2 = client.get("/api/v1/courses/general-a2", headers=h).json()
     assert a2["level_locked"] is False and a2["modules"][0]["lessons"][0]["locked"] is False

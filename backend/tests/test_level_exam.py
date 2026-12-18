@@ -1,4 +1,4 @@
-"""Three-part level exams (B1 and up) and the study plan built from the result."""
+"""Five-skill level exams (grammar and vocabulary, reading, listening, writing, speaking) and the study plan built from the result."""
 from sqlalchemy import delete, select
 
 from app.models import Course, Exercise, LessonProgress, LevelExamResult, User
@@ -46,34 +46,72 @@ def _setup(client, db, level="B1"):
     return h, user, exam
 
 
+SPEECH = ("I think this is an interesting question, and I would like to explain my opinion carefully. First, I believe that every person has "
+          "different needs, so the answer depends on the situation. For example, when I was younger I lived in a small town, and my life was "
+          "quiet but friendly. After that I moved to the city because I wanted to study, and it was exciting although it was also expensive. "
+          "However, I still visit my family at the weekend, which is important to me. In addition, I have learned that good planning makes "
+          "everything easier, so I always make a list. Finally, I would say that the most important thing is to stay curious and to keep "
+          "learning, because that helps people to solve problems and to enjoy their lives.")
+
+
+def _parts(client, h, exam):
+    ex = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"]
+    return {e["skill"]: e for e in ex}
+
+
+def _answer_all(client, db, h, p, writing=ESSAY, speech=SPEECH, right=("grammar", "reading", "listening")):
+    """Submit every part: the objective ones correct (or wrong), writing and speaking with the given text."""
+    out = None
+    for skill in ("grammar", "reading", "listening"):
+        e = p[skill]
+        out = _submit(client, h, e, [_correct(db, q) if skill in right else {"question_id": q["id"], "key": "zz", "text": "zz"} for q in e["questions"]])
+    out = _submit(client, h, p["writing"], [{"question_id": p["writing"]["questions"][0]["id"], "text": writing}])
+    out = _submit(client, h, p["speaking"], [{"question_id": q["id"], "transcript": speech, "text": speech, "duration_seconds": 80}
+                                             for q in p["speaking"]["questions"]])
+    return out
+
+
 def _submit(client, h, ex, answers):
     r = client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h, json={"answers": answers})
     assert r.status_code == 200, r.text
     return r.json()
 
 
-def test_b1_exam_has_grammar_listening_and_writing(client, db, seeded):
+def test_every_level_exam_has_five_skills(client, db, seeded):
     h, user, exam = _setup(client, db)
     lesson = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()
-    skills = [e["skill"] for e in lesson["exercises"]]
-    assert skills == ["grammar", "listening", "writing"]
-    assert lesson["exercises"][1]["has_audio_transcript"] and lesson["exercises"][1]["max_plays"] == 2
-    a1 = db.scalar(select(Course).where(Course.slug == "general-a1"))
-    a1_exam = next(l for m in a1.modules for l in m.lessons if l.slug == "level-exam")
-    assert [e.skill for e in a1_exam.exercises if e.variant == 1] == ["grammar"]
+    assert [e["skill"] for e in lesson["exercises"]] == ["grammar", "reading", "listening", "writing", "speaking"]
+    assert lesson["exercises"][2]["has_audio_transcript"] and lesson["exercises"][2]["max_plays"] == 2
+    assert len(lesson["exercises"][4]["questions"]) == 3
+    for slug in ("general-a0", "general-a1", "general-a2", "general-b2", "general-c1", "general-c2"):
+        c = db.scalar(select(Course).where(Course.slug == slug))
+        e = next(l for m in c.modules for l in m.lessons if l.slug == "level-exam")
+        assert [x.skill.value for x in sorted([x for x in e.exercises if x.variant == 1], key=lambda x: x.order_index)] == \
+            ["grammar", "reading", "listening", "writing", "speaking"], slug
 
 
-def test_passing_all_three_parts_moves_up_and_plans_next_level(client, db, seeded):
+def test_exam_questions_are_not_course_practice_questions(client, db, seeded):
+    import re
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()  # noqa: E731
+    for slug in ("general-a0", "general-a1", "general-a2", "general-b1", "general-b2", "general-c1", "general-c2"):
+        c = db.scalar(select(Course).where(Course.slug == slug))
+        practice = {norm(q.prompt) for m in c.modules if m.slug != "level-exam" for l in m.lessons for e in l.exercises for q in e.questions}
+        exam = next(l for m in c.modules for l in m.lessons if l.slug == "level-exam")
+        exam_qs = [q for e in exam.exercises for q in e.questions]
+        assert exam_qs and not [q.prompt for q in exam_qs if norm(q.prompt) in practice], slug
+
+
+def test_passing_all_five_parts_moves_up_and_plans_next_level(client, db, seeded):
     h, user, exam = _setup(client, db)
-    g, li, w = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"]
-    r = _submit(client, h, g, [_correct(db, q) for q in g["questions"]])
-    assert r["exam_result_id"] is None and r["lesson_completed_now"] is False  # two parts still to go
-    _submit(client, h, li, [_correct(db, q) for q in li["questions"]])
-    r = _submit(client, h, w, [{"question_id": w["questions"][0]["id"], "text": ESSAY}])
+    p = _parts(client, h, exam)
+    r = _submit(client, h, p["grammar"], [_correct(db, q) for q in p["grammar"]["questions"]])
+    assert r["exam_result_id"] is None and r["lesson_completed_now"] is False  # four parts still to go
+    r = _answer_all(client, db, h, p)
     assert r["exam_result_id"] and r["lesson_completed_now"] is True and r["level_up"] == "B2"
     res = client.get(f"/api/v1/level-exams/results/{r['exam_result_id']}", headers=h).json()
-    assert res["passed"] is True and set(res["sections"]) == {"grammar", "listening", "writing"}
-    assert res["sections"]["grammar"]["score"] == 100 and res["sections"]["writing"]["score"] >= 50
+    assert res["passed"] is True and set(res["sections"]) == {"grammar", "reading", "listening", "writing", "speaking"}
+    assert res["sections"]["grammar"]["score"] == 100 and res["sections"]["writing"]["score"] >= 50 and res["sections"]["speaking"]["score"] >= 50
+    assert all(s["weight"] == 20.0 for s in res["sections"].values()) and res["pass_rule"]["productive_min"] == 55
     assert res["plan"]["kind"] == "next_level" and res["plan"]["next_level"] == "B2"
     assert res["plan"]["items"] and all(i["completed"] is False for i in res["plan"]["items"])
     assert client.get("/api/v1/courses/general-b2", headers=h).json()["level_locked"] is False
@@ -81,20 +119,22 @@ def test_passing_all_three_parts_moves_up_and_plans_next_level(client, db, seede
 
 def test_weak_parts_fail_the_exam_and_build_a_retake_plan(client, db, seeded):
     h, user, exam = _setup(client, db)
-    g, li, w = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"]
-    # Grammar 100%, listening 0%, short writing: the average may be close, but a part under 50% fails the exam.
-    _submit(client, h, g, [_correct(db, q) if i > 5 else {"question_id": q["id"], "key": "zz", "text": "zz"}
-                           for i, q in enumerate(g["questions"])])
-    _submit(client, h, li, [{"question_id": q["id"], "key": "zz", "text": "zz"} for q in li["questions"]])
-    r = _submit(client, h, w, [{"question_id": w["questions"][0]["id"], "text": "I like the park. It is nice."}])
+    p = _parts(client, h, exam)
+    g = p["grammar"]
+    # Grammar mostly right, listening 0%, reading 0%, short writing and no speech: a part under 50% fails the exam.
+    _submit(client, h, g, [_correct(db, q) if i > 5 else {"question_id": q["id"], "key": "zz", "text": "zz"} for i, q in enumerate(g["questions"])])
+    _submit(client, h, p["reading"], [{"question_id": q["id"], "key": "zz", "text": "zz"} for q in p["reading"]["questions"]])
+    _submit(client, h, p["listening"], [{"question_id": q["id"], "key": "zz", "text": "zz"} for q in p["listening"]["questions"]])
+    _submit(client, h, p["writing"], [{"question_id": p["writing"]["questions"][0]["id"], "text": "I like the park. It is nice."}])
+    r = _submit(client, h, p["speaking"], [{"question_id": q["id"], "transcript": "Yes.", "text": "Yes."} for q in p["speaking"]["questions"]])
     assert r["exam_result_id"] and r["lesson_completed_now"] is False and r["level_up"] is None
     res = client.get(f"/api/v1/level-exams/results/{r['exam_result_id']}", headers=h).json()
-    assert res["passed"] is False and res["sections"]["listening"]["score"] == 0
+    assert res["passed"] is False and res["sections"]["listening"]["score"] == 0 and res["sections"]["speaking"]["score"] < 50
     assert res["weak_topics"] and res["weak_topics"][0]["module_id"]
     plan = res["plan"]
     assert plan["kind"] == "retake" and plan["weeks"] >= 1
     skills = {i["skill"] for i in plan["items"]}
-    assert {"grammar", "listening", "writing"} <= skills
+    assert {"grammar", "listening", "writing", "speaking"} <= skills
     assert plan["items"][-1].get("retake") is True and plan["items"][-1]["lesson_id"] == str(exam.id)
     # The daily plan picks up the first exam-plan lesson, and it ticks off once the student works on it.
     today = client.get("/api/v1/plan/today", headers=h).json()
@@ -117,15 +157,12 @@ def test_weak_parts_fail_the_exam_and_build_a_retake_plan(client, db, seeded):
 
 def test_a_new_attempt_needs_every_part_again(client, db, seeded):
     h, user, exam = _setup(client, db)
-    g, li, w = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"]
-    wrong = lambda qs: [{"question_id": q["id"], "key": "zz", "text": "zz"} for q in qs]  # noqa: E731
-    _submit(client, h, g, wrong(g["questions"]))
-    _submit(client, h, li, wrong(li["questions"]))
-    assert _submit(client, h, w, [{"question_id": w["questions"][0]["id"], "text": "Short answer here."}])["exam_result_id"]
+    p = _parts(client, h, exam)
+    assert _answer_all(client, db, h, p, writing="Short answer here.", speech="Yes.", right=())["exam_result_id"]
     # Re-submitting one part alone does not create a new attempt.
+    g = p["grammar"]
     assert _submit(client, h, g, [_correct(db, q) for q in g["questions"]])["exam_result_id"] is None
-    _submit(client, h, li, [_correct(db, q) for q in li["questions"]])
-    r = _submit(client, h, w, [{"question_id": w["questions"][0]["id"], "text": ESSAY}])
+    r = _answer_all(client, db, h, p)
     assert r["exam_result_id"] and r["level_up"] == "B2"
     assert db.scalar(select(LevelExamResult.id).where(LevelExamResult.user_id == user.id).limit(1))
     assert len(client.get("/api/v1/level-exams/results", headers=h).json()) == 2
@@ -133,11 +170,39 @@ def test_a_new_attempt_needs_every_part_again(client, db, seeded):
 
 def test_off_topic_writing_fails_the_writing_part(client, db, seeded):
     h, user, exam = _setup(client, db)
-    g, li, w = client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"]
-    _submit(client, h, g, [_correct(db, q) for q in g["questions"]])
-    _submit(client, h, li, [_correct(db, q) for q in li["questions"]])
-    r = _submit(client, h, w, [{"question_id": w["questions"][0]["id"], "text": OFF_TOPIC}])
+    p = _parts(client, h, exam)
+    r = _answer_all(client, db, h, p, writing=OFF_TOPIC)
     res = client.get(f"/api/v1/level-exams/results/{r['exam_result_id']}", headers=h).json()
-    # A well-written essay on the wrong topic: grammar and listening are perfect, but the exam is not passed.
+    # A well-written essay on the wrong topic: the other parts are fine, but the exam is not passed.
     assert res["sections"]["writing"]["score"] < 50 and "off_topic" in res["sections"]["writing"]["flags"]
     assert res["passed"] is False and r["level_up"] is None
+
+
+def test_form_b_confirms_the_exam_but_never_awards_a_level(client, db, seeded):
+    """The independent transfer check is recorded on the passed exam result; weak performance adds revision, never removes the level."""
+    from app.seed.v4_units import import_v4_units
+    import_v4_units(db)
+    h, user, exam = _setup(client, db)
+    p = _parts(client, h, exam)
+    r = _answer_all(client, db, h, p)
+    assert r["level_up"] == "B2"
+    course = db.scalar(select(Course).where(Course.slug == "general-b1"))
+    form_b = next(m for m in course.modules if m.title.startswith("Independent transfer check"))
+    for l in sorted(form_b.lessons, key=lambda l: l.order_index):
+        les = client.get(f"/api/v1/lessons/{l.id}", headers=h)
+        assert les.status_code == 200, les.text
+        for e in les.json()["exercises"]:
+            ans = []
+            for q in e["questions"]:
+                dq = db.get(__import__("app.models", fromlist=["Question"]).Question, q["id"])
+                if dq.question_type.value == "open_speaking":
+                    ans.append({"question_id": q["id"], "transcript": "Yes.", "text": "Yes."})
+                elif dq.question_type.value == "open_writing":
+                    ans.append({"question_id": q["id"], "text": "Short."})
+                else:
+                    ans.append({"question_id": q["id"], "key": "zz", "text": "zz"})
+            _submit(client, h, e, ans)
+    res = client.get(f"/api/v1/level-exams/results/{r['exam_result_id']}", headers=h).json()
+    assert res["plan"]["form_b"]["status"] == "needs_review" and res["passed"] is True
+    db.refresh(user.profile)
+    assert user.profile.current_level.value == "B2"

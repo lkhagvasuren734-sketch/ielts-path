@@ -92,6 +92,8 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
                     lessons_completed=int(completed_now), questions_answered=len(results))
     for hook in HOOKS:
         hook(db, user, lesson, ex, results)
+    if level_exam.is_form_b(lesson):
+        level_exam.record_form_b(db, user, lesson)
     db.commit()
     return {
         "exercise_id": ex.id, "correct": correct, "total_objective": objective_total,

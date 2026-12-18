@@ -22,6 +22,7 @@ from app.models.enums import ExerciseType as E
 from app.models.enums import LessonType as LT
 from app.models.enums import Skill as S
 from app.seed.builder import _add_questions, _exercise, speaking, writing
+from app.seed.exam_build import course_prompts, variant_parts
 from app.seed.exam_sections import SECTIONS
 from app.services.levels import LEVEL_EXAM_SLUG
 from app.seed import exam_variants_a0, exam_variants_b1, exam_variants_b2, exam_variants_c1, exam_variants_c2
@@ -150,19 +151,13 @@ def sync_level(db: Session, course: Course, order: list[str], units: dict[str, d
 
     exam = by_slug.get(LEVEL_EXAM_SLUG)
     content = [by_slug[s] for s in order]
-    grammar_qs = _exam_questions(content, per_module) + exam_extra
-    sections = SECTIONS.get(level.value)
+    sections = True  # every level is assessed on all five skills
     nxt = {"A0": "A1", "A1": "A2", "A2": "B1", "B1": "B2", "B2": "C1", "C1": "C2"}.get(level.value)
     title, title_mn = f"{level.value} level-up exam", f"{level.value} түвшин ахих шалгалт"
-    if sections:
-        four = "reading" in sections
-        desc = (("Four parts: grammar, reading, listening and writing." if four else "Three parts: grammar, listening and writing.")
-                + " Pass with an average of 70% and at least 50% in every part" + (f" to move up to {nxt}." if nxt else "."))
-        desc_mn = (("Дөрвөн хэсэгтэй: дүрэм, унших, сонсгол, бичих." if four else "Гурван хэсэгтэй: дүрэм, сонсгол, бичих.")
-                   + " Дунджаар 70%, хэсэг бүрт 50%-иас доошгүй авбал" + (f" {nxt} түвшин нээгдэнэ." if nxt else " түвшнээ дүүргэнэ."))
-    else:
-        desc = f"Covers every unit in {level.value}. Score 70% or more to move up" + (f" to {nxt}." if nxt else ".")
-        desc_mn = f"{level.value} түвшний бүх нэгжийг хамарна. 70%-иас дээш авбал" + (f" {nxt} түвшин нээгдэнэ." if nxt else " түвшнээ дүүргэнэ.")
+    desc = ("Five parts, 20% each: grammar and vocabulary, reading, listening, writing and speaking. These tasks are new: none comes from the course practice. "
+            "Pass with an average of 70% and at least 50% in every part" + (f" to move up to {nxt}." if nxt else "."))
+    desc_mn = ("Тав хэсэг, тус бүр 20%: дүрэм ба үгсийн сан, унших, сонсгол, бичих, ярих. Даалгавруудыг хичээлийн дасгалаас авалгүй шинээр боловсруулсан. "
+               "Дунджаар 70%, хэсэг бүрт 50%-иас доошгүй авбал" + (f" {nxt} түвшин нээгдэнэ." if nxt else " түвшнээ дүүргэнэ."))
     desc += " Your answers build a personal study plan."
     desc_mn += " Таны хариултаар хувийн суралцах төлөвлөгөө гарна."
     if exam is None:
@@ -178,76 +173,26 @@ def sync_level(db: Session, course: Course, order: list[str], units: dict[str, d
     lesson.title, lesson.title_mn = title, title_mn
     exam.description, exam.description_mn = desc, desc_mn
     lesson.summary, lesson.summary_mn = desc, desc_mn
-    lesson.estimated_minutes = 60 if sections else 30
+    lesson.estimated_minutes = 75
+
+    avoid = course_prompts(course)  # the exam never reuses a course practice question
 
     def build_variant(v: int):
-        """The exercises of exam version v. Version 1 is the original exam; 2-10 use other questions and recordings."""
-        gq = grammar_qs if v == 1 else _exam_questions(content, per_module, offset=v - 1)
-        ex_list = [(Exercise(title="Part 1 · Grammar" if sections else title, exercise_type=E.mixed_review, skill=S.grammar, order_index=0,
-                             instructions_en="Answer every question." + ("" if sections else " You need 70% to pass. You can retake the exam."),
-                             instructions_mn="Бүх асуултад хариулна уу." + ("" if sections else " Тэнцэхийн тулд 70% авна. Дахин өгөх боломжтой.")),
-                    gq)]
-        if sections:
-            if v == 1:
-                li = sections["listening"]
-                rd = sections.get("reading")
-                w_en, w_mn, words = sections["writing"]
-            else:
-                topic, topic_mn, script, lqs = VARIANTS[level.value]["listen"][v - 2]
-                li = dict(title=f"Listening: {topic}", title_mn=f"Сонсгол: {topic_mn}", transcript=script, questions=lqs)
-                rd = None
-                has_read = bool(VARIANTS[level.value].get("read"))
-                li["title"] = f"Part {3 if has_read else 2} · {li['title']}"
-                li["title_mn"] = f"{3 if has_read else 2}-р хэсэг · {li['title_mn']}"
-                if has_read:
-                    r_topic, r_topic_mn, r_text, r_qs = VARIANTS[level.value]["read"][v - 2]
-                    rd = dict(title=f"Part 2 · Reading: {r_topic}", title_mn=f"2-р хэсэг · Унших: {r_topic_mn}", passage=r_text, questions=r_qs)
-                w_en, w_mn, words = VARIANTS[level.value]["write"][v - 2]
-            n = 1
-            if rd:
-                ex_list.append((Exercise(title=rd["title"], exercise_type=E.reading_comprehension, skill=S.reading, order_index=n,
-                                         instructions_en="Read the text, then answer the questions.",
-                                         instructions_mn="Бичвэрийг уншаад асуултуудад хариулна уу.", passage=rd["passage"]), rd["questions"]))
-                n += 1
-            ex_list.append((Exercise(title=li["title"], exercise_type=E.listening_comprehension, skill=S.listening, order_index=n,
-                                     instructions_en="Listen to the recording (you can play it twice), then answer the questions.",
-                                     instructions_mn="Бичлэгийг сонсоод (2 удаа сонсох боломжтой) асуултуудад хариулна уу.",
-                                     audio_transcript=li["transcript"], max_plays=2), li["questions"]))
-            ex_list.append((Exercise(title=f"Part {n + 2} · Writing", exercise_type=E.writing_task, skill=S.writing, order_index=n + 1,
-                                     instructions_en=w_en, instructions_mn=w_mn), [writing(w_en, w_mn, words)]))
-        return ex_list
+        """The parts of exam version v (1-10): five skills, an independent grammar and vocabulary bank, own reading, listening,
+        writing and speaking tasks."""
+        return variant_parts(level.value, v, avoid, VARIANTS)
 
-    # Exercises that existed before versions were introduced are version 1.
-    for e in lesson.exercises:
-        if e.variant is None:
-            e.variant = 1
-    qids = [q.id for e in lesson.exercises for q in e.questions]
-    used = qids and db.scalar(select(Answer.id).where(Answer.question_id.in_(qids)).limit(1))
-    v1 = build_variant(1)
-    expected = sum(len(qs) for _, qs in v1)
-    have_v1 = [e for e in lesson.exercises if e.variant == 1]
-    if not used and (sum(len(e.questions) for e in have_v1) != expected or len(have_v1) != len(v1)):
-        for e in have_v1:
+    # A version that no student has answered is rebuilt when its structure is older than the five-skill form (exercise.data form 2).
+    for v in range(1, EXAM_VERSIONS + 1):
+        have = [e for e in lesson.exercises if (e.variant or 1) == v]
+        if have and all((e.data or {}).get("form") == 2 for e in have):
+            continue
+        qids = [q.id for e in have for q in e.questions]
+        if qids and db.scalar(select(Answer.id).where(Answer.question_id.in_(qids)).limit(1)):
+            continue  # a student has answered this version: leave it as it is
+        for e in have:
             lesson.exercises.remove(e)
         db.flush()
-        for ex, qs in v1:
-            ex.variant = 1
-            _add_questions(ex, qs)
-            lesson.exercises.append(ex)
-        log.info("built level exam %s version 1: %d parts, %d questions", level.value, len(v1), expected)
-    # Versions 2-10 are added only when missing, so existing students' attempts are never touched.
-    # An exam nobody has taken yet may be rebuilt when its structure changed (for example a reading part was added).
-    if not used:
-        for v in range(2, EXAM_VERSIONS + 1):
-            have = [e for e in lesson.exercises if e.variant == v]
-            if have and len(have) != len(build_variant(v)):
-                for e in have:
-                    lesson.exercises.remove(e)
-        db.flush()
-    present = {e.variant for e in lesson.exercises}
-    for v in range(2, EXAM_VERSIONS + 1):
-        if v in present or (sections and level.value not in VARIANTS):
-            continue
         for ex, qs in build_variant(v):
             ex.variant = v
             _add_questions(ex, qs)

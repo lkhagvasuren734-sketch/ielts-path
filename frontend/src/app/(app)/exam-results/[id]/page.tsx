@@ -10,7 +10,7 @@ import type { ExamResult, ExamSection } from "@/lib/types";
 import { RUBRIC_FLAGS } from "@/components/FeedbackPanel";
 
 const SECTION_LABEL: Record<string, [string, string]> = {
-  grammar: ["Grammar", "Дүрэм"], reading: ["Reading", "Унших"], listening: ["Listening", "Сонсгол"], writing: ["Writing", "Бичих"],
+  grammar: ["Grammar and vocabulary", "Дүрэм ба үгсийн сан"], reading: ["Reading", "Унших"], listening: ["Listening", "Сонсгол"], writing: ["Writing", "Бичих"], speaking: ["Speaking", "Ярих"],
 };
 
 function SectionCard({ name, s, min }: { name: string; s: ExamSection; min: number | null }) {
@@ -27,7 +27,10 @@ function SectionCard({ name, s, min }: { name: string; s: ExamSection; min: numb
       <div className="mt-2"><ProgressBar value={s.score} color={bar} label={en} /></div>
       <p className="mt-2 text-xs text-slate-500">
         {s.total != null && (lang === "mn" ? `${s.total} асуултаас ${s.correct} зөв` : `${s.correct} of ${s.total} correct`)}
-        {s.words != null && (lang === "mn" ? `${s.words} үг (доод тал нь ${s.min_words}) · автомат үнэлгээ` : `${s.words} words (min ${s.min_words}) · automatic score`)}
+        {s.words != null && (name === "speaking"
+          ? (lang === "mn" ? `${s.words} үг хэлсэн · автомат тооцоо, дараа нь AI/багшийн үнэлгээ` : `${s.words} words spoken · automatic estimate; AI or teacher feedback follows`)
+          : (lang === "mn" ? `${s.words} үг (доод тал нь ${s.min_words}) · автомат үнэлгээ` : `${s.words} words (min ${s.min_words}) · automatic score`))}
+        {s.weight != null && (lang === "mn" ? ` · жин ${s.weight}%` : ` · weight ${s.weight}%`)}
       </p>
       {(s.flags || []).filter((f) => RUBRIC_FLAGS[f]).map((f) => (
         <p key={f} className="mt-1 text-xs font-medium text-amber-800">⚠ {lang === "mn" ? RUBRIC_FLAGS[f][1] : RUBRIC_FLAGS[f][0]}</p>
@@ -51,7 +54,7 @@ export default function ExamResultPage() {
   if (!r) return <Spinner />;
   const mn = lang === "mn";
   const weeks = Array.from(new Set(r.plan.items.map((i) => i.week))).sort((a, b) => a - b);
-  const sections = (["grammar", "reading", "listening", "writing"] as const).filter((k) => r.sections[k]);
+  const sections = (["grammar", "reading", "listening", "writing", "speaking"] as const).filter((k) => r.sections[k]);
   const date = new Date(r.created_at).toLocaleDateString(mn ? "mn-MN" : "en-GB", { year: "numeric", month: "short", day: "numeric" });
 
   return (
@@ -71,8 +74,8 @@ export default function ExamResultPage() {
           </p>
           <p className="mt-2 text-xs opacity-80">
             {r.pass_rule.section_min != null
-              ? (mn ? `Тэнцэх шалгуур: дундаж ${r.pass_rule.overall}%, хэсэг бүрт ${r.pass_rule.section_min}%-иас доошгүй.`
-                    : `To pass: an average of ${r.pass_rule.overall}% and at least ${r.pass_rule.section_min}% in every part.`)
+              ? (mn ? `Тэнцэх шалгуур: жигнэсэн дундаж ${r.pass_rule.overall}%, хэсэг бүрт ${r.pass_rule.section_min}%-иас доошгүй${r.pass_rule.productive_min ? `, бичих ба ярих хоёрын дундаж ${r.pass_rule.productive_min}%-иас доошгүй` : ""}.`
+                    : `To pass: a weighted average of ${r.pass_rule.overall}%, at least ${r.pass_rule.section_min}% in every part${r.pass_rule.productive_min ? `, and writing and speaking averaging ${r.pass_rule.productive_min}% or more` : ""}.`)
               : (mn ? `Тэнцэх шалгуур: ${r.pass_rule.overall}%.` : `To pass: ${r.pass_rule.overall}%.`)}
           </p>
         </div>
@@ -81,6 +84,24 @@ export default function ExamResultPage() {
       <div className={`grid gap-3 ${sections.length > 1 ? "sm:grid-cols-3" : ""}`}>
         {sections.map((k) => <SectionCard key={k} name={k} s={r.sections[k]!} min={r.pass_rule.section_min} />)}
       </div>
+
+      {r.passed && (
+        <section className={`card p-5 ${r.plan.form_b?.status === "needs_review" ? "border-amber-200" : ""}`}>
+          <h2 className="font-semibold text-navy-900">{mn ? "Бие даасан шилжүүлэх шалгалт (Form B)" : "Independent transfer check (Form B)"}</h2>
+          {r.plan.form_b ? (
+            <p className="mt-2 text-sm text-slate-700">
+              {mn ? `Дүн ${Math.round(r.plan.form_b.score)}%. ` : `Score ${Math.round(r.plan.form_b.score)}%. `}
+              {r.plan.form_b.status === "confirmed"
+                ? (mn ? "Шалгалтын дүн бие даасан гүйцэтгэлээр батлагдлаа." : "Your exam result is confirmed by independent performance.")
+                : (mn ? "Зорилтоос доогуур байсан тул сул талаар нэмэлт давтлага төлөвлөгөөнд орлоо." : "It was below the target, so extra revision on your weak skill was added to the plan.")}
+            </p>
+          ) : (
+            <p className="mt-2 text-sm text-slate-600">
+              {mn ? "Өөр өдөр, тэмдэглэлгүйгээр хийнэ үү. Энэ нь шинэ түвшин олгохгүй, шалгалтын дүнг бие даасан гүйцэтгэлээр батална." : "Take it on another day, without notes. It never awards a level by itself; it confirms the exam result with independent performance."}
+            </p>
+          )}
+        </section>
+      )}
 
       {((r.plan as unknown as { advice?: { section: string; score: number; tips: { en: string; mn: string }[] }[] }).advice ?? []).map((a) => (
         <section key={a.section} className="card border-amber-200 p-5">

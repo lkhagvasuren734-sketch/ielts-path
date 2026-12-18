@@ -23,7 +23,7 @@ def _student(client, db):
 
 
 def test_every_level_has_ten_versions(client, seeded, db):
-    for slug, parts in (("general-a1", 1), ("general-b1", 3), ("general-c2", 3)):
+    for slug, parts in (("general-a1", 5), ("general-b1", 5), ("general-c2", 5)):
         ex = _exam(db, slug)
         by = {}
         for e in ex.exercises:
@@ -37,7 +37,7 @@ def test_exam_opens_any_time_and_version_is_stable_then_rotates(client, seeded, 
     first = client.get(f"/api/v1/lessons/{exam.id}", headers=h)
     assert first.status_code == 200  # no need to finish the unit lessons first
     ids = {e["id"] for e in first.json()["exercises"]}
-    assert len(first.json()["exercises"]) == 3
+    assert len(first.json()["exercises"]) == 5
     assert {e["id"] for e in client.get(f"/api/v1/lessons/{exam.id}", headers=h).json()["exercises"]} == ids  # reload keeps the version
     seen = []
     for n in range(10):  # after each finished attempt the next version comes up; all ten are used before any repeats

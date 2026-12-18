@@ -1,10 +1,10 @@
 """Level exam results and the study plan built from them.
 
-From B1 upwards a level exam has three sections: grammar, listening and writing. A1 and A2 exams have a
-grammar section only. An attempt is finished once every section has been answered since the previous
-attempt. Then we:
-  * score each section (writing uses the automatic rubric, so the result is immediate),
-  * decide pass/fail: average of the sections >= 70 and no section below 50 (single-section exams: >= 70),
+A level exam has five sections, 20% each: grammar and vocabulary, reading, listening, writing and speaking (an exam version
+built before this form existed may have fewer; the weights are then shared equally). An attempt is finished once every section has
+been answered since the previous attempt. Then we:
+  * score each section (writing and speaking use automatic rubrics, so the result is immediate; AI feedback follows),
+  * decide pass/fail: weighted average >= 70, no section below 50 and the productive skills (writing and speaking) averaging >= 55,
   * find the grammar units the student got wrong,
   * build a week-by-week study plan from real lessons: a retake plan after a fail, a next-level plan after a pass.
 The daily plan then picks its next exam-plan lesson from the latest result (see study_plan.generate_items).
@@ -19,17 +19,21 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import not_found
 from app.models import (
-    AIFeedback, Answer, Course, Exercise, Lesson, LessonProgress, LevelExamResult, Module, StudentSkillScore, User, WritingSubmission,
+    AIFeedback, Answer, Course, SpeakingAttempt, Exercise, Lesson, LessonProgress, LevelExamResult, Module, StudentSkillScore, User, WritingSubmission,
 )
 from app.models.enums import CEFR_ORDER, LessonType, NotificationType, QuestionType, Skill
 from app.services import grading
+from app.services.speaking_rubric import score_speaking
 from app.services.levels import LEVEL_EXAM_SLUG, exam_variant
 from app.services.notifications import notify
 
 PASS_OVERALL = 70
 SECTION_MIN = 50
-SECTION_ORDER = ("grammar", "reading", "listening", "writing")
-SECTION_MN = {"grammar": "Дүрэм", "reading": "Унших", "listening": "Сонсгол", "writing": "Бичих"}
+SECTION_ORDER = ("grammar", "reading", "listening", "writing", "speaking")
+WEIGHTS = {"grammar": 20, "reading": 20, "listening": 20, "writing": 20, "speaking": 20}  # percent
+PRODUCTIVE_MIN = 55  # writing and speaking together must average this
+SECTION_EN = {"grammar": "Grammar and vocabulary", "reading": "Reading", "listening": "Listening", "writing": "Writing", "speaking": "Speaking"}
+SECTION_MN = {"grammar": "Дүрэм ба үгсийн сан", "reading": "Унших", "listening": "Сонсгол", "writing": "Бичих", "speaking": "Ярих"}
 STUDY_DAYS_PER_WEEK = 5
 WRITING_RUBRIC_MAX = 90  # the automatic rubric is capped at 90
 
@@ -80,6 +84,20 @@ def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
                                    "min_words": wq.min_words if wq else None, "submission_id": str(ws.id) if ws else None,
                                    "flags": (rub or {}).get("flags", [])}
             continue
+        if skill == "speaking":
+            scores, words = [], 0
+            for sq in (q for q in ex.questions if q.question_type == QuestionType.open_speaking):
+                sa = db.scalar(select(SpeakingAttempt).where(SpeakingAttempt.user_id == user.id, SpeakingAttempt.question_id == sq.id,
+                                                                  *([SpeakingAttempt.created_at > since] if since else []))
+                               .order_by(SpeakingAttempt.created_at.desc()).limit(1))
+                rub = score_speaking(sa.transcript if sa else None, sq.min_words, sa.duration_seconds if sa else None)
+                if sa is not None and sa.score is None:
+                    sa.score = Decimal(str(rub["score"]))
+                scores.append(rub["score"])
+                words += rub["words"]
+            sections["speaking"] = {"score": round(sum(scores) / len(scores), 1) if scores else 0.0, "words": words, "answers": len(scores),
+                                    "estimate": True}
+            continue
         objective = [q for q in ex.questions if grading.is_objective(q)]
         correct = sum(1 for q in objective if latest[q.id].is_correct)
         key = skill if skill in ("listening", "reading") else "grammar"
@@ -93,10 +111,16 @@ def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
                     by_tag[q.grammar_tag][1] += 1
                     by_tag[q.grammar_tag][0] += int(not latest[q.id].is_correct)
 
-    scores = [sections[k]["score"] for k in SECTION_ORDER if k in sections]
-    overall = round(sum(scores) / len(scores), 1)
+    present = [k for k in SECTION_ORDER if k in sections]
+    scores = [sections[k]["score"] for k in present]
+    total_w = sum(WEIGHTS[k] for k in present)
+    overall = round(sum(sections[k]["score"] * WEIGHTS[k] for k in present) / total_w, 1)
+    for k in present:
+        sections[k]["weight"] = round(WEIGHTS[k] * 100 / total_w, 1)
+    productive = [sections[k]["score"] for k in ("writing", "speaking") if k in sections]
+    productive_ok = not productive or len(productive) < 2 or sum(productive) / len(productive) >= PRODUCTIVE_MIN
     if len(sections) > 1:
-        passed = overall >= PASS_OVERALL and min(scores) >= SECTION_MIN
+        passed = overall >= PASS_OVERALL and min(scores) >= SECTION_MIN and productive_ok
     else:
         passed = overall >= float(lesson.pass_score or PASS_OVERALL)
     for k, s in sections.items():
@@ -153,6 +177,14 @@ ADVICE = {  # how to improve a weak section (our own study tips)
          "Бичлэг эхлэхээс өмнө асуултыг уншаад ямар хариулт (тоо, газар, шалтгаан) хэрэгтэйг тэмдэглэ."),
         ("Practise a little every day: 10 minutes of listening is worth more than one long session a week.",
          "Өдөр бүр бага багаар сонс: өдөрт 10 минут нь долоо хоногт нэг удаагийн урт хичээлээс илүү үр дүнтэй."),
+    ],
+    "speaking": [
+        ("Answer in full sentences and add a reason or a short example to every answer; aim to speak for the whole time.",
+         "Бүтэн өгүүлбэрээр хариулж, хариулт болгонд шалтгаан эсвэл богино жишээ нэм; хугацааг дүүргэж ярихыг зорь."),
+        ("Record yourself answering one question, listen back and write down three mistakes. Say the answer again without them.",
+         "Нэг асуултад хариулахаа бичлэг хийж, сонсоод 3 алдаагаа тэмдэглэ. Дараа нь алдаагүй дахин хэл."),
+        ("Practise linking ideas aloud with because, but, so, however and for example, and slow down so that each sentence is clear.",
+         "because, but, so, however, for example зэрэг холбоосоор санаагаа холбож, өгүүлбэр бүрийг тод байлгахаар удаан ярьж дадал."),
     ],
     "writing": [
         ("Plan before you write: two minutes to list your main points, then an introduction, two body paragraphs and a conclusion.",
@@ -225,7 +257,8 @@ def build_plan(db: Session, user: User, course: Course, exam: Lesson, sections: 
                 add(_lesson_item(l, "grammar", why_en, why_mn))
 
     # 2. Weak sections: listening and writing lessons from this level.
-    for key, ltype, limit in (("reading", LessonType.reading, 3), ("listening", LessonType.listening, 3), ("writing", LessonType.writing, 3)):
+    for key, ltype, limit in (("reading", LessonType.reading, 3), ("listening", LessonType.listening, 3), ("writing", LessonType.writing, 3),
+                              ("speaking", LessonType.speaking, 3)):
         s = sections.get(key)
         if not s or s["strong"]:
             continue
@@ -326,5 +359,76 @@ def get_result(db: Session, user: User, result_id: uuid.UUID) -> dict:
     done = sum(1 for i in items if i["completed"])
     return {**_summary(r), "weak_topics": r.weak_topics, "plan": {**plan, "items": items, "completed_items": done,
                                                                   "item_count": len(items)},
-            "pass_rule": {"overall": PASS_OVERALL, "section_min": SECTION_MIN if len(r.sections) > 1 else None}}
+            "pass_rule": {"overall": PASS_OVERALL, "section_min": SECTION_MIN if len(r.sections) > 1 else None,
+                          "productive_min": PRODUCTIVE_MIN if {"writing", "speaking"} <= set(r.sections) else None,
+                          "weights": {k: r.sections[k].get("weight") for k in SECTION_ORDER if k in r.sections}}}
 
+
+
+# ---- Independent transfer check (Form B): independent evidence recorded next to the exam result, never a level by itself ----
+FORM_B_TITLE = "Independent transfer check"
+FORM_B_OK = 60  # objective items and the spoken answer together
+
+
+def is_form_b(lesson: Lesson) -> bool:
+    return lesson.module is not None and lesson.module.title.startswith(FORM_B_TITLE)
+
+
+def record_form_b(db: Session, user: User, lesson: Lesson) -> dict | None:
+    """Called after a Form B answer. Once every question of the Form B unit has an answer, the result is stored on the student's latest
+    passed exam of the same level: score, status ('confirmed' or 'needs_review') and, when weak, targeted revision. The check never
+    awards a level on its own (the full exam does), and the exam is never changed by it."""
+    module = lesson.module
+    course = module.course
+    exam = db.scalar(select(LevelExamResult).where(LevelExamResult.user_id == user.id, LevelExamResult.course_id == course.id,
+                                                   LevelExamResult.passed.is_(True)).order_by(LevelExamResult.created_at.desc()).limit(1))
+    if exam is None:
+        return None
+    qs = [q for l in module.lessons for e in l.exercises for q in e.questions]
+    if not qs:
+        return None
+    latest: dict[uuid.UUID, Answer] = {}
+    for a in db.scalars(select(Answer).where(Answer.user_id == user.id, Answer.question_id.in_([q.id for q in qs]),
+                                             Answer.created_at > exam.created_at).order_by(Answer.created_at)):
+        latest[a.question_id] = a
+    if any(q.id not in latest for q in qs):
+        return None
+    objective = [q for q in qs if grading.is_objective(q)]
+    obj_pct = _pct(sum(1 for q in objective if latest[q.id].is_correct), len(objective)) if objective else None
+    speak = [q for q in qs if q.question_type == QuestionType.open_speaking]
+    sp_scores = []
+    for q in speak:
+        sa = db.scalar(select(SpeakingAttempt).where(SpeakingAttempt.user_id == user.id, SpeakingAttempt.question_id == q.id)
+                       .order_by(SpeakingAttempt.created_at.desc()).limit(1))
+        sp_scores.append(score_speaking(sa.transcript if sa else None, q.min_words, sa.duration_seconds if sa else None)["score"])
+    sp = round(sum(sp_scores) / len(sp_scores), 1) if sp_scores else None
+    parts = [x for x in (obj_pct, sp) if x is not None]
+    score = round(sum(parts) / len(parts), 1) if parts else 0.0
+    status = "confirmed" if score >= FORM_B_OK else "needs_review"
+    plan = dict(exam.plan or {})
+    plan["form_b"] = {"score": score, "objective": obj_pct, "speaking": sp, "status": status, "min": FORM_B_OK}
+    if status == "needs_review":
+        weak_skill = "speaking" if sp is not None and sp < FORM_B_OK and (obj_pct is None or sp <= obj_pct) else "grammar"
+        ltype = LessonType.speaking if weak_skill == "speaking" else LessonType.revision
+        content = [m for m in sorted(course.modules, key=lambda m: m.order_index) if m.slug != LEVEL_EXAM_SLUG and m.is_published
+                   and not m.title.startswith(FORM_B_TITLE)]
+        have = {i["lesson_id"] for i in plan.get("items", [])}
+        extra = [l for m in content for l in _published(m) if l.lesson_type == ltype and str(l.id) not in have][:3]
+        items = list(plan.get("items", []))
+        week = max([i.get("week", 1) for i in items] or [0]) + 1
+        for k, l in enumerate(extra):
+            it = _lesson_item(l, weak_skill, "Your independent transfer check was below the target; practise this again.",
+                              "Бие даасан шалгалтын дүн зорилтоос доогуур байсан тул үүнийг дахин давт.")
+            it.update(key=f"fb{k}", week=week)
+            items.append(it)
+        plan["items"] = items
+        plan["form_b"]["revision_skill"] = weak_skill
+    exam.plan = plan
+    if status == "needs_review":
+        notify(db, user.id, NotificationType.assessment_ready, "Independent check: some revision is needed",
+               "Бие даасан шалгалт: давтлага шаардлагатай",
+               body_en="Your transfer check was below the target. Your plan now includes extra revision on your weak skills.",
+               body_mn="Бие даасан шалгалтын дүн зорилтоос доогуур байна. Сул талуудаар давтлага төлөвлөгөөнд нэмэгдлээ.",
+               link=f"/exam-results/{exam.id}", dedupe_key=f"form-b:{exam.id}")
+    db.flush()
+    return plan["form_b"]
