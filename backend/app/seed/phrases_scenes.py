@@ -293,11 +293,15 @@ SCENE_PLAN: dict[str, list[tuple[int, str]]] = {
 # Who the "b" speaker is in each topic's pictures: "f" = woman, "m" = man. Used to pick a matching voice.
 STAFF_GENDER = {
     "airport": "f", "apartment": "f", "bank": "f", "directions": "m", "doctor": "m", "visa": "m", "emergency": "m", "gym": "m",
-    "hotel": "f", "interview": "m", "kids": "f", "work": "m", "online": "f", "pharmacy": "f", "phone": "f", "plane": "f",
+    "hotel": "f", "interview": "m", "kids": "f", "work": "m", "online": "m", "pharmacy": "f", "phone": "f", "plane": "f",
     "post": "m", "restaurant": "m", "salon": "f", "school": "m", "shop": "f", "smalltalk": "m", "transport": "m",
     "supermarket": "f", "taxi": "m",
 }
-STAFF_PICTURE_GENDER = {("doctor", 0): "f", ("hotel", 0): "m"}  # the nurse at the desk; the porter at the hotel door
+# Pictures whose other person is not the topic's usual gender (checked against the pictures one by one):
+# the nurse at the desk, the porter at the hotel door, the woman interviewer in two scenes, the woman visa officer in two.
+# Online shopping: the courier is a man.
+STAFF_PICTURE_GENDER = {("doctor", 0): "f", ("hotel", 0): "m", ("interview", 2): "f", ("interview", 7): "f",
+                        ("visa", 5): "f", ("visa", 7): "f"}
 
 
 def staff_gender(slug: str, picture: int) -> str:

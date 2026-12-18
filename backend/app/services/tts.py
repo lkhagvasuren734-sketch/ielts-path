@@ -405,15 +405,15 @@ PHRASE_VOICES = {"a": "en-GB-Chirp3-HD-Aoede", "b": "en-GB-Chirp3-HD-Charon"}  #
 # The visitor ("a") is the same woman in every picture; the other speaker ("b") is whoever is in the picture, so the voice
 # follows the picture's character: a woman's voice for a woman, a man's voice for a man. Voices vary between topics.
 PHRASE_FEMALE_STAFF = ["en-GB-Chirp3-HD-Kore", "en-GB-Chirp3-HD-Leda", "en-GB-Chirp3-HD-Zephyr"]
+PHRASE_CHILD_VOICE = "en-GB-Chirp3-HD-Puck"
 PHRASE_MALE_STAFF = ["en-GB-Chirp3-HD-Charon", "en-GB-Chirp3-HD-Puck", "en-GB-Chirp3-HD-Orus", "en-GB-Chirp3-HD-Fenrir"]
 
 
 def phrase_voice(slug: str, index: int, who: str) -> str:
     """Voice name for sentence `index` of topic `slug`; who is "a" (visitor) or "b" (the other person)."""
     if who != "b":
-        if slug == "kids":  # the child: a different woman's voice from the mother's (and from the usual visitor)
-            mum = phrase_voice(slug, 0, "b")
-            return next(v for v in PHRASE_FEMALE_STAFF if v != mum)
+        if slug == "kids":  # the child in the pictures is a boy: a young-sounding male voice, never the mother's
+            return PHRASE_CHILD_VOICE
         return PHRASE_VOICES["a"]
     from app.seed.phrases_scenes import SCENE_PLAN, staff_gender
     starts = [a for a, _ in (SCENE_PLAN.get(slug) or [(0, "")])]

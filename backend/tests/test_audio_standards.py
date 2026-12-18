@@ -67,3 +67,19 @@ def test_sample_recordings_cover_levels_and_accents(seeded, db, monkeypatch):
     assert r["made"] == len(rows) and r["failed"] == 0
     assert all(x["state"] == "ready" for x in tts.samples_status(db))
     assert db.scalar(select(ExerciseAudio).limit(1)) is not None
+
+
+def test_practical_voices_follow_the_characters_in_the_pictures():
+    from app.seed.phrases_scenes import SCENE_PLAN, staff_gender
+    from app.services import tts
+    female = set(tts.PHRASE_FEMALE_STAFF)
+    # the visitor is the same woman in every picture; the child in "kids" is a boy and never has the mother's voice
+    assert tts.phrase_voice("shop", 0, "a") == tts.PHRASE_VOICES["a"]
+    assert tts.phrase_voice("kids", 1, "a") == tts.PHRASE_CHILD_VOICE
+    assert tts.phrase_voice("kids", 0, "b") in female
+    # the other person: a woman's voice where the picture shows a woman, a man's where it shows a man
+    assert staff_gender("online", 4) == "m" and tts.phrase_voice("online", 8, "b") not in female
+    starts = [a for a, _ in SCENE_PLAN["interview"]]
+    assert staff_gender("interview", 2) == "f" and tts.phrase_voice("interview", starts[2], "b") in female
+    assert staff_gender("interview", 3) == "m" and tts.phrase_voice("interview", starts[3], "b") not in female
+    assert staff_gender("visa", 5) == "f" and staff_gender("visa", 4) == "m"
