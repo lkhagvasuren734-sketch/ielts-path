@@ -288,3 +288,17 @@ SCENE_PLAN: dict[str, list[tuple[int, str]]] = {
 20|An exchange: a bigger jacket in a new box, the woman smiles
 """),
 }
+
+
+# Who the "b" speaker is in each topic's pictures: "f" = woman, "m" = man. Used to pick a matching voice.
+STAFF_GENDER = {
+    "airport": "f", "apartment": "f", "bank": "f", "directions": "m", "doctor": "m", "visa": "m", "emergency": "m", "gym": "m",
+    "hotel": "f", "interview": "m", "kids": "f", "work": "m", "online": "f", "pharmacy": "f", "phone": "f", "plane": "f",
+    "post": "m", "restaurant": "m", "salon": "f", "school": "m", "shop": "f", "smalltalk": "m", "transport": "m",
+    "supermarket": "f", "taxi": "m",
+}
+STAFF_PICTURE_GENDER = {("doctor", 0): "f", ("hotel", 0): "m"}  # the nurse at the desk; the porter at the hotel door
+
+
+def staff_gender(slug: str, picture: int) -> str:
+    return STAFF_PICTURE_GENDER.get((slug, picture)) or STAFF_GENDER.get(slug, "m")

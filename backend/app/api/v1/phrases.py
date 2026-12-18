@@ -24,7 +24,8 @@ def _topic(t: dict, have: set[str] | None = None) -> dict:
             return max(k for k, a in enumerate(starts) if a <= i)
 
         out["pictures"] = len(plan)
-        out["sentences"] = [{"en": en, "mn": mn, "voice": who, "audio": tts.phrase_key(en, who), "has_audio": tts.phrase_key(en, who) in have,
+        out["sentences"] = [{"en": en, "mn": mn, "voice": who, "audio": tts.phrase_key(en, tts.phrase_voice(t["slug"], i, who)),
+                             "has_audio": tts.phrase_key(en, tts.phrase_voice(t["slug"], i, who)) in have,
                              "pic": pic(i)} for i, (en, mn, who) in enumerate(t["sentences"])]
     return out
 

@@ -288,13 +288,31 @@ PHRASE_SLUG = "phrases"  # pseudo-slug: the sentence cards of "Practical English
 PHRASE_VOICES = {"a": "en-GB-Chirp3-HD-Aoede", "b": "en-GB-Chirp3-HD-Charon"}  # visitor (female) / staff (male)
 
 
-def phrase_key(text: str, who: str) -> str:
-    return hashlib.sha256(f"phrase|{PHRASE_VOICES.get(who, PHRASE_VOICES['a'])}|{text}".encode()).hexdigest()
+# The visitor ("a") is the same woman in every picture; the other speaker ("b") is whoever is in the picture, so the voice
+# follows the picture's character: a woman's voice for a woman, a man's voice for a man. Voices vary between topics.
+PHRASE_FEMALE_STAFF = ["en-GB-Chirp3-HD-Kore", "en-GB-Chirp3-HD-Leda", "en-GB-Chirp3-HD-Zephyr"]
+PHRASE_MALE_STAFF = ["en-GB-Chirp3-HD-Charon", "en-GB-Chirp3-HD-Puck", "en-GB-Chirp3-HD-Orus", "en-GB-Chirp3-HD-Fenrir"]
+
+
+def phrase_voice(slug: str, index: int, who: str) -> str:
+    """Voice name for sentence `index` of topic `slug`; who is "a" (visitor) or "b" (the other person)."""
+    if who != "b":
+        return PHRASE_VOICES["a"]
+    from app.seed.phrases_scenes import SCENE_PLAN, staff_gender
+    starts = [a for a, _ in (SCENE_PLAN.get(slug) or [(0, "")])]
+    pic = max(k for k, a in enumerate(starts) if a <= index)
+    pool = PHRASE_FEMALE_STAFF if staff_gender(slug, pic) == "f" else PHRASE_MALE_STAFF
+    return pool[int(hashlib.sha256(slug.encode()).hexdigest(), 16) % len(pool)]
+
+
+def phrase_key(text: str, voice: str) -> str:
+    """`voice` is a voice name (or the old "a" / "b" codes)."""
+    return hashlib.sha256(f"phrase|{PHRASE_VOICES.get(voice, voice)}|{text}".encode()).hexdigest()
 
 
 def _all_phrases() -> list[tuple[str, str]]:
     from app.seed.phrases_data import TOPICS
-    return [(en, who) for t in TOPICS for en, _mn, who in t["sentences"]]
+    return [(en, phrase_voice(t["slug"], i, who)) for t in TOPICS for i, (en, _mn, who) in enumerate(t["sentences"])]
 
 
 def phrase_keys_ready(db: Session) -> set[str]:
@@ -318,13 +336,13 @@ def generate_for_phrases(db: Session, client: httpx.Client | None = None, force:
     made = skipped = failed = 0
     try:
         have = set() if force else phrase_keys_ready(db)
-        for en, who in _all_phrases():
+        for en, who in _all_phrases():  # `who` is a voice name here
             k = phrase_key(en, who)
             if k in have:
                 skipped += 1
                 continue
             try:
-                data = _synthesize(client, key, PHRASE_VOICES.get(who, PHRASE_VOICES["a"]), en, pause=False)
+                data = _synthesize(client, key, PHRASE_VOICES.get(who, who), en, pause=False)
             except AppError as e:
                 failed += 1
                 _errors[PHRASE_SLUG] = str(e)
