@@ -1,0 +1,54 @@
+{
+ "general-a0": {},
+ "general-a1": {
+  "Basic sentences with 'be'": {
+   "goal_en": "Introduce your household, including jobs and where people are.",
+   "goal_mn": "Гэр бүлийнхнээ ажил мэргэжил, одоогийн байршилтай нь танилцуул.",
+   "focus_en": "subject + be + noun/adjective/place. Singular jobs often need a/an.",
+   "focus_mn": "Монгол хэлний «Би оюутан» → I am a student."
+  },
+  "Present Simple": {
+   "goal_en": "Interview someone about their weekly routine, then report it.",
+   "goal_mn": "Хүнээс долоо хоногийн дадал, хуваарийнх нь тухай асууж, хариултыг нь дамжуул.",
+   "focus_en": "base verb with I/you/we/they; add -s/-es with he/she/it; do/does + base verb.",
+   "focus_mn": "Дадал, тогтмол байдлыг илэрхийлнэ."
+  },
+  "Present Continuous": {
+   "goal_en": "Describe what people are doing in a park.",
+   "goal_mn": "Цэцэрлэгт хүрээлэнд хүмүүс юу хийж байгааг дүрсэл.",
+   "focus_en": "be + verb-ing; question starts with be.",
+   "focus_mn": "Одоо үргэлжилж буй үйлдлийг дадлаас ялгана."
+  }
+ },
+ "general-a2": {
+  "Past Simple": {
+   "goal_en": "Write a five-sentence account of an interesting day.",
+   "goal_mn": "Сонирхолтой өнгөрсөн өдрийнхөө тухай таван өгүүлбэр бич.",
+   "focus_en": "Past form in affirmative statements; did + base verb in questions/negatives.",
+   "focus_mn": "Дууссан үйл явдлыг хугацаатай нь холбоно."
+  },
+  "Comparatives and superlatives": {
+   "goal_en": "Compare three fictional courses and justify your choice.",
+   "goal_mn": "Төсөөллийн гурван сургалтыг харьцуулж сонголтоо үндэслэ.",
+   "focus_en": "comparative + than; the superlative; irregular good/bad.",
+   "focus_mn": "Сонголтын ялгааг тодорхой харьцуул."
+  }
+ },
+ "general-b1": {
+  "Present Perfect": {
+   "goal_en": "Report what you have completed and what remains to be done.",
+   "goal_mn": "",
+   "focus_en": "have/has + V3; use for result now or unfinished time.",
+   "focus_mn": "Одоотой холбоотой үр дүнг илэрхийлнэ."
+  },
+  "Conditionals (0, 1, 2)": {
+   "goal_en": "Discuss a problem using all three types appropriately.",
+   "goal_mn": "",
+   "focus_en": "zero: if + present, present; first: if + present, will; second: if + past, would. Distinguish general, possible and hypothetical.",
+   "focus_mn": ""
+  }
+ },
+ "general-b2": {},
+ "general-c1": {},
+ "general-c2": {}
+}

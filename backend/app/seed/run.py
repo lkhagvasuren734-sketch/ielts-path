@@ -440,6 +440,8 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         from app.seed.v4_units import import_v4_units
         import_v4_units(db)
         apply_mongolian_review(db)
+        from app.seed.enrich_units import enrich_units
+        enrich_units(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):
