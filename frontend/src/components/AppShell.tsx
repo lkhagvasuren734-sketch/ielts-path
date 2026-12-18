@@ -15,7 +15,6 @@ const NAV: { href: string; key: DictKey; icon: string }[] = [
   { href: "/practical", key: "nav.practical", icon: "speaking" },
   { href: "/level-test", key: "nav.leveltest", icon: "progress" },
   { href: "/grammar", key: "nav.grammar", icon: "grammar" },
-  { href: "/common-mistakes", key: "nav.mistakes", icon: "grammar" },
   { href: "/vocabulary", key: "nav.vocabulary", icon: "vocabulary" },
   { href: "/writing", key: "nav.writing", icon: "writing" },
   { href: "/listening", key: "nav.listening", icon: "listening" },
@@ -33,7 +32,7 @@ const NAV: { href: string; key: DictKey; icon: string }[] = [
 // Sidebar sections, as in the redesign: Learn / Skills / IELTS / My progress / Account.
 const GROUPS: { en: string; mn: string; hrefs: string[] }[] = [
   { en: "Learn", mn: "Суралцах", hrefs: ["/dashboard", "/learning", "/practical", "/level-test"] },
-  { en: "Skills", mn: "Чадвар", hrefs: ["/grammar", "/common-mistakes", "/vocabulary", "/writing", "/listening", "/speaking"] },
+  { en: "Skills", mn: "Чадвар", hrefs: ["/grammar", "/vocabulary", "/writing", "/listening", "/speaking"] },
   { en: "IELTS preparation", mn: "IELTS бэлтгэл", hrefs: ["/ielts", "/ielts-tests"] },
   { en: "My progress", mn: "Миний ахиц", hrefs: ["/progress", "/goal-plan", "/levels"] },
   { en: "Account", mn: "Бүртгэл", hrefs: ["/feedback", "/membership", "/profile", "/admin"] },
