@@ -30,6 +30,12 @@ class QuestionResult(BaseModel):
     submission_id: uuid.UUID | None = None
     feedback_status: str | None = None
     rubric: dict | None = None
+    feedback: dict | None = None  # specific feedback for a wrong answer (see services.answer_feedback)
+
+
+class QuestionCheckIn(BaseModel):
+    key: str | None = Field(default=None, max_length=10)
+    text: str | None = Field(default=None, max_length=500)
 
 
 class ExerciseResult(BaseModel):

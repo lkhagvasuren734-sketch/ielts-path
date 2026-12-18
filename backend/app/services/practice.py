@@ -12,7 +12,7 @@ from app.models import (
 from app.models.enums import AIFeedbackTarget, FeedbackStatus, ProgressStatus, QuestionType, Track
 from app.schemas.practice import ExerciseSubmitIn
 from app.services.levels import is_level_exam, promote_after_exam
-from app.services import ai_feedback, curriculum, grading, level_exam, mn_policy
+from app.services import ai_feedback, answer_feedback, curriculum, grading, level_exam, mn_policy
 from app.services.access import utcnow
 from app.services.activity import record_activity
 from app.services.writing_rubric import score_writing
@@ -33,6 +33,7 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
     lesson, nav = curriculum.open_lesson(db, user, ex.lesson_id)  # enforces access + locks
     questions = {q.id: q for q in ex.questions}
     results, correct, objective_total = [], 0, 0
+    fb_cache: dict = {}
     ai_jobs: list[ai_feedback.Job] = []
     seen: set[uuid.UUID] = set()
     for a in data.answers:
@@ -52,6 +53,8 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
                         explanation_mn=None if mn_policy.hides_mn(lesson.module.course) else q.explanation_mn)
             if q.options and a.key:
                 item["your_answer"] = next((o["text"] for o in q.options if o["key"] == a.key), a.key)
+            if not is_correct and not is_level_exam(lesson):
+                item["feedback"] = answer_feedback.build(db, q, lesson, item["your_answer"], item["correct_answer"], fb_cache)
         elif q.question_type == QuestionType.open_writing:
             text = (a.text or "").strip()
             words = len(text.split())

@@ -5,7 +5,7 @@ import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { Badge, errText, Notice, Section, useMn } from "./common";
 
-type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; lessons: { total: number; ready: number; stale: number; none: number; chars: number; kb: number; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
+type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: { total: number; ready: number; stale: number; none: number; chars: number; kb: number; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
 
 export default function IeltsAudio() {
   const { mn, t } = useMn();
@@ -23,8 +23,24 @@ export default function IeltsAudio() {
       action={<button className="btn-primary" disabled={!st.configured || st.running} onClick={() => run(null, false)}>{st.running ? t("Үүсгэж байна…", "Generating…") : t("Дутууг үүсгэх", "Generate missing")}</button>}>
       {!st.configured && <Notice kind="error">{t("GOOGLE_TTS_API_KEY Render-д тохируулаагүй байна.", "GOOGLE_TTS_API_KEY is not set in Render.")}</Notice>}
       {msg && <div className="my-3"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
+      <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-medium">{t("1-р алхам: жишээ бичлэгээ сонсоод шалга", "Step 1: listen to sample recordings first")}</span>
+          <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("samples", true)}>{t("Жишээ үүсгэх", "Generate samples")}</button>
+        </div>
+        <p className="mt-1 text-xs text-slate-600">{t("Түвшин бүрээс төлөөлөх бичлэгүүд. Нэр, тоо, огноо, холбоотой яриаг чихээрээ шалгаад дараа нь доорх 2-р алхмыг ажиллуул.", "Representative recordings from every level. Check names, numbers, dates and connected speech by ear, then run step 2 below.")}</p>
+        <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+          {st.samples.map((x) => (
+            <li key={x.exercise_id} className="flex items-center gap-2 text-xs">
+              <Badge tone={x.state === "ready" ? "green" : x.state === "stale" ? "amber" : "slate"}>{x.state}</Badge>
+              <span>{`${x.level} · ${x.accent} · ${x.speed}×`}</span>
+              {x.state !== "none" && <a className="underline" href={`/lesson/${x.lesson_id}`} target="_blank" rel="noreferrer">{x.title}</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
-        <span className="font-medium">{t("A1–C2 хичээл ба түвшний шалгалтын сонсгол", "A1–C2 lesson and level-test listening")}</span>
+        <span className="font-medium">{t("2-р алхам: A0–C2 хичээл ба түвшний шалгалтын сонсгол", "Step 2: A0–C2 lesson and level-test listening")}</span>
         <Badge tone="green">{`ready ${st.lessons.ready}/${st.lessons.total}`}</Badge>
         {st.lessons.stale > 0 && <Badge tone="amber">{`stale ${st.lessons.stale}`}</Badge>}
         {st.lessons.none > 0 && <Badge tone="slate">{`none ${st.lessons.none}`}</Badge>}

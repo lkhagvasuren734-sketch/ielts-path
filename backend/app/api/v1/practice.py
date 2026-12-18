@@ -3,7 +3,7 @@ import uuid
 from fastapi import APIRouter, BackgroundTasks
 
 from app.api.deps import DB, CurrentUser
-from app.schemas.practice import ExerciseResult, ExerciseSubmitIn
+from app.schemas.practice import ExerciseResult, ExerciseSubmitIn, QuestionCheckIn
 from app.services import ai_feedback
 from app.services.practice import submit_exercise
 from app.api.english_only import EnglishOnlyRoute
@@ -57,3 +57,20 @@ def audio_script(exercise_id: uuid.UUID, user: CurrentUser, db: DB) -> dict:
     from app.services import tts
     lines = [{"speaker": sp or None, "text": text} for sp, text in tts.parse_script(ex.audio_transcript)]
     return {"exercise_id": ex.id, "lines": lines, "synthetic": ex.audio_url is None}
+
+
+@router.post("/questions/{question_id}/check")
+def check_question(question_id: uuid.UUID, data: QuestionCheckIn, user: CurrentUser, db: DB) -> dict:
+    """Check the extra practice question shown with feedback. Nothing is saved; level-exam questions are never offered."""
+    from app.core.errors import not_found
+    from app.models import Exercise, Question
+    from app.services import answer_feedback, curriculum, grading
+    from app.services.levels import is_level_exam
+    q = db.get(Question, question_id)
+    ex = db.get(Exercise, q.exercise_id) if q else None
+    if q is None or ex is None or ex.lesson_id is None or not grading.is_objective(q):
+        raise not_found("Question")
+    lesson, _ = curriculum.open_lesson(db, user, ex.lesson_id)  # same access and lock rules as the lesson
+    if is_level_exam(lesson):
+        raise not_found("Question")
+    return answer_feedback.check(db, q, {k: v for k, v in {"key": data.key, "text": data.text}.items() if v is not None})

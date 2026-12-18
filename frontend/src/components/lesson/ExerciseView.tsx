@@ -5,6 +5,7 @@ import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import type { ExercisePublic, ExerciseResult, QuestionPublic, QuestionResult } from "@/lib/types";
 import { ErrorNote } from "../ui";
+import { WrongAnswerFeedback } from "./WrongAnswerFeedback";
 import { AudioPlayer } from "./AudioPlayer";
 import { SpeakingInput } from "./SpeakingInput";
 import { FeedbackPanel } from "../FeedbackPanel";
@@ -147,8 +148,10 @@ export function ExerciseView({ ex, onResult, bilingual = false }: { ex: Exercise
                 <div className={`mt-2 rounded-xl px-4 py-3 text-sm ${r.is_correct ? "bg-sage-50 text-sage-700" : "bg-red-50 text-red-800"}`}>
                   <p className="font-semibold">{r.is_correct ? `✓ ${t("lesson.correct")}` : `✗ ${t("lesson.incorrect")}`}</p>
                   {!r.is_correct && r.correct_answer && <p className="mt-0.5">{t("lesson.answer")}: <strong>{r.correct_answer}</strong></p>}
-                  {(r.explanation_en || r.explanation_mn) && !r.is_correct && (
-                    <p className="mt-1 text-slate-700">{r.explanation_en}{r.explanation_mn && <span className="block text-slate-500" lang="mn">{r.explanation_mn}</span>}</p>
+                  {r.feedback && !r.is_correct ? <WrongAnswerFeedback f={r.feedback} /> : (
+                    (r.explanation_en || r.explanation_mn) && !r.is_correct && (
+                      <p className="mt-1 text-slate-700">{r.explanation_en}{r.explanation_mn && <span className="block text-slate-500" lang="mn">{r.explanation_mn}</span>}</p>
+                    )
                   )}
                 </div>
               )}

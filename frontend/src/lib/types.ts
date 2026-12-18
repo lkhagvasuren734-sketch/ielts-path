@@ -87,6 +87,12 @@ export interface LessonDetail {
 export interface QuestionResult {
   question_id: string; is_correct: boolean | null; your_answer: string | null; correct_answer: string | null;
   explanation_en: string | null; explanation_mn: string | null; submission_id: string | null; feedback_status: string | null;
+  feedback?: AnswerFeedback | null;
+}
+export interface AnswerFeedback {
+  mistake_en: string; mistake_mn: string | null; explanation_en: string | null; explanation_mn: string | null; rule_heading: string | null;
+  example: { en: string; mn: string | null } | null;
+  practice: { question_id: string; prompt: string; question_type: string; options: { key: string; text: string }[] | null } | null;
 }
 
 export interface ExerciseResult {

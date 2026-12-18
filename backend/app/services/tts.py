@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.errors import AppError, not_found
+from app.services import audio_style
 from app.models import Exercise, ExerciseAudio, IeltsAudio, IeltsTest, SpeechClip
 
 log = logging.getLogger(__name__)
@@ -73,6 +74,8 @@ def _gender(label: str) -> str | None:
 
 def script_hash(part: dict) -> str:
     d = {"t": part.get("transcript", ""), "v": part.get("voices") or {}, "r": SPEAKING_RATE, "p": PAUSE_MS}
+    if part.get("level"):  # lesson recordings follow the audio standards (speed, accent, pauses, spoken numbers): see audio_style
+        d["style"] = [3, part["level"], audio_style.LEVEL_SPEED[part["level"]], audio_style.LEVEL_PAUSE_MS[part["level"]], part.get("key")]
     if part.get("parser"):
         d["parser"] = part["parser"]  # lesson recordings: bump when speaker splitting / voice choice changes
     blob = json.dumps(d, sort_keys=True)
@@ -113,18 +116,37 @@ def _chunks(text: str) -> list[str]:
     return out
 
 
-def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bool) -> bytes:
-    if "Chirp3-HD" in voice:  # the most natural voices; they take plain text (no SSML) and pause on their own between turns
+_extras_ok = {"ssml": True, "pron": True}  # Chirp 3 pauses (SSML) and custom pronunciations: switched off for the run if Google refuses them
+
+
+def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bool, rate: float | None = None, pause_ms: int | None = None,
+                pron: list[dict] | None = None) -> bytes:
+    chirp = "Chirp3-HD" in voice
+    ms = pause_ms or PAUSE_MS
+    gap = f'<break time="{ms}ms"/>' if pause else ""
+    if chirp and pause_ms is None:  # the most natural voices; the older path gives them plain text and they pause on their own
+        inp = {"text": text}
+    elif chirp and _extras_ok["ssml"]:
+        inp = {"ssml": f"<speak>{escape(text)}{gap}</speak>"}
+    elif chirp:
         inp = {"text": text}
     else:
-        gap = f'<break time="{PAUSE_MS}ms"/>' if pause else ""
         inp = {"ssml": f"<speak>{escape(text)}{gap}</speak>"}
+    if pron and chirp and _extras_ok["pron"] and "text" in inp:
+        inp["customPronunciations"] = {"pronunciations": pron}
     body = {"input": inp, "voice": {"languageCode": voice[:5], "name": voice},
-            "audioConfig": {"audioEncoding": "MP3", "speakingRate": SPEAKING_RATE, "sampleRateHertz": 24000}}
+            "audioConfig": {"audioEncoding": "MP3", "speakingRate": rate or SPEAKING_RATE, "sampleRateHertz": 24000}}
     last: Exception | None = None
     for attempt in range(3):
         try:
             r = client.post(ENDPOINT, json=body, headers={"X-Goog-Api-Key": key})
+            if r.status_code == 400 and chirp and pause_ms is not None and (_extras_ok["ssml"] or _extras_ok["pron"] or "customPronunciations" in inp):
+                # Google did not accept the pause markup or the custom pronunciation: drop it for the rest of this run and retry in plain form
+                if "ssml" in inp:
+                    _extras_ok["ssml"] = False
+                else:
+                    _extras_ok["pron"] = False
+                return _synthesize(client, key, voice, text, pause, rate, pause_ms, pron if _extras_ok["pron"] else None)
             if r.status_code in (429, 500, 503) and attempt < 2:
                 continue
             if r.status_code != 200:
@@ -137,6 +159,20 @@ def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bo
 
 def synthesize_part(part: dict, key: str, client: httpx.Client) -> tuple[bytes, dict[str, str]]:
     turns = parse_script(part["transcript"])
+    if part.get("level"):  # lesson recording: level speed, accent, a voice per character, pauses and spoken numbers
+        level = part["level"]
+        speakers = list(dict.fromkeys(sp for sp, _ in turns))
+        voices = audio_style.plan_voices(speakers, {sp: _gender(sp) for sp in speakers}, level, part.get("key") or part["transcript"][:40],
+                                         part.get("voices") or None)
+        audio = bytearray()
+        for sp, text in turns:
+            spoken = audio_style.speakable(text)
+            pron = audio_style.pronunciations_in(spoken)
+            pieces = _chunks(spoken)
+            for j, piece in enumerate(pieces):
+                audio += _synthesize(client, key, voices[sp], piece, pause=j == len(pieces) - 1, rate=audio_style.LEVEL_SPEED[level],
+                                     pause_ms=audio_style.LEVEL_PAUSE_MS[level], pron=pron)
+        return bytes(audio), voices
     voices = voice_map(part, turns)
     audio = bytearray()
     for sp, text in turns:
@@ -208,8 +244,19 @@ def speed_choice(course) -> bool:
 LESSON_SLUG = "lessons"  # pseudo-slug: generate the lesson / level-test exercises instead of IELTS tests
 
 
+def exercise_level(ex: Exercise) -> str:
+    try:
+        course = ex.lesson.module.course if ex.lesson is not None else None
+        lvl = course.cefr_level.value if course is not None and course.track.value == "general_english" else None
+    except Exception:  # an exercise outside a general-English course (level test, IELTS): use the default
+        lvl = None
+    lvl = lvl or (ex.data or {}).get("level")
+    return lvl if lvl in audio_style.LEVEL_SPEED else audio_style.DEFAULT_LEVEL
+
+
 def _lesson_part(ex: Exercise) -> dict:
-    return {"transcript": ex.audio_transcript or "", "voices": (ex.data or {}).get("voices") or {}, "parser": 2}
+    return {"transcript": ex.audio_transcript or "", "voices": (ex.data or {}).get("voices") or {}, "parser": 2,
+            "level": exercise_level(ex), "key": str(ex.id)}
 
 
 def generate_for_lessons(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
@@ -250,6 +297,73 @@ def generate_for_lessons(db: Session, client: httpx.Client | None = None, force:
         if own:
             client.close()
     return {"made": made, "skipped": skipped, "failed": failed}
+
+
+SAMPLES_SLUG = "samples"  # pseudo-slug: a few representative lesson recordings to listen to before generating all of them
+
+
+def sample_exercises(db: Session) -> list[tuple[Exercise, str, str]]:
+    """Representative listening exercises: for every level, the first recordings that cover its accents (up to three per level).
+    Returns (exercise, level, accent locale)."""
+    out: list[tuple[Exercise, str, str]] = []
+    exs = db.scalars(select(Exercise).where(Exercise.audio_transcript.is_not(None), Exercise.audio_transcript != "", Exercise.audio_url.is_(None),
+                                            Exercise.lesson_id.is_not(None)).order_by(Exercise.created_at)).all()
+    by_level: dict[str, list[Exercise]] = {}
+    for ex in exs:
+        by_level.setdefault(exercise_level(ex), []).append(ex)
+    for level in audio_style.LEVEL_SPEED:
+        seen: set[str] = set()
+        for ex in by_level.get(level, []):
+            turns = parse_script(ex.audio_transcript)
+            sp0 = turns[0][0] if turns else "Speaker A"
+            accent = audio_style.plan_voices([sp0], {sp0: _gender(sp0)}, level, str(ex.id))[sp0][:5]
+            if accent not in seen and len(seen) < 3:
+                seen.add(accent)
+                out.append((ex, level, accent))
+    return out
+
+
+def generate_samples(db: Session, client: httpx.Client | None = None) -> dict:
+    """Make the sample recordings (forced), so the audio standards can be checked by ear before the whole library is generated."""
+    settings = get_settings()
+    if not settings.google_tts_api_key:
+        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
+    key = settings.google_tts_api_key.get_secret_value()
+    own = client is None
+    client = client or httpx.Client(timeout=60)
+    made = failed = 0
+    try:
+        for ex, level, accent in sample_exercises(db):
+            part = _lesson_part(ex)
+            try:
+                data, voices = synthesize_part(part, key, client)
+            except AppError as e:
+                failed += 1
+                _errors[SAMPLES_SLUG] = getattr(e, "message", str(e))
+                continue
+            row = db.scalar(select(ExerciseAudio).where(ExerciseAudio.exercise_id == ex.id))
+            if row:
+                row.script_hash, row.data, row.voices = script_hash(part), data, voices
+            else:
+                db.add(ExerciseAudio(exercise_id=ex.id, script_hash=script_hash(part), data=data, voices=voices))
+            db.commit()
+            made += 1
+        if not failed:
+            _errors.pop(SAMPLES_SLUG, None)
+    finally:
+        if own:
+            client.close()
+    return {"made": made, "failed": failed}
+
+
+def samples_status(db: Session) -> list[dict]:
+    have = {r[0]: r[1] for r in db.execute(select(ExerciseAudio.exercise_id, ExerciseAudio.script_hash))}
+    rows = []
+    for ex, level, accent in sample_exercises(db):
+        h = have.get(ex.id)
+        rows.append({"exercise_id": str(ex.id), "lesson_id": str(ex.lesson_id), "title": ex.title, "level": level, "accent": audio_style.ACCENT_NAME[accent],
+                     "speed": audio_style.LEVEL_SPEED[level], "state": "none" if h is None else "ready" if h == script_hash(_lesson_part(ex)) else "stale"})
+    return rows
 
 
 def lesson_status(db: Session) -> dict:
@@ -422,7 +536,9 @@ def run_in_background(slug: str | None, force: bool) -> bool:
     def work() -> None:
         try:
             with SessionLocal() as db:
-                if slug == LESSON_SLUG:
+                if slug == SAMPLES_SLUG:
+                    generate_samples(db)
+                elif slug == LESSON_SLUG:
                     generate_for_lessons(db, None, force)
                 elif slug == PHRASE_SLUG:
                     generate_for_phrases(db, None, force)
@@ -451,7 +567,7 @@ def status(db: Session) -> dict:
                           "kb": (a[1] or 0) // 1024 if a else 0})
         if parts:
             rows.append({"slug": t.slug, "title": t.title, "parts": parts, "error": _errors.get(t.slug)})
-    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "phrases": phrase_status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}
+    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "samples": samples_status(db), "phrases": phrase_status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}
 
 
 def get_audio(db: Session, slug: str, part: int) -> bytes:
