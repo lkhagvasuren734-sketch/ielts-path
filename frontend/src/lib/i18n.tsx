@@ -7,6 +7,7 @@ const dict = {
   "nav.dashboard": { en: "Dashboard", mn: "Хянах самбар" },
   "nav.learning": { en: "My Learning", mn: "Миний сургалт" },
   "nav.grammar": { en: "Grammar", mn: "Дүрэм" },
+  "nav.mistakes": { en: "Common mistakes", mn: "Түгээмэл алдаа" },
   "nav.vocabulary": { en: "Vocabulary", mn: "Үгсийн сан" },
   "nav.writing": { en: "Writing", mn: "Бичих" },
   "nav.listening": { en: "Listening", mn: "Сонсох" },
