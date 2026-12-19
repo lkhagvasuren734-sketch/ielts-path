@@ -38,9 +38,6 @@ function LoginForm() {
   return (
     <div>
       <h1 className="text-3xl font-bold tracking-tight text-navy-900">{t("auth.login")}</h1>
-      <p className="mt-2 text-sm text-slate-600">
-        {t("auth.noAccount")} <Link href="/register" className="font-semibold text-sage-700 hover:underline">{t("auth.register")}</Link>
-      </p>
       <form onSubmit={submit} className="mt-8 space-y-4">
         {replaced && !error && <p role="status" className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{lang === "mn" ? "Холболт хаагдсан байна. Нэг хаягаар зэрэг зөвхөн нэг төхөөрөмж дээр нэвтэрч болно. Дахин нэвтэрнэ үү." : "Your session ended. An account can be signed in on one device at a time. Please sign in again."}</p>}
         {error && <ErrorNote message={error} />}
@@ -58,10 +55,13 @@ function LoginForm() {
       </form>
       {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && (
         <>
-          <div className="my-6 flex items-center gap-3 text-xs text-slate-400"><span className="h-px flex-1 bg-slate-200" />{t("auth.or")}<span className="h-px flex-1 bg-slate-200" /></div>
+          <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-slate-400"><span className="h-px flex-1 bg-slate-200" />{t("auth.or")}<span className="h-px flex-1 bg-slate-200" /></div>
           <GoogleButton onDone={go} onError={setError} />
         </>
       )}
+      <p className="mt-6 text-center text-sm text-slate-600">
+        {t("auth.noAccount")} <Link href="/register" className="font-semibold text-sage-700 hover:underline">{t("auth.register")}</Link>
+      </p>
     </div>
   );
 }

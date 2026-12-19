@@ -40,9 +40,6 @@ export default function RegisterPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold tracking-tight text-navy-900">{t("auth.register")}</h1>
-      <p className="mt-2 text-sm text-slate-600">
-        {t("auth.haveAccount")} <Link href="/login" className="font-semibold text-sage-700 hover:underline">{t("auth.login")}</Link>
-      </p>
       <div className="mt-5 rounded-xl bg-sage-50 px-4 py-3 text-sm text-sage-700">{t("auth.trialNote")}</div>
       <form onSubmit={submit} className="mt-6 space-y-4">
         {error && <ErrorNote message={error} />}
@@ -68,10 +65,13 @@ export default function RegisterPage() {
       </form>
       {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && (
         <>
-          <div className="my-6 flex items-center gap-3 text-xs text-slate-400"><span className="h-px flex-1 bg-slate-200" />{t("auth.or")}<span className="h-px flex-1 bg-slate-200" /></div>
+          <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-slate-400"><span className="h-px flex-1 bg-slate-200" />{t("auth.or")}<span className="h-px flex-1 bg-slate-200" /></div>
           <GoogleButton onDone={go} onError={setError} />
         </>
       )}
+      <p className="mt-6 text-center text-sm text-slate-600">
+        {t("auth.haveAccount")} <Link href="/login" className="font-semibold text-sage-700 hover:underline">{t("auth.login")}</Link>
+      </p>
     </div>
   );
 }
