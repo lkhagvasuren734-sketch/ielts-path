@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 
 type Card = {
   id: string; word: string; part_of_speech: string; cefr_level: string; definition_en: string; definition_mn: string | null;
-  example_sentence: string | null; pronunciation_ipa: string | null; audio_url: string | null; has_image?: boolean; status: string; repetitions: number;
+  example_sentence: string | null; pronunciation_ipa: string | null; audio_url: string | null; status: string; repetitions: number;
   lesson_id?: string | null; lesson_title?: string | null; lesson_title_mn?: string | null;
 };
 
@@ -97,7 +97,6 @@ export default function VocabularyPage() {
               <button type="button" onClick={() => setPFlipped(!pFlipped)} aria-label={mn ? "Карт эргүүлэх" : "Flip card"}
                 className="card block min-h-64 w-full p-8 text-center transition hover:shadow-md">
                 <span className="chip bg-violet-50 text-violet-700">{practice[0].cefr_level} · {practice[0].part_of_speech}</span>
-                {practice[0].has_image && <img src={`/api/backend/vocabulary/${practice[0].id}/image`} alt={practice[0].word} loading="lazy" className="mx-auto mt-4 h-40 w-40 rounded-lg object-cover" />}
                 <p className="mt-6 text-4xl font-bold text-navy-900">{practice[0].word}</p>
                 {practice[0].pronunciation_ipa && <p className="mt-1 text-slate-500">{practice[0].pronunciation_ipa}</p>}
                 {pFlipped ? (
@@ -133,7 +132,6 @@ export default function VocabularyPage() {
           <button type="button" onClick={() => setFlipped(!flipped)} aria-label={mn ? "Карт эргүүлэх" : "Flip card"}
             className="card block min-h-64 w-full p-8 text-center transition hover:shadow-md">
             <span className="chip bg-violet-50 text-violet-700">{card.cefr_level} · {card.part_of_speech}{card.status === "new" ? (mn ? " · шинэ" : " · new") : ""}</span>
-            {card.has_image && <img src={`/api/backend/vocabulary/${card.id}/image`} alt={card.word} loading="lazy" className="mx-auto mt-4 h-40 w-40 rounded-lg object-cover" />}
             <p className="mt-6 text-4xl font-bold text-navy-900">{card.word}</p>
             {card.pronunciation_ipa && <p className="mt-1 text-slate-500">{card.pronunciation_ipa}</p>}
             {flipped ? (

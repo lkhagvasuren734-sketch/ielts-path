@@ -9,7 +9,6 @@ from app.models import StudentVocabulary, User, Vocabulary
 from app.models.enums import CEFR_ORDER, VocabStatus
 from app.services.access import utcnow
 from app.services.activity import record_activity
-from app.services import word_images
 
 NEW_PER_DAY = 8
 
@@ -34,8 +33,7 @@ def daily_set(db: Session, user: User) -> dict:
         known = select(StudentVocabulary.vocabulary_id).where(StudentVocabulary.user_id == user.id)
         new_words = db.scalars(select(Vocabulary).where(Vocabulary.cefr_level.in_(_level_set(user)), Vocabulary.id.not_in(known))
                                .order_by(Vocabulary.cefr_level, Vocabulary.topic.nulls_first(), Vocabulary.word).limit(NEW_PER_DAY - started_today)).all()
-    imgs = word_images.with_images(db, [sv.vocabulary for sv in due] + new_words)
-    return {"due": [_card(sv.vocabulary, sv, imgs) for sv in due], "new": [_card(v, None, imgs) for v in new_words]}
+    return {"due": [_card(sv.vocabulary, sv) for sv in due], "new": [_card(v, None) for v in new_words]}
 
 
 def _lesson_link(v: Vocabulary) -> dict:
@@ -47,8 +45,8 @@ def _lesson_link(v: Vocabulary) -> dict:
     return {"lesson_id": first.id, "lesson_title": m.title, "lesson_title_mn": m.title_mn}
 
 
-def _card(v: Vocabulary, sv: StudentVocabulary | None, imgs: dict | None = None) -> dict:
-    return {**_lesson_link(v), "has_image": bool(imgs and imgs.get(v.id)),
+def _card(v: Vocabulary, sv: StudentVocabulary | None) -> dict:
+    return {**_lesson_link(v),
         "id": v.id, "word": v.word, "part_of_speech": v.part_of_speech, "cefr_level": v.cefr_level,
         "definition_en": v.definition_en, "definition_mn": v.definition_mn, "example_sentence": v.example_sentence,
         "pronunciation_ipa": v.pronunciation_ipa, "audio_url": v.audio_url, "topic": v.topic, "is_academic": v.is_academic,
@@ -92,6 +90,4 @@ def word_list(db: Session, user: User, status: str | None = None) -> list[dict]:
     q = select(StudentVocabulary).options(selectinload(StudentVocabulary.vocabulary)).where(StudentVocabulary.user_id == user.id)
     if status:
         q = q.where(StudentVocabulary.status == status)
-    rows = list(db.scalars(q.order_by(StudentVocabulary.due_at)))
-    imgs = word_images.with_images(db, [sv.vocabulary for sv in rows])
-    return [_card(sv.vocabulary, sv, imgs) for sv in rows]
+    return [_card(sv.vocabulary, sv) for sv in db.scalars(q.order_by(StudentVocabulary.due_at))]

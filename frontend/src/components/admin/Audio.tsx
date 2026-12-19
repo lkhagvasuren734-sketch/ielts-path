@@ -9,34 +9,6 @@ type St = { configured: boolean; running: boolean; phrases: { total: number; rea
 
 type Vo = { provider: string; key_set: boolean; voices: { total: number; female: number; male: number; child: number; voices: { name: string; g: string; accent: string; child: boolean }[] } };
 
-type Im = { configured: boolean; running: boolean; total: number; ready: number; error: string | null };
-
-function WordPictures() {
-  const { mn, t } = useMn();
-  const [st, setSt] = useState<Im | null>(null);
-  const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
-  const load = useCallback(() => { api.get<Im>("/admin/word-images").then(setSt).catch(() => {}); }, []);
-  useEffect(() => { load(); const id = setInterval(load, 15000); return () => clearInterval(id); }, [load]);
-  async function run() {
-    try { await api.post("/admin/word-images/generate", { limit: 25 }); setMsg({ kind: "ok", text: t("25 зураг үүсгэж эхэллээ.", "Started 25 pictures.") }); load(); }
-    catch (e) { setMsg({ kind: "error", text: errText(e, mn) }); }
-  }
-  if (!st) return null;
-  return (
-    <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="font-medium">{t("Үгсийн зураг (OpenAI) — A0–A2 нэр үг", "Word pictures (OpenAI): A0–A2 nouns")}</span>
-        <Badge tone="green">{`ready ${st.ready}/${st.total}`}</Badge>
-        {st.error && <span className="text-red-600">{st.error}</span>}
-        <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={run}>{st.running ? t("Үүсгэж байна…", "Generating…") : t("25 зураг үүсгэх", "Generate 25 pictures")}</button>
-      </div>
-      {!st.configured && <p className="mt-1 text-xs text-red-600">{t("OPENAI_API_KEY Render-д тохируулаагүй байна.", "OPENAI_API_KEY is not set in Render.")}</p>}
-      <p className="mt-1 text-xs text-slate-600">{t("Нэг дарахад 25 зураг (бага чанартай, жижиг). Зураг бүр нэг хүүхэд үг дээр харагдана. Хэдэн зураг үүсгээд шалгаад дараа нь үргэлжлүүлээрэй.", "25 low-quality, small pictures per click. They show on the vocabulary flashcards. Generate a first batch, check how they look, then continue.")}</p>
-      {msg && <div className="mt-2"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
-    </div>
-  );
-}
-
 export default function IeltsAudio() {
   const { mn, t } = useMn();
   const [st, setSt] = useState<St | null>(null);
@@ -70,7 +42,6 @@ export default function IeltsAudio() {
         </div>
       )}
       {msg && <div className="my-3"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
-      <WordPictures />
       <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium">{t("1-р алхам: жишээ бичлэгээ сонсоод шалга", "Step 1: listen to sample recordings first")}</span>
