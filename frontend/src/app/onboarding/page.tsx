@@ -15,7 +15,7 @@ const SOURCES = [["facebook", "Facebook", "Facebook"], ["instagram", "Instagram"
 const MINUTES = [20, 30, 45, 60, 90, 120];
 
 function Onboarding() {
-  const { me, loading } = useMe();
+  const { me, loading, logout } = useMe();
   const { lang } = useI18n();
   const mn = lang === "mn";
   const router = useRouter();
@@ -49,6 +49,12 @@ function Onboarding() {
       setError(e instanceof ApiError ? (mn && e.messageMn) || e.message : "Error");
       setBusy(false);
     }
+  }
+
+  // Back on the first step: the account was just created, so the way back is to sign out and register again (e.g. a mistyped email).
+  async function wrongEmail() {
+    await logout();
+    router.replace("/register");
   }
 
   const bandNum = Number(band);
@@ -86,6 +92,11 @@ function Onboarding() {
         {step === 0 && (
           <section className="space-y-5">
             <h1 className="text-2xl font-bold text-navy-900">{mn ? "Тантай танилцъя" : "Tell us about you"}</h1>
+            <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
+              {mn ? "Бүртгүүлсэн имэйл: " : "Signed up with: "}<strong className="text-slate-900">{me.user.email}</strong>.{" "}
+              {mn ? "Буруу имэйл бичсэн бол " : "Typed the wrong email? "}
+              <button type="button" onClick={wrongEmail} className="font-semibold text-sage-700 underline">{mn ? "дахин бүртгүүлэх" : "Go back and register again"}</button>
+            </p>
             <div><label className="label" htmlFor="nm">{mn ? "Нэр" : "Name"}</label>
               <input id="nm" className="input" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} /></div>
             <div><label className="label" htmlFor="ag">{mn ? "Нас" : "Age"}</label>
@@ -182,7 +193,7 @@ function Onboarding() {
       </div>
 
       <div className="mt-10 flex justify-between">
-        <button className="btn-ghost" onClick={() => setStep(step - 1)} disabled={step === 0}>{mn ? "Буцах" : "Back"}</button>
+        <button className="btn-ghost" onClick={() => (step === 0 ? wrongEmail() : setStep(step - 1))}>{mn ? "Буцах" : "Back"}</button>
         {step < 3 ? (
           <button className="btn-primary" onClick={() => setStep(step + 1)} disabled={!stepOk[step]}>{mn ? "Үргэлжлүүлэх" : "Continue"}</button>
         ) : (
