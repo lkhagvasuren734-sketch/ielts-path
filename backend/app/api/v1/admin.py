@@ -12,7 +12,7 @@ from app.api.deps import DB, AdminUser
 from app.core.errors import AppError
 from app.models.enums import CEFRLevel, ContentBlockType, ExerciseType, LessonType, QuestionType, Skill
 from app.services import admin as svc
-from app.services import eleven, settings_store, tts
+from app.services import eleven, openai_tts, settings_store, tts, word_images
 from app.services import admin_content as cms
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -358,16 +358,20 @@ def ielts_audio_status(admin: AdminUser, db: DB) -> dict:
     return tts.status(db)
 
 
+def _tts_name() -> str:
+    return "openai" if openai_tts.active() else "elevenlabs" if eleven.active() else "google"
+
+
 @router.get("/ielts-audio/voices")
 def eleven_voices(admin: AdminUser, db: DB) -> dict:
-    return {"provider": "elevenlabs" if eleven.active() else "google", "key_set": eleven.configured(), "voices": eleven.roster_summary(settings_store.get_setting(db, eleven.ROSTER_KEY) or [])}
+    return {"provider": _tts_name(), "key_set": eleven.configured(), "voices": eleven.roster_summary(settings_store.get_setting(db, eleven.ROSTER_KEY) or [])}
 
 
 @router.post("/ielts-audio/voices/refresh")
 def eleven_voices_refresh(admin: AdminUser, db: DB) -> dict:
     if not eleven.configured():
         raise AppError("tts_not_configured", "ELEVENLABS_API_KEY is not set", 503, "ELEVENLABS_API_KEY тохируулаагүй байна")
-    return {"provider": "elevenlabs" if eleven.active() else "google", "key_set": True, "voices": eleven.roster_summary(eleven.refresh_roster(db))}
+    return {"provider": _tts_name(), "key_set": True, "voices": eleven.roster_summary(eleven.refresh_roster(db))}
 
 
 @router.post("/ielts-audio/generate", status_code=202)
@@ -378,3 +382,19 @@ def ielts_audio_generate(data: AudioGenIn, admin: AdminUser, db: DB) -> dict:
         raise AppError("eleven_no_voices", "Press Refresh voices first", 409, "Эхлээд «Дуу шинэчлэх» дарна уу")
     started = tts.run_in_background(data.slug, data.force)
     return {"started": started}
+
+
+class ImageGenIn(BaseModel):
+    limit: int = Field(default=25, ge=1, le=100)  # pictures per click, to keep the cost in check
+
+
+@router.get("/word-images")
+def word_images_status(admin: AdminUser, db: DB) -> dict:
+    return word_images.status(db)
+
+
+@router.post("/word-images/generate", status_code=202)
+def word_images_generate(data: ImageGenIn, admin: AdminUser, db: DB) -> dict:
+    if not word_images.configured():
+        raise AppError("image_not_configured", "OPENAI_API_KEY is not set", 503, "OPENAI_API_KEY тохируулаагүй байна")
+    return {"started": word_images.run_in_background(data.limit)}

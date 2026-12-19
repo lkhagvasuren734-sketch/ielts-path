@@ -65,6 +65,42 @@ def _anthropic_provider():
                              effort=s.ai_effort, timeout=s.ai_timeout_seconds)
 
 
+@lru_cache
+def _openai_provider():
+    from app.services.ai.openai_provider import OpenAIProvider
+    s = get_settings()
+    return OpenAIProvider(api_key=s.openai_api_key.get_secret_value(), model=s.openai_model, timeout=s.ai_timeout_seconds)
+
+
+def _build(name: str):
+    s = get_settings()
+    if name == "anthropic" and s.anthropic_api_key and s.anthropic_api_key.get_secret_value().strip():
+        return _anthropic_provider()
+    if name == "openai" and s.openai_api_key and s.openai_api_key.get_secret_value().strip():
+        return _openai_provider()
+    return None
+
+
+class WithFallback:
+    """Main provider first; if it fails (network, API error, bad output) the second one answers. A refusal is not retried."""
+
+    def __init__(self, main, other):
+        self.main, self.other = main, other
+        self.name = main.name
+
+    def _run(self, fn: str, task):
+        try:
+            return getattr(self.main, fn)(task)
+        except AIFailed:
+            return getattr(self.other, fn)(task)
+
+    def writing_feedback(self, task: WritingTask) -> AIResult:
+        return self._run("writing_feedback", task)
+
+    def speaking_feedback(self, task: SpeakingTask) -> AIResult:
+        return self._run("speaking_feedback", task)
+
+
 _override: FeedbackProvider | None = None
 
 
@@ -78,9 +114,11 @@ def get_provider() -> FeedbackProvider | None:
     if _override is not None:
         return _override
     s = get_settings()
-    if s.ai_provider == "anthropic" and s.anthropic_api_key and s.anthropic_api_key.get_secret_value().strip():
-        return _anthropic_provider()
-    return None
+    main = _build(s.ai_provider) if s.ai_provider != "disabled" else None
+    if main is None:
+        return None
+    other = _build(s.ai_fallback_provider) if s.ai_fallback_provider not in ("none", s.ai_provider) else None
+    return WithFallback(main, other) if other else main
 
 
 def ai_enabled() -> bool:

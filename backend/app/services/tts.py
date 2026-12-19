@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.errors import AppError, not_found
-from app.services import audio_style, eleven
+from app.services import audio_style, eleven, openai_tts
 from app.models import Exercise, ExerciseAudio, IeltsAudio, IeltsTest, SpeechClip
 
 log = logging.getLogger(__name__)
@@ -78,8 +78,8 @@ def script_hash(part: dict) -> str:
         d["style"] = [3, part["level"], audio_style.LEVEL_SPEED[part["level"]], audio_style.LEVEL_PAUSE_MS[part["level"]], part.get("key")]
     if part.get("parser"):
         d["parser"] = part["parser"]  # lesson recordings: bump when speaker splitting / voice choice changes
-    if eleven.active():
-        d["provider"] = eleven.provider_tag()
+    if eleven.active() or openai_tts.active():
+        d["provider"] = eleven.provider_tag() if eleven.active() else openai_tts.provider_tag()
     blob = json.dumps(d, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()
 
@@ -123,6 +123,9 @@ _extras_ok = {"ssml": True, "pron": True}  # Chirp 3 pauses (SSML) and custom pr
 
 def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bool, rate: float | None = None, pause_ms: int | None = None,
                 pron: list[dict] | None = None) -> bytes:
+    if openai_tts.active():
+        kid = voice == "oa:child"
+        return openai_tts.synthesize(client, PHRASE_CHILD_VOICE if kid else voice, text, rate, child=kid)
     if eleven.active():
         try:
             vid = voice[3:] if voice.startswith("el:") else eleven.translate(voice)
@@ -197,13 +200,13 @@ def configured_google() -> bool:
 
 
 def configured() -> bool:
-    return eleven.active() or configured_google()
+    return openai_tts.active() or eleven.active() or configured_google()
 
 
 def _key() -> str:
     """The Google key, or a placeholder when ElevenLabs is the active provider (its key is read inside eleven.py)."""
     settings = get_settings()
-    if eleven.active():
+    if eleven.active() or openai_tts.active():
         return settings.google_tts_api_key.get_secret_value() if settings.google_tts_api_key else "-"
     if not settings.google_tts_api_key:
         raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
@@ -433,7 +436,7 @@ def phrase_voice(slug: str, index: int, who: str) -> str:
         if slug == "kids":  # the child in the pictures is a boy: a young-sounding male voice, never the mother's
             if eleven.active() and eleven.child_voice():
                 return "el:" + eleven.child_voice()
-            return PHRASE_CHILD_VOICE
+            return "oa:child" if openai_tts.active() else PHRASE_CHILD_VOICE
         return PHRASE_VOICES["a"]
     from app.seed.phrases_scenes import SCENE_PLAN, staff_gender
     starts = [a for a, _ in (SCENE_PLAN.get(slug) or [(0, "")])]
@@ -444,7 +447,7 @@ def phrase_voice(slug: str, index: int, who: str) -> str:
 
 def phrase_key(text: str, voice: str) -> str:
     """`voice` is a voice name (or the old "a" / "b" codes)."""
-    tag = f"|{eleven.provider_tag()}" if eleven.active() else ""
+    tag = f"|{eleven.provider_tag()}" if eleven.active() else f"|{openai_tts.provider_tag()}" if openai_tts.active() else ""
     return hashlib.sha256(f"phrase|{PHRASE_VOICES.get(voice, voice)}|{text}{tag}".encode()).hexdigest()
 
 

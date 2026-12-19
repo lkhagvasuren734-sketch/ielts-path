@@ -75,7 +75,11 @@ class Settings(BaseSettings):
     sentry_traces_sample_rate: float = 0.0
 
     # AI
-    ai_provider: Literal["anthropic", "disabled"] = "disabled"
+    ai_provider: Literal["anthropic", "openai", "disabled"] = "disabled"
+    ai_fallback_provider: Literal["anthropic", "openai", "none"] = "none"  # tried when the main provider fails (not when it declines)
+    openai_api_key: SecretStr | None = None  # OPENAI_API_KEY (Render env only)
+    openai_model: str = "gpt-5"  # OPENAI_MODEL
+    openai_tts_model: str = "gpt-4o-mini-tts"
     anthropic_api_key: SecretStr | None = None
     anthropic_model: str = "claude-opus-5-5"
     ai_effort: Literal["low", "medium", "high"] = "medium"
