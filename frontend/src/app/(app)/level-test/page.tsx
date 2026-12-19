@@ -194,6 +194,10 @@ export default function LevelTestPage() {
         <PageHeader title={pick("Level test", "Түвшин тогтоох шалгалт")}
           subtitle={pick("A short test of reading, listening, writing and speaking. It shows your level in each skill and what to improve.", "Унших, сонсох, бичих, ярих гэсэн богино шалгалт. Чадвар тус бүрийн түвшин, сайжруулах зүйлийг харуулна.")} />
         <div className="card space-y-3 p-6 text-sm text-slate-700">
+          <p className="rounded-xl bg-sage-50 px-4 py-2.5 text-sm text-sage-900">
+            {pick("This test covers every level from A1 to C2. If you do not reach A1, you start at Pre-A1 (A0). To enter B1 and above, use the placement test.",
+              "Энэ шалгалт A1-аас C2 хүртэлх бүх түвшинг хамарна. A1-д хүрэхгүй бол Pre-A1 (A0) түвшнээс суралцаж эхэлнэ. B1 болон түүнээс дээш түвшинд нэвтрэхийг түвшин тогтоох (placement) шалгалтаар тогтооно.")}
+          </p>
           <p>• {pick(`Four parts, up to ${status.section_minutes} minutes each.`, `Дөрвөн хэсэг, хэсэг бүр ${status.section_minutes} минут хүртэл.`)}</p>
           <p>• {pick("Questions get harder from A1 to C2. Do not worry if the last ones are too hard.", "Асуултууд A1-аас C2 хүртэл хүндэрнэ. Сүүлийн асуултууд хэцүү байвал санаа зовох хэрэггүй.")}</p>
           <p>• {pick("You can take the test once a day.", "Шалгалтыг өдөрт нэг удаа өгнө.")}</p>
