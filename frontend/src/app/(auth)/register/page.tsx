@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
+import { PasswordChecklist, passwordRules } from "@/components/PasswordChecklist";
 import { PasswordInput } from "@/components/PasswordInput";
 import { GoogleButton } from "@/components/GoogleButton";
 import { ErrorNote } from "@/components/ui";
@@ -16,10 +17,18 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [agree, setAgree] = useState(false);
+  const [again, setAgain] = useState("");
+  const rules = passwordRules(form.password);
+  const strongOk = rules.length && rules.letter && rules.digit;
+  const matches = form.password === again;
   const go = useCallback(() => router.replace("/onboarding"), [router]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!matches) {
+      setError(lang === "mn" ? "Нууц үг хоёр талбарт таарахгүй байна." : "The two passwords do not match.");
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -54,14 +63,20 @@ export default function RegisterPage() {
         <div>
           <label className="label" htmlFor="password">{t("auth.password")}</label>
           <PasswordInput id="password" required minLength={8} autoComplete="new-password" value={form.password} onChange={set("password")} />
-          <p className="mt-1 text-xs text-slate-500">{t("auth.passwordHint")}</p>
+          <PasswordChecklist password={form.password} />
+        </div>
+        <div>
+          <label className="label" htmlFor="password2">{lang === "mn" ? "Нууц үгээ давтах" : "Repeat password"}</label>
+          <PasswordInput id="password2" required autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} />
+          {again.length > 0 && !matches && <p role="alert" className="mt-1 text-xs text-red-700">{lang === "mn" ? "Нууц үг таарахгүй байна." : "Passwords do not match."}</p>}
+          {again.length > 0 && matches && strongOk && <p className="mt-1 text-xs text-sage-700">{lang === "mn" ? "Нууц үг таарч байна." : "Passwords match."}</p>}
         </div>
         <label className="flex items-start gap-2 text-sm text-slate-600">
           <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1" />
           <span>{lang === "mn" ? <>Би <Link href="/terms" target="_blank" className="font-semibold text-sage-700 hover:underline">үйлчилгээний нөхцөл</Link> болон <Link href="/privacy" target="_blank" className="font-semibold text-sage-700 hover:underline">нууцлалын бодлого</Link>-той танилцаж, зөвшөөрч байна.</>
             : <>I have read and agree to the <Link href="/terms" target="_blank" className="font-semibold text-sage-700 hover:underline">Terms of Service</Link> and <Link href="/privacy" target="_blank" className="font-semibold text-sage-700 hover:underline">Privacy Policy</Link>.</>}</span>
         </label>
-        <button className="btn-accent w-full py-3" disabled={busy || !agree}>{busy ? t("common.loading") : t("auth.register")}</button>
+        <button className="btn-accent w-full py-3" disabled={busy || !agree || !strongOk || !matches}>{busy ? t("common.loading") : t("auth.register")}</button>
       </form>
       {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && (
         <>

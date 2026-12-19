@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { ErrorNote } from "@/components/ui";
+import { PasswordChecklist, passwordRules } from "@/components/PasswordChecklist";
 import { PasswordInput } from "@/components/PasswordInput";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
@@ -13,6 +14,9 @@ function ResetForm() {
   const mn = lang === "mn";
   const token = useSearchParams().get("token") ?? "";
   const [password, setPassword] = useState("");
+  const [again, setAgain] = useState("");
+  const rules = passwordRules(password);
+  const ok = rules.length && rules.letter && rules.digit && password === again;
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -48,9 +52,14 @@ function ResetForm() {
           <div>
             <label className="label" htmlFor="password">{t("auth.password")}</label>
             <PasswordInput id="password" required minLength={8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-            <p className="mt-1 text-xs text-slate-500">{t("auth.passwordHint")}</p>
+            <PasswordChecklist password={password} />
           </div>
-          <button className="btn-primary w-full py-3" disabled={busy}>{busy ? t("common.loading") : mn ? "Нууц үг хадгалах" : "Save password"}</button>
+          <div>
+            <label className="label" htmlFor="password2">{mn ? "Нууц үгээ давтах" : "Repeat password"}</label>
+            <PasswordInput id="password2" required autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} />
+            {again.length > 0 && password !== again && <p role="alert" className="mt-1 text-xs text-red-700">{mn ? "Нууц үг таарахгүй байна." : "Passwords do not match."}</p>}
+          </div>
+          <button className="btn-primary w-full py-3" disabled={busy || !ok}>{busy ? t("common.loading") : mn ? "Нууц үг хадгалах" : "Save password"}</button>
           {error && <p className="text-sm"><Link href="/forgot-password" className="font-semibold text-sage-700 hover:underline">{mn ? "Шинэ холбоос авах" : "Get a new link"}</Link></p>}
         </form>
       )}
