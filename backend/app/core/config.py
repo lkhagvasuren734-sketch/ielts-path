@@ -63,6 +63,8 @@ class Settings(BaseSettings):
     # Brevo HTTP API (preferred on hosts that block SMTP ports, e.g. Render free plan)
     brevo_api_key: SecretStr | None = None
     google_tts_api_key: SecretStr | None = None
+    elevenlabs_api_key: SecretStr | None = None  # ELEVENLABS_API_KEY (Render env only)
+    tts_provider: str = "google"  # "google" or "elevenlabs" (TTS_PROVIDER)
     brevo_sender_email: str | None = None
     brevo_sender_name: str = "IELTS PATH"
     reset_token_minutes: int = 60

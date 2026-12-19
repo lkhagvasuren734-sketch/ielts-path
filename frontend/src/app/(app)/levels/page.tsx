@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
 
 const L = [
-  { code: "A0", label: "Pre-A1", name: "Absolute beginner", nameMn: "Огт эхлэгч", color: "bg-rose-500", ielts: "—",
+  { code: "A0", label: "Pre-A1", name: "Absolute beginner", nameMn: "Эхлэгч", color: "bg-rose-500", ielts: "—",
     en: ["Greet people and say goodbye", "Say your name, age and country", "Use numbers and ask the price of things", "Understand very short, slow and simple sentences"],
     mn: ["Мэндэлж, баяртай гэж хэлнэ", "Нэр, нас, улсаа хэлнэ", "Тоо хэрэглэж, эд зүйлийн үнийг асууна", "Маш богино, удаан, энгийн өгүүлбэрийг ойлгоно"] },
   { code: "A1", name: "Breakthrough", nameMn: "Эхлэл", color: "bg-orange-500", ielts: "—",

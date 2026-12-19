@@ -7,11 +7,18 @@ import { Badge, errText, Notice, Section, useMn } from "./common";
 
 type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: { total: number; ready: number; stale: number; none: number; chars: number; kb: number; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
 
+type Vo = { provider: string; key_set: boolean; voices: { total: number; female: number; male: number; child: number; voices: { name: string; g: string; accent: string; child: boolean }[] } };
+
 export default function IeltsAudio() {
   const { mn, t } = useMn();
   const [st, setSt] = useState<St | null>(null);
   const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
-  const load = useCallback(() => { api.get<St>("/admin/ielts-audio").then(setSt); }, []);
+  const [vo, setVo] = useState<Vo | null>(null);
+  const load = useCallback(() => { api.get<St>("/admin/ielts-audio").then(setSt); api.get<Vo>("/admin/ielts-audio/voices").then(setVo).catch(() => {}); }, []);
+  async function refreshVoices() {
+    try { setVo(await api.post<Vo>("/admin/ielts-audio/voices/refresh", {})); setMsg({ kind: "ok", text: t("ElevenLabs дууны жагсаалтыг шинэчиллээ.", "ElevenLabs voice list refreshed.") }); }
+    catch (e) { setMsg({ kind: "error", text: errText(e, mn) }); }
+  }
   useEffect(() => { load(); const id = setInterval(load, 15000); return () => clearInterval(id); }, [load]);
   async function run(slug: string | null, force: boolean) {
     try { await api.post("/admin/ielts-audio/generate", { slug, force }); setMsg({ kind: "ok", text: t("Үүсгэж эхэллээ. Хэдэн минут болно.", "Started. This takes a few minutes.") }); load(); }
@@ -19,9 +26,21 @@ export default function IeltsAudio() {
   }
   if (!st) return <Spinner />;
   return (
-    <Section title={t("IELTS Listening аудио (Google TTS)", "IELTS Listening audio (Google TTS)")}
+    <Section title={t(`IELTS Listening аудио (${vo?.provider === "elevenlabs" ? "ElevenLabs" : "Google TTS"})`, `IELTS Listening audio (${vo?.provider === "elevenlabs" ? "ElevenLabs" : "Google TTS"})`)}
       action={<button className="btn-primary" disabled={!st.configured || st.running} onClick={() => run(null, false)}>{st.running ? t("Үүсгэж байна…", "Generating…") : t("Дутууг үүсгэх", "Generate missing")}</button>}>
       {!st.configured && <Notice kind="error">{t("GOOGLE_TTS_API_KEY Render-д тохируулаагүй байна.", "GOOGLE_TTS_API_KEY is not set in Render.")}</Notice>}
+      {vo?.key_set && (
+        <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-medium">ElevenLabs</span>
+            <Badge tone={vo.provider === "elevenlabs" ? "green" : "amber"}>{vo.provider === "elevenlabs" ? t("идэвхтэй", "active") : t("TTS_PROVIDER=elevenlabs тавина уу", "set TTS_PROVIDER=elevenlabs to use it")}</Badge>
+            <span className="text-xs text-slate-500">{`${vo.voices.total} ${t("дуу", "voices")}: ${vo.voices.female} F, ${vo.voices.male} M, ${vo.voices.child} ${t("хүүхэд", "child")}`}</span>
+            <button className="btn-ghost ml-auto" onClick={refreshVoices}>{t("Дуу шинэчлэх", "Refresh voices")}</button>
+          </div>
+          <p className="mt-1 text-xs text-slate-600">{t("ElevenLabs дахь «My Voices»-д нэмсэн дуунуудыг ашиглана. Хүйс, аксентыг тэдний шошгоноос авна.", "Uses the voices you added to My Voices in ElevenLabs. Gender and accent come from their labels.")}</p>
+          {vo.voices.voices.length > 0 && <p className="mt-1 text-xs text-slate-500">{vo.voices.voices.map((v) => `${v.name} (${v.g}${v.accent ? " " + v.accent : ""}${v.child ? " child" : ""})`).join(", ")}</p>}
+        </div>
+      )}
       {msg && <div className="my-3"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
       <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
         <div className="flex flex-wrap items-center gap-2">

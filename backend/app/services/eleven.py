@@ -1,0 +1,162 @@
+"""ElevenLabs as a second text-to-speech provider.
+
+The key comes from the ELEVENLABS_API_KEY environment variable only and goes in a header, never to the browser.
+The rest of the audio code keeps choosing Google voice names (gender + accent); when ElevenLabs is the active provider
+`translate()` turns such a name into one of the admin's own ElevenLabs voices of the same gender and accent."""
+import hashlib
+import logging
+import re
+import time
+
+import httpx
+from sqlalchemy.orm import Session
+
+from app.core.config import get_settings
+from app.core.errors import AppError
+from app.services import audio_style, settings_store
+
+log = logging.getLogger(__name__)
+
+BASE = "https://api.elevenlabs.io"
+MODEL = "eleven_multilingual_v2"
+ROSTER_KEY = "eleven_roster"
+ACCENTS = {"en-GB": "british", "en-US": "american", "en-AU": "australian", "en-IN": "indian"}
+_CHILD = re.compile(r"\b(child|kid|boy|girl|young|teen|youth)\b", re.I)
+
+_cache: dict = {"roster": [], "at": 0.0}
+
+
+def configured() -> bool:
+    return bool(get_settings().elevenlabs_api_key)
+
+
+def active() -> bool:
+    s = get_settings()
+    return s.tts_provider.lower() == "elevenlabs" and bool(s.elevenlabs_api_key)
+
+
+def provider_tag() -> str:
+    return "el1" if active() else ""
+
+
+def _headers() -> dict:
+    return {"xi-api-key": get_settings().elevenlabs_api_key.get_secret_value()}
+
+
+def _accent(labels: dict) -> str:
+    a = (labels.get("accent") or "").lower()
+    for code, word in ACCENTS.items():
+        if word in a or (code == "en-GB" and ("british" in a or "uk" == a)):
+            return code
+    if "us" == a:
+        return "en-US"
+    return ""
+
+
+def _entry(v: dict) -> dict | None:
+    labels = v.get("labels") or {}
+    g = (labels.get("gender") or "").lower()
+    if g not in ("male", "female"):
+        return None
+    age = (labels.get("age") or "").lower()
+    text = f"{v.get('name', '')} {v.get('description', '')} {labels.get('descriptive', '')}"
+    child = age in ("young", "child") and _CHILD.search(text) is not None or bool(_CHILD.search(labels.get("descriptive", "") or ""))
+    return {"id": v["voice_id"], "name": v.get("name", ""), "g": "f" if g == "female" else "m", "accent": _accent(labels), "child": child}
+
+
+def list_voices(client: httpx.Client | None = None) -> list[dict]:
+    """The voices the account may use (saved / personal ones, i.e. the admin's "My Voices")."""
+    own = client is None
+    client = client or httpx.Client(timeout=30)
+    out: list[dict] = []
+    token = None
+    try:
+        for _ in range(10):
+            params = {"page_size": 100, "voice_type": "saved"}
+            if token:
+                params["next_page_token"] = token
+            r = client.get(f"{BASE}/v2/voices", params=params, headers=_headers())
+            if r.status_code != 200:
+                raise AppError("eleven_failed", f"ElevenLabs returned {r.status_code}", 502, "ElevenLabs-аас дууг авч чадсангүй")
+            data = r.json()
+            for v in data.get("voices", []):
+                e = _entry(v)
+                if e:
+                    out.append(e)
+            if not data.get("has_more"):
+                break
+            token = data.get("next_page_token")
+    except httpx.HTTPError as e:
+        raise AppError("eleven_failed", f"ElevenLabs unreachable: {e}", 502, "ElevenLabs-тай холбогдож чадсангүй")
+    finally:
+        if own:
+            client.close()
+    return out
+
+
+def refresh_roster(db: Session, client: httpx.Client | None = None) -> list[dict]:
+    roster = list_voices(client)
+    settings_store.set_setting(db, ROSTER_KEY, roster, description="ElevenLabs voices used for audio")
+    db.commit()
+    _cache.update(roster=roster, at=time.time())
+    return roster
+
+
+def roster() -> list[dict]:
+    if time.time() - _cache["at"] > 60:
+        from app.db.session import SessionLocal
+        with SessionLocal() as db:
+            _cache.update(roster=settings_store.get_setting(db, ROSTER_KEY) or [], at=time.time())
+    return _cache["roster"]
+
+
+def roster_summary(items: list[dict] | None = None) -> dict:
+    items = roster() if items is None else items
+    return {"total": len(items), "female": sum(v["g"] == "f" for v in items), "male": sum(v["g"] == "m" for v in items),
+            "child": sum(v["child"] for v in items), "voices": [{"name": v["name"], "g": v["g"], "accent": v["accent"], "child": v["child"]} for v in items]}
+
+
+def _gender_of(google_voice: str) -> str:
+    tail = google_voice.rsplit("-", 1)[-1]
+    return "f" if tail in audio_style.FEMALE_NAMES else "m"
+
+
+def translate(google_voice: str, items: list[dict] | None = None) -> str:
+    """Google voice name -> ElevenLabs voice id (same gender, same accent when the roster has one; stable per name)."""
+    items = roster() if items is None else items
+    if not items:
+        raise AppError("eleven_no_voices", "No ElevenLabs voices in the roster; press Refresh voices", 503, "ElevenLabs дуу хоосон байна")
+    g = _gender_of(google_voice)
+    accent = google_voice[:5]
+    adults = [v for v in items if v["g"] == g and not v["child"]] or [v for v in items if v["g"] == g] or items
+    same = [v for v in adults if v["accent"] == accent] or adults
+    # voices of one gender within the accent: the Google name picks the index, so different characters get different voices
+    names = audio_style.FEMALE_NAMES if g == "f" else audio_style.MALE_NAMES
+    tail = google_voice.rsplit("-", 1)[-1]
+    idx = names.index(tail) if tail in names else int(hashlib.sha256(google_voice.encode()).hexdigest(), 16)
+    return same[idx % len(same)]["id"]
+
+
+def child_voice(items: list[dict] | None = None) -> str | None:
+    items = roster() if items is None else items
+    kids = [v for v in items if v["child"]]
+    return kids[0]["id"] if kids else None
+
+
+def synthesize(client: httpx.Client, voice_id: str, text: str, pause: bool, rate: float | None = None, pause_ms: int | None = None) -> bytes:
+    speed = max(0.7, min(1.2, float(rate or 1.0)))
+    body_text = f"{text} <break time=\"{min(3000, pause_ms or 700) / 1000:.1f}s\" />" if pause else text
+    body = {"text": body_text, "model_id": MODEL, "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "speed": speed}}
+    last: Exception | None = None
+    for attempt in range(3):
+        try:
+            r = client.post(f"{BASE}/v1/text-to-speech/{voice_id}", params={"output_format": "mp3_44100_128"}, json=body, headers=_headers())
+            if r.status_code in (429, 500, 503) and attempt < 2:
+                time.sleep(1 + attempt)
+                continue
+            if r.status_code != 200:
+                raise AppError("tts_failed", f"ElevenLabs TTS returned {r.status_code}", 502, "Дуу үүсгэхэд алдаа гарлаа")
+            return r.content
+        except httpx.HTTPError as e:
+            last = e
+    raise AppError("tts_failed", f"ElevenLabs unreachable: {last}", 502, "Дуу үүсгэхэд алдаа гарлаа")

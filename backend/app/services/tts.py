@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.errors import AppError, not_found
-from app.services import audio_style
+from app.services import audio_style, eleven
 from app.models import Exercise, ExerciseAudio, IeltsAudio, IeltsTest, SpeechClip
 
 log = logging.getLogger(__name__)
@@ -78,6 +78,8 @@ def script_hash(part: dict) -> str:
         d["style"] = [3, part["level"], audio_style.LEVEL_SPEED[part["level"]], audio_style.LEVEL_PAUSE_MS[part["level"]], part.get("key")]
     if part.get("parser"):
         d["parser"] = part["parser"]  # lesson recordings: bump when speaker splitting / voice choice changes
+    if eleven.active():
+        d["provider"] = eleven.provider_tag()
     blob = json.dumps(d, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()
 
@@ -121,6 +123,14 @@ _extras_ok = {"ssml": True, "pron": True}  # Chirp 3 pauses (SSML) and custom pr
 
 def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bool, rate: float | None = None, pause_ms: int | None = None,
                 pron: list[dict] | None = None) -> bytes:
+    if eleven.active():
+        try:
+            vid = voice[3:] if voice.startswith("el:") else eleven.translate(voice)
+            return eleven.synthesize(client, vid, text, pause, rate, pause_ms)
+        except AppError as e:
+            if not configured_google():
+                raise
+            log.warning("ElevenLabs failed (%s); using Google for this piece", e.message)
     chirp = "Chirp3-HD" in voice
     ms = pause_ms or PAUSE_MS
     gap = f'<break time="{ms}ms"/>' if pause else ""
@@ -182,16 +192,28 @@ def synthesize_part(part: dict, key: str, client: httpx.Client) -> tuple[bytes, 
     return bytes(audio), voices
 
 
-def configured() -> bool:
+def configured_google() -> bool:
     return bool(get_settings().google_tts_api_key)
+
+
+def configured() -> bool:
+    return eleven.active() or configured_google()
+
+
+def _key() -> str:
+    """The Google key, or a placeholder when ElevenLabs is the active provider (its key is read inside eleven.py)."""
+    settings = get_settings()
+    if eleven.active():
+        return settings.google_tts_api_key.get_secret_value() if settings.google_tts_api_key else "-"
+    if not settings.google_tts_api_key:
+        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
+    return settings.google_tts_api_key.get_secret_value()
 
 
 def generate_for_test(db: Session, test: IeltsTest, client: httpx.Client | None = None, force: bool = False) -> dict:
     """Create or refresh the recording of every part that has a script. Returns counts."""
     settings = get_settings()
-    if not settings.google_tts_api_key:
-        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
-    key = settings.google_tts_api_key.get_secret_value()
+    key = _key()
     own = client is None
     client = client or httpx.Client(timeout=60)
     made = skipped = 0
@@ -262,9 +284,7 @@ def _lesson_part(ex: Exercise) -> dict:
 def generate_for_lessons(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
     """Recordings for every general-English listening exercise that has a script and no uploaded studio file."""
     settings = get_settings()
-    if not settings.google_tts_api_key:
-        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
-    key = settings.google_tts_api_key.get_secret_value()
+    key = _key()
     own = client is None
     client = client or httpx.Client(timeout=60)
     made = skipped = failed = 0
@@ -326,9 +346,7 @@ def sample_exercises(db: Session) -> list[tuple[Exercise, str, str]]:
 def generate_samples(db: Session, client: httpx.Client | None = None) -> dict:
     """Make the sample recordings (forced), so the audio standards can be checked by ear before the whole library is generated."""
     settings = get_settings()
-    if not settings.google_tts_api_key:
-        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
-    key = settings.google_tts_api_key.get_secret_value()
+    key = _key()
     own = client is None
     client = client or httpx.Client(timeout=60)
     made = failed = 0
@@ -413,6 +431,8 @@ def phrase_voice(slug: str, index: int, who: str) -> str:
     """Voice name for sentence `index` of topic `slug`; who is "a" (visitor) or "b" (the other person)."""
     if who != "b":
         if slug == "kids":  # the child in the pictures is a boy: a young-sounding male voice, never the mother's
+            if eleven.active() and eleven.child_voice():
+                return "el:" + eleven.child_voice()
             return PHRASE_CHILD_VOICE
         return PHRASE_VOICES["a"]
     from app.seed.phrases_scenes import SCENE_PLAN, staff_gender
@@ -424,7 +444,8 @@ def phrase_voice(slug: str, index: int, who: str) -> str:
 
 def phrase_key(text: str, voice: str) -> str:
     """`voice` is a voice name (or the old "a" / "b" codes)."""
-    return hashlib.sha256(f"phrase|{PHRASE_VOICES.get(voice, voice)}|{text}".encode()).hexdigest()
+    tag = f"|{eleven.provider_tag()}" if eleven.active() else ""
+    return hashlib.sha256(f"phrase|{PHRASE_VOICES.get(voice, voice)}|{text}{tag}".encode()).hexdigest()
 
 
 def _all_phrases() -> list[tuple[str, str]]:
@@ -445,9 +466,7 @@ def phrase_status(db: Session) -> dict:
 
 def generate_for_phrases(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
     settings = get_settings()
-    if not settings.google_tts_api_key:
-        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
-    key = settings.google_tts_api_key.get_secret_value()
+    key = _key()
     own = client is None
     client = client or httpx.Client(timeout=60)
     made = skipped = failed = 0
@@ -486,9 +505,7 @@ LEVELTEST_SLUG = "leveltest"
 def generate_for_leveltest(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
     from app.services import level_test
     settings = get_settings()
-    if not settings.google_tts_api_key:
-        raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
-    key = settings.google_tts_api_key.get_secret_value()
+    key = _key()
     own = client is None
     client = client or httpx.Client(timeout=60)
     made = skipped = failed = 0
