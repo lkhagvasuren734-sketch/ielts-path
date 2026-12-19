@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { ErrorNote } from "@/components/ui";
+import { PasswordInput } from "@/components/PasswordInput";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
@@ -46,7 +47,7 @@ function ResetForm() {
           {error && <ErrorNote message={error} />}
           <div>
             <label className="label" htmlFor="password">{t("auth.password")}</label>
-            <input id="password" type="password" required minLength={8} autoComplete="new-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput id="password" required minLength={8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
             <p className="mt-1 text-xs text-slate-500">{t("auth.passwordHint")}</p>
           </div>
           <button className="btn-primary w-full py-3" disabled={busy}>{busy ? t("common.loading") : mn ? "Нууц үг хадгалах" : "Save password"}</button>

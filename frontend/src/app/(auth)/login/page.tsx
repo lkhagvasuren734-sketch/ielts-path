@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useState } from "react";
+import { PasswordInput } from "@/components/PasswordInput";
 import { GoogleButton } from "@/components/GoogleButton";
 import { ErrorNote } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
@@ -49,7 +50,7 @@ function LoginForm() {
         </div>
         <div>
           <label className="label" htmlFor="password">{t("auth.password")}</label>
-          <input id="password" type="password" autoComplete="current-password" required className="input" value={password}
+          <PasswordInput id="password" autoComplete="current-password" required value={password}
             onChange={(e) => setPassword(e.target.value)} />
         </div>
         <div className="text-right text-sm"><Link href="/forgot-password" className="font-semibold text-sage-700 hover:underline">{lang === "mn" ? "Нууц үгээ мартсан уу?" : "Forgot password?"}</Link></div>
