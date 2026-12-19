@@ -39,6 +39,25 @@ const GROUPS: { en: string; mn: string; hrefs: string[] }[] = [
 ];
 const MOBILE_PRIMARY = ["/dashboard", "/learning", "/vocabulary", "/ielts"];
 
+/** IELTS Path › section › page, like the path bar at the top of Render. Sub-pages (a lesson, a result) show their parent page. */
+function Breadcrumb({ pathname }: { pathname: string }) {
+  const { t, lang } = useI18n();
+  const page = [...NAV, { href: "/admin", key: "nav.admin" as DictKey, icon: "admin" }]
+    .filter((n) => pathname === n.href || pathname.startsWith(`${n.href}/`)).sort((a, b) => b.href.length - a.href.length)[0];
+  const group = page ? GROUPS.find((g) => g.hrefs.includes(page.href)) : undefined;
+  const parts = ["IELTS Path", group ? (lang === "mn" ? group.mn : group.en) : null, page ? t(page.key) : null].filter(Boolean) as string[];
+  return (
+    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-sm text-slate-500">
+      {parts.map((p, i) => (
+        <span key={p + i} className="flex items-center gap-2">
+          {i > 0 && <span aria-hidden className="text-slate-300">›</span>}
+          <span className={i === parts.length - 1 ? "truncate font-medium text-slate-800" : "truncate"}>{p}</span>
+        </span>
+      ))}
+    </nav>
+  );
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { t, lang } = useI18n();
@@ -58,12 +77,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             if (!items.length) return null;
             return (
               <div key={g.en}>
-                <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">{lang === "mn" ? g.mn : g.en}</p>
+                <p className="px-3 pb-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">{lang === "mn" ? g.mn : g.en}</p>
                 <div className="space-y-0.5">
                   {items.map((n) => (
                     <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
                       className={`relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                        isActive(n.href) ? "bg-sky-50 text-navy-800 before:absolute before:inset-y-1.5 before:-left-1 before:w-1 before:rounded-full before:bg-sky-500" : "text-slate-600 hover:bg-slate-100 hover:text-navy-900"}`}>
+                        isActive(n.href) ? "bg-sky-50 text-navy-800 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-sky-500" : "text-slate-600 hover:bg-slate-100 hover:text-navy-900"}`}>
                       <Icon name={n.icon} className={`h-5 w-5 shrink-0 ${isActive(n.href) ? "text-sky-600" : ""}`} />
                       {t(n.key)}
                     </Link>
@@ -92,13 +111,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Logo href="/dashboard" />
           <LanguageToggle compact />
         </header>
-        <header className="sticky top-0 z-20 hidden items-center justify-end gap-4 border-b border-slate-200 bg-white/90 px-10 py-2.5 backdrop-blur lg:flex">
+        <header className="sticky top-0 z-20 hidden items-center gap-4 border-b border-slate-200 bg-white/90 px-10 py-2.5 backdrop-blur lg:flex">
+          <Breadcrumb pathname={pathname} />
+          <span className="flex-1" />
           <span className="text-xs text-slate-500">{new Date().toLocaleDateString(lang === "mn" ? "mn-MN" : "en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>
           <LanguageToggle compact />
           <Link href="/profile" aria-label="Profile" className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-50 text-sm font-bold text-navy-800">{(me?.user.full_name || "A").trim().charAt(0).toUpperCase()}</Link>
         </header>
         <TrialBanner />
-        <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">{children}</main>
+        <main className="mx-auto w-full max-w-7xl px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">{children}</main>
       </div>
 
       {/* Mobile bottom nav */}
