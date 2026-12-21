@@ -178,7 +178,7 @@ CAMBRIDGE_A2 = {
         ('internet', 'noun', 'the worldwide computer network', 'интернет', 'We use the internet every day.', '/ˈɪntəˌnet/'),
         ('message', 'noun', 'words you send to someone', 'мессеж', 'I got a message from Ben.', '/ˈmesədʒ/'),
         ('thousand', 'number', '1,000', 'мянга', 'A thousand people came.', '/ˈθaʊzənd/'),
-        ('million', 'number', '1,000,000', 'сая', 'A million tugriks is a lot.', '/ˈmɪljən/'),
+        ('million', 'number', '1,000,000', 'сая', 'A million dollars is a lot.', '/ˈmɪljən/'),
         ('several', 'determiner', 'more than two but not many', 'хэд хэдэн', "I've seen it several times.", '/ˈsevrəl/'),
         ('poor', 'adjective', 'having little money', 'ядуу', 'The poor family needed help.', '/ˈpuː/'),
         ('rich', 'adjective', 'having a lot of money', 'баян', 'The rich man bought a boat.', '/ˈrɪtʃ/'),

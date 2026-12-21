@@ -43,9 +43,9 @@ READING = [  # variant -> list of (level, text, [questions])
         ("A1", "This is my room. It is small. There is a bed, a desk and a lamp. My books are on the desk. My cat sleeps on the bed. I like my room.",
          [Q("Where are the books?", ["on the desk", "on the bed", "on the lamp"], "on the desk", "The text says: My books are on the desk."),
           Q("What sleeps on the bed?", ["a dog", "a cat", "a brother"], "a cat", "The text says: My cat sleeps on the bed.")]),
-        ("A2", "The new gym opens on Monday. It is open from six in the morning until ten at night. A month costs forty thousand tugrik, but students pay only thirty thousand. "
+        ("A2", "The new gym opens on Monday. It is open from six in the morning until ten at night. A month costs forty dollars, but students pay only thirty dollars. "
                "There are classes for yoga and dancing, and every class is free for members. Towels are not free, so please bring your own.",
-         [Q("How much do students pay for a month?", ["40,000", "30,000", "10,000"], "30,000", "The normal price is 40,000, but students pay 30,000."),
+         [Q("How much do students pay for a month?", ["$40", "$30", "$10"], "$30", "The normal price is $40, but students pay $30."),
           Q("What should members bring?", ["a towel", "a ticket", "a lock"], "a towel", "The text says towels are not free, so members should bring their own.")]),
         ("B1", "Dr Evans' clinic is changing its opening hours. Until now the clinic opened at eight, but from next week it will open at seven on Tuesdays and Thursdays to help people who start work early. "
                "On Fridays it will close at three instead of five. Patients who already have an appointment on a Friday afternoon will be contacted by phone. "
@@ -101,7 +101,7 @@ LISTENING = [  # variant -> list of (level, script, [questions])
         ("A1", "Woman: Hello. How are you today? Man: I'm fine, thank you. Woman: What's your name? Man: My name is Paul. I'm from Canada. Woman: Nice to meet you, Paul.",
          [Q("Where is Paul from?", ["Canada", "Australia", "England"], "Canada", "Paul says: I'm from Canada."),
           Q("How is Paul today?", ["fine", "tired", "sad"], "fine", "Paul says: I'm fine, thank you.")]),
-        ("A2", "Receptionist: Good morning, Sunrise Gym. Caller: Hello. I'd like to join, please. How much is it? Receptionist: A month is forty thousand, but there's a ten per cent discount if you pay for three months. "
+        ("A2", "Receptionist: Good morning, Sunrise Gym. Caller: Hello. I'd like to join, please. How much is it? Receptionist: A month is forty dollars, but there's a ten per cent discount if you pay for three months. "
                "Caller: OK. Can I come on Saturday? Receptionist: Yes, but on Saturdays we close early, at two o'clock.",
          [Q("When does the gym close on Saturday?", ["at two o'clock", "at ten o'clock", "at six o'clock"], "at two o'clock", "The receptionist says they close early at two on Saturdays."),
           Q("How can the caller get a discount?", ["by paying for three months", "by coming on Saturday", "by joining online"], "by paying for three months", "A ten per cent discount is given if you pay for three months.")]),
@@ -126,7 +126,7 @@ LISTENING = [  # variant -> list of (level, script, [questions])
         ("A1", "Boy: Mum, where is my bag? Mum: It's under the table. Boy: Thanks. Where are my shoes? Mum: They're by the door. Boy: Oh, yes. I see them.",
          [Q("Where is the bag?", ["under the table", "on the chair", "in the car"], "under the table", "Mum says it is under the table."),
           Q("Where are the shoes?", ["by the door", "under the bed", "in the bag"], "by the door", "Mum says they are by the door.")]),
-        ("A2", "Customer: Excuse me, how much is this jacket? Seller: It's eighty thousand, but it's twenty per cent off today. Customer: Do you have it in blue? Seller: I'm sorry, only in black and green. Customer: I'll take the green one, please.",
+        ("A2", "Customer: Excuse me, how much is this jacket? Seller: It's eighty dollars, but it's twenty per cent off today. Customer: Do you have it in blue? Seller: I'm sorry, only in black and green. Customer: I'll take the green one, please.",
          [Q("Which colour does the customer buy?", ["green", "blue", "black"], "green", "Blue is not available; the customer takes the green one."),
           Q("What is special about today?", ["The jacket is 20% off.", "The shop is closed.", "The jacket is free."], "The jacket is 20% off.", "The seller says it is twenty per cent off today.")]),
         ("B1", "Mia: Are you free on Saturday? Dan: I was going to visit my aunt, but she's ill, so I'm free after all. Mia: Great! Shall we go to the lake? Dan: The forecast says rain in the afternoon, so let's go in the morning. "

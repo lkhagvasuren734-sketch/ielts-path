@@ -45,11 +45,11 @@ READING = {
          M("Who will Dani visit the museum with?", ["a friend", "a cousin", "Sara"], "a cousin"), TF("Dani is flying home tomorrow.", "True"),
          G("Dani will see Sara on ___.", ["Friday"])])],
 "A2": [("a new bike", "шинэ дугуй",
-        "Last month I decided to buy a bike because the bus to my office is always late and expensive. I looked at several shops and websites. A blue bike in a shop on Peace Avenue cost 450,000 tugrik, "
-        "which was too much, but a second-hand one from a neighbour cost only 200,000. It is old, but it works well, and I added a new light and a lock. Now I cycle to work in twenty minutes. "
+        "Last month I decided to buy a bike because the bus to my office is always late and expensive. I looked at several shops and websites. A blue bike in a shop on Peace Avenue cost $450, "
+        "which was too much, but a second-hand one from a neighbour cost only $200. It is old, but it works well, and I added a new light and a lock. Now I cycle to work in twenty minutes. "
         "I have saved money and I feel healthier, although cycling is difficult when it rains.",
         [M("Why did the writer want a bike?", ["The bus was unreliable and costly.", "A friend gave advice.", "The office is close."], "The bus was unreliable and costly."),
-         M("Where did the writer buy the bike?", ["in a shop on Peace Avenue", "from a neighbour", "on a website"], "from a neighbour"), G("The bike cost ___ tugrik.", ["200,000", "200000", "200 000"]),
+         M("Where did the writer buy the bike?", ["in a shop on Peace Avenue", "from a neighbour", "on a website"], "from a neighbour"), G("The bike cost ___ dollars.", ["200", "$200", "200 dollars", "two hundred"]),
          TF("The writer bought a new light.", "True"), M("What is difficult about cycling?", ["the lock", "rain", "the distance"], "rain")]),
        ("a volunteer weekend", "сайн дурын амралтын өдрүүд",
         "Every second Saturday, a group of students cleans the river bank in our town. They start at eight o'clock and work for three hours. The city council gives them bags and gloves, and a local cafe provides free tea. "
@@ -110,10 +110,10 @@ READING = {
 
 LISTENING = {
 "A1": [("at the bus station", "автобусны буудал дээр",
-        "Man: Excuse me. Which bus goes to the museum? Woman: Take number twelve. It stops there. Man: How often does it come? Woman: Every ten minutes. Man: How much is a ticket? Woman: It's one thousand five hundred tugrik. "
+        "Man: Excuse me. Which bus goes to the museum? Woman: Take number twelve. It stops there. Man: How often does it come? Woman: Every ten minutes. Man: How much is a ticket? Woman: It's one dollar fifty. "
         "Man: And where can I buy it? Woman: You can buy it from the driver. Man: Thank you very much. Woman: You're welcome. The next bus is at ten past three.",
         [M("Which bus goes to the museum?", ["number two", "number twelve", "number twenty"], "number twelve"), M("How often does the bus come?", ["every ten minutes", "every hour", "every day"], "every ten minutes"),
-         G("A ticket is one thousand five ___ tugrik.", ["hundred"]), TF("You buy the ticket from the driver.", "True"), M("When is the next bus?", ["at ten past three", "at half past three", "at three"], "at ten past three")]),
+         G("A ticket is one dollar ___.", ["fifty", "50"]), TF("You buy the ticket from the driver.", "True"), M("When is the next bus?", ["at ten past three", "at half past three", "at three"], "at ten past three")]),
        ("a phone call", "утсаар ярих",
         "Emma: Hello, Alex. It's Emma. Are you free on Saturday? Alex: Yes, I am. Why? Emma: There is a new film at the cinema. It's a comedy. Alex: Great! What time is it on? Emma: At seven o'clock. "
         "Let's meet at six thirty outside the cinema. Alex: OK. Can Maya come too? Emma: Yes, of course. I'll ask her. Alex: And let's have pizza after the film. Emma: Good idea! See you on Saturday.",

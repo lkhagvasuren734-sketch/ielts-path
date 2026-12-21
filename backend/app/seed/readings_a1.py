@@ -16,9 +16,9 @@ READINGS = {
          M("Where is the shelf?", ["next to the window", "in the bathroom", "on the balcony"], "next to the window"), TF("John's friends live in flats.", "False"), G("John likes the flat because it is ___.", "quiet")]),
     "a1-this-that": ("At the market",
         "Lucy is at the market with her friend. 'What's this?' she asks. 'This is a traditional hat,' says the seller. 'And what are those?' 'Those are leather boots.' "
-        "Lucy likes these boots, but she thinks they are expensive. 'How much are these gloves?' she asks. 'Those gloves are ten thousand tugrik.' 'That's good. I'll take this pair, please.'",
+        "Lucy likes these boots, but she thinks they are expensive. 'How much are these gloves?' she asks. 'Those gloves are ten dollars.' 'That's good. I'll take this pair, please.'",
         [M("What does the seller call 'this'?", ["a hat", "boots", "gloves"], "a hat"), M("What does Lucy think about the boots?", ["They are cheap.", "They are expensive.", "They are old."], "They are expensive."),
-         M("How much are the gloves?", ["ten thousand tugrik", "two thousand tugrik", "twenty thousand tugrik"], "ten thousand tugrik"), TF("Lucy buys the boots.", "False"), G("Those boots are made of ___.", "leather")]),
+         M("How much are the gloves?", ["ten dollars", "two dollars", "twenty dollars"], "ten dollars"), TF("Lucy buys the boots.", "False"), G("Those boots are made of ___.", "leather")]),
     "a1-imperatives": ("Rules in the school library",
         "Welcome to our library! Please read these rules. Be quiet. Don't talk on the phone. Don't eat or drink in the library. Turn off your phone, please. Put the books back on the shelf after you read them. "
         "Don't write in the books. Ask the librarian if you need help. You can borrow three books for two weeks. Return them on time. Enjoy your reading!",

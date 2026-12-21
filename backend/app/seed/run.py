@@ -349,6 +349,46 @@ def apply_mongolian_review(db: Session) -> int:
     return changed
 
 
+def apply_currency_fix(db: Session) -> int:
+    """Lesson prices are in dollars now (app/seed/currency_fix.json, derived from the seed change). Seeding does not rewrite stored
+    lessons, so apply the same replacements to them. subs: exact text -> new text in any text/jsonb content column;
+    opts / anss: answer options and accepted answers of the question with that prompt. Runs again only when the list changes."""
+    import hashlib
+    import json
+    import pathlib
+    from sqlalchemy import text
+    from app.seed.name_map import TABLES
+    raw = pathlib.Path(__file__).with_name("currency_fix.json").read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if get_setting(db, "currency_fix") == digest:
+        return 0
+    data = json.loads(raw)
+    cols = db.execute(text("""SELECT table_name, column_name, data_type FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = ANY(:t) AND data_type IN ('text', 'character varying', 'jsonb')
+          AND column_name NOT IN ('slug')"""), {"t": list(TABLES)}).all()
+    changed = 0
+    for table, col, dtype in cols:
+        expr = f'"{col}"::text'
+        cast = "::jsonb" if dtype == "jsonb" else ""
+        for u in data["subs"]:
+            # in a jsonb column the text is JSON-escaped, so match and write the escaped form
+            o, n = (json.dumps(u["o"], ensure_ascii=False)[1:-1], json.dumps(u["n"], ensure_ascii=False)[1:-1]) if dtype == "jsonb" else (u["o"], u["n"])
+            changed += db.execute(text(f'UPDATE "{table}" SET "{col}" = replace({expr}, :o, :n){cast} WHERE {expr} LIKE :l'),
+                                  {"o": o, "n": n, "l": "%" + o.replace("%", r"\%").replace("_", r"\_") + "%"}).rowcount or 0
+    for u in data["opts"]:
+        o = json.dumps({"text": u["o"]}, ensure_ascii=False)[1:-1]
+        n = json.dumps({"text": u["n"]}, ensure_ascii=False)[1:-1]
+        changed += db.execute(text('UPDATE questions SET options = replace(options::text, :o, :n)::jsonb WHERE prompt = :p AND options::text LIKE :l'),
+                              {"o": o, "n": n, "p": u["p"], "l": "%" + o + "%"}).rowcount or 0
+    for u in data["anss"]:
+        changed += db.execute(text("UPDATE questions SET correct_answer = jsonb_build_object('accepted', CAST(:a AS jsonb)) WHERE prompt = :p AND correct_answer ? 'accepted'"),
+                              {"a": json.dumps(u["a"]), "p": u["p"]}).rowcount or 0
+    set_setting(db, "currency_fix", digest, description="Fingerprint of the dollar price replacements last applied")
+    db.commit()
+    log.info("currency fix applied", extra=log_extra(rows=changed))
+    return changed
+
+
 def prefix_practice_titles(db: Session) -> None:
     """Older lessons (slug <skill>-practice) get the same kind-first title as the unit lessons."""
     from sqlalchemy import text
@@ -475,6 +515,7 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         from app.seed.v4_units import import_v4_units
         import_v4_units(db)
         apply_mongolian_review(db)
+        apply_currency_fix(db)
         from app.seed.enrich_units import enrich_units
         enrich_units(db)
         if create_admin:

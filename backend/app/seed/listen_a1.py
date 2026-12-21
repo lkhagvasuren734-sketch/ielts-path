@@ -27,10 +27,10 @@ LISTEN = {
          M("Why did he stay in on Sunday?", ["It rained.", "He was tired.", "He was ill."], "It rained."), TF("Leo paid by card.", "False"), G("On Sunday he read a ___.", "book")]),
     "a1-comparatives-superlatives": ("Which phone?",
         "Assistant: Good afternoon. Are you looking for a phone? Girl: Yes, I'm Sarah, and I want something cheap. Assistant: This one is cheaper than that one, but the screen is smaller. "
-        "Sarah: Which phone is the best? Assistant: The silver one is the best, and it's also the most expensive. Sarah: How much is it? Assistant: Nine hundred thousand tugrik. Sarah: That's too much. "
+        "Sarah: Which phone is the best? Assistant: The silver one is the best, and it's also the most expensive. Sarah: How much is it? Assistant: Nine hundred dollars. Sarah: That's too much. "
         "I'll take the cheaper one. Is the battery good? Assistant: Yes, it's bigger than the old model.",
         [M("What does Sarah want?", ["a cheap phone", "the best phone", "a big phone"], "a cheap phone"), M("Which phone is the most expensive?", ["the silver one", "the cheaper one", "the old model"], "the silver one"),
-         M("What does Sarah decide to buy?", ["the cheaper one", "the silver one", "the old model"], "the cheaper one"), TF("The silver phone costs nine hundred thousand.", "True"), G("The battery is ___ than the old model.", "bigger")]),
+         M("What does Sarah decide to buy?", ["the cheaper one", "the silver one", "the old model"], "the cheaper one"), TF("The silver phone costs nine hundred dollars.", "True"), G("The battery is ___ than the old model.", "bigger")]),
     "a1-going-to": ("Tomorrow's plans",
         "Dan: Are you free tomorrow, Mia? Mia: No, Dan, I'm going to help my grandmother. She's going to paint the kitchen, and I'm going to clean the windows. Dan: Sounds like hard work! "
         "Mia: It is, but we're going to have a big lunch afterwards. Dan: What's she going to cook? Mia: She's going to make dumplings. Dan: I'm going to visit the museum with my brother. "
@@ -43,9 +43,9 @@ LISTEN = {
         [M("What does Boris put in his bag?", ["two books, a pen and an apple", "three books", "a sandwich only"], "two books, a pen and an apple"), M("What does Mum say he should take?", ["an umbrella", "a coat", "shoes"], "an umbrella"),
          M("Where is the blue box?", ["under the stairs", "on the table", "in the kitchen"], "under the stairs"), TF("The sandwich is on the table.", "True"), G("The sandwich has ___ in it.", "cheese")]),
     "a1-this-that": ("At a flea market",
-        "Seller: Hello! Look at this lamp. It's very old. Woman: How much is it? Seller: This one is twenty thousand, but that one over there is cheaper. Woman: Which one? Seller: That green one. "
-        "It's twelve thousand. Woman: And these cups? Seller: Those cups on the shelf are mine, but these cups here are my cousin's. Woman: I like these. Seller: They're six thousand each. Woman: I'll take two cups and the green lamp.",
-        [M("How much is the green lamp?", ["12,000", "20,000", "6,000"], "12,000"), M("How much is one cup?", ["6,000", "12,000", "2,000"], "6,000"),
+        "Seller: Hello! Look at this lamp. It's very old. Woman: How much is it? Seller: This one is twenty dollars, but that one over there is cheaper. Woman: Which one? Seller: That green one. "
+        "It's twelve dollars. Woman: And these cups? Seller: Those cups on the shelf are mine, but these cups here are my cousin's. Woman: I like these. Seller: They're six dollars each. Woman: I'll take two cups and the green lamp.",
+        [M("How much is the green lamp?", ["$12", "$20", "$6"], "$12"), M("How much is one cup?", ["$6", "$12", "$2"], "$6"),
          M("What does the woman buy?", ["two cups and the green lamp", "the old lamp", "one cup"], "two cups and the green lamp"), TF("The old lamp is cheaper than the green one.", "False"), G("The cups on the shelf belong to the ___.", "seller")]),
     "a1-imperatives": ("Cooking instructions",
         "Chef: Today we're making fried rice. First, wash your hands. Don't touch the knife. Cut the carrots into small pieces. Be careful! Now heat the oil, but don't make it too hot. "

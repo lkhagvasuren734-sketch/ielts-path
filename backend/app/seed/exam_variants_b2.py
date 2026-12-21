@@ -52,7 +52,7 @@ LISTEN = [
      "Good morning, everyone. A few changes to the library arrangements this term. From Monday, the library will stay open until midnight "
      "during the exam period, but the silent study area on the second floor will close at ten. You can now book group study rooms online, "
      "though each booking is limited to two hours. Finally, if you have borrowed books that are overdue, the fine has increased from fifty "
-     "to one hundred tugriks a day, so please return them promptly. Details are on the university website.",
+     "to one hundred dollars a day, so please return them promptly. Details are on the university website.",
      [M("When will the library close during exams?", ["at ten", "at midnight", "at six"], "at midnight"),
       M("What is the maximum length of a group room booking?", ["one hour", "two hours", "four hours"], "two hours"),
       M("What has changed about fines?", ["They have been removed.", "They have doubled.", "They are paid online."], "They have doubled."),
@@ -82,11 +82,11 @@ LISTEN = [
     ("a museum of science", "шинжлэх ухааны музей",
      "Our new science museum has been designed to be hands-on. Instead of reading long explanations, visitors can build a bridge, test "
      "their reaction speed and even make a small cloud. The most popular exhibit is the earthquake room, where the floor shakes at different "
-     "strengths. Children under five can't enter it, but there's a soft play area for them. Tickets are twelve thousand tugriks for adults and "
+     "strengths. Children under five can't enter it, but there's a soft play area for them. Tickets are twelve dollars for adults and "
      "half price for students. On the first Sunday of every month, entrance is free for everyone.",
      [M("What is the museum's main idea?", ["reading explanations", "learning by doing", "watching films"], "learning by doing"),
       M("What is the most popular exhibit?", ["the cloud machine", "the earthquake room", "the bridge"], "the earthquake room"),
-      M("How much is a student ticket?", ["free", "six thousand", "twelve thousand"], "six thousand"),
+      M("How much is a student ticket?", ["free", "six dollars", "twelve dollars"], "six dollars"),
       TF("Entrance is free on the first Sunday of each month.", "True"),
       G("Children under ___ cannot enter the earthquake room.", ["five", "5"])]),
     ("a discussion about studying abroad", "гадаадад суралцах тухай яриа",

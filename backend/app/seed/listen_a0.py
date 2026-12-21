@@ -15,10 +15,10 @@ LISTEN = {
         [M("What is the woman's job?", ["a doctor", "a student", "a teacher"], "a doctor"), M("Where is she from?", ["Spain", "Italy", "Mexico"], "Spain"),
          M("Is it her first visit?", ["Yes, it is.", "No, it isn't.", "She doesn't say."], "Yes, it is."), TF("Maria is a student.", "False"), G("The officer says: Enjoy your ___.", "stay")]),
     "a0-this-that-prices": ("In a shop",
-        "Seller: Hello. Can I help you? Girl: Yes, please. How much is this hat? Seller: That hat is ten thousand tugrik. Girl: And these gloves? Seller: Those gloves are five thousand. "
-        "Girl: Hmm. This scarf is nice. How much is it? Seller: It's eight thousand. Girl: I'll take the hat and the scarf, please. Seller: That's eighteen thousand, please.",
-        [M("How much is the hat?", ["10,000", "5,000", "8,000"], "10,000"), M("What does the girl buy?", ["a hat and a scarf", "gloves and a hat", "a scarf and gloves"], "a hat and a scarf"),
-         M("How much does she pay?", ["18,000", "13,000", "23,000"], "18,000"), TF("The gloves cost five thousand.", "True"), G("The scarf is ___ thousand tugrik.", ["eight", "8"])]),
+        "Seller: Hello. Can I help you? Girl: Yes, please. How much is this hat? Seller: That hat is ten dollars. Girl: And these gloves? Seller: Those gloves are five dollars. "
+        "Girl: Hmm. This scarf is nice. How much is it? Seller: It's eight dollars. Girl: I'll take the hat and the scarf, please. Seller: That's eighteen dollars, please.",
+        [M("How much is the hat?", ["$10", "$5", "$8"], "$10"), M("What does the girl buy?", ["a hat and a scarf", "gloves and a hat", "a scarf and gloves"], "a hat and a scarf"),
+         M("How much does she pay?", ["$18", "$13", "$23"], "$18"), TF("The gloves cost five dollars.", "True"), G("The scarf is ___ dollars.", ["eight", "8"])]),
     "a0-possessives": ("A family photo",
         "Boy: This is my family, Mrs Brown. Teacher: Who is this man, Dan? Boy: That's my father. His name is Peter. And this is my mother. Her name is Kate. Teacher: Is this your sister? "
         "Boy: No, that's my cousin. Her name is Lily. My sister is here. Her name is Zoe. She is six. Teacher: And this dog? Boy: It's our dog. His name is Max.",

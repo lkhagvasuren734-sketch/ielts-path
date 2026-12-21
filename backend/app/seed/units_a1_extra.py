@@ -119,7 +119,7 @@ QUESTION_WORDS = dict(
          M("___ is that man? — He's my uncle.", ["Who", "What", "How"], "Who"), M("___ are you late? — The bus was slow.", ["Why", "When", "Who"], "Why"),
          M("How ___ are you? — I'm twenty.", ["old", "many", "much"], "old"), M("What ___ you do on Sundays?", ["do", "does", "are"], "do"),
          M("Where ___ she work?", ["does", "do", "is"], "does"), M("___ are your keys? — On the table.", ["Where", "Who", "How old"], "Where")],
-    gaps=[G("___ (what) is your phone number?", "What"), G("Where ___ your brother live?", "does"), G("___ much is this bag? — It's 20,000 tugriks.", "How"), G("When ___ the shop open?", "does")],
+    gaps=[G("___ (what) is your phone number?", "What"), G("Where ___ your brother live?", "does"), G("___ much is this bag? — It's $20.", "How"), G("When ___ the shop open?", "does")],
     fixes=[F("Where you work?", ["Where do you work?"]), F("What time she gets up?", ["What time does she get up?"])],
     trans=[T("Make a question about the underlined word: He lives in New York. → Where ___?", ["does he live", "Where does he live?"]), T("Make a question: Her name is Ella. → What ___?", ["is her name", "What is her name?"])],
     write=("Write 8 questions to ask a new classmate (what, where, when, who, why, how old, how many). Then write a short answer to each one for yourself.",

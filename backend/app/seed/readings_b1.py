@@ -92,8 +92,8 @@ READINGS = {
     "b1-indirect-questions": ("At the tourist office",
         "'Excuse me, could you tell me where the museum is?' a tourist asks. The clerk smiles. 'Of course. Do you know how to get to the main square?' 'No, I don't,' says the tourist. "
         "'Can you tell me if there is a bus?' 'Yes. I'll show you where the bus stop is. I don't know what time the next bus leaves, but I can check.' 'Could you also tell me how much a ticket costs?' "
-        "'It costs a thousand tugrik. Do you know whether you want a return ticket?' 'I'm not sure. I wonder if I'll need one.' The clerk gives him a map. 'This shows exactly where everything is.'",
-        [M("What does the tourist want to find?", ["the museum", "a restaurant", "a hotel"], "the museum"), M("How much is a ticket?", ["a thousand tugrik", "five hundred", "five thousand"], "a thousand tugrik"),
+        "'It costs a dollar. Do you know whether you want a return ticket?' 'I'm not sure. I wonder if I'll need one.' The clerk gives him a map. 'This shows exactly where everything is.'",
+        [M("What does the tourist want to find?", ["the museum", "a restaurant", "a hotel"], "the museum"), M("How much is a ticket?", ["a dollar", "fifty cents", "five dollars"], "a dollar"),
          TF("The clerk knows the time of the next bus.", "False"), M("What does the clerk give the tourist?", ["a map", "a ticket", "a book"], "a map"), G("The tourist wonders if he'll need a ___ ticket.", "return")]),
     "b1-question-tags": ("A quiet evening",
         "'It's a lovely evening, isn't it?' says Ben. 'You don't mind the cold, do you?' His wife smiles. 'No, I don't. We can sit outside for a while, can't we?' "

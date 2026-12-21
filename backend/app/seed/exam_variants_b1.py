@@ -45,14 +45,14 @@ LISTEN = [
       G("There may be ___ in the mountains on Sunday evening.", ["snow"])]),
     ("joining a gym", "фитнесийн төвд элсэх",
      "Assistant: Hello, how can I help? Customer: I'd like to join the gym. What does it cost? Assistant: A monthly membership is forty "
-     "thousand tugriks, or you can pay four hundred thousand for the whole year. Customer: Does that include the swimming pool? Assistant: "
+     "dollars, or you can pay four hundred dollars for the whole year. Customer: Does that include the swimming pool? Assistant: "
      "Yes, and the classes too, such as yoga and dance. We're open from six in the morning until ten at night, except on Sundays when we close "
      "at six. Customer: Great. Can I try it first? Assistant: Of course, your first visit is free.",
-     [M("How much is a monthly membership?", ["twenty thousand", "forty thousand", "four hundred thousand"], "forty thousand"),
+     [M("How much is a monthly membership?", ["twenty dollars", "forty dollars", "four hundred dollars"], "forty dollars"),
       M("What is included in the price?", ["only the gym", "the pool and classes", "personal training"], "the pool and classes"),
       M("What time does the gym close on Sundays?", ["six in the evening", "ten at night", "it is closed"], "six in the evening"),
       TF("The customer must pay before the first visit.", "False"),
-      G("The yearly membership costs four ___ thousand tugriks.", ["hundred"])]),
+      G("The yearly membership costs four ___ dollars.", ["hundred"])]),
     ("a museum guide", "музейн хөтөч",
      "Welcome to the National Museum. The tour lasts about an hour. We start in the Stone Age room, where you can see tools that are more than "
      "ten thousand years old. After that we go upstairs to the room about the Mongol Empire. Please don't use flash when you take photos, and "
@@ -84,7 +84,7 @@ LISTEN = [
       G("He should bring some ___, such as a passport.", ["identification", "ID"])]),
     ("choosing a course", "хичээл сонгох",
      "Adviser: So, you'd like to study something in the evenings? Student: Yes, I work during the day. I'm interested in photography or "
-     "Spanish. Adviser: The photography course runs on Tuesdays and Thursdays for ten weeks and costs one hundred and twenty thousand. Spanish "
+     "Spanish. Adviser: The photography course runs on Tuesdays and Thursdays for ten weeks and costs one hundred and twenty dollars. Spanish "
      "is on Mondays only, but it lasts for twenty weeks. Student: Which is better for beginners? Adviser: Both are, but the photography course "
      "needs a camera. Student: I don't have one, so I think I'll choose Spanish. Adviser: Good. You can pay at the office.",
      [M("Why does the student want evening classes?", ["He works during the day.", "He is ill.", "He lives far away."], "He works during the day."),

@@ -133,7 +133,7 @@ INDIRECT_Q = dict(
     form=[("Where is the bank? → Do you know where the bank is?", "Банк хаана вэ? → Банк хаана байдгийг мэдэх үү?"),
           ("What does he want? → I don't know what he wants.", "Тэр юу хүсдэг вэ? → Би тэр юу хүсдгийг мэдэхгүй."),
           ("Did she call? → Do you know if she called?", "Тэр залгасан уу? → Тэр залгасныг мэдэх үү?")],
-    examples=[("Could you tell me how much this costs?", "Энэ хэдэн төгрөгийн үнэтэйг хэлж өгч чадах уу?"), ("I wonder why he left so early.", "Тэр яагаад ийм эрт явснийг би гайхаж байна."),
+    examples=[("Could you tell me how much this costs?", "Энэ хэдэн доллар болохыг хэлж өгч чадах уу?"), ("I wonder why he left so early.", "Тэр яагаад ийм эрт явснийг би гайхаж байна."),
               ("Do you know whether the shop is open?", "Дэлгүүр нээлттэй эсэхийг мэдэх үү?"), ("Can you remember where we parked?", "Бид хаана машинаа тавьсныг санаж байна уу?")],
     mistakes=[("Do you know where is the bank?", "Do you know where the bank is?", "Use statement order after the question word.", "Асуух үгийн дараа өгүүлбэрийн дараалал."),
               ("I don't know what does he want.", "I don't know what he wants.", "No does in an indirect question.", "Шууд бус асуултад does хэрэггүй."),

@@ -129,7 +129,7 @@ B1_VOCAB = {
         ("budget", "noun", "a plan for how to spend money", "төсөв", "We have a small budget.", "/ˈbʌdʒɪt/"),
         ("afford", "verb", "to have enough money to buy", "багтаах, чадах", "I can't afford a new car.", "/əˈfɔːd/"),
         ("borrow", "verb", "to take money and give it back later", "зээлэх", "I borrowed some money from my brother.", "/ˈbɒrəʊ/"),
-        ("lend", "verb", "to give money to be returned", "зээлүүлэх", "Can you lend me 5,000 tugriks?", "/lend/"),
+        ("lend", "verb", "to give money to be returned", "зээлүүлэх", "Can you lend me $5?", "/lend/"),
         ("debt", "noun", "money that you owe", "өр", "He is in debt.", "/det/"),
         ("invest", "verb", "to put money into something to get more", "хөрөнгө оруулах", "She invested in a small business.", "/ɪnˈvest/"),
         ("profit", "noun", "money you make after paying costs", "ашиг", "The shop made a good profit.", "/ˈprɒfɪt/"),

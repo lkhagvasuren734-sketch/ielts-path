@@ -1,0 +1,579 @@
+{
+"subs": [
+{
+"o": "Last month I decided to buy a bike because the bus to my office is always late and expensive. I looked at several shops and websites. A blue bike in a shop on Peace Avenue cost 450,000 tugrik, which was too much, but a second-hand one from a neighbour cost only 200,000. It is old, but it works well, and I added a new light and a lock. Now I cycle to work in twenty minutes. I have saved money and I feel healthier, although cycling is difficult when it rains.",
+"n": "Last month I decided to buy a bike because the bus to my office is always late and expensive. I looked at several shops and websites. A blue bike in a shop on Peace Avenue cost $450, which was too much, but a second-hand one from a neighbour cost only $200. It is old, but it works well, and I added a new light and a lock. Now I cycle to work in twenty minutes. I have saved money and I feel healthier, although cycling is difficult when it rains."
+},
+{
+"o": "The bike cost ___ tugrik.",
+"n": "The bike cost ___ dollars."
+},
+{
+"o": "Man: Excuse me. Which bus goes to the museum? Woman: Take number twelve. It stops there. Man: How often does it come? Woman: Every ten minutes. Man: How much is a ticket? Woman: It's one thousand five hundred tugrik. Man: And where can I buy it? Woman: You can buy it from the driver. Man: Thank you very much. Woman: You're welcome. The next bus is at ten past three.",
+"n": "Man: Excuse me. Which bus goes to the museum? Woman: Take number twelve. It stops there. Man: How often does it come? Woman: Every ten minutes. Man: How much is a ticket? Woman: It's one dollar fifty. Man: And where can I buy it? Woman: You can buy it from the driver. Man: Thank you very much. Woman: You're welcome. The next bus is at ten past three."
+},
+{
+"o": "A ticket is one thousand five ___ tugrik.",
+"n": "A ticket is one dollar ___."
+},
+{
+"o": "Presenter: Good morning and welcome to City Radio. Today I'm talking to Rachel Brown, the manager of the new Sky Sports Centre, which opened last month in the Khan-Uul district. Rachel, how has the first month been?\nRachel: Really busy! We expected about two hundred members in the first month, but over five hundred people have joined already. The swimming pool has been the most popular part, especially in the evenings.\nPresenter: What can people do there apart from swimming?\nRachel: We have a gym, two basketball courts and a climbing wall. Next month we're going to start yoga classes, and in spring we're planning to open an outdoor running track.\nPresenter: And how much does it cost?\nRachel: A monthly membership is sixty thousand tugriks. Students pay forty thousand if they show their student card. Children under twelve can swim for free on Saturday mornings if they come with an adult.\nPresenter: That sounds great. Is it easy to get there?\nRachel: Yes. Buses number 7 and 22 stop right outside. We don't have a big car park yet, so I'd recommend the bus, especially after six o'clock when it gets very crowded.\nPresenter: Thank you, Rachel. And good luck!",
+"n": "Presenter: Good morning and welcome to City Radio. Today I'm talking to Rachel Brown, the manager of the new Sky Sports Centre, which opened last month in the Khan-Uul district. Rachel, how has the first month been?\nRachel: Really busy! We expected about two hundred members in the first month, but over five hundred people have joined already. The swimming pool has been the most popular part, especially in the evenings.\nPresenter: What can people do there apart from swimming?\nRachel: We have a gym, two basketball courts and a climbing wall. Next month we're going to start yoga classes, and in spring we're planning to open an outdoor running track.\nPresenter: And how much does it cost?\nRachel: A monthly membership is sixty dollars. Students pay forty dollars if they show their student card. Children under twelve can swim for free on Saturday mornings if they come with an adult.\nPresenter: That sounds great. Is it easy to get there?\nRachel: Yes. Buses number 7 and 22 stop right outside. We don't have a big car park yet, so I'd recommend the bus, especially after six o'clock when it gets very crowded.\nPresenter: Thank you, Rachel. And good luck!"
+},
+{
+"o": "Students pay ___ thousand tugriks a month.",
+"n": "Students pay ___ dollars a month."
+},
+{
+"o": "Seller: Good morning! Can I help you? Girl: Yes, please. How much are these apples? Seller: They are three thousand tugrik a kilo. Girl: That's cheap. I'd like two kilos, please. Seller: Anything else? Girl: Yes, I want some bread. Is this bread fresh? Seller: Yes, it is. It's two thousand tugrik. Girl: OK, I'll take one. How much is that altogether? Seller: Eight thousand tugrik.",
+"n": "Seller: Good morning! Can I help you? Girl: Yes, please. How much are these apples? Seller: They are three dollars a kilo. Girl: That's cheap. I'd like two kilos, please. Seller: Anything else? Girl: Yes, I want some bread. Is this bread fresh? Seller: Yes, it is. It's two dollars. Girl: OK, I'll take one. How much is that altogether? Seller: Eight dollars."
+},
+{
+"o": "The total is ___ thousand tugrik.",
+"n": "The total is ___ dollars."
+},
+{
+"o": "Ben is at the shop. He wants a bottle of water, some bread and two apples. The water is two thousand tugrik. The bread is three thousand. The apples are cheap. Ben has ten thousand tugrik. He buys everything.",
+"n": "Ben is at the shop. He wants a bottle of water, some bread and two apples. The water is two dollars. The bread is three dollars. The apples are cheap. Ben has ten dollars. He buys everything."
+},
+{
+"o": "Ben has ___ thousand tugrik.",
+"n": "Ben has ___ dollars."
+},
+{
+"o": "Girl: Hello, one ticket to Paris, please. Man: Single or return? Girl: Return, please. How much is it? Man: It is twenty thousand tugrik. Girl: Here you are. Man: Thank you. The train leaves at nine o'clock from platform two.",
+"n": "Girl: Hello, one ticket to Paris, please. Man: Single or return? Girl: Return, please. How much is it? Man: It is twenty dollars. Girl: Here you are. Man: Thank you. The train leaves at nine o'clock from platform two."
+},
+{
+"o": "Waiter: Good afternoon. What would you like? Man: A cup of coffee and a piece of cake, please. Waiter: Sorry, we don't have cake today. We have biscuits. Man: OK, biscuits, please. How much is that? Waiter: It's six thousand tugrik.",
+"n": "Waiter: Good afternoon. What would you like? Man: A cup of coffee and a piece of cake, please. Waiter: Sorry, we don't have cake today. We have biscuits. Man: OK, biscuits, please. How much is that? Waiter: It's six dollars."
+},
+{
+"o": "Assistant: Hello, how can I help? Customer: I'd like to join the gym. What does it cost? Assistant: A monthly membership is forty thousand tugriks, or you can pay four hundred thousand for the whole year. Customer: Does that include the swimming pool? Assistant: Yes, and the classes too, such as yoga and dance. We're open from six in the morning until ten at night, except on Sundays when we close at six. Customer: Great. Can I try it first? Assistant: Of course, your first visit is free.",
+"n": "Assistant: Hello, how can I help? Customer: I'd like to join the gym. What does it cost? Assistant: A monthly membership is forty dollars, or you can pay four hundred dollars for the whole year. Customer: Does that include the swimming pool? Assistant: Yes, and the classes too, such as yoga and dance. We're open from six in the morning until ten at night, except on Sundays when we close at six. Customer: Great. Can I try it first? Assistant: Of course, your first visit is free."
+},
+{
+"o": "The yearly membership costs four ___ thousand tugriks.",
+"n": "The yearly membership costs four ___ dollars."
+},
+{
+"o": "Adviser: So, you'd like to study something in the evenings? Student: Yes, I work during the day. I'm interested in photography or Spanish. Adviser: The photography course runs on Tuesdays and Thursdays for ten weeks and costs one hundred and twenty thousand. Spanish is on Mondays only, but it lasts for twenty weeks. Student: Which is better for beginners? Adviser: Both are, but the photography course needs a camera. Student: I don't have one, so I think I'll choose Spanish. Adviser: Good. You can pay at the office.",
+"n": "Adviser: So, you'd like to study something in the evenings? Student: Yes, I work during the day. I'm interested in photography or Spanish. Adviser: The photography course runs on Tuesdays and Thursdays for ten weeks and costs one hundred and twenty dollars. Spanish is on Mondays only, but it lasts for twenty weeks. Student: Which is better for beginners? Adviser: Both are, but the photography course needs a camera. Student: I don't have one, so I think I'll choose Spanish. Adviser: Good. You can pay at the office."
+},
+{
+"o": "Good morning, everyone. A few changes to the library arrangements this term. From Monday, the library will stay open until midnight during the exam period, but the silent study area on the second floor will close at ten. You can now book group study rooms online, though each booking is limited to two hours. Finally, if you have borrowed books that are overdue, the fine has increased from fifty to one hundred tugriks a day, so please return them promptly. Details are on the university website.",
+"n": "Good morning, everyone. A few changes to the library arrangements this term. From Monday, the library will stay open until midnight during the exam period, but the silent study area on the second floor will close at ten. You can now book group study rooms online, though each booking is limited to two hours. Finally, if you have borrowed books that are overdue, the fine has increased from fifty to one hundred dollars a day, so please return them promptly. Details are on the university website."
+},
+{
+"o": "Our new science museum has been designed to be hands-on. Instead of reading long explanations, visitors can build a bridge, test their reaction speed and even make a small cloud. The most popular exhibit is the earthquake room, where the floor shakes at different strengths. Children under five can't enter it, but there's a soft play area for them. Tickets are twelve thousand tugriks for adults and half price for students. On the first Sunday of every month, entrance is free for everyone.",
+"n": "Our new science museum has been designed to be hands-on. Instead of reading long explanations, visitors can build a bridge, test their reaction speed and even make a small cloud. The most popular exhibit is the earthquake room, where the floor shakes at different strengths. Children under five can't enter it, but there's a soft play area for them. Tickets are twelve dollars for adults and half price for students. On the first Sunday of every month, entrance is free for everyone."
+},
+{
+"o": "Ask: How much is this? / How much are these?\nAnswer: It's five pounds. / They're ten dollars. / It's 2,000 tugrik.\nUse is for one thing and are for more than one.\nNumbers: 13 thirteen, 14 fourteen, 20 twenty, 30 thirty, 40 forty, 100 a hundred.",
+"n": "Ask: How much is this? / How much are these?\nAnswer: It's five pounds. / They're ten dollars. / It's $2.\nUse is for one thing and are for more than one.\nNumbers: 13 thirteen, 14 fourteen, 20 twenty, 30 thirty, 40 forty, 100 a hundred."
+},
+{
+"o": "Үнэ асуухад: How much is this? (нэг юм), How much are these? (олон юм). Хариулт: It's ten dollars. Нэгж үнэ: dollar, pound, euro, tugrik.",
+"n": "Үнэ асуухад: How much is this? (нэг юм), How much are these? (олон юм). Хариулт: It's ten dollars. Нэгж үнэ: dollar, pound, euro."
+},
+{
+"o": "The new gym opens on Monday. It is open from six in the morning until ten at night. A month costs forty thousand tugrik, but students pay only thirty thousand. There are classes for yoga and dancing, and every class is free for members. Towels are not free, so please bring your own.",
+"n": "The new gym opens on Monday. It is open from six in the morning until ten at night. A month costs forty dollars, but students pay only thirty dollars. There are classes for yoga and dancing, and every class is free for members. Towels are not free, so please bring your own."
+},
+{
+"o": "The normal price is 40,000, but students pay 30,000.",
+"n": "The normal price is $40, but students pay $30."
+},
+{
+"o": "Receptionist: Good morning, Sunrise Gym. Caller: Hello. I'd like to join, please. How much is it? Receptionist: A month is forty thousand, but there's a ten per cent discount if you pay for three months. Caller: OK. Can I come on Saturday? Receptionist: Yes, but on Saturdays we close early, at two o'clock.",
+"n": "Receptionist: Good morning, Sunrise Gym. Caller: Hello. I'd like to join, please. How much is it? Receptionist: A month is forty dollars, but there's a ten per cent discount if you pay for three months. Caller: OK. Can I come on Saturday? Receptionist: Yes, but on Saturdays we close early, at two o'clock."
+},
+{
+"o": "Customer: Excuse me, how much is this jacket? Seller: It's eighty thousand, but it's twenty per cent off today. Customer: Do you have it in blue? Seller: I'm sorry, only in black and green. Customer: I'll take the green one, please.",
+"n": "Customer: Excuse me, how much is this jacket? Seller: It's eighty dollars, but it's twenty per cent off today. Customer: Do you have it in blue? Seller: I'm sorry, only in black and green. Customer: I'll take the green one, please."
+},
+{
+"o": "Seller: Hello. Can I help you? Girl: Yes, please. How much is this hat? Seller: That hat is ten thousand tugrik. Girl: And these gloves? Seller: Those gloves are five thousand. Girl: Hmm. This scarf is nice. How much is it? Seller: It's eight thousand. Girl: I'll take the hat and the scarf, please. Seller: That's eighteen thousand, please.",
+"n": "Seller: Hello. Can I help you? Girl: Yes, please. How much is this hat? Seller: That hat is ten dollars. Girl: And these gloves? Seller: Those gloves are five dollars. Girl: Hmm. This scarf is nice. How much is it? Seller: It's eight dollars. Girl: I'll take the hat and the scarf, please. Seller: That's eighteen dollars, please."
+},
+{
+"o": "The gloves cost five thousand.",
+"n": "The gloves cost five dollars."
+},
+{
+"o": "The scarf is ___ thousand tugrik.",
+"n": "The scarf is ___ dollars."
+},
+{
+"o": "Assistant: Good afternoon. Are you looking for a phone? Girl: Yes, I'm Sarah, and I want something cheap. Assistant: This one is cheaper than that one, but the screen is smaller. Sarah: Which phone is the best? Assistant: The silver one is the best, and it's also the most expensive. Sarah: How much is it? Assistant: Nine hundred thousand tugrik. Sarah: That's too much. I'll take the cheaper one. Is the battery good? Assistant: Yes, it's bigger than the old model.",
+"n": "Assistant: Good afternoon. Are you looking for a phone? Girl: Yes, I'm Sarah, and I want something cheap. Assistant: This one is cheaper than that one, but the screen is smaller. Sarah: Which phone is the best? Assistant: The silver one is the best, and it's also the most expensive. Sarah: How much is it? Assistant: Nine hundred dollars. Sarah: That's too much. I'll take the cheaper one. Is the battery good? Assistant: Yes, it's bigger than the old model."
+},
+{
+"o": "The silver phone costs nine hundred thousand.",
+"n": "The silver phone costs nine hundred dollars."
+},
+{
+"o": "Seller: Hello! Look at this lamp. It's very old. Woman: How much is it? Seller: This one is twenty thousand, but that one over there is cheaper. Woman: Which one? Seller: That green one. It's twelve thousand. Woman: And these cups? Seller: Those cups on the shelf are mine, but these cups here are my cousin's. Woman: I like these. Seller: They're six thousand each. Woman: I'll take two cups and the green lamp.",
+"n": "Seller: Hello! Look at this lamp. It's very old. Woman: How much is it? Seller: This one is twenty dollars, but that one over there is cheaper. Woman: Which one? Seller: That green one. It's twelve dollars. Woman: And these cups? Seller: Those cups on the shelf are mine, but these cups here are my cousin's. Woman: I like these. Seller: They're six dollars each. Woman: I'll take two cups and the green lamp."
+},
+{
+"o": "Assistant: Can I help you? Customer: I'm looking for a new phone. Assistant: This one is the cheapest, but the battery is smaller. The blue one is more expensive and has a better camera. Customer: How much is it? Assistant: Eight hundred thousand tugrik. The black one is the most popular, and it's lighter than the blue one. Customer: Is it faster? Assistant: Not much faster, but the screen is bigger. Customer: Then I'll take the black one. Assistant: Good choice. It's also the easiest to use.",
+"n": "Assistant: Can I help you? Customer: I'm looking for a new phone. Assistant: This one is the cheapest, but the battery is smaller. The blue one is more expensive and has a better camera. Customer: How much is it? Assistant: Eight hundred dollars. The black one is the most popular, and it's lighter than the blue one. Customer: Is it faster? Assistant: Not much faster, but the screen is bigger. Customer: Then I'll take the black one. Assistant: Good choice. It's also the easiest to use."
+},
+{
+"o": "The blue phone costs eight hundred thousand tugrik.",
+"n": "The blue phone costs eight hundred dollars."
+},
+{
+"o": "Lucy is at the market with her friend. 'What's this?' she asks. 'This is a traditional hat,' says the seller. 'And what are those?' 'Those are leather boots.' Lucy likes these boots, but she thinks they are expensive. 'How much are these gloves?' she asks. 'Those gloves are ten thousand tugrik.' 'That's good. I'll take this pair, please.'",
+"n": "Lucy is at the market with her friend. 'What's this?' she asks. 'This is a traditional hat,' says the seller. 'And what are those?' 'Those are leather boots.' Lucy likes these boots, but she thinks they are expensive. 'How much are these gloves?' she asks. 'Those gloves are ten dollars.' 'That's good. I'll take this pair, please.'"
+},
+{
+"o": "ten thousand tugrik",
+"n": "ten dollars"
+},
+{
+"o": "two thousand tugrik",
+"n": "two dollars"
+},
+{
+"o": "twenty thousand tugrik",
+"n": "twenty dollars"
+},
+{
+"o": "'You will have a very interesting year,' says the fortune teller. 'In spring you will meet a new friend. You will travel to a warm country in summer, and you will learn something new. You won't have much money, but you will be happy.' She looks at my hand again. 'I think it will rain tomorrow, so take an umbrella.' I smile. 'Will I become famous?' I ask. 'Maybe,' she says. 'Perhaps you will write a book. But I'm sure you won't forget this day.' I give her five thousand tugrik and I promise I'll come back next year to check her predictions.",
+"n": "'You will have a very interesting year,' says the fortune teller. 'In spring you will meet a new friend. You will travel to a warm country in summer, and you will learn something new. You won't have much money, but you will be happy.' She looks at my hand again. 'I think it will rain tomorrow, so take an umbrella.' I smile. 'Will I become famous?' I ask. 'Maybe,' she says. 'Perhaps you will write a book. But I'm sure you won't forget this day.' I give her five dollars and I promise I'll come back next year to check her predictions."
+},
+{
+"o": "'Excuse me, could you tell me where the museum is?' a tourist asks. The clerk smiles. 'Of course. Do you know how to get to the main square?' 'No, I don't,' says the tourist. 'Can you tell me if there is a bus?' 'Yes. I'll show you where the bus stop is. I don't know what time the next bus leaves, but I can check.' 'Could you also tell me how much a ticket costs?' 'It costs a thousand tugrik. Do you know whether you want a return ticket?' 'I'm not sure. I wonder if I'll need one.' The clerk gives him a map. 'This shows exactly where everything is.'",
+"n": "'Excuse me, could you tell me where the museum is?' a tourist asks. The clerk smiles. 'Of course. Do you know how to get to the main square?' 'No, I don't,' says the tourist. 'Can you tell me if there is a bus?' 'Yes. I'll show you where the bus stop is. I don't know what time the next bus leaves, but I can check.' 'Could you also tell me how much a ticket costs?' 'It costs a dollar. Do you know whether you want a return ticket?' 'I'm not sure. I wonder if I'll need one.' The clerk gives him a map. 'This shows exactly where everything is.'"
+},
+{
+"o": "a thousand tugrik",
+"n": "a dollar"
+},
+{
+"o": "The renovation will cost two million tugrik.",
+"n": "The renovation will cost two million dollars."
+},
+{
+"o": "How much is this hat? It's 15,000 tugrik.",
+"n": "How much is this hat? It's $15."
+},
+{
+"o": "Энэ малгай хэд вэ? 15,000 төгрөг.",
+"n": "Энэ малгай хэд вэ? 15 доллар."
+},
+{
+"o": "Ana is at the market. She wants a bag. 'How much is this bag?' she asks. 'It is twenty thousand tugrik,' says the woman. 'That is expensive. How much are those bags?' 'They are fifteen thousand.' Ana buys a small blue bag for fifteen thousand.",
+"n": "Ana is at the market. She wants a bag. 'How much is this bag?' she asks. 'It is twenty dollars,' says the woman. 'That is expensive. How much are those bags?' 'They are fifteen dollars.' Ana buys a small blue bag for fifteen dollars."
+},
+{
+"o": "Shop assistant: Can I help you? Girl: Yes, please. How much are these shoes? Shop assistant: They are forty thousand. Girl: Oh, that is expensive. How much is that red hat? Shop assistant: It is ten thousand tugrik. Girl: OK, I'd like the hat, please.",
+"n": "Shop assistant: Can I help you? Girl: Yes, please. How much are these shoes? Shop assistant: They are forty dollars. Girl: Oh, that is expensive. How much is that red hat? Shop assistant: It is ten dollars. Girl: OK, I'd like the hat, please."
+},
+{
+"o": "Say numbers and prices, and shop: How much is it? It's twenty-five thousand tugrik.",
+"n": "Say numbers and prices, and shop: How much is it? It's twenty-five dollars."
+},
+{
+"o": "Тоо, үнэ хэлэх, дэлгүүрт: How much is it? It's twenty-five thousand tugrik.",
+"n": "Тоо, үнэ хэлэх, дэлгүүрт: How much is it? It's twenty-five dollars."
+},
+{
+"o": "How much is it? How much are they? How much does it cost? Is it expensive / cheap? It's / They're 15,000 tugrik.",
+"n": "How much is it? How much are they? How much does it cost? Is it expensive / cheap? It's / They're $15."
+},
+{
+"o": "How much is this shirt? It's thirty thousand tugrik.",
+"n": "How much is this shirt? It's thirty dollars."
+},
+{
+"o": "Энэ цамц хэд вэ? Гучин мянган төгрөг.",
+"n": "Энэ цамц хэд вэ? Гучин доллар."
+},
+{
+"o": "A: How much are these apples? B: They're four thousand tugrik a kilo.",
+"n": "A: How much are these apples? B: They're four dollars a kilo."
+},
+{
+"o": "А: Эдгээр алим хэд вэ? Б: Кило нь дөрвөн мянган төгрөг.",
+"n": "А: Эдгээр алим хэд вэ? Б: Кило нь дөрвөн доллар."
+},
+{
+"o": "The phone costs 1,200,000 tugrik: one million two hundred thousand.",
+"n": "The phone costs $1,200: one thousand two hundred dollars."
+},
+{
+"o": "Утас 1,200,000 төгрөг.",
+"n": "Утас 1,200 доллар."
+},
+{
+"o": "Two hundreds tugrik.",
+"n": "Two hundreds dollars."
+},
+{
+"o": "Two hundred tugrik.",
+"n": "Two hundred dollars."
+},
+{
+"o": "It ___ fifty thousand tugrik.",
+"n": "It ___ fifty dollars."
+},
+{
+"o": "It's three hundreds tugrik.",
+"n": "It's three hundreds dollars."
+},
+{
+"o": "It's three hundred tugrik.",
+"n": "It's three hundred dollars."
+},
+{
+"o": "Lucy goes to the market on Saturday. She buys two kilos of potatoes for six thousand tugrik and a kilo of apples for four thousand tugrik. The seller says, 'That's ten thousand altogether.' Lucy gives him a twenty-thousand note. He gives her ten thousand change. Then she sees a nice scarf. It costs fifteen thousand tugrik. She thinks it is too expensive, so she doesn't buy it.",
+"n": "Lucy goes to the market on Saturday. She buys two kilos of potatoes for six dollars and a kilo of apples for four dollars. The seller says, 'That's ten dollars altogether.' Lucy gives him a twenty-dollar note. He gives her ten dollars change. Then she sees a nice scarf. It costs fifteen dollars. She thinks it is too expensive, so she doesn't buy it."
+},
+{
+"o": "The scarf costs fifteen ___ tugrik.",
+"n": "The scarf costs ___ dollars."
+},
+{
+"o": "Waiter: Good morning. Can I help you? Girl: Yes, I'd like a coffee and a cake, please. Waiter: Large or small coffee? Girl: Small, please. How much is that? Waiter: The coffee is three thousand five hundred and the cake is four thousand. So that's seven thousand five hundred. Girl: Can I pay by card? Waiter: Sorry, only cash. Girl: OK. Here you are, ten thousand. Waiter: And here's your change.",
+"n": "Waiter: Good morning. Can I help you? Girl: Yes, I'd like a coffee and a cake, please. Waiter: Large or small coffee? Girl: Small, please. How much is that? Waiter: The coffee is three fifty and the cake is four dollars. So that's seven fifty. Girl: Can I pay by card? Waiter: Sorry, only cash. Girl: OK. Here you are, ten dollars. Waiter: And here's your change."
+},
+{
+"o": "___ much is this bag? — It's 20,000 tugriks.",
+"n": "___ much is this bag? — It's $20."
+},
+{
+"o": "Энэ хэдэн төгрөгийн үнэтэйг хэлж өгч чадах уу?",
+"n": "Энэ хэдэн доллар болохыг хэлж өгч чадах уу?"
+},
+{
+"o": "I save 10,000 tugriks a week.",
+"n": "I save $10 a week."
+},
+{
+"o": "Can you lend me 5,000 tugriks?",
+"n": "Can you lend me $5?"
+},
+{
+"o": "A million tugriks is a lot.",
+"n": "A million dollars is a lot."
+},
+{
+"o": "A double room costs 150,000 tugriks.",
+"n": "A double room costs $150."
+},
+{
+"o": "The bus fare is 1,000 tugriks.",
+"n": "The bus fare is $1."
+}
+],
+"opts": [
+{
+"p": "How much are the apples a kilo?",
+"o": "two thousand",
+"n": "two dollars"
+},
+{
+"p": "How much are the apples a kilo?",
+"o": "three thousand",
+"n": "three dollars"
+},
+{
+"p": "How much are the apples a kilo?",
+"o": "eight thousand",
+"n": "eight dollars"
+},
+{
+"p": "How much is the bread?",
+"o": "2,000",
+"n": "$2"
+},
+{
+"p": "How much is the bread?",
+"o": "3,000",
+"n": "$3"
+},
+{
+"p": "How much is the bread?",
+"o": "10,000",
+"n": "$10"
+},
+{
+"p": "How much is the ticket?",
+"o": "twelve thousand",
+"n": "twelve dollars"
+},
+{
+"p": "How much is the ticket?",
+"o": "twenty thousand",
+"n": "twenty dollars"
+},
+{
+"p": "How much is the ticket?",
+"o": "thirty thousand",
+"n": "thirty dollars"
+},
+{
+"p": "How much is it?",
+"o": "four thousand",
+"n": "four dollars"
+},
+{
+"p": "How much is it?",
+"o": "six thousand",
+"n": "six dollars"
+},
+{
+"p": "How much is it?",
+"o": "ten thousand",
+"n": "ten dollars"
+},
+{
+"p": "How much is a monthly membership?",
+"o": "twenty thousand",
+"n": "twenty dollars"
+},
+{
+"p": "How much is a monthly membership?",
+"o": "forty thousand",
+"n": "forty dollars"
+},
+{
+"p": "How much is a monthly membership?",
+"o": "four hundred thousand",
+"n": "four hundred dollars"
+},
+{
+"p": "How much is a student ticket?",
+"o": "six thousand",
+"n": "six dollars"
+},
+{
+"p": "How much is a student ticket?",
+"o": "twelve thousand",
+"n": "twelve dollars"
+},
+{
+"p": "How much do students pay for a month?",
+"o": "40,000",
+"n": "$40"
+},
+{
+"p": "How much do students pay for a month?",
+"o": "30,000",
+"n": "$30"
+},
+{
+"p": "How much do students pay for a month?",
+"o": "10,000",
+"n": "$10"
+},
+{
+"p": "How much is the hat?",
+"o": "10,000",
+"n": "$10"
+},
+{
+"p": "How much is the hat?",
+"o": "5,000",
+"n": "$5"
+},
+{
+"p": "How much is the hat?",
+"o": "8,000",
+"n": "$8"
+},
+{
+"p": "How much does she pay?",
+"o": "18,000",
+"n": "$18"
+},
+{
+"p": "How much does she pay?",
+"o": "13,000",
+"n": "$13"
+},
+{
+"p": "How much does she pay?",
+"o": "23,000",
+"n": "$23"
+},
+{
+"p": "How much is the green lamp?",
+"o": "12,000",
+"n": "$12"
+},
+{
+"p": "How much is the green lamp?",
+"o": "20,000",
+"n": "$20"
+},
+{
+"p": "How much is the green lamp?",
+"o": "6,000",
+"n": "$6"
+},
+{
+"p": "How much is one cup?",
+"o": "6,000",
+"n": "$6"
+},
+{
+"p": "How much is one cup?",
+"o": "12,000",
+"n": "$12"
+},
+{
+"p": "How much is one cup?",
+"o": "2,000",
+"n": "$2"
+},
+{
+"p": "How much is a ticket?",
+"o": "five hundred",
+"n": "fifty cents"
+},
+{
+"p": "How much is a ticket?",
+"o": "five thousand",
+"n": "five dollars"
+},
+{
+"p": "How much is the first bag?",
+"o": "15,000",
+"n": "$15"
+},
+{
+"p": "How much is the first bag?",
+"o": "20,000",
+"n": "$20"
+},
+{
+"p": "How much is the first bag?",
+"o": "25,000",
+"n": "$25"
+},
+{
+"p": "How much are the shoes?",
+"o": "10,000",
+"n": "$10"
+},
+{
+"p": "How much are the shoes?",
+"o": "30,000",
+"n": "$30"
+},
+{
+"p": "How much are the shoes?",
+"o": "40,000",
+"n": "$40"
+},
+{
+"p": "The hat is expensive.",
+"o": "It is ten thousand.",
+"n": "It is ten dollars."
+},
+{
+"p": "How much are the potatoes?",
+"o": "six thousand",
+"n": "six dollars"
+},
+{
+"p": "How much are the potatoes?",
+"o": "ten thousand",
+"n": "ten dollars"
+},
+{
+"p": "How much are the potatoes?",
+"o": "four thousand",
+"n": "four dollars"
+},
+{
+"p": "What is the total?",
+"o": "ten thousand",
+"n": "ten dollars"
+},
+{
+"p": "What is the total?",
+"o": "twenty thousand",
+"n": "twenty dollars"
+},
+{
+"p": "What is the total?",
+"o": "fifteen thousand",
+"n": "fifteen dollars"
+},
+{
+"p": "How much change does Lucy get?",
+"o": "ten thousand",
+"n": "ten dollars"
+},
+{
+"p": "How much change does Lucy get?",
+"o": "five thousand",
+"n": "five dollars"
+},
+{
+"p": "How much change does Lucy get?",
+"o": "fifteen thousand",
+"n": "fifteen dollars"
+},
+{
+"p": "What is the total?",
+"o": "7,500",
+"n": "$7.50"
+},
+{
+"p": "What is the total?",
+"o": "3,500",
+"n": "$3.50"
+},
+{
+"p": "What is the total?",
+"o": "10,000",
+"n": "$10"
+},
+{
+"p": "How much does she give?",
+"o": "10,000",
+"n": "$10"
+},
+{
+"p": "How much does she give?",
+"o": "7,500",
+"n": "$7.50"
+},
+{
+"p": "How much does she give?",
+"o": "5,000",
+"n": "$5"
+}
+],
+"anss": [
+{
+"p": "The bike cost ___ dollars.",
+"a": [
+"200",
+"$200",
+"200 dollars",
+"two hundred"
+]
+},
+{
+"p": "A ticket is one dollar ___.",
+"a": [
+"fifty",
+"50"
+]
+},
+{
+"p": "The scarf costs ___ dollars.",
+"a": [
+"fifteen",
+"15"
+]
+}
+]
+}

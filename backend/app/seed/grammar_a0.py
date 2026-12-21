@@ -61,9 +61,9 @@ DATA = {
          "Consonant + y → -ies: city → cities.\nIrregular: man → men, woman → women, child → children, person → people.",
          "Ихэнх нэр үг олон тоонд -s авна. s, sh, ch, x-ээр төгссөн үгэнд -es: bus → buses. Гийгүүлэгч + y → -ies: city → cities. Дүрмийн бус: man → men, child → children."),
         ("How much is it? Prices",
-         "Ask: How much is this? / How much are these?\nAnswer: It's five pounds. / They're ten dollars. / It's 2,000 tugrik.\n"
+         "Ask: How much is this? / How much are these?\nAnswer: It's five pounds. / They're ten dollars. / It's $2.\n"
          "Use is for one thing and are for more than one.\nNumbers: 13 thirteen, 14 fourteen, 20 twenty, 30 thirty, 40 forty, 100 a hundred.",
-         "Үнэ асуухад: How much is this? (нэг юм), How much are these? (олон юм). Хариулт: It's ten dollars. Нэгж үнэ: dollar, pound, euro, tugrik."),
+         "Үнэ асуухад: How much is this? (нэг юм), How much are these? (олон юм). Хариулт: It's ten dollars. Нэгж үнэ: dollar, pound, euro."),
         ("Common mistakes",
          "'This are my friends' ✗ → These are my friends ✓\n'How much is these?' ✗ → How much are these? ✓\n'Those is my house' ✗ → That is my house / Those are my houses ✓",
          "this / that-д is, these / those-д are. Олон тооны нэр үгтэй зөв байхаар this → these болгоно."),

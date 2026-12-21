@@ -37,7 +37,7 @@ A2_VOCAB = {
         ("pay", "verb", "to give money for something", "төлөх", "I paid by card.", "/peɪ/"),
         ("change", "noun", "money you get back", "хариулт мөнгө", "Here is your change.", "/tʃeɪndʒ/"),
         ("discount", "noun", "a lower price", "хөнгөлөлт", "Students get a discount.", "/ˈdɪskaʊnt/"),
-        ("save", "verb", "to keep money to use later", "хуримтлуулах", "I save 10,000 tugriks a week.", "/seɪv/"),
+        ("save", "verb", "to keep money to use later", "хуримтлуулах", "I save $10 a week.", "/seɪv/"),
         ("spend", "verb", "to use money", "зарцуулах", "She spends too much on clothes.", "/spend/"),
         ("bargain", "noun", "something you buy for less than its normal price", "хямд сайн худалдан авалт", "This jacket was a bargain.", "/ˈbɑːɡɪn/"),
     ],

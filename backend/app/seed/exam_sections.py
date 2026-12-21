@@ -20,7 +20,7 @@ B1 = dict(
             "Rachel: We have a gym, two basketball courts and a climbing wall. Next month we're going to start yoga classes, and "
             "in spring we're planning to open an outdoor running track.\n"
             "Presenter: And how much does it cost?\n"
-            "Rachel: A monthly membership is sixty thousand tugriks. Students pay forty thousand if they show their student card. "
+            "Rachel: A monthly membership is sixty dollars. Students pay forty dollars if they show their student card. "
             "Children under twelve can swim for free on Saturday mornings if they come with an adult.\n"
             "Presenter: That sounds great. Is it easy to get there?\n"
             "Rachel: Yes. Buses number 7 and 22 stop right outside. We don't have a big car park yet, so I'd recommend the bus, "
@@ -31,7 +31,7 @@ B1 = dict(
             M("How many people have joined so far?", ["about two hundred", "over five hundred", "about one thousand"], "over five hundred"),
             M("Which part of the centre has been the most popular?", ["the gym", "the climbing wall", "the swimming pool"], "the swimming pool"),
             M("What will start next month?", ["yoga classes", "a running track", "basketball lessons"], "yoga classes"),
-            G("Students pay ___ thousand tugriks a month.", ["forty", "40"]),
+            G("Students pay ___ dollars a month.", ["forty", "40"]),
             TF("Children under twelve can always swim for free.", "False"),
             G("Rachel recommends coming by ___.", ["bus", "the bus"]),
             TF("The centre has a very large car park.", "False"),
@@ -174,12 +174,12 @@ A0 = dict(
                    G("The family visits grandmother at the ___.", ["weekend"])]),
     listening=dict(
         title="Part 3 · Listening: at the market", title_mn="3-р хэсэг · Сонсгол: зах дээр",
-        transcript=("Seller: Good morning! Can I help you? Girl: Yes, please. How much are these apples? Seller: They are three thousand tugrik a kilo. "
+        transcript=("Seller: Good morning! Can I help you? Girl: Yes, please. How much are these apples? Seller: They are three dollars a kilo. "
                     "Girl: That's cheap. I'd like two kilos, please. Seller: Anything else? Girl: Yes, I want some bread. Is this bread fresh? "
-                    "Seller: Yes, it is. It's two thousand tugrik. Girl: OK, I'll take one. How much is that altogether? Seller: Eight thousand tugrik."),
-        questions=[M("What does the girl buy?", ["apples and bread", "milk and eggs", "shoes"], "apples and bread"), M("How much are the apples a kilo?", ["two thousand", "three thousand", "eight thousand"], "three thousand"),
+                    "Seller: Yes, it is. It's two dollars. Girl: OK, I'll take one. How much is that altogether? Seller: Eight dollars."),
+        questions=[M("What does the girl buy?", ["apples and bread", "milk and eggs", "shoes"], "apples and bread"), M("How much are the apples a kilo?", ["two dollars", "three dollars", "eight dollars"], "three dollars"),
                    M("How many kilos of apples does she want?", ["one", "two", "three"], "two"), TF("The bread is not fresh.", "False"),
-                   G("The total is ___ thousand tugrik.", ["eight", "8"])]),
+                   G("The total is ___ dollars.", ["eight", "8"])]),
     writing=("Part 4 · Writing. Write 5 sentences about yourself: your name, your age, where you live, your family and one thing you like doing.",
              "4-р хэсэг · Бичих. Өөрийнхөө тухай 5 өгүүлбэр бич: нэр, нас, хаана амьдардаг, гэр бүл, дуртай нэг зүйл.", 25),
 )

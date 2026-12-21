@@ -71,12 +71,12 @@ LISTEN = {
          TF("Leo is playing basketball after three.", "False"), G("Leo is visiting his ___ at five.", "grandmother")]),
     "comparatives-superlatives": ("Choosing a phone",
         "Assistant: Can I help you? Customer: I'm looking for a new phone. Assistant: This one is the cheapest, but the battery is smaller. The blue one is more expensive and has a better camera. "
-        "Customer: How much is it? Assistant: Eight hundred thousand tugrik. The black one is the most popular, and it's lighter than the blue one. Customer: Is it faster? "
+        "Customer: How much is it? Assistant: Eight hundred dollars. The black one is the most popular, and it's lighter than the blue one. Customer: Is it faster? "
         "Assistant: Not much faster, but the screen is bigger. Customer: Then I'll take the black one. Assistant: Good choice. It's also the easiest to use.",
         [M("Which phone has the better camera?", ["the blue one", "the black one", "the cheapest one"], "the blue one"),
          M("Which phone is the most popular?", ["the black one", "the blue one", "the cheapest one"], "the black one"),
          M("What does the customer decide to buy?", ["the black one", "the blue one", "the cheapest one"], "the black one"),
-         TF("The blue phone costs eight hundred thousand tugrik.", "True"), G("The black phone has a bigger ___.", "screen")]),
+         TF("The blue phone costs eight hundred dollars.", "True"), G("The black phone has a bigger ___.", "screen")]),
     "a2-as-as-too-enough": ("The wrong size",
         "Shop assistant: How are the shoes? Girl: They're too small. My feet aren't as narrow as the old pair. Shop assistant: Let me bring the next size. Girl: Thanks. Are these the same price? "
         "Shop assistant: They're not as expensive as the leather ones, but they're just as comfortable. Girl: Hmm, they're not warm enough for winter, are they? "

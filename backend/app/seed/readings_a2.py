@@ -44,7 +44,7 @@ READINGS = {
     "a2-will-future": ("A fortune teller",
         "'You will have a very interesting year,' says the fortune teller. 'In spring you will meet a new friend. You will travel to a warm country in summer, and you will learn something new. "
         "You won't have much money, but you will be happy.' She looks at my hand again. 'I think it will rain tomorrow, so take an umbrella.' I smile. 'Will I become famous?' I ask. "
-        "'Maybe,' she says. 'Perhaps you will write a book. But I'm sure you won't forget this day.' I give her five thousand tugrik and I promise I'll come back next year to check her predictions.",
+        "'Maybe,' she says. 'Perhaps you will write a book. But I'm sure you won't forget this day.' I give her five dollars and I promise I'll come back next year to check her predictions.",
         [M("When will the writer meet a new friend?", ["in spring", "in summer", "in winter"], "in spring"), M("What will the weather be like tomorrow?", ["rainy", "sunny", "snowy"], "rainy"),
          M("Will the writer have a lot of money?", ["No, he/she won't.", "Yes, he/she will.", "We don't know."], "No, he/she won't."), TF("The fortune teller is sure the writer will be famous.", "False"), G("The writer will come back next ___.", "year")]),
     "a2-present-continuous-future": ("Arrangements for next week",
