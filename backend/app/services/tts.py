@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.errors import AppError, not_found
-from app.services import audio_style, eleven, openai_tts
+from app.services import audio_style, casting, eleven, openai_tts
 from app.models import Exercise, ExerciseAudio, IeltsAudio, IeltsTest, SpeechClip
 
 log = logging.getLogger(__name__)
@@ -39,7 +39,7 @@ _ALIASES = {"A": "Speaker A", "B": "Speaker B"}
 def parse_script(transcript: str) -> list[tuple[str, str]]:
     """Split "Speaker: text" turns. Turns may be on separate lines or run together in one paragraph."""
     text = re.sub(r"(?m)^\s*Recording \d+\.\s*", "", transcript).strip()
-    marks = list(_LABEL.finditer(text))
+    marks = [m for m in _LABEL.finditer(text) if not casting.is_sentence_opener(m.group(1))]
     if not marks:
         return [("", " ".join(text.split()))] if text else []
     turns = []
@@ -51,7 +51,8 @@ def parse_script(transcript: str) -> list[tuple[str, str]]:
         if body:
             name = m.group(1).strip()
             turns.append((_ALIASES.get(name, name), body))
-    return turns
+    same = casting.canonical_labels(list(dict.fromkeys(sp for sp, _ in turns)))
+    return [(same[sp], body) for sp, body in turns]
 
 
 FEMALE = {"teacher", "mum", "mother", "girl", "woman", "receptionist", "waitress", "ann", "anna", "tuya", "nara", "bolor", "oyunaa", "enkhjin",
@@ -69,7 +70,7 @@ def _gender(label: str) -> str | None:
         return "f"
     if k in MALE:
         return "m"
-    return None
+    return casting.gender(label)
 
 
 def script_hash(part: dict, *, include_provider: bool = True) -> str:
@@ -200,6 +201,11 @@ def synthesize_part(part: dict, key: str, client: httpx.Client, *, allow_google_
             if sp not in explicit and sp.strip().lower() in YOUNG_SPEAKERS:
                 explicit[sp] = audio_style.young_voice(level, key, YOUNG_SPEAKERS[sp.strip().lower()]) + "#kid"
         voices = audio_style.plan_voices(speakers, {sp: _gender(sp) for sp in speakers}, level, key, explicit or None)
+        if eleven.active():  # ElevenLabs: cast every character by gender, age and situation instead of translating the Google voice
+            who = {sp: {"g": _gender(sp) or ("f" if voices[sp].rsplit("-", 1)[-1].split("#")[0] in audio_style.FEMALE_NAMES else "m"),
+                        "age": "child" if voices[sp].endswith("#kid") else casting.age(sp), "formal": casting.formal(sp)} for sp in speakers}
+            ids = eleven.cast(who, {sp: voices[sp][:5] for sp in speakers}, key)
+            voices = {sp: "el:" + ids[sp] for sp in speakers}
         audio = bytearray()
         for sp, text in turns:
             spoken = audio_style.speakable(text)

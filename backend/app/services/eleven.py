@@ -36,7 +36,7 @@ def active() -> bool:
 
 
 def provider_tag() -> str:
-    return "el1" if active() else ""
+    return "el2" if active() else ""  # el2: voices cast by character age, gender and situation
 
 
 def _headers() -> dict:
@@ -77,7 +77,10 @@ def _entry(v: dict) -> dict | None:
     age = (labels.get("age") or "").lower()
     text = f"{v.get('name', '')} {v.get('description', '')} {labels.get('descriptive', '')}"
     child = age in ("young", "child") and _CHILD.search(text) is not None or bool(_CHILD.search(labels.get("descriptive", "") or ""))
-    return {"id": v["voice_id"], "name": v.get("name", ""), "g": "f" if g == "female" else "m", "accent": _accent(labels), "child": child}
+    a = age.replace("-", "_").replace(" ", "_")
+    ages = {"young": "young", "child": "child", "middle_aged": "adult", "adult": "adult", "old": "senior", "senior": "senior"}
+    return {"id": v["voice_id"], "name": v.get("name", ""), "g": "f" if g == "female" else "m", "accent": _accent(labels), "child": child,
+            "age": "child" if child else ages.get(a, ""), "use": (labels.get("use_case") or labels.get("usecase") or "").lower()}
 
 
 def list_voices(client: httpx.Client | None = None, *, voice_type: str = "saved") -> list[dict]:
@@ -155,6 +158,43 @@ def translate(google_voice: str, items: list[dict] | None = None) -> str:
     tail = google_voice.rsplit("-", 1)[-1]
     idx = names.index(tail) if tail in names else int(hashlib.sha256(google_voice.encode()).hexdigest(), 16)
     return same[idx % len(same)]["id"]
+
+
+FORMAL_USES = ("informative", "narration", "news", "educational")
+CASUAL_USES = ("conversational", "characters", "social")
+_AGE_STEP = {"child": 0, "young": 1, "adult": 2, "senior": 3}
+
+
+def _score(v: dict, accent: str, who: dict) -> int:
+    pts = 0
+    if v.get("accent") == accent:
+        pts += 2
+    if v.get("age"):
+        pts += max(0, 3 - 2 * abs(_AGE_STEP.get(v["age"], 2) - _AGE_STEP[who["age"]]))  # same age band 3, next band 1, further 0
+    use = v.get("use", "")
+    if any(u in use for u in (FORMAL_USES if who["formal"] else CASUAL_USES)):
+        pts += 2
+    return pts
+
+
+def cast(who: dict[str, dict], accents: dict[str, str], key: str, items: list[dict] | None = None) -> dict[str, str]:
+    """Pick one ElevenLabs voice per character. who[speaker] = {"g": "f"|"m", "age": child|young|adult|senior, "formal": bool}.
+    Same gender is required, age and situation are matched by score, and two characters never share a voice."""
+    items = roster() if items is None else items
+    if not items:
+        raise AppError("eleven_no_voices", "No ElevenLabs voices in the roster; press Refresh voices", 503, "ElevenLabs дуу хоосон байна")
+    taken: set[str] = set()
+    out: dict[str, str] = {}
+    for sp, w in who.items():
+        pool = [v for v in items if v["g"] == w["g"]] or items
+        kids = [v for v in pool if v["child"]]
+        pool = (kids if w["age"] == "child" and kids else [v for v in pool if not v["child"]]) or pool
+        free = [v for v in pool if v["id"] not in taken] or [v for v in items if v["id"] not in taken] or pool
+        tie = lambda v: hashlib.sha256(f"{key}|{sp}|{v['id']}".encode()).hexdigest()
+        best = min(free, key=lambda v: (-_score(v, accents.get(sp, ""), w), tie(v)))
+        out[sp] = best["id"]
+        taken.add(best["id"])
+    return out
 
 
 def child_voice(items: list[dict] | None = None) -> str | None:

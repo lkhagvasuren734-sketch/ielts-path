@@ -23,7 +23,7 @@ def test_translate_gender_and_accent():
 
 def test_entry_from_api_labels():
     e = eleven._entry({"voice_id": "x", "name": "Tom", "labels": {"gender": "male", "accent": "british", "age": "young", "descriptive": "boy"}})
-    assert e == {"id": "x", "name": "Tom", "g": "m", "accent": "en-GB", "child": True}
+    assert e == {"id": "x", "name": "Tom", "g": "m", "accent": "en-GB", "child": True, "age": "child", "use": ""}
     assert eleven._entry({"voice_id": "y", "labels": {}}) is None
 
 
