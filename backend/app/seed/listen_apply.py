@@ -110,3 +110,28 @@ def add_ielts_listening(db: Session) -> int:
     db.flush()
     log.info("seed: added %d IELTS listening lessons", added)
     return added
+
+
+def add_speaking_lessons(db: Session) -> int:
+    """A "Speaking: ..." lesson (record your answer) for the grammar units that had none, placed before the unit check."""
+    from app.seed.speaking_units import SPEAK
+    from app.seed.builder import speaking
+    added = 0
+    for slug, (title, title_mn, prompts) in SPEAK.items():
+        m = db.scalars(select(Module).where(Module.slug == slug)).first()
+        if m is None or any(l.skill == S.speaking for l in m.lessons):
+            continue
+        last = max(m.lessons, key=lambda l: l.order_index)
+        check = last if last.slug == "unit-check" else None
+        pos = check.order_index if check else last.order_index + 1
+        if check:
+            check.order_index = pos + 1
+        ll = Lesson(slug="speaking-practice", title=f"Speaking: {title}", title_mn=f"Ярих: {title_mn}", lesson_type=LT.speaking,
+                    skill=S.speaking, order_index=pos, estimated_minutes=10, is_published=True)
+        ll.exercises.append(_exercise("Speak", E.speaking_task, S.speaking, [speaking(en, mn) for en, mn in prompts],
+                                      "Record your answer. Speak for 30–60 seconds.", "Хариултаа бичүүлнэ үү. 30–60 секунд ярина уу."))
+        m.lessons.append(ll)
+        added += 1
+    db.flush()
+    log.info("seed: added %d speaking lessons", added)
+    return added

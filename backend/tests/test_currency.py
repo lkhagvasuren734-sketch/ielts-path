@@ -65,3 +65,17 @@ def test_stored_questions_are_reordered(seeded):
         db.commit()
         db.expire_all()
         assert {q.prompt: q.order_index for q in db.get(Exercise, ex.id).questions} == want
+
+
+def test_speaking_lessons_are_added_once(seeded):
+    from app.models import Lesson
+    from app.seed.listen_apply import add_speaking_lessons
+    from app.seed.speaking_units import SPEAK
+    assert all(len(p) == 3 and all(en and mn for en, mn in p) for _t, _m, p in SPEAK.values())
+    with SessionLocal() as db:
+        first = add_speaking_lessons(db)
+        db.commit()
+        assert first > 0
+        assert add_speaking_lessons(db) == 0
+        n = db.scalar(select(Lesson).where(Lesson.slug == "speaking-practice", Lesson.title.like("Speaking: %")).limit(1))
+        assert n is not None

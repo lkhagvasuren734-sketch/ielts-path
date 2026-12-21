@@ -528,6 +528,8 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         add_listening_lessons(db)
         from app.seed.listen_apply import add_ielts_listening
         add_ielts_listening(db)
+        from app.seed.listen_apply import add_speaking_lessons
+        add_speaking_lessons(db)
         simplify_low_level_tfng(db)
         normalize_lesson_titles(db)
         prefix_practice_titles(db)
