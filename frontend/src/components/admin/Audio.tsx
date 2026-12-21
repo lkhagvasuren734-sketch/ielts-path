@@ -7,8 +7,7 @@ import { Badge, errText, Notice, Section, useMn } from "./common";
 
 type LessonCounts = { total: number; ready: number; stale: number; none: number; chars: number; kb: number };
 
-type PracticalPreview = { id: string; topic: string; character: string; text: string; voice: string; ready: boolean; original_key: string | null };
-type St = { practical_previews?: { provider?: string; configured: boolean; total: number; ready: number; items: PracticalPreview[]; error: string | null }; configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null; ai_ready?: number; ai_generated?: number; ai_error?: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: LessonCounts & { by_level?: Record<string, LessonCounts>; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number; google_compatible?: boolean }[] }[] };
+type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: LessonCounts & { by_level?: Record<string, LessonCounts>; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number; google_compatible?: boolean }[] }[] };
 
 type Vo = { provider: string; key_set: boolean; voices: { total: number; female: number; male: number; child: number; voices: { name: string; g: string; accent: string; child: boolean }[] } };
 
@@ -111,40 +110,11 @@ export default function IeltsAudio() {
       )}
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
         <span className="font-medium">{t("Хэрэглээний англи: өгүүлбэрийн карт", "Practical English: sentence cards")}</span>
-        <Badge tone={(st.phrases.ai_ready ?? 0) === st.phrases.total ? "green" : "amber"}>{`AI alternatives: ${st.phrases.ai_ready ?? 0}/${st.phrases.total}`}</Badge>
         <Badge tone="green">{`ready ${st.phrases.ready}/${st.phrases.total}`}</Badge>
         {st.phrases.none > 0 && <Badge tone="slate">{`none ${st.phrases.none}`}</Badge>}
         {st.phrases.error && <span className="text-red-600">{st.phrases.error}</span>}
         <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("phrases", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
       </div>
-      {st.practical_previews && (
-        <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-medium">{t("Хэрэглээний англи: байгалийн ярианы жишээ", "Practical English: expressive voice samples")}</h3>
-            <Badge tone={st.practical_previews.ready === st.practical_previews.total ? "green" : "amber"}>{`Samples ${st.practical_previews.ready}/${st.practical_previews.total} ready`}</Badge>
-            <button className="btn-primary ml-auto" disabled={!st.practical_previews.configured || st.running || (st.phrases.ai_ready ?? 0) >= (st.phrases.ai_generated ?? 0)} onClick={() => run("practical-previews", false)}>{t("Бэлэн дууг оруулах", "Import prepared voices")}</button>
-          </div>
-          <p className="mt-1 text-xs text-slate-600">{t("Анхны дуу нь үндсэн сонголт. Шинэ AI дууг харьцуулж сонсох боломжтой.", "Original recordings are the default for learners. New AI recordings are retained for comparison and used only if an original is unavailable.")}</p>
-          {!st.practical_previews.configured && <p className="mt-1 text-red-600">No prepared AI Voice Generator recordings.</p>}
-          {st.practical_previews.error && <p className="mt-1 text-red-600">{st.practical_previews.error}</p>}
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
-            {st.practical_previews.items.map((s) => (
-              <div key={s.id} className="rounded-lg border border-slate-200 p-3">
-                <p className="text-xs text-slate-500">{s.topic} · {s.character}</p>
-                <p className="mt-1 font-medium">{s.text}</p>
-                {s.original_key && <div className="mt-2">
-                  <p className="text-xs text-slate-500">{t("Анхны аудио", "Original recording")}</p>
-                  <audio className="mt-1 w-full" controls preload="none" aria-label={`Original recording: ${s.text}`} src={`/api/backend/phrases/audio/${s.original_key}`} />
-                </div>}
-                <div className="mt-2">
-                  <p className="text-xs text-slate-500">{t("Шинэ AI жишээ", "New AI Voice Generator sample")} · {s.voice}</p>
-                  {s.ready ? <audio className="mt-1 w-full" controls preload="none" aria-label={`AI Voice Generator preview: ${s.text}`} src={`/api/backend/admin/ielts-audio/practical-previews/${s.id}`} /> : <p className="mt-1 text-xs text-slate-500">{t("Үүсгээгүй байна", "Not generated yet")}</p>}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
         <span className="font-medium">{t("Түвшин тогтоох шалгалтын аудио", "Level test audio")}</span>
         <Badge tone="green">{`ready ${st.leveltest.ready}/${st.leveltest.total}`}</Badge>

@@ -55,20 +55,22 @@ def create_app() -> FastAPI:
         finally:
             request_id_ctx.reset(token)
 
-    # Import the prepared AI voice manifest asynchronously in staging and production.
-    # This operation fetches existing MP3 files, not generation requests.
-    if os.getenv("AI_VOICE_IMPORT_ON_STARTUP") == "1" or settings.environment in ("staging", "production"):
+    # One-time, opt-in cleanup of alternate Practical English audio only.
+    if os.getenv("DELETE_PRACTICAL_AI_VOICES_ON_STARTUP") == "1":
         @app.on_event("startup")
-        def import_practical_ai_voices():
-            from app.services import ai_voice_phrases, tts
-            try:
-                prepared = len(ai_voice_phrases.entries())
-                log.info("AI voice import: %s prepared files", prepared)
-                if prepared:
-                    started = tts.run_in_background(ai_voice_phrases.SLUG, False)
-                    log.info("AI voice import scheduled: %s", started)
-            except Exception:
-                log.error("AI voice import could not be scheduled; original recordings remain available")
+        def delete_practical_ai_voices():
+            from sqlalchemy import delete, func, select
+            from app.db.session import SessionLocal
+            from app.models import SpeechClip
+            with SessionLocal() as db:
+                originals = db.scalar(select(func.count()).select_from(SpeechClip).where(SpeechClip.kind == "phrase"))
+                alternates = db.scalar(select(func.count()).select_from(SpeechClip).where(SpeechClip.kind == "phrase-ai-voice"))
+                if originals < 559 or alternates > 560:
+                    log.error("Practical English alternate cleanup skipped: unexpected clip counts")
+                    return
+                removed = db.execute(delete(SpeechClip).where(SpeechClip.kind == "phrase-ai-voice")).rowcount
+                db.commit()
+                log.info("Removed alternate Practical English recordings: %s; original recordings preserved: %s", removed, originals)
 
     register_error_handlers(app)
     app.include_router(api_router, prefix=settings.api_prefix)
