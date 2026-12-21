@@ -76,6 +76,8 @@ def script_hash(part: dict, *, include_provider: bool = True) -> str:
     d = {"t": part.get("transcript", ""), "v": part.get("voices") or {}, "r": SPEAKING_RATE, "p": PAUSE_MS}
     if part.get("level"):  # lesson recordings follow the audio standards (speed, accent, pauses, spoken numbers): see audio_style
         d["style"] = [3, part["level"], audio_style.LEVEL_SPEED[part["level"]], audio_style.LEVEL_PAUSE_MS[part["level"]], part.get("key")]
+    if part.get("level") and re.search(r"(?:^|[.?!\s])(?:Boy|Girl|Child): ", part.get("transcript", "")):
+        d["young"] = 1  # boys and girls get young-sounding voices: recordings with them are regenerated once
     if part.get("parser"):
         d["parser"] = part["parser"]  # lesson recordings: bump when speaker splitting / voice choice changes
     if include_provider and (eleven.active() or openai_tts.active()):
@@ -131,12 +133,14 @@ _extras_ok = {"ssml": True, "pron": True}  # Chirp 3 pauses (SSML) and custom pr
 
 def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bool, rate: float | None = None, pause_ms: int | None = None,
                 pron: list[dict] | None = None, *, allow_google_fallback: bool = True) -> bytes:
+    young = voice.endswith("#kid")  # a boy or a girl in a lesson recording
+    voice = voice[:-4] if young else voice
     if openai_tts.active():
-        kid = voice == "oa:child"
+        kid = voice == "oa:child" or young
         return openai_tts.synthesize(client, PHRASE_CHILD_VOICE if kid else voice, text, rate, child=kid)
     if eleven.active():
         try:
-            vid = voice[3:] if voice.startswith("el:") else eleven.translate(voice)
+            vid = voice[3:] if voice.startswith("el:") else (eleven.child_voice() if young else None) or eleven.translate(voice)
             return eleven.synthesize(client, vid, text, pause, rate, pause_ms)
         except AppError as e:
             if not allow_google_fallback or not configured_google():
@@ -182,13 +186,20 @@ def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bo
     raise AppError("tts_failed", f"Google TTS unreachable: {last}", 502, "Дуу үүсгэхэд алдаа гарлаа")
 
 
+YOUNG_SPEAKERS = {"boy": "m", "girl": "f", "child": "m"}
+
+
 def synthesize_part(part: dict, key: str, client: httpx.Client, *, allow_google_fallback: bool = True) -> tuple[bytes, dict[str, str]]:
     turns = parse_script(part["transcript"])
     if part.get("level"):  # lesson recording: level speed, accent, a voice per character, pauses and spoken numbers
         level = part["level"]
         speakers = list(dict.fromkeys(sp for sp, _ in turns))
-        voices = audio_style.plan_voices(speakers, {sp: _gender(sp) for sp in speakers}, level, part.get("key") or part["transcript"][:40],
-                                         part.get("voices") or None)
+        key = part.get("key") or part["transcript"][:40]
+        explicit = dict(part.get("voices") or {})
+        for sp in speakers:  # a boy or a girl must not sound like an adult: the youngest-sounding voice, marked "#kid" for the other providers
+            if sp not in explicit and sp.strip().lower() in YOUNG_SPEAKERS:
+                explicit[sp] = audio_style.young_voice(level, key, YOUNG_SPEAKERS[sp.strip().lower()]) + "#kid"
+        voices = audio_style.plan_voices(speakers, {sp: _gender(sp) for sp in speakers}, level, key, explicit or None)
         audio = bytearray()
         for sp, text in turns:
             spoken = audio_style.speakable(text)

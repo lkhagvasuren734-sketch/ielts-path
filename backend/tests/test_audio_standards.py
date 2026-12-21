@@ -83,3 +83,22 @@ def test_practical_voices_follow_the_characters_in_the_pictures():
     assert staff_gender("interview", 2) == "f" and tts.phrase_voice("interview", starts[2], "b") in female
     assert staff_gender("interview", 3) == "m" and tts.phrase_voice("interview", starts[3], "b") not in female
     assert staff_gender("visa", 5) == "f" and staff_gender("visa", 4) == "m"
+
+
+def test_boy_and_girl_get_young_sounding_voices():
+    from app.services import tts
+    seen = {}
+
+    def fake(client, key, voice, text, pause, rate=None, pause_ms=None, pron=None, **kw):
+        seen[text] = voice
+        return b"x"
+
+    import app.services.tts as mod
+    orig = mod._synthesize
+    mod._synthesize = fake
+    try:
+        tts.synthesize_part({"transcript": "Secretary: What is your name? Boy: Chris. Secretary: Who is she? Girl: My sister.", "level": "A1", "key": "k"}, "key", None)
+    finally:
+        mod._synthesize = orig
+    assert seen["Chris."].endswith("-Puck#kid") and seen["My sister."].endswith("-Leda#kid")
+    assert not seen["What is your name?"].endswith("#kid") and seen["What is your name?"] != seen["Chris."].replace("#kid", "")

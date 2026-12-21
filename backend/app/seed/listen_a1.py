@@ -74,7 +74,7 @@ LISTEN = {
         [M("How many sisters has Mia got?", ["two", "one", "three"], "two"), M("What has Mia's brother got?", ["a hamster", "a cat", "a dog"], "a hamster"),
          M("What has the boy got?", ["a dog", "a cat", "a goldfish"], "a dog"), TF("The boy's dog has got a name.", "False"), G("The dog is ___ years old.", ["two", "2"])]),
     "a1-question-words": ("The new student form",
-        "Secretary: Hello. I need to ask you some questions. What's your name? Boy: Chris. Secretary: How do you spell that? Boy: B-A-T-B-A-Y-A-R. Secretary: Where do you live? Boy: In Brooklyn district. "
+        "Secretary: Hello. I need to ask you some questions. What's your name? Boy: Chris. Secretary: How do you spell that? Boy: C-H-R-I-S. Secretary: Where do you live? Boy: In Brooklyn district. "
         "Secretary: When is your birthday? Boy: On the third of June. Secretary: Who is your teacher? Boy: Ms Reed. Secretary: Why do you want to join the club? Boy: Because I love music. Secretary: How old are you? Boy: Fourteen.",
         [M("Where does the boy live?", ["in Brooklyn district", "in the city centre", "in Paris"], "in Brooklyn district"), M("When is his birthday?", ["3 June", "13 June", "3 July"], "3 June"),
          M("Why does he want to join the club?", ["He loves music.", "His friends are there.", "He is bored."], "He loves music."), TF("The boy is fifteen.", "False"), G("His teacher is Ms ___.", "Reed")]),

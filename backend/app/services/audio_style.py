@@ -109,5 +109,12 @@ def plan_voices(speakers: list[str], genders: dict[str, str | None], level: str,
     return out
 
 
+def young_voice(level: str, key: str, gender: str) -> str:
+    """The youngest-sounding Google voice for a boy (Puck) or a girl (Leda) in the recording's accent."""
+    accents = accents_for(level)
+    accent = accents[_h("accent", key) % len(accents)]
+    return f"{accent}-Chirp3-HD-{'Puck' if gender == 'm' else 'Leda'}"
+
+
 def pronunciations_in(text: str) -> list[dict]:
     return [{"phrase": p, "phoneticEncoding": "PHONETIC_ENCODING_IPA", "pronunciation": ipa} for p, ipa in PRONUNCIATIONS.items() if re.search(rf"\b{p}\b", text)]

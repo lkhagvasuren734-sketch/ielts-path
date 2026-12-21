@@ -16,7 +16,8 @@ NAMES.update(PLACES)
 TABLES = ("ielts_tests", "courses", "modules", "lessons", "lesson_content", "assessments", "exercises", "questions", "vocabulary")
 
 # Mongolian-text spellings of the same names (exact phrases, so words like гэрэл "light" or наран "sun" stay)
-PHRASES = [("Ryan: Hi! I'm Ryan. Are you new here? Paris: Yes, I am. My name is Paris. I'm from London. Ryan: Oh, I'm from Paris city! What a funny thing.",
+PHRASES = [('B-A-T-B-A-Y-A-R', 'C-H-R-I-S'),
+          ("Ryan: Hi! I'm Ryan. Are you new here? Paris: Yes, I am. My name is Paris. I'm from London. Ryan: Oh, I'm from Paris city! What a funny thing.",
            "Ryan: Hi! I'm Ryan. Are you new here? Emma: Yes, I am. My name is Emma. I'm from London. Ryan: Oh, I'm from Brighton! What a coincidence."),
           ("Paris: I think so. I'm in class 7B.", "Emma: I think so. I'm in class 7B."), ("Paris: Great. Is the school big?", "Emma: Great. Is the school big?"),
           ('Where is Paris from?', 'Where is Emma from?'),
