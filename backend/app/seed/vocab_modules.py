@@ -63,7 +63,11 @@ def _blank(example: str, word: str) -> str | None:
 def _questions(rows: list[Vocabulary], rng: random.Random):
     meaning, gaps = [], []
     for v in rows:
-        others = [o.definition_en for o in rows if o.id != v.id and o.part_of_speech == v.part_of_speech] or [o.definition_en for o in rows if o.id != v.id]
+        # distractors: other words' meanings, never the same meaning twice (two words can share one: merely / solely = "only")
+        def _other(same_pos: bool) -> list[str]:
+            return list(dict.fromkeys(o.definition_en for o in rows if o.id != v.id and (o.part_of_speech == v.part_of_speech or not same_pos)
+                                      and o.definition_en.strip().lower() != v.definition_en.strip().lower()))
+        others = _other(True) or _other(False)
         opts = rng.sample(others, min(2, len(others))) + [v.definition_en]
         rng.shuffle(opts)
         meaning.append(M(f"What does “{v.word}” mean?", opts, v.definition_en, f"{v.word}: {v.definition_en} ({v.definition_mn})",

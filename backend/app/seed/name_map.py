@@ -16,7 +16,11 @@ NAMES.update(PLACES)
 TABLES = ("ielts_tests", "courses", "modules", "lessons", "lesson_content", "assessments", "exercises", "questions", "vocabulary")
 
 # Mongolian-text spellings of the same names (exact phrases, so words like гэрэл "light" or наран "sun" stay)
-PHRASES = [('Улаанбаатар', 'Лондон'), ('Дархан', 'Парис'), ('Хөвсгөл', 'Брайтон'), ('Ховд', 'Сидней'), ('Хархорин', 'Ром'),
+PHRASES = [("Ryan: Hi! I'm Ryan. Are you new here? Paris: Yes, I am. My name is Paris. I'm from London. Ryan: Oh, I'm from Paris city! What a funny thing.",
+           "Ryan: Hi! I'm Ryan. Are you new here? Emma: Yes, I am. My name is Emma. I'm from London. Ryan: Oh, I'm from Brighton! What a coincidence."),
+          ("Paris: I think so. I'm in class 7B.", "Emma: I think so. I'm in class 7B."), ("Paris: Great. Is the school big?", "Emma: Great. Is the school big?"),
+          ('Where is Paris from?', 'Where is Emma from?'),
+          ('Улаанбаатар', 'Лондон'), ('Дархан', 'Парис'), ('Хөвсгөл', 'Брайтон'), ('Ховд', 'Сидней'), ('Хархорин', 'Ром'),
           ('Нара', 'Сара'), ('Батын', 'Бенийн'), ('Миний нэр Бат', 'Миний нэр Бен'), ('Туяаг', 'Анныг'),
           ('Ану хэнд хэлсэн', 'Элла хэнд хэлсэн'),
           ('Түүний нэр Номин.', 'Түүний нэр Мэри.'),

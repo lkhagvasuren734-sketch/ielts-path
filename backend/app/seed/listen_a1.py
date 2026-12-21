@@ -5,9 +5,9 @@ from app.seed.builder import tfng as TF
 
 LISTEN = {
     "be-and-basic-sentences": ("Meeting a new classmate",
-        "Ryan: Hi! I'm Ryan. Are you new here? Paris: Yes, I am. My name is Paris. I'm from London. Ryan: Oh, I'm from Paris city! What a funny thing. Are you in my class? "
-        "Paris: I think so. I'm in class 7B. Ryan: Me too! The teacher is Mr Hall. He's very kind. Paris: Great. Is the school big? Ryan: Yes, it is. The library is on the second floor. Let me show you.",
-        [M("Where is Paris from?", ["London", "Paris city", "London"], "London"), M("Which class are they in?", ["7B", "7A", "8B"], "7B"),
+        "Ryan: Hi! I'm Ryan. Are you new here? Emma: Yes, I am. My name is Emma. I'm from London. Ryan: Oh, I'm from Brighton! What a coincidence. Are you in my class? "
+        "Emma: I think so. I'm in class 7B. Ryan: Me too! The teacher is Mr Hall. He's very kind. Emma: Great. Is the school big? Ryan: Yes, it is. The library is on the second floor. Let me show you.",
+        [M("Where is Emma from?", ["London", "Brighton", "Manchester"], "London"), M("Which class are they in?", ["7B", "7A", "8B"], "7B"),
          M("Where is the library?", ["on the second floor", "on the first floor", "next to the gym"], "on the second floor"), TF("The teacher is kind.", "True"), G("The teacher's name is Mr ___.", "Hall")]),
     "present-simple": ("A day in Isabel's life",
         "Reporter: Isabel, tell us about your day. Isabel: I get up at half past six. I have breakfast with my mother, and then I take the bus to work. Reporter: What do you do? "

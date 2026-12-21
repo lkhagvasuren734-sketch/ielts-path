@@ -387,7 +387,42 @@ def rename_names_in_database(db: Session) -> int:
             n = db.execute(text(f'UPDATE "{table}" SET "{col}" = replace({expr}, :o, :n){cast} WHERE {expr} LIKE :l'),
                            {"o": old, "n": new, "l": f"%{old}%"}).rowcount
             changed += n or 0
-    return changed
+    # a question whose options came out with a repeated answer after the place renames: give it three different places
+    changed += db.execute(text("""UPDATE questions SET options = '[{"key": "a", "text": "London"}, {"key": "b", "text": "Brighton"}, {"key": "c", "text": "Manchester"}]'::jsonb
+        WHERE prompt = 'Where is Emma from?' AND options::text LIKE '%Paris city%'""")).rowcount or 0
+    return changed + fix_duplicate_options(db)
+
+
+SPARE_DISTRACTORS = ["at the same time", "in a different way", "very often", "not at all", "a long time ago", "for a short time"]
+
+
+def fix_duplicate_options(db: Session) -> int:
+    """No multiple-choice question may show the same answer twice: a repeated wrong option becomes a different distractor."""
+    from sqlalchemy import select
+    from app.models import Question
+    fixed = 0
+    db.flush()
+    db.expire_all()  # raw UPDATEs above bypass the session: never work from stale objects
+    for q in db.scalars(select(Question).where(Question.options.is_not(None))):
+        opts = q.options
+        if not isinstance(opts, list) or not all(isinstance(o, dict) for o in opts):
+            continue
+        right = (q.correct_answer or {}).get("key")
+        seen: set[str] = set()
+        new, changed = [], False
+        for o in opts:
+            t = str(o.get("text", "")).strip().lower()
+            if t in seen and o.get("key") != right:
+                have = {str(x.get("text", "")).strip().lower() for x in opts}
+                spare = next((d for d in SPARE_DISTRACTORS if d not in have), "none of these")
+                o = {**o, "text": spare}
+                changed = True
+            seen.add(t)
+            new.append(o)
+        if changed:
+            q.options = new
+            fixed += 1
+    return fixed
 
 
 def run(create_admin: bool = False, force: bool = False) -> None:
