@@ -7,7 +7,8 @@ import { Badge, errText, Notice, Section, useMn } from "./common";
 
 type LessonCounts = { total: number; ready: number; stale: number; none: number; chars: number; kb: number };
 
-type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: LessonCounts & { by_level?: Record<string, LessonCounts>; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number; google_compatible?: boolean }[] }[] };
+type PracticalPreview = { id: string; topic: string; character: string; accent: string; text: string; voice: string; rate: number; ready: boolean; original_key: string | null };
+type St = { practical_previews?: { configured: boolean; total: number; ready: number; items: PracticalPreview[]; error: string | null }; configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: LessonCounts & { by_level?: Record<string, LessonCounts>; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number; google_compatible?: boolean }[] }[] };
 
 type Vo = { provider: string; key_set: boolean; voices: { total: number; female: number; male: number; child: number; voices: { name: string; g: string; accent: string; child: boolean }[] } };
 
@@ -115,6 +116,34 @@ export default function IeltsAudio() {
         {st.phrases.error && <span className="text-red-600">{st.phrases.error}</span>}
         <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("phrases", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
       </div>
+      {st.practical_previews && (
+        <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-medium">{t("Хэрэглээний англи: байгалийн ярианы жишээ", "Practical English: expressive voice samples")}</h3>
+            <Badge tone={st.practical_previews.ready === st.practical_previews.total ? "green" : "amber"}>{`Samples ${st.practical_previews.ready}/${st.practical_previews.total} ready`}</Badge>
+            <button className="btn-primary ml-auto" disabled={!st.practical_previews.configured || st.running || st.practical_previews.ready === st.practical_previews.total} onClick={() => run("practical-previews", false)}>{t("OpenAI 6 жишээг үүсгэх", "Generate 6 OpenAI samples")}</button>
+          </div>
+          <p className="mt-1 text-xs text-slate-600">{t("Одоо байгаа аудио болон OpenAI-ийн хиймэл оюуны шинэ дууг харьцуул. Сурагчдын 560 бичлэг өөрчлөгдөхгүй.", "Compare the current audio with an expressive AI-generated OpenAI sample. These previews do not change the 560 student recordings.")}</p>
+          {!st.practical_previews.configured && <p className="mt-1 text-red-600">OPENAI_API_KEY is not configured.</p>}
+          {st.practical_previews.error && <p className="mt-1 text-red-600">{st.practical_previews.error}</p>}
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            {st.practical_previews.items.map((s) => (
+              <div key={s.id} className="rounded-lg border border-slate-200 p-3">
+                <p className="text-xs text-slate-500">{s.topic} · {s.character} · {s.accent}</p>
+                <p className="mt-1 font-medium">{s.text}</p>
+                {s.original_key && <div className="mt-2">
+                  <p className="text-xs text-slate-500">{t("Одоогийн аудио", "Current recording")}</p>
+                  <audio className="mt-1 w-full" controls preload="none" aria-label={`Current recording: ${s.text}`} src={`/api/backend/phrases/audio/${s.original_key}`} />
+                </div>}
+                <div className="mt-2">
+                  <p className="text-xs text-slate-500">{t("Шинэ OpenAI жишээ", "New OpenAI sample")} · {s.voice} · {s.rate}×</p>
+                  {s.ready ? <audio className="mt-1 w-full" controls preload="none" aria-label={`OpenAI preview: ${s.text}`} src={`/api/backend/admin/ielts-audio/practical-previews/${s.id}`} /> : <p className="mt-1 text-xs text-slate-500">{t("Үүсгээгүй байна", "Not generated yet")}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
         <span className="font-medium">{t("Түвшин тогтоох шалгалтын аудио", "Level test audio")}</span>
         <Badge tone="green">{`ready ${st.leveltest.ready}/${st.leveltest.total}`}</Badge>

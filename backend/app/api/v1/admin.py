@@ -12,7 +12,7 @@ from app.api.deps import DB, AdminUser
 from app.core.errors import AppError
 from app.models.enums import CEFRLevel, ContentBlockType, ExerciseType, LessonType, QuestionType, Skill
 from app.services import admin as svc
-from app.services import eleven, openai_tts, settings_store, tts
+from app.services import eleven, openai_tts, practical_samples, settings_store, tts
 from app.services import admin_content as cms
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -374,8 +374,17 @@ def eleven_voices_refresh(admin: AdminUser, db: DB) -> dict:
     return {"provider": _tts_name(), "key_set": True, "voices": eleven.roster_summary(eleven.refresh_roster(db))}
 
 
+@router.get("/ielts-audio/practical-previews/{sample_id}")
+def practical_preview_audio(sample_id: str, admin: AdminUser, db: DB) -> Response:
+    return Response(content=practical_samples.get_audio(db, sample_id), media_type="audio/mpeg", headers={"Cache-Control": "private, no-store"})
+
+
 @router.post("/ielts-audio/generate", status_code=202)
 def ielts_audio_generate(data: AudioGenIn, admin: AdminUser, db: DB) -> dict:
+    if data.slug == practical_samples.SLUG:
+        if not practical_samples.configured():
+            raise AppError("tts_not_configured", "OPENAI_API_KEY is not set", 503, "OPENAI_API_KEY тохируулаагүй байна")
+        return {"started": tts.run_in_background(data.slug, False)}
     if not tts.configured():
         raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
     if eleven.active() and not eleven.roster():

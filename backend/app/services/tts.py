@@ -581,6 +581,7 @@ def get_clip(db: Session, key: str) -> bytes:
 def run_in_background(slug: str | None, force: bool) -> bool:
     """Start generation on a worker thread with its own DB session. False if one is already running."""
     from app.db.session import SessionLocal
+    from app.services import practical_samples
 
     if not _running.acquire(blocking=False):
         return False
@@ -598,6 +599,8 @@ def run_in_background(slug: str | None, force: bool) -> bool:
                     generate_for_lessons(db, None, force, levels=INTERMEDIATE_LEVELS)
                 elif slug == UPPER_LEVELS_SLUG:
                     generate_for_lessons(db, None, force, levels=UPPER_LEVELS)
+                elif slug == practical_samples.SLUG:
+                    practical_samples.generate(db)
                 elif slug == PHRASE_SLUG:
                     generate_for_phrases(db, None, force)
                 elif slug == LEVELTEST_SLUG:
@@ -612,6 +615,8 @@ def run_in_background(slug: str | None, force: bool) -> bool:
 
 
 def status(db: Session) -> dict:
+    from app.services import practical_samples
+
     rows = []
     # Never load the MP3 bytes here (the admin page polls this): ask the database for hash and size only.
     have = {(r[0], r[1]): (r[2], r[3]) for r in db.execute(select(IeltsAudio.test_id, IeltsAudio.part_index, IeltsAudio.script_hash, func.length(IeltsAudio.data)))}
@@ -627,7 +632,7 @@ def status(db: Session) -> dict:
                           "google_compatible": google_compatible, "kb": (a[1] or 0) // 1024 if a else 0})
         if parts:
             rows.append({"slug": t.slug, "title": t.title, "parts": parts, "error": _errors.get(t.slug)})
-    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "samples": samples_status(db), "phrases": phrase_status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}
+    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "samples": samples_status(db), "phrases": phrase_status(db), "practical_previews": practical_samples.status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}
 
 
 def get_audio(db: Session, slug: str, part: int) -> bytes:

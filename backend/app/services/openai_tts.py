@@ -41,10 +41,13 @@ def instructions(google_voice: str, child: bool = False) -> str:
     return f"Speak as {who} with a {ACCENT.get(google_voice[:5], 'British')} accent. Pronounce every word clearly for English learners and sound natural, not robotic."
 
 
-def synthesize(client: httpx.Client, google_voice: str, text: str, rate: float | None = None, child: bool = False) -> bytes:
+def synthesize(client: httpx.Client, google_voice: str, text: str, rate: float | None = None, child: bool = False, *,
+               voice_override: str | None = None, instructions_override: str | None = None) -> bytes:
     s = get_settings()
-    body = {"model": s.openai_tts_model, "voice": CHILD if child else translate(google_voice), "input": text, "response_format": "mp3",
-            "speed": max(0.25, min(4.0, float(rate or 1.0))), "instructions": instructions(google_voice, child)}
+    if not s.openai_api_key:
+        raise AppError("tts_not_configured", "OPENAI_API_KEY is not set", 503, "OPENAI_API_KEY тохируулаагүй байна")
+    body = {"model": s.openai_tts_model, "voice": voice_override or (CHILD if child else translate(google_voice)), "input": text, "response_format": "mp3",
+            "speed": max(0.25, min(4.0, float(rate or 1.0))), "instructions": instructions_override or instructions(google_voice, child)}
     last: Exception | None = None
     for attempt in range(3):
         try:
