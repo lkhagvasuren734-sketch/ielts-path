@@ -32,3 +32,21 @@ def test_fixer_converts_stored_prices(seeded):
         q = db.get(Question, q.id)
         assert [o["text"] for o in q.options] == ["$10", "$5", "$8"]
         assert q.explanation_en == "The scarf is ___ dollars."
+
+
+def test_classmate_questions_follow_the_recording(seeded):
+    from app.seed.run import fix_question_order
+    with SessionLocal() as db:
+        base = db.scalars(select(Question)).first()
+        made = []
+        for i, p in enumerate(["Where is the library?", "The teacher is kind.", "The teacher's name is Mr ___."]):
+            q = Question(exercise_id=base.exercise_id, order_index=900 + i, question_type=base.question_type, prompt=p,
+                         correct_answer={"accepted": ["x"]})
+            db.add(q)
+            made.append(q)
+        db.commit()
+        assert fix_question_order(db) == 1
+        db.commit()
+        db.expire_all()
+        lib, kind, name = (db.get(Question, q.id).order_index for q in made)
+        assert kind < name < lib

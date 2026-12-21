@@ -389,6 +389,22 @@ def apply_currency_fix(db: Session) -> int:
     return changed
 
 
+def fix_question_order(db: Session) -> int:
+    """Listening questions follow the order of the recording: in 'Meeting a new classmate' the teacher comes before the library."""
+    from sqlalchemy import select
+    from app.models import Question
+    db.flush()
+    db.expire_all()
+    fixed = 0
+    for lib in db.scalars(select(Question).where(Question.prompt == "Where is the library?")):
+        group = {q.prompt: q for q in db.scalars(select(Question).where(Question.exercise_id == lib.exercise_id))}
+        kind, name = group.get("The teacher is kind."), group.get("The teacher's name is Mr ___.")
+        if kind and name and lib.order_index < kind.order_index < name.order_index:
+            lib.order_index, kind.order_index, name.order_index = name.order_index, lib.order_index, kind.order_index
+            fixed += 1
+    return fixed
+
+
 def prefix_practice_titles(db: Session) -> None:
     """Older lessons (slug <skill>-practice) get the same kind-first title as the unit lessons."""
     from sqlalchemy import text
@@ -516,6 +532,7 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         import_v4_units(db)
         apply_mongolian_review(db)
         apply_currency_fix(db)
+        fix_question_order(db)
         from app.seed.enrich_units import enrich_units
         enrich_units(db)
         if create_admin:

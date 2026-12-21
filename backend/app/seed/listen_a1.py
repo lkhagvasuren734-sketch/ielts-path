@@ -8,7 +8,7 @@ LISTEN = {
         "Ryan: Hi! I'm Ryan. Are you new here? Emma: Yes, I am. My name is Emma. I'm from London. Ryan: Oh, I'm from Brighton! What a coincidence. Are you in my class? "
         "Emma: I think so. I'm in class 7B. Ryan: Me too! The teacher is Mr Hall. He's very kind. Emma: Great. Is the school big? Ryan: Yes, it is. The library is on the second floor. Let me show you.",
         [M("Where is Emma from?", ["London", "Brighton", "Manchester"], "London"), M("Which class are they in?", ["7B", "7A", "8B"], "7B"),
-         M("Where is the library?", ["on the second floor", "on the first floor", "next to the gym"], "on the second floor"), TF("The teacher is kind.", "True"), G("The teacher's name is Mr ___.", "Hall")]),
+         TF("The teacher is kind.", "True"), G("The teacher's name is Mr ___.", "Hall"), M("Where is the library?", ["on the second floor", "on the first floor", "next to the gym"], "on the second floor")]),
     "present-simple": ("A day in Isabel's life",
         "Reporter: Isabel, tell us about your day. Isabel: I get up at half past six. I have breakfast with my mother, and then I take the bus to work. Reporter: What do you do? "
         "Isabel: I work in a bank. I start at nine, and I finish at five. Reporter: Do you eat lunch at the office? Isabel: No, I don't. I usually eat in a small café near the bank. "
