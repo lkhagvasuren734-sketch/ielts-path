@@ -43,6 +43,22 @@ def _headers() -> dict:
     return {"xi-api-key": get_settings().elevenlabs_api_key.get_secret_value()}
 
 
+def _provider_error(r: httpx.Response) -> str:
+    """Return the provider status code, never the raw response or API key."""
+    try:
+        detail = r.json().get("detail")
+    except (ValueError, AttributeError):
+        detail = None
+    code = detail.get("status") if isinstance(detail, dict) else None
+    # ElevenLabs' documented status identifiers are lowercase words with underscores.
+    # Do not include free-text messages, headers, or credentials in logs or errors.
+    if isinstance(code, str) and re.fullmatch(r"[a-z][a-z_]{1,63}", code):
+        log.warning("ElevenLabs HTTP %s (%s)", r.status_code, code)
+        return f"ElevenLabs returned {r.status_code} ({code})"
+    log.warning("ElevenLabs HTTP %s (no safe provider status)", r.status_code)
+    return f"ElevenLabs returned {r.status_code}"
+
+
 def _accent(labels: dict) -> str:
     a = (labels.get("accent") or "").lower()
     for code, word in ACCENTS.items():
@@ -77,7 +93,7 @@ def list_voices(client: httpx.Client | None = None) -> list[dict]:
                 params["next_page_token"] = token
             r = client.get(f"{BASE}/v2/voices", params=params, headers=_headers())
             if r.status_code != 200:
-                raise AppError("eleven_failed", f"ElevenLabs returned {r.status_code}", 502, "ElevenLabs-аас дууг авч чадсангүй")
+                raise AppError("eleven_failed", _provider_error(r), 502, "ElevenLabs-аас дууг авч чадсангүй")
             data = r.json()
             for v in data.get("voices", []):
                 e = _entry(v)
@@ -155,7 +171,7 @@ def synthesize(client: httpx.Client, voice_id: str, text: str, pause: bool, rate
                 time.sleep(1 + attempt)
                 continue
             if r.status_code != 200:
-                raise AppError("tts_failed", f"ElevenLabs TTS returned {r.status_code}", 502, "Дуу үүсгэхэд алдаа гарлаа")
+                raise AppError("tts_failed", f"TTS: {_provider_error(r)}", 502, "Дуу үүсгэхэд алдаа гарлаа")
             return r.content
         except httpx.HTTPError as e:
             last = e
