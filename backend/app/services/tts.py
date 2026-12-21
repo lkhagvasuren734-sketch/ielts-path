@@ -600,7 +600,8 @@ def run_in_background(slug: str | None, force: bool) -> bool:
                 elif slug == UPPER_LEVELS_SLUG:
                     generate_for_lessons(db, None, force, levels=UPPER_LEVELS)
                 elif slug == practical_samples.SLUG:
-                    practical_samples.generate(db)
+                    result = practical_samples.generate(db)
+                    log.info("Gemini previews completed: %s", result)
                 elif slug == PHRASE_SLUG:
                     generate_for_phrases(db, None, force)
                 elif slug == LEVELTEST_SLUG:

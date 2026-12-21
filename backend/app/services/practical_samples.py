@@ -145,3 +145,27 @@ def get_audio(db: Session, sample_id: str) -> bytes:
     if not clip:
         raise not_found("Preview audio")
     return clip.data
+
+
+def start_once() -> None:
+    """Claim a single deployment-initiated test; normal admin retries stay available."""
+    from sqlalchemy.dialects.postgresql import insert
+    from app.db.session import SessionLocal
+    from app.models import AppSetting
+    from app.services import tts
+
+    if not configured():
+        log.warning("Gemini preview autorun: Google TTS key not configured")
+        return
+    marker = "gemini_preview_autorun_v2"
+    with SessionLocal() as db:
+        claimed = db.execute(
+            insert(AppSetting).values(
+                key=marker, value={"value": "attempted"},
+                description="One-time Gemini preview generation claim; prevents duplicate provider spend."
+            ).on_conflict_do_nothing(index_elements=["key"]).returning(AppSetting.key)
+        ).scalar_one_or_none()
+        db.commit()
+    if claimed:
+        started = tts.run_in_background(SLUG, False)
+        log.info("Gemini preview autorun scheduled: %s", started)

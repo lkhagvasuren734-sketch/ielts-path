@@ -1,4 +1,5 @@
 import logging
+import os
 import time
 import uuid
 
@@ -53,6 +54,17 @@ def create_app() -> FastAPI:
             return response
         finally:
             request_id_ctx.reset(token)
+
+    # Explicitly enabled for a one-time, non-destructive preview run. The durable
+    # database claim prevents repeats across restarts or multiple instances.
+    if os.getenv("GEMINI_PREVIEW_AUTORUN") == "1":
+        @app.on_event("startup")
+        def start_gemini_previews():
+            from app.services import practical_samples
+            try:
+                practical_samples.start_once()
+            except Exception:
+                log.error("Gemini preview startup scheduling failed; admin generation remains available")
 
     register_error_handlers(app)
     app.include_router(api_router, prefix=settings.api_prefix)
