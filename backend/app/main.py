@@ -1,4 +1,5 @@
 import logging
+import os
 import time
 import uuid
 
@@ -56,13 +57,16 @@ def create_app() -> FastAPI:
 
     # Import the prepared AI voice manifest asynchronously in staging and production.
     # This operation fetches existing MP3 files, not generation requests.
-    if settings.environment in ("staging", "production"):
+    if os.getenv("AI_VOICE_IMPORT_ON_STARTUP") == "1" or settings.environment in ("staging", "production"):
         @app.on_event("startup")
         def import_practical_ai_voices():
             from app.services import ai_voice_phrases, tts
             try:
-                if ai_voice_phrases.configured():
-                    tts.run_in_background(ai_voice_phrases.SLUG, False)
+                prepared = len(ai_voice_phrases.entries())
+                log.info("AI voice import: %s prepared files", prepared)
+                if prepared:
+                    started = tts.run_in_background(ai_voice_phrases.SLUG, False)
+                    log.info("AI voice import scheduled: %s", started)
             except Exception:
                 log.error("AI voice import could not be scheduled; original recordings remain available")
 
