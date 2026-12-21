@@ -390,18 +390,25 @@ def apply_currency_fix(db: Session) -> int:
 
 
 def fix_question_order(db: Session) -> int:
-    """Listening questions follow the order of the recording: in 'Meeting a new classmate' the teacher comes before the library."""
+    """Listening questions follow the order of the recording (app.seed.q_order); stored lessons get the same order."""
     from sqlalchemy import select
-    from app.models import Question
-    db.flush()
-    db.expire_all()
+    from app.models import Module
+    from app.seed.listen_apply import _sources
     fixed = 0
-    for lib in db.scalars(select(Question).where(Question.prompt == "Where is the library?")):
-        group = {q.prompt: q for q in db.scalars(select(Question).where(Question.exercise_id == lib.exercise_id))}
-        kind, name = group.get("The teacher is kind."), group.get("The teacher's name is Mr ___.")
-        if kind and name and lib.order_index < kind.order_index < name.order_index:
-            lib.order_index, kind.order_index, name.order_index = name.order_index, lib.order_index, kind.order_index
-            fixed += 1
+    for slug, (_title, script, qs) in _sources().items():
+        m = db.scalars(select(Module).where(Module.slug == slug)).first()
+        if m is None:
+            continue
+        for lesson in m.lessons:
+            for ex in lesson.exercises:
+                if ex.audio_transcript != script:
+                    continue
+                by_prompt = {q.prompt: q for q in ex.questions}
+                for i, q in enumerate(qs):
+                    row = by_prompt.get(q["prompt"])
+                    if row is not None and row.order_index != i:
+                        row.order_index = i
+                        fixed += 1
     return fixed
 
 

@@ -36,7 +36,12 @@ def _sources() -> dict[str, tuple]:
     out.update(A0)
     out.update(A2)
     from app.seed.listen_ext import EXT
-    return {k: (t, sc + (EXT.get(k, "") if EXT.get(k, "")[:30] not in sc else ""), q) for k, (t, sc, q) in out.items()}
+    from app.seed.q_order import recording_order
+    done = {}
+    for k, (t, sc, q) in out.items():
+        sc = sc + (EXT.get(k, "") if EXT.get(k, "")[:30] not in sc else "")
+        done[k] = (t, sc, [q[i] for i in recording_order(sc, q)])
+    return done
 
 
 def add_listening_lessons(db: Session) -> int:

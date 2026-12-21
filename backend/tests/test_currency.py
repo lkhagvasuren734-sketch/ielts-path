@@ -34,19 +34,34 @@ def test_fixer_converts_stored_prices(seeded):
         assert q.explanation_en == "The scarf is ___ dollars."
 
 
-def test_classmate_questions_follow_the_recording(seeded):
+def test_listening_questions_follow_the_recording():
+    from app.seed.listen_apply import _sources
+    from app.seed.q_order import recording_order
+    src = _sources()
+    for slug, (_t, script, qs) in src.items():
+        assert sorted(recording_order(script, qs)) == list(range(len(qs)))
+    t, script, qs = src["be-and-basic-sentences"]
+    prompts = [q["prompt"] for q in qs]
+    assert prompts.index("The teacher is kind.") < prompts.index("Where is the library?")
+    t, script, qs = src["a2-should"]
+    assert recording_order(script, qs) == list(range(len(qs)))  # already in recording order after the reorder
+
+
+def test_stored_questions_are_reordered(seeded):
+    from app.models import Exercise, Module
+    from app.seed.listen_apply import add_listening_lessons
     from app.seed.run import fix_question_order
     with SessionLocal() as db:
-        base = db.scalars(select(Question)).first()
-        made = []
-        for i, p in enumerate(["Where is the library?", "The teacher is kind.", "The teacher's name is Mr ___."]):
-            q = Question(exercise_id=base.exercise_id, order_index=900 + i, question_type=base.question_type, prompt=p,
-                         correct_answer={"accepted": ["x"]})
-            db.add(q)
-            made.append(q)
+        add_listening_lessons(db)
         db.commit()
-        assert fix_question_order(db) == 1
+        from app.seed.listen_apply import _sources
+        scripts = {sc for _t, sc, _q in _sources().values()}
+        ex = next(e for e in db.scalars(select(Exercise)) if e.audio_transcript in scripts and len(e.questions) >= 4)
+        want = {q.prompt: q.order_index for q in ex.questions}
+        for q in ex.questions:
+            q.order_index = 100 - q.order_index
+        db.commit()
+        fix_question_order(db)
         db.commit()
         db.expire_all()
-        lib, kind, name = (db.get(Question, q.id).order_index for q in made)
-        assert kind < name < lib
+        assert {q.prompt: q.order_index for q in db.get(Exercise, ex.id).questions} == want
