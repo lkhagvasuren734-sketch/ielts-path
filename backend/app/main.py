@@ -1,5 +1,4 @@
 import logging
-import os
 import time
 import uuid
 
@@ -55,16 +54,17 @@ def create_app() -> FastAPI:
         finally:
             request_id_ctx.reset(token)
 
-    # Explicitly enabled for a one-time, non-destructive preview run. The durable
-    # database claim prevents repeats across restarts or multiple instances.
-    if os.getenv("GEMINI_PREVIEW_AUTORUN") == "1":
+    # Import the prepared AI voice manifest asynchronously in staging and production.
+    # This operation fetches existing MP3 files, not generation requests.
+    if settings.environment in ("staging", "production"):
         @app.on_event("startup")
-        def start_gemini_previews():
-            from app.services import practical_samples
+        def import_practical_ai_voices():
+            from app.services import ai_voice_phrases, tts
             try:
-                practical_samples.start_once()
+                if ai_voice_phrases.configured():
+                    tts.run_in_background(ai_voice_phrases.SLUG, False)
             except Exception:
-                log.error("Gemini preview startup scheduling failed; admin generation remains available")
+                log.error("AI voice import could not be scheduled; original recordings remain available")
 
     register_error_handlers(app)
     app.include_router(api_router, prefix=settings.api_prefix)

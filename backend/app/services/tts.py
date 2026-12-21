@@ -496,7 +496,8 @@ def phrase_status(db: Session) -> dict:
     have = phrase_keys_ready(db)
     items = _all_phrases()
     ready = sum(1 for en, who in items if phrase_key(en, who) in have)
-    return {"total": len(items), "ready": ready, "none": len(items) - ready, "error": _errors.get(PHRASE_SLUG)}
+    from app.services import ai_voice_phrases
+    return {"total": len(items), "ready": ready, "none": len(items) - ready, "error": _errors.get(PHRASE_SLUG), **ai_voice_phrases.counts(db)}
 
 
 def generate_for_phrases(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
@@ -581,7 +582,7 @@ def get_clip(db: Session, key: str) -> bytes:
 def run_in_background(slug: str | None, force: bool) -> bool:
     """Start generation on a worker thread with its own DB session. False if one is already running."""
     from app.db.session import SessionLocal
-    from app.services import practical_samples
+    from app.services import ai_voice_phrases
 
     if not _running.acquire(blocking=False):
         return False
@@ -599,9 +600,8 @@ def run_in_background(slug: str | None, force: bool) -> bool:
                     generate_for_lessons(db, None, force, levels=INTERMEDIATE_LEVELS)
                 elif slug == UPPER_LEVELS_SLUG:
                     generate_for_lessons(db, None, force, levels=UPPER_LEVELS)
-                elif slug == practical_samples.SLUG:
-                    result = practical_samples.generate(db)
-                    log.info("Gemini previews completed: %s", result)
+                elif slug == ai_voice_phrases.SLUG:
+                    ai_voice_phrases.import_pending(db)
                 elif slug == PHRASE_SLUG:
                     generate_for_phrases(db, None, force)
                 elif slug == LEVELTEST_SLUG:
@@ -616,7 +616,7 @@ def run_in_background(slug: str | None, force: bool) -> bool:
 
 
 def status(db: Session) -> dict:
-    from app.services import practical_samples
+    from app.services import ai_voice_phrases
 
     rows = []
     # Never load the MP3 bytes here (the admin page polls this): ask the database for hash and size only.
@@ -633,7 +633,7 @@ def status(db: Session) -> dict:
                           "google_compatible": google_compatible, "kb": (a[1] or 0) // 1024 if a else 0})
         if parts:
             rows.append({"slug": t.slug, "title": t.title, "parts": parts, "error": _errors.get(t.slug)})
-    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "samples": samples_status(db), "phrases": phrase_status(db), "practical_previews": practical_samples.status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}
+    return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "samples": samples_status(db), "phrases": phrase_status(db), "practical_previews": ai_voice_phrases.status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}
 
 
 def get_audio(db: Session, slug: str, part: int) -> bytes:

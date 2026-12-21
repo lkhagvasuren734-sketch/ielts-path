@@ -6,7 +6,7 @@ from app.core.errors import not_found
 from app.seed.phrases_data import TOPICS
 from app.seed.phrases_scenes import SCENE_PLAN
 from app.core.errors import subscription_required
-from app.services import tts
+from app.services import ai_voice_phrases, tts
 from app.services.access import get_access_state
 from app.api.english_only import EnglishOnlyRoute
 
@@ -15,7 +15,7 @@ FREE_TOPICS = {"shop", "airport"}  # open to everybody (At the mall, At the airp
 router = APIRouter(route_class=EnglishOnlyRoute, prefix="/phrases", tags=["phrases"])
 
 
-def _topic(t: dict, have: set[str] | None = None) -> dict:
+def _topic(t: dict, have: set[str] | None = None, ai_have: set[str] | None = None) -> dict:
     out = {"slug": t["slug"], "title": t["title"], "title_mn": t["title_mn"], "scene": t["scene"], "count": len(t["sentences"])}
     if have is not None:
         plan = SCENE_PLAN.get(t["slug"]) or [(0, "")]
@@ -25,9 +25,13 @@ def _topic(t: dict, have: set[str] | None = None) -> dict:
             return max(k for k, a in enumerate(starts) if a <= i)
 
         out["pictures"] = len(plan)
-        out["sentences"] = [{"en": en, "mn": mn, "voice": who, "audio": tts.phrase_key(en, tts.phrase_voice(t["slug"], i, who)),
-                             "has_audio": tts.phrase_key(en, tts.phrase_voice(t["slug"], i, who)) in have,
-                             "pic": pic(i)} for i, (en, mn, who) in enumerate(t["sentences"])]
+        out["sentences"] = []
+        for i, (en, mn, who) in enumerate(t["sentences"]):
+            original = tts.phrase_key(en, tts.phrase_voice(t["slug"], i, who))
+            new = ai_voice_phrases.preferred_key(t["slug"], i, en, ai_have or set())
+            out["sentences"].append({"en": en, "mn": mn, "voice": who,
+                                     "audio": new or original, "has_audio": bool(new or original in have),
+                                     "pic": pic(i)})
     return out
 
 
@@ -45,7 +49,7 @@ def topic(slug: str, user: CurrentUser, db: DB) -> dict:
     t = TOPICS[idx]
     if slug not in FREE_TOPICS and not get_access_state(db, user).has_premium:
         raise subscription_required()
-    return _topic(t, tts.phrase_keys_ready(db))
+    return _topic(t, tts.phrase_keys_ready(db), ai_voice_phrases.ready_keys(db))
 
 
 @router.get("/audio/{key}")
