@@ -9,6 +9,7 @@ import { WrongAnswerFeedback } from "./WrongAnswerFeedback";
 import { AudioPlayer } from "./AudioPlayer";
 import { SpeakingInput } from "./SpeakingInput";
 import { FeedbackPanel } from "../FeedbackPanel";
+import { CdExercise } from "../cd-ielts/exercise";
 
 type Ans = { key?: string; text?: string; transcript?: string; duration_seconds?: number };
 const KEYED = new Set(["mcq", "true_false_not_given", "yes_no_not_given", "matching"]);
@@ -64,7 +65,7 @@ export function QuestionInput({ q, a, set, result, disabled }: {
   );
 }
 
-export function ExerciseView({ ex, onResult, bilingual = false }: { ex: ExercisePublic; onResult: (r: ExerciseResult) => void; bilingual?: boolean }) {
+export function ExerciseView({ ex, onResult, bilingual = false, cd = false }: { ex: ExercisePublic; onResult: (r: ExerciseResult) => void; bilingual?: boolean; cd?: boolean }) {
   const { t, pick, lang } = useI18n();
   const [answers, setAnswers] = useState<Record<string, Ans>>({});
   const [result, setResult] = useState<ExerciseResult | null>(null);
@@ -109,6 +110,43 @@ export function ExerciseView({ ex, onResult, bilingual = false }: { ex: Exercise
   }
 
   const byId = Object.fromEntries((result?.results ?? []).map((r) => [r.question_id, r]));
+
+  // IELTS course: the same screen as computer-delivered IELTS (see components/cd-ielts)
+  if (cd) {
+    const feedback = (q: QuestionPublic) => {
+      const r = byId[q.id];
+      if (!r) return null;
+      return (
+        <>
+          {r.is_correct !== null && (
+            <div className={`mt-2 rounded-[3px] border px-3 py-2 text-[0.9em] ${r.is_correct ? "border-sage-300 bg-sage-50 text-sage-700" : "border-red-200 bg-red-50 text-red-800"}`}>
+              <p className="font-semibold">{r.is_correct ? `✓ ${t("lesson.correct")}` : `✗ ${t("lesson.incorrect")}`}{!r.is_correct && r.correct_answer && <> · {t("lesson.answer")}: <strong>{r.correct_answer}</strong></>}</p>
+              {!r.is_correct && (r.feedback ? <WrongAnswerFeedback f={r.feedback} /> : (r.explanation_en || r.explanation_mn) && (
+                <p className="mt-1 text-slate-700">{r.explanation_en}{r.explanation_mn && <span className="block text-slate-500" lang="mn">{r.explanation_mn}</span>}</p>
+              ))}
+            </div>
+          )}
+          {isOpen(q) && (
+            <div className="mt-3">
+              <p className="mb-3 rounded-[3px] bg-navy-50 px-4 py-3 text-sm text-navy-800">{t("lesson.submitted")}</p>
+              {r.submission_id && <FeedbackPanel kind={q.question_type === "open_writing" ? "writing" : "speaking"} id={r.submission_id} />}
+            </div>
+          )}
+        </>
+      );
+    };
+    return (
+      <CdExercise ex={ex} answers={answers} setAnswer={(id, a) => setAnswers((prev) => ({ ...prev, [id]: a }))} result={result} busy={busy}
+        ready={ready} error={error} onSubmit={submit} onRetry={retry} feedback={feedback} labels={{ check: busy ? t("common.loading") : t("lesson.check"), retry: t("lesson.tryAgain") }}
+        audio={(ex.audio_url || ex.has_audio_transcript) ? (
+          <AudioPlayer exerciseId={ex.id} audioUrl={ex.audio_url} hasScript={ex.has_audio_transcript} hasFile={ex.has_audio_file} speedChoice={ex.speed_choice} maxPlays={ex.max_plays}
+            onPlay={(n) => { plays.current = n; }} />
+        ) : null}
+        speaking={(q, a, set, disabled) => <SpeakingInput value={a.transcript ?? ""} disabled={disabled} onChange={(v) => set({ ...a, transcript: v })}
+          onDuration={(s) => set({ ...a, duration_seconds: (a.duration_seconds ?? 0) + s })} />} />
+    );
+  }
+
   return (
     <section className="card p-5 sm:p-6">
       <div className="mb-4">

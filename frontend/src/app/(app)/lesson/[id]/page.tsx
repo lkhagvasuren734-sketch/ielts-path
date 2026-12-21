@@ -48,8 +48,9 @@ export default function LessonPage() {
   const style = SKILL_STYLE[lesson.skill];
   const completed = lesson.status === "completed" || last?.lesson_status === "completed";
 
+  const ielts = lesson.course_slug === "ielts-academic";
   const body = (
-    <div className="mx-auto max-w-3xl">
+    <div className={`mx-auto ${ielts ? "max-w-6xl" : "max-w-3xl"}`}>
       <Link href={`/learning/${lesson.course_slug}`} className="text-sm font-medium text-slate-500 hover:text-navy-800">← {lesson.module_title}</Link>
       <header className="mt-3 mb-6">
         <div className="flex flex-wrap items-center gap-2">
@@ -79,7 +80,7 @@ export default function LessonPage() {
 
       <div className="space-y-4">
         {lesson.content_blocks.map((b) => <BlockView key={b.id} b={b} />)}
-        {lesson.exercises.map((ex) => <ExerciseView key={ex.id} ex={ex} onResult={setLast} bilingual={lesson.course_slug === "general-a0" || lesson.course_slug === "general-a1"} />)}
+        {lesson.exercises.map((ex) => <ExerciseView key={ex.id} ex={ex} onResult={setLast} bilingual={lesson.course_slug === "general-a0" || lesson.course_slug === "general-a1"} cd={ielts} />)}
       </div>
 
       {last && (
