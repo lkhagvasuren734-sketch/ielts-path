@@ -98,3 +98,30 @@ def test_openai_tts_and_feedback(monkeypatch):
         monkeypatch.undo()
         get_settings.cache_clear()
 
+
+
+def test_speech_to_text(monkeypatch):
+    import pytest
+
+    from app.core.errors import AppError
+    from app.services import stt
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.headers["authorization"] == "Bearer oa-key"
+        assert b"gpt-4o-mini-transcribe" in request.content and b'name="language"' in request.content
+        return httpx.Response(200, json={"text": " I am agree with this. "})
+
+    monkeypatch.setenv("OPENAI_API_KEY", "oa-key")
+    monkeypatch.setenv("STT_PROVIDER", "openai")
+    get_settings.cache_clear()
+    try:
+        client = httpx.Client(transport=httpx.MockTransport(handler))
+        assert stt.enabled()
+        assert stt.transcribe(b"audio", "a.webm", "audio/webm", client) == "I am agree with this."
+        with pytest.raises(AppError):
+            stt.transcribe(b"", "a.webm", "audio/webm", client)
+    finally:
+        monkeypatch.undo()
+        get_settings.cache_clear()
+    with pytest.raises(AppError):
+        stt.transcribe(b"x", "a.webm", "audio/webm")  # not enabled

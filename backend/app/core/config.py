@@ -80,6 +80,8 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr | None = None  # OPENAI_API_KEY (Render env only)
     openai_model: str = "gpt-5"  # OPENAI_MODEL
     openai_tts_model: str = "gpt-4o-mini-tts"
+    stt_provider: str = "browser"  # "openai" = server-side transcription of speaking answers (STT_PROVIDER)
+    openai_stt_model: str = "gpt-4o-mini-transcribe"
     anthropic_api_key: SecretStr | None = None
     anthropic_model: str = "claude-opus-5-5"
     ai_effort: Literal["low", "medium", "high"] = "medium"

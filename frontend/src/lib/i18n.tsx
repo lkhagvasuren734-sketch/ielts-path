@@ -73,6 +73,9 @@ const dict = {
   "lesson.stop": { en: "Stop", mn: "Зогсоох" },
   "lesson.transcriptPlaceholder": { en: "Your words will appear here. You can also type your answer.",
                                     mn: "Таны хэлсэн үгс энд гарна. Мөн бичиж хариулж болно." },
+  "lesson.transcribing": { en: "Turning your recording into text…", mn: "Бичлэгийг бичвэр болгож байна…" },
+  "lesson.transcribeFailed": { en: "Could not turn the recording into text. Try again or type your answer.", mn: "Бичлэгийг бичвэр болгож чадсангүй. Дахин оролдох эсвэл бичиж хариулна уу." },
+  "lesson.micDenied": { en: "The microphone is not available. Allow it in your browser or type your answer.", mn: "Микрофон ашиглах боломжгүй байна. Браузертаа зөвшөөрөх эсвэл бичиж хариулна уу." },
 } as const;
 
 export type DictKey = keyof typeof dict;
