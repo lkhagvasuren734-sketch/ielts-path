@@ -383,7 +383,7 @@ def practical_preview_audio(sample_id: str, admin: AdminUser, db: DB) -> Respons
 def ielts_audio_generate(data: AudioGenIn, admin: AdminUser, db: DB) -> dict:
     if data.slug == practical_samples.SLUG:
         if not practical_samples.configured():
-            raise AppError("tts_not_configured", "OPENAI_API_KEY is not set", 503, "OPENAI_API_KEY тохируулаагүй байна")
+            raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")
         return {"started": tts.run_in_background(data.slug, False)}
     if not tts.configured():
         raise AppError("tts_not_configured", "GOOGLE_TTS_API_KEY is not set", 503, "GOOGLE_TTS_API_KEY тохируулаагүй байна")

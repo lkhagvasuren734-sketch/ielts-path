@@ -102,7 +102,7 @@ def test_practical_previews_use_separate_storage_and_skip_ready(monkeypatch, see
     from app.models import SpeechClip
     from app.services import practical_samples
 
-    monkeypatch.setattr(get_settings(), "openai_api_key", SecretStr("test"))
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("test"))
     specs = practical_samples.samples()
     assert len(specs) == 6 and len({s["key"] for s in specs}) == 6
     s = specs[0]
@@ -110,13 +110,33 @@ def test_practical_previews_use_separate_storage_and_skip_ready(monkeypatch, see
     db.add(SpeechClip(key=original_key, kind="phrase", data=b"original"))
     db.commit()
     calls = []
-    def mock(client, google_voice, text, rate, **kwargs):
-        calls.append((text, rate, kwargs))
+    def mock(client, spec):
+        calls.append(spec)
         return b"preview-mp3"
-    monkeypatch.setattr(practical_samples.openai_tts, "synthesize", mock)
+    monkeypatch.setattr(practical_samples, "synthesize", mock)
     assert practical_samples.generate(db, object()) == {"made": 6, "skipped": 0, "failed": 0}
-    assert len(calls) == 6 and all(c[2]["voice_override"] and c[2]["instructions_override"] for c in calls)
+    assert len(calls) == 6 and len({c["voice"] for c in calls}) == 6 and all(c["instructions"] for c in calls)
     assert practical_samples.generate(db, object()) == {"made": 0, "skipped": 6, "failed": 0}
     assert db.scalar(select(SpeechClip).where(SpeechClip.key == original_key)).data == b"original"
     assert practical_samples.status(db)["ready"] == 6
     assert practical_samples.get_audio(db, s["id"]) == b"preview-mp3"
+
+
+def test_gemini_preview_request(monkeypatch):
+    import base64
+    import httpx
+    from pydantic import SecretStr
+    from app.core.config import get_settings
+    from app.services import practical_samples
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("test"))
+    spec = practical_samples.samples()[0]
+    def handle(request):
+        import json
+        body = json.loads(request.content)
+        assert request.headers["x-goog-api-key"] == "test"
+        assert body["voice"] == {"languageCode": "en-GB", "name": "Aoede", "modelName": "gemini-2.5-flash-tts"}
+        assert body["input"]["text"] == spec["text"] and body["input"]["prompt"] == spec["instructions"]
+        assert body["audioConfig"]["audioEncoding"] == "MP3"
+        return httpx.Response(200, json={"audioContent": base64.b64encode(b"ID3test").decode()})
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        assert practical_samples.synthesize(client, spec) == b"ID3test"
