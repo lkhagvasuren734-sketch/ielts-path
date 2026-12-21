@@ -95,6 +95,19 @@ export default function IeltsAudio() {
           <p className="mt-1 text-xs text-slate-600">{t("Зөвхөн A2, B1 хичээлийн дутуу эсвэл хуучирсан аудиог үүсгэнэ. Бусад түвшин ба шалгалтыг өөрчлөхгүй.", "Only fills missing or stale A2 and B1 lesson recordings. Other levels and tests stay unchanged.")}</p>
         </div>
       )}
+      {st.lessons.by_level && (
+        <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-medium">{t("B2 + C1 ахисан шатны хичээл", "B2 + C1 upper-intermediate and advanced lessons")}</span>
+            {(["B2", "C1"] as const).map((level) => {
+              const counts = st.lessons.by_level?.[level];
+              return counts ? <Badge key={level} tone={counts.ready === counts.total ? "green" : "amber"}>{`${level}: ${counts.ready}/${counts.total} ready`}</Badge> : null;
+            })}
+            <button className="btn-primary ml-auto" disabled={!st.configured || st.running || ["B2", "C1"].every(level => { const c = st.lessons.by_level?.[level]; return c && c.ready === c.total; })} onClick={() => run("lessons-b2-c1", false)}>{t("B2 + C1 дутууг үүсгэх", "Generate B2 + C1")}</button>
+          </div>
+          <p className="mt-1 text-xs text-slate-600">{t("Зөвхөн B2, C1 хичээлийн дутуу эсвэл хуучирсан аудиог үүсгэнэ. Бусад түвшин ба шалгалтыг өөрчлөхгүй.", "Only fills missing or stale B2 and C1 lesson recordings. Other levels and tests stay unchanged.")}</p>
+        </div>
+      )}
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
         <span className="font-medium">{t("Хэрэглээний англи: өгүүлбэрийн карт", "Practical English: sentence cards")}</span>
         <Badge tone="green">{`ready ${st.phrases.ready}/${st.phrases.total}`}</Badge>

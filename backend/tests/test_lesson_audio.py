@@ -102,3 +102,27 @@ def test_intermediate_audio_batch_only_fills_a2_and_b1(seeded, db, monkeypatch):
     assert all(tts.general_lesson_level(ex) in tts.INTERMEDIATE_LEVELS
                for ex in db.scalars(select(Exercise).where(Exercise.id.in_(exercise_ids))).all())
     assert tts.generate_for_lessons(db, client, levels=tts.INTERMEDIATE_LEVELS) == {"made": 0, "skipped": expected, "failed": 0}
+
+
+def test_upper_audio_batch_only_fills_b2_and_c1(seeded, db, monkeypatch):
+    from pydantic import SecretStr
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    client = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, json={"audioContent": "SUQz"})))
+    before = tts.lesson_status(db)["by_level"]
+    expected = sum(before[level]["total"] for level in tts.UPPER_LEVELS)
+    assert expected > 0
+    result = tts.generate_for_lessons(db, client, levels=tts.UPPER_LEVELS)
+    assert result == {"made": expected, "skipped": 0, "failed": 0}
+    after = tts.lesson_status(db)["by_level"]
+    for level, counts in after.items():
+        if level in tts.UPPER_LEVELS:
+            assert counts["ready"] == counts["total"]
+        else:
+            assert counts == before[level]
+    exercise_ids = set(db.scalars(select(ExerciseAudio.exercise_id)).all())
+    assert exercise_ids
+    assert all(tts.general_lesson_level(ex) in tts.UPPER_LEVELS
+               for ex in db.scalars(select(Exercise).where(Exercise.id.in_(exercise_ids))).all())
+    assert tts.generate_for_lessons(db, client, levels=tts.UPPER_LEVELS) == {"made": 0, "skipped": expected, "failed": 0}
