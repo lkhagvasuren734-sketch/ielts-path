@@ -54,3 +54,27 @@ def test_speed_choice_only_a0_to_b1(seeded, db):
     for lvl in ("b2", "c1", "c2"):
         assert got[f"general-{lvl}"] is False
     assert got["ielts-academic"] is False
+
+
+def test_beginner_audio_batch_only_fills_a0_and_a1(seeded, db, monkeypatch):
+    from pydantic import SecretStr
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    client = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, json={"audioContent": "SUQz"})))
+    before = tts.lesson_status(db)["by_level"]
+    expected = sum(before[level]["total"] for level in tts.BEGINNER_LEVELS)
+    assert expected > 0
+    result = tts.generate_for_lessons(db, client, levels=tts.BEGINNER_LEVELS)
+    assert result == {"made": expected, "skipped": 0, "failed": 0}
+    after = tts.lesson_status(db)["by_level"]
+    for level, counts in after.items():
+        if level in tts.BEGINNER_LEVELS:
+            assert counts["ready"] == counts["total"]
+        else:
+            assert counts == before[level]
+    exercise_ids = set(db.scalars(select(ExerciseAudio.exercise_id)).all())
+    assert exercise_ids
+    assert all(tts.general_lesson_level(ex) in tts.BEGINNER_LEVELS
+               for ex in db.scalars(select(Exercise).where(Exercise.id.in_(exercise_ids))).all())
+    assert tts.generate_for_lessons(db, client, levels=tts.BEGINNER_LEVELS) == {"made": 0, "skipped": expected, "failed": 0}

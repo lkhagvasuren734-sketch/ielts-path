@@ -122,7 +122,7 @@ _extras_ok = {"ssml": True, "pron": True}  # Chirp 3 pauses (SSML) and custom pr
 
 
 def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bool, rate: float | None = None, pause_ms: int | None = None,
-                pron: list[dict] | None = None) -> bytes:
+                pron: list[dict] | None = None, *, allow_google_fallback: bool = True) -> bytes:
     if openai_tts.active():
         kid = voice == "oa:child"
         return openai_tts.synthesize(client, PHRASE_CHILD_VOICE if kid else voice, text, rate, child=kid)
@@ -131,7 +131,7 @@ def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bo
             vid = voice[3:] if voice.startswith("el:") else eleven.translate(voice)
             return eleven.synthesize(client, vid, text, pause, rate, pause_ms)
         except AppError as e:
-            if not configured_google():
+            if not allow_google_fallback or not configured_google():
                 raise
             log.warning("ElevenLabs failed (%s); using Google for this piece", e.message)
     chirp = "Chirp3-HD" in voice
@@ -170,7 +170,7 @@ def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bo
     raise AppError("tts_failed", f"Google TTS unreachable: {last}", 502, "Дуу үүсгэхэд алдаа гарлаа")
 
 
-def synthesize_part(part: dict, key: str, client: httpx.Client) -> tuple[bytes, dict[str, str]]:
+def synthesize_part(part: dict, key: str, client: httpx.Client, *, allow_google_fallback: bool = True) -> tuple[bytes, dict[str, str]]:
     turns = parse_script(part["transcript"])
     if part.get("level"):  # lesson recording: level speed, accent, a voice per character, pauses and spoken numbers
         level = part["level"]
@@ -184,14 +184,14 @@ def synthesize_part(part: dict, key: str, client: httpx.Client) -> tuple[bytes, 
             pieces = _chunks(spoken)
             for j, piece in enumerate(pieces):
                 audio += _synthesize(client, key, voices[sp], piece, pause=j == len(pieces) - 1, rate=audio_style.LEVEL_SPEED[level],
-                                     pause_ms=audio_style.LEVEL_PAUSE_MS[level], pron=pron)
+                                     pause_ms=audio_style.LEVEL_PAUSE_MS[level], pron=pron, allow_google_fallback=allow_google_fallback)
         return bytes(audio), voices
     voices = voice_map(part, turns)
     audio = bytearray()
     for sp, text in turns:
         pieces = _chunks(text)
         for j, piece in enumerate(pieces):
-            audio += _synthesize(client, key, voices[sp], piece, pause=j == len(pieces) - 1)
+            audio += _synthesize(client, key, voices[sp], piece, pause=j == len(pieces) - 1, allow_google_fallback=allow_google_fallback)
     return bytes(audio), voices
 
 
@@ -267,6 +267,17 @@ def speed_choice(course) -> bool:
 
 
 LESSON_SLUG = "lessons"  # pseudo-slug: generate the lesson / level-test exercises instead of IELTS tests
+BEGINNER_LESSONS_SLUG = "lessons-a0-a1"
+BEGINNER_LEVELS = frozenset(("A0", "A1"))
+
+
+def general_lesson_level(ex: Exercise) -> str | None:
+    """Only actual general-English course lessons qualify for a level-scoped batch."""
+    course = ex.lesson.module.course if ex.lesson is not None else None
+    if course is None or course.track.value != "general_english":
+        return None
+    lvl = course.cefr_level.value
+    return lvl if lvl in audio_style.LEVEL_SPEED else None
 
 
 def exercise_level(ex: Exercise) -> str:
@@ -284,8 +295,8 @@ def _lesson_part(ex: Exercise) -> dict:
             "level": exercise_level(ex), "key": str(ex.id)}
 
 
-def generate_for_lessons(db: Session, client: httpx.Client | None = None, force: bool = False) -> dict:
-    """Recordings for every general-English listening exercise that has a script and no uploaded studio file."""
+def generate_for_lessons(db: Session, client: httpx.Client | None = None, force: bool = False, *, levels: frozenset[str] | None = None) -> dict:
+    """Make missing script recordings, optionally only for lessons in specified general-English courses."""
     settings = get_settings()
     key = _key()
     own = client is None
@@ -295,6 +306,8 @@ def generate_for_lessons(db: Session, client: httpx.Client | None = None, force:
         exs = db.scalars(select(Exercise).where(Exercise.audio_transcript.is_not(None), Exercise.audio_transcript != "",
                                                 Exercise.audio_url.is_(None)).order_by(Exercise.created_at)).all()
         for ex in exs:
+            if levels is not None and general_lesson_level(ex) not in levels:
+                continue
             part = _lesson_part(ex)
             h = script_hash(part)
             row = db.scalar(select(ExerciseAudio).where(ExerciseAudio.exercise_id == ex.id))
@@ -302,7 +315,7 @@ def generate_for_lessons(db: Session, client: httpx.Client | None = None, force:
                 skipped += 1
                 continue
             try:
-                data, voices = synthesize_part(part, key, client)
+                data, voices = synthesize_part(part, key, client, allow_google_fallback=levels is None)
             except AppError as e:
                 failed += 1
                 _errors[LESSON_SLUG] = e.message if hasattr(e, "message") else str(e)
@@ -391,18 +404,21 @@ def lesson_status(db: Session) -> dict:
     have = {r[0]: (r[1], r[2]) for r in db.execute(select(ExerciseAudio.exercise_id, ExerciseAudio.script_hash, func.length(ExerciseAudio.data)))}
     exs = db.scalars(select(Exercise).where(Exercise.audio_transcript.is_not(None), Exercise.audio_transcript != "",
                                             Exercise.audio_url.is_(None))).all()
-    ready = stale = none = chars = kb = 0
+    totals = {"total": 0, "ready": 0, "stale": 0, "none": 0, "chars": 0, "kb": 0}
+    by_level = {level: dict(totals) for level in audio_style.LEVEL_SPEED}
     for ex in exs:
-        chars += len(ex.audio_transcript)
         a = have.get(ex.id)
-        if not a:
-            none += 1
-        elif a[0] == script_hash(_lesson_part(ex)):
-            ready += 1
-            kb += (a[1] or 0) // 1024
-        else:
-            stale += 1
-    return {"total": len(exs), "ready": ready, "stale": stale, "none": none, "chars": chars, "kb": kb, "error": _errors.get(LESSON_SLUG)}
+        state = "none" if not a else "ready" if a[0] == script_hash(_lesson_part(ex)) else "stale"
+        bucket = by_level.get(general_lesson_level(ex))
+        for counts in (totals, bucket):
+            if counts is None:
+                continue
+            counts["total"] += 1
+            counts["chars"] += len(ex.audio_transcript)
+            counts[state] += 1
+            if state == "ready":
+                counts["kb"] += (a[1] or 0) // 1024
+    return {**totals, "by_level": by_level, "error": _errors.get(LESSON_SLUG)}
 
 
 def get_exercise_audio(db: Session, exercise_id) -> bytes:
@@ -560,6 +576,8 @@ def run_in_background(slug: str | None, force: bool) -> bool:
                     generate_samples(db)
                 elif slug == LESSON_SLUG:
                     generate_for_lessons(db, None, force)
+                elif slug == BEGINNER_LESSONS_SLUG:
+                    generate_for_lessons(db, None, force, levels=BEGINNER_LEVELS)
                 elif slug == PHRASE_SLUG:
                     generate_for_phrases(db, None, force)
                 elif slug == LEVELTEST_SLUG:

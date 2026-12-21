@@ -5,7 +5,9 @@ import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { Badge, errText, Notice, Section, useMn } from "./common";
 
-type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: { total: number; ready: number; stale: number; none: number; chars: number; kb: number; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
+type LessonCounts = { total: number; ready: number; stale: number; none: number; chars: number; kb: number };
+
+type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: LessonCounts & { by_level?: Record<string, LessonCounts>; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
 
 type Vo = { provider: string; key_set: boolean; voices: { total: number; female: number; male: number; child: number; voices: { name: string; g: string; accent: string; child: boolean }[] } };
 
@@ -21,7 +23,7 @@ export default function IeltsAudio() {
   }
   useEffect(() => { load(); const id = setInterval(load, 15000); return () => clearInterval(id); }, [load]);
   async function run(slug: string | null, force: boolean) {
-    try { await api.post("/admin/ielts-audio/generate", { slug, force }); setMsg({ kind: "ok", text: t("Үүсгэж эхэллээ. Хэдэн минут болно.", "Started. This takes a few minutes.") }); load(); }
+    try { const result = await api.post<{ started: boolean }>("/admin/ielts-audio/generate", { slug, force }); setMsg({ kind: "ok", text: result.started ? t("Үүсгэж эхэллээ. Хэдэн минут болно.", "Started. This takes a few minutes.") : t("Өөр бичлэг үүсгэж байна.", "Another audio batch is already running.") }); load(); }
     catch (e) { setMsg({ kind: "error", text: errText(e, mn) }); }
   }
   if (!st) return <Spinner />;
@@ -37,7 +39,7 @@ export default function IeltsAudio() {
             <span className="text-xs text-slate-500">{`${vo.voices.total} ${t("дуу", "voices")}: ${vo.voices.female} F, ${vo.voices.male} M, ${vo.voices.child} ${t("хүүхэд", "child")}`}</span>
             <button className="btn-ghost ml-auto" onClick={refreshVoices}>{t("Дуу шинэчлэх", "Refresh voices")}</button>
           </div>
-          <p className="mt-1 text-xs text-slate-600">{t("ElevenLabs дахь «My Voices»-д нэмсэн дуунуудыг ашиглана. Хүйс, аксентыг тэдний шошгоноос авна.", "Uses the voices you added to My Voices in ElevenLabs. Gender and accent come from their labels.")}</p>
+          <p className="mt-1 text-xs text-slate-600">{t("ElevenLabs-ийн «My Voices» хоосон бол үндсэн англи аялгатай дууг ашиглана. Хүйс, аялгыг шошгоноос авна.", "Uses My Voices first, or default English-accent voices if empty. Gender and accent come from their labels.")}</p>
           {vo.voices.voices.length > 0 && <p className="mt-1 text-xs text-slate-500">{vo.voices.voices.map((v) => `${v.name} (${v.g}${v.accent ? " " + v.accent : ""}${v.child ? " child" : ""})`).join(", ")}</p>}
         </div>
       )}
@@ -67,6 +69,19 @@ export default function IeltsAudio() {
         {st.lessons.error && <span className="text-red-600">{st.lessons.error}</span>}
         <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("lessons", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
       </div>
+      {st.lessons.by_level && (
+        <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-medium">{t("A0 + A1 анхан шатны хичээл", "A0 + A1 beginner lessons")}</span>
+            {(["A0", "A1"] as const).map((level) => {
+              const counts = st.lessons.by_level?.[level];
+              return counts ? <Badge key={level} tone={counts.ready === counts.total ? "green" : "amber"}>{`${level}: ${counts.ready}/${counts.total} ready`}</Badge> : null;
+            })}
+            <button className="btn-primary ml-auto" disabled={!st.configured || st.running || ["A0", "A1"].every(level => { const c = st.lessons.by_level?.[level]; return c && c.ready === c.total; })} onClick={() => run("lessons-a0-a1", false)}>{t("A0 + A1 дутууг үүсгэх", "Generate A0 + A1")}</button>
+          </div>
+          <p className="mt-1 text-xs text-slate-600">{t("Зөвхөн A0, A1 хичээлийн дутуу эсвэл хуучирсан аудиог үүсгэнэ. Бусад түвшин ба шалгалтыг өөрчлөхгүй.", "Only fills missing or stale A0 and A1 lesson recordings. Other levels and tests stay unchanged.")}</p>
+        </div>
+      )}
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
         <span className="font-medium">{t("Хэрэглээний англи: өгүүлбэрийн карт", "Practical English: sentence cards")}</span>
         <Badge tone="green">{`ready ${st.phrases.ready}/${st.phrases.total}`}</Badge>
