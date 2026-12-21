@@ -269,6 +269,8 @@ def speed_choice(course) -> bool:
 LESSON_SLUG = "lessons"  # pseudo-slug: generate the lesson / level-test exercises instead of IELTS tests
 BEGINNER_LESSONS_SLUG = "lessons-a0-a1"
 BEGINNER_LEVELS = frozenset(("A0", "A1"))
+INTERMEDIATE_LESSONS_SLUG = "lessons-a2-b1"
+INTERMEDIATE_LEVELS = frozenset(("A2", "B1"))
 
 
 def general_lesson_level(ex: Exercise) -> str | None:
@@ -578,6 +580,8 @@ def run_in_background(slug: str | None, force: bool) -> bool:
                     generate_for_lessons(db, None, force)
                 elif slug == BEGINNER_LESSONS_SLUG:
                     generate_for_lessons(db, None, force, levels=BEGINNER_LEVELS)
+                elif slug == INTERMEDIATE_LESSONS_SLUG:
+                    generate_for_lessons(db, None, force, levels=INTERMEDIATE_LEVELS)
                 elif slug == PHRASE_SLUG:
                     generate_for_phrases(db, None, force)
                 elif slug == LEVELTEST_SLUG:
