@@ -13,6 +13,7 @@ export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slu
   const audio = useRef<HTMLAudioElement | null>(null);
   const cache = useRef<Map<string, string>>(new Map());
   const touch = useRef<number | null>(null);
+  const turn = useRef(0);  // the newest request wins: an older one that is still loading must not start playing too
   const p = phrases[i];
 
   const stop = () => {
@@ -21,11 +22,13 @@ export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slu
   };
   const speak = useCallback(async (ph: Phrase, index: number) => {
     stop();
+    const mine = ++turn.current;
     if (slug) {  // recorded human/studio voice files, when added: /practical/audio/<topic>-<NN>.mp3
       try {
         const a = new Audio(`/practical/audio/${slug}-${String(index + 1).padStart(2, "0")}.mp3`);
         audio.current = a;
         await a.play();
+        if (mine !== turn.current) a.pause();
         return;
       } catch { /* no recording for this sentence: use the generated voice */ }
     }
@@ -38,14 +41,16 @@ export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slu
           url = URL.createObjectURL(await r.blob());
           cache.current.set(ph.audio, url);
         }
+        if (mine !== turn.current) return;
         const a = new Audio(url);
         audio.current = a;
         await a.play();
+        if (mine !== turn.current) a.pause();
         return;
       }
     } catch { /* fall back to the browser voice below */ }
     const synth = window.speechSynthesis;
-    if (!synth) return;
+    if (!synth || mine !== turn.current) return;
     const u = new SpeechSynthesisUtterance(ph.en);
     u.lang = "en-GB";
     u.rate = 0.9;
@@ -66,17 +71,18 @@ export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slu
 
   const go = useCallback((d: number) => { setStarted(true); setI((x) => Math.min(phrases.length - 1, Math.max(0, x + d))); }, [phrases.length]);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === " ") { e.preventDefault(); setStarted(true); void speak(phrases[i], i); } };
+    const k = (e: KeyboardEvent) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === " ") { e.preventDefault(); if (started) void speak(phrases[i], i); else setStarted(true); } };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [go, i, phrases, speak]);
+  }, [go, i, phrases, speak, started]);
 
   const onTap = (e: React.MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width;
     if (x > 0.7) go(1);
     else if (x < 0.3) go(-1);
-    else { setStarted(true); void speak(p, i); }
+    else if (started) void speak(p, i);
+    else setStarted(true);
   };
   if (!p) return null;
   const isQuestion = p.en.trim().endsWith("?");
@@ -104,7 +110,7 @@ export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slu
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
         <button className="btn-secondary" disabled={i === 0} onClick={() => go(-1)}>← Өмнөх</button>
-        <button className="btn-primary" onClick={() => { setStarted(true); void speak(p, i); }}>🔊 Дахин сонсох</button>
+        <button className="btn-primary" onClick={() => { if (started) void speak(p, i); else setStarted(true); }}>🔊 Дахин сонсох</button>
         <button className="btn-secondary" disabled={i === phrases.length - 1} onClick={() => go(1)}>Дараах →</button>
       </div>
     </div>
