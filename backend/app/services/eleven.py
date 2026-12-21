@@ -2,7 +2,7 @@
 
 The key comes from the ELEVENLABS_API_KEY environment variable only and goes in a header, never to the browser.
 The rest of the audio code keeps choosing Google voice names (gender + accent); when ElevenLabs is the active provider
-`translate()` turns such a name into one of the admin's own ElevenLabs voices of the same gender and accent."""
+`translate()` prefers the admin's saved voices, with default English-accent voices as an empty-roster fallback."""
 import hashlib
 import logging
 import re
@@ -80,15 +80,15 @@ def _entry(v: dict) -> dict | None:
     return {"id": v["voice_id"], "name": v.get("name", ""), "g": "f" if g == "female" else "m", "accent": _accent(labels), "child": child}
 
 
-def list_voices(client: httpx.Client | None = None) -> list[dict]:
-    """The voices the account may use (saved / personal ones, i.e. the admin's "My Voices")."""
+def list_voices(client: httpx.Client | None = None, *, voice_type: str = "saved") -> list[dict]:
+    """List available voices of the requested provider voice type."""
     own = client is None
     client = client or httpx.Client(timeout=30)
     out: list[dict] = []
     token = None
     try:
         for _ in range(10):
-            params = {"page_size": 100, "voice_type": "saved"}
+            params = {"page_size": 100, "voice_type": voice_type}
             if token:
                 params["next_page_token"] = token
             r = client.get(f"{BASE}/v2/voices", params=params, headers=_headers())
@@ -112,6 +112,10 @@ def list_voices(client: httpx.Client | None = None) -> list[dict]:
 
 def refresh_roster(db: Session, client: httpx.Client | None = None) -> list[dict]:
     roster = list_voices(client)
+    if not roster:
+        # New accounts may have no saved voices. Prefer built-in voices with known English accents.
+        roster = [v for v in list_voices(client, voice_type="default") if v["accent"] in ACCENTS]
+        log.info("ElevenLabs empty saved voice roster: found %s default English-accent voices", len(roster))
     settings_store.set_setting(db, ROSTER_KEY, roster, description="ElevenLabs voices used for audio")
     db.commit()
     _cache.update(roster=roster, at=time.time())
