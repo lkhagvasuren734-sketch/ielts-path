@@ -55,3 +55,10 @@
 @utility input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-navy-500 focus:ring-2 focus:ring-navy-100 focus:outline-none; }
 @utility label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
 @utility chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+
+/* Computer-delivered IELTS test screen */
+.cd-mark { background: #fff176; color: #111; border-radius: 1px; }
+.cd-mark-note { background: #ffe082; border-bottom: 2px solid #e0a800; cursor: pointer; }
+.cd-mark-note::after { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-left: 2px; vertical-align: super; background: #e0a800; clip-path: polygon(0 0, 100% 0, 100% 65%, 65% 100%, 0 100%); }
+@keyframes cd-flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+.cd-flash { animation: cd-flash 1s steps(2, start) 6; }
