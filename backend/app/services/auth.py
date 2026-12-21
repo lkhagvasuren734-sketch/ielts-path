@@ -85,14 +85,25 @@ SESSION_REPLACED = AppError("session_replaced", "This account was signed in on a
                            "Таны хаягаар өөр төхөөрөмж дээр нэвтэрсэн тул энэ холболт хаагдлаа. Дахин нэвтэрнэ үү.")
 
 
+def session_alive(db: Session, family_id: uuid.UUID) -> bool:
+    """A sign-in (token family) stays valid while one of its refresh tokens is unused and unrevoked."""
+    return db.scalar(select(RefreshToken.id).where(RefreshToken.family_id == family_id, RefreshToken.revoked_at.is_(None)).limit(1)) is not None
+
+
 def issue_tokens(db: Session, user: User, user_agent: str | None = None,
                  family_id: uuid.UUID | None = None) -> dict:
     s = get_settings()
     new_login = family_id is None
     family_id = family_id or uuid.uuid4()
     if new_login and user.role != Role.admin:
-        # One device at a time: a new sign-in signs every other session out.
-        db.execute(update(RefreshToken).where(RefreshToken.user_id == user.id, RefreshToken.revoked_at.is_(None)).values(revoked_at=utcnow()))
+        # A few devices at a time (MAX_DEVICES, default 2: phone + computer): a sign-in beyond that signs the oldest session out.
+        live = db.execute(select(RefreshToken.family_id, func.max(RefreshToken.created_at).label("last"))
+                          .where(RefreshToken.user_id == user.id, RefreshToken.revoked_at.is_(None), RefreshToken.expires_at > utcnow())
+                          .group_by(RefreshToken.family_id).order_by(func.max(RefreshToken.created_at))).all()
+        extra = len(live) - (max(1, s.max_devices) - 1)
+        if extra > 0:
+            old = [row.family_id for row in live[:extra]]
+            db.execute(update(RefreshToken).where(RefreshToken.family_id.in_(old), RefreshToken.revoked_at.is_(None)).values(revoked_at=utcnow()))
         user.active_session_id = family_id
     access, expires_in = create_access_token(user.id, user.role.value, family_id)
     raw_refresh = new_opaque_token()
@@ -113,9 +124,8 @@ def rotate_refresh(db: Session, raw_refresh: str, user_agent: str | None) -> dic
         raise invalid
     now = utcnow()
     if token.revoked_at is not None:
-        owner = db.get(User, token.user_id)
-        if owner is not None and owner.active_session_id is not None and owner.active_session_id != token.family_id:
-            raise SESSION_REPLACED  # signed out because the account signed in somewhere else
+        if not session_alive(db, token.family_id):
+            raise SESSION_REPLACED  # signed out because the account signed in on too many devices (or signed out everywhere)
         db.execute(update(RefreshToken).where(RefreshToken.family_id == token.family_id,
                                               RefreshToken.revoked_at.is_(None)).values(revoked_at=now))
         db.commit()

@@ -33,12 +33,20 @@ def get_current_user(request: Request, db: DB, creds: Annotated[HTTPAuthorizatio
     if not user or not user.is_active:
         raise _unauthorized("Account not found or disabled")
     sid = payload.get("sid")
-    if sid and user.active_session_id and str(user.active_session_id) != sid and user.role != Role.admin:
-        raise AppError("session_replaced", "This account was signed in on another device. Please sign in again.", 401,
+    if sid and user.role != Role.admin and not _session_alive(db, sid):
+        raise AppError("session_replaced", "This account was signed in on too many devices. Please sign in again.", 401,
                        "Таны хаягаар өөр төхөөрөмж дээр нэвтэрсэн тул энэ холболт хаагдлаа. Дахин нэвтэрнэ үү.")
     from app.services import mn_policy
     request.state.english_only = mn_policy.student_english_only(user)  # read by EnglishOnlyRoute
     return user
+
+
+def _session_alive(db: Session, sid: str) -> bool:
+    from app.services.auth import session_alive
+    try:
+        return session_alive(db, uuid.UUID(sid))
+    except ValueError:
+        return False
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]

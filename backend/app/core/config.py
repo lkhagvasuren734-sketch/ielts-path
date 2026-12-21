@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 15
     refresh_token_days: int = 30
+    max_devices: int = 2  # signed-in devices per student (phone + computer); a new sign-in beyond this signs the oldest out
 
     # Google OAuth (ID-token verification on the backend)
     google_client_id: str | None = None
