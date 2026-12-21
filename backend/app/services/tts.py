@@ -72,16 +72,24 @@ def _gender(label: str) -> str | None:
     return None
 
 
-def script_hash(part: dict) -> str:
+def script_hash(part: dict, *, include_provider: bool = True) -> str:
     d = {"t": part.get("transcript", ""), "v": part.get("voices") or {}, "r": SPEAKING_RATE, "p": PAUSE_MS}
     if part.get("level"):  # lesson recordings follow the audio standards (speed, accent, pauses, spoken numbers): see audio_style
         d["style"] = [3, part["level"], audio_style.LEVEL_SPEED[part["level"]], audio_style.LEVEL_PAUSE_MS[part["level"]], part.get("key")]
     if part.get("parser"):
         d["parser"] = part["parser"]  # lesson recordings: bump when speaker splitting / voice choice changes
-    if eleven.active() or openai_tts.active():
+    if include_provider and (eleven.active() or openai_tts.active()):
         d["provider"] = eleven.provider_tag() if eleven.active() else openai_tts.provider_tag()
     blob = json.dumps(d, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def compatible_google_audio(part: dict, saved_hash: str) -> bool:
+    """An existing Google recording with the exact same script/style is still usable after switching to ElevenLabs.
+
+    Keep it available when Google fallback is configured; explicit Regenerate still upgrades it.
+    """
+    return eleven.active() and configured_google() and saved_hash == script_hash(part, include_provider=False)
 
 
 def voice_map(part: dict, turns: list[tuple[str, str]]) -> dict[str, str]:
@@ -134,6 +142,10 @@ def _synthesize(client: httpx.Client, key: str, voice: str, text: str, pause: bo
             if not allow_google_fallback or not configured_google():
                 raise
             log.warning("ElevenLabs failed (%s); using Google for this piece", e.message)
+            # "el:<id>" is a provider-specific child-voice ID, not a Google voice name.
+            # The phrase key still uses the selected ID, so generated cards stay accessible.
+            if voice.startswith("el:"):
+                voice = PHRASE_CHILD_VOICE
     chirp = "Chirp3-HD" in voice
     ms = pause_ms or PAUSE_MS
     gap = f'<break time="{ms}ms"/>' if pause else ""
@@ -226,7 +238,7 @@ def generate_for_test(db: Session, test: IeltsTest, client: httpx.Client | None 
                 continue
             h = script_hash(part)
             row = db.scalar(select(IeltsAudio).where(IeltsAudio.test_id == test.id, IeltsAudio.part_index == i))
-            if row and row.script_hash == h and not force:
+            if row and not force and (row.script_hash == h or compatible_google_audio(part, row.script_hash)):
                 skipped += 1
                 continue
             data, voices = synthesize_part(part, key, client)
@@ -609,8 +621,10 @@ def status(db: Session) -> dict:
             if not p.get("transcript"):
                 continue
             a = have.get((t.id, i))
-            parts.append({"part": i, "chars": len(p["transcript"]), "state": "none" if not a else ("ready" if a[0] == script_hash(p) else "stale"),
-                          "kb": (a[1] or 0) // 1024 if a else 0})
+            google_compatible = bool(a and compatible_google_audio(p, a[0]))
+            parts.append({"part": i, "chars": len(p["transcript"]),
+                          "state": "none" if not a else ("ready" if a[0] == script_hash(p) or google_compatible else "stale"),
+                          "google_compatible": google_compatible, "kb": (a[1] or 0) // 1024 if a else 0})
         if parts:
             rows.append({"slug": t.slug, "title": t.title, "parts": parts, "error": _errors.get(t.slug)})
     return {"configured": configured(), "running": _running.locked(), "tests": rows, "lessons": lesson_status(db), "samples": samples_status(db), "phrases": phrase_status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}

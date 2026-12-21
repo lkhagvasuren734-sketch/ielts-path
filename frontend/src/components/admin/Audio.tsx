@@ -7,7 +7,7 @@ import { Badge, errText, Notice, Section, useMn } from "./common";
 
 type LessonCounts = { total: number; ready: number; stale: number; none: number; chars: number; kb: number };
 
-type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: LessonCounts & { by_level?: Record<string, LessonCounts>; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number }[] }[] };
+type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: LessonCounts & { by_level?: Record<string, LessonCounts>; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number; google_compatible?: boolean }[] }[] };
 
 type Vo = { provider: string; key_set: boolean; voices: { total: number; female: number; male: number; child: number; voices: { name: string; g: string; accent: string; child: boolean }[] } };
 
@@ -126,7 +126,7 @@ export default function IeltsAudio() {
         {st.tests.map((x) => (
           <li key={x.slug} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2">
             <span className="font-medium">{x.title}</span>
-            {x.parts.map((p) => <Badge key={p.part} tone={p.state === "ready" ? "green" : p.state === "stale" ? "amber" : "slate"}>{`${p.part + 1}: ${p.state}${p.kb ? ` ${p.kb}KB` : ""}`}</Badge>)}
+            {x.parts.map((p) => <Badge key={p.part} tone={p.state === "ready" ? "green" : p.state === "stale" ? "amber" : "slate"}>{`${p.part + 1}: ${p.state}${p.google_compatible ? " · Google" : ""}${p.kb ? ` ${p.kb}KB` : ""}`}</Badge>)}
             {x.error && <span className="text-red-600">{x.error}</span>}
             <button className="ml-auto text-xs underline" disabled={!st.configured || st.running} onClick={() => run(x.slug, true)}>{t("Дахин үүсгэх", "Regenerate")}</button>
           </li>

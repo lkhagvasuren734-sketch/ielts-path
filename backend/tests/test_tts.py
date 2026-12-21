@@ -93,3 +93,37 @@ def test_file_route_and_admin_endpoints(client, seeded, db, monkeypatch):
         assert r.headers["content-type"] == "audio/mpeg" and r.content.startswith(b"MP3")
         body = client.get(f"{BASE}/{slug}", headers=h).json()
         assert body["parts"][0]["has_file"] is True and "voices" not in body["parts"][0]
+
+
+def test_eleven_child_voice_falls_back_to_valid_google_voice(monkeypatch):
+    from app.core.errors import AppError
+
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    monkeypatch.setattr(tts.openai_tts, "active", lambda: False)
+    monkeypatch.setattr(tts.eleven, "active", lambda: True)
+    def unavailable(*args, **kwargs):
+        raise AppError("tts_failed", "ElevenLabs quota exceeded", 502, "Unavailable")
+    monkeypatch.setattr(tts.eleven, "synthesize", unavailable)
+    calls = []
+    data = tts._synthesize(_mock(calls), "k", "el:example-child-voice", "Hello!", False)
+    assert data.startswith(b"MP3")
+    assert calls[0][0] == tts.PHRASE_CHILD_VOICE
+
+
+def test_compatible_google_ielts_recording_preserved(monkeypatch, seeded, db):
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    monkeypatch.setattr(tts.openai_tts, "active", lambda: False)
+    monkeypatch.setattr(tts.eleven, "active", lambda: False)
+    test = db.scalar(select(IeltsTest).where(IeltsTest.slug == "set-01-listening-part-1"))
+    assert tts.generate_for_test(db, test, _mock([]))["made"] == 1
+    row = db.scalar(select(IeltsAudio).where(IeltsAudio.test_id == test.id))
+    old_hash, old_data = row.script_hash, row.data
+    monkeypatch.setattr(tts.eleven, "active", lambda: True)
+    calls = []
+    assert tts.generate_for_test(db, test, _mock(calls)) == {"made": 0, "skipped": 1}
+    assert not calls
+    assert row.script_hash == old_hash and row.data == old_data
+    status = next(x for x in tts.status(db)["tests"] if x["slug"] == test.slug)
+    assert status["parts"][0]["state"] == "ready"
+    assert status["parts"][0]["google_compatible"] is True
+    assert not tts.compatible_google_audio({**test.content["parts"][0], "transcript": "Changed."}, old_hash)
