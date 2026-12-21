@@ -21,10 +21,13 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedCho
   const audio = useRef<HTMLAudioElement | null>(null);
   const [speed, setSpeed] = useState(1);
   const blobUrl = useRef<string | null>(null);
+  const clip = useRef<HTMLAudioElement | null>(null);
   const left = maxPlays ? maxPlays - plays : null;
 
   useEffect(() => () => {
     if (typeof window !== "undefined") window.speechSynthesis?.cancel();
+    audio.current?.pause();  // leaving the page must stop the recording
+    clip.current?.pause();
     if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
   }, []);
 
@@ -46,6 +49,7 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedCho
           blobUrl.current = URL.createObjectURL(await r.blob());
         }
         const a = new Audio(blobUrl.current);
+        clip.current = a;
         a.playbackRate = speed;
         a.onended = () => setPlaying(false);
         a.onerror = () => setPlaying(false);

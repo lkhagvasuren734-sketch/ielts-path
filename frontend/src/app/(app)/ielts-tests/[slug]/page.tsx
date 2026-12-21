@@ -43,7 +43,7 @@ export default function IeltsTestRunner() {
   useEffect(() => {
     api.get<Test>(`/ielts-tests/${slug}`).then((t) => { setTest(t); setLeft(t.parts.map((p) => (p.minutes ?? t.minutes) * 60)); setExpired(t.parts.map(() => false)); started.current = Date.now(); }).catch(setError);
     try { const d = localStorage.getItem(`ielts-test-${slug}`); if (d) setAnswers(JSON.parse(d)); } catch { /* ignore */ }
-    return () => { window.speechSynthesis?.cancel(); recog.current?.stop(); };
+    return () => { window.speechSynthesis?.cancel(); player.current?.pause(); recog.current?.stop(); };
   }, [slug]);
 
   const set = (k: string, v: string) => setAnswers((a) => {
@@ -73,7 +73,7 @@ export default function IeltsTestRunner() {
 
   useEffect(() => {
     if (!test || left.length === 0 || expired[partI] || left[partI] > 0) return;
-    window.speechSynthesis?.cancel(); recog.current?.stop();
+    window.speechSynthesis?.cancel(); player.current?.pause(); recog.current?.stop();
     setExpired((e) => e.map((v, i) => (i === partI ? true : v)));
     if (partI < test.parts.length - 1) {
       setNotice(mn ? `Хэсэг ${partI + 1}-ийн хугацаа дууслаа. Дараагийн хэсэг рүү шилжлээ.` : `Time is up for part ${partI + 1}. Moving to the next part.`);

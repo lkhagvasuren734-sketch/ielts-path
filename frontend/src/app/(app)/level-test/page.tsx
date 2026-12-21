@@ -51,8 +51,10 @@ function Choice({ q, value, onChange }: { q: Q; value?: string; onChange: (v: st
 function Clip({ item, plays, onPlay }: { item: Listening; plays: number; onPlay: () => void }) {
   const { pick } = useI18n();
   const url = useRef<string | null>(null);
+  const player = useRef<HTMLAudioElement | null>(null);
   const [busy, setBusy] = useState(false);
   const left = 2 - plays;
+  useEffect(() => () => { player.current?.pause(); window.speechSynthesis?.cancel(); }, []);
   async function play() {
     if (left <= 0 || busy) return;
     setBusy(true);
@@ -65,6 +67,8 @@ function Clip({ item, plays, onPlay }: { item: Listening; plays: number; onPlay:
           url.current = URL.createObjectURL(await r.blob());
         }
         const a = new Audio(url.current);
+        player.current?.pause();
+        player.current = a;
         a.onended = () => setBusy(false);
         await a.play();
         return;
