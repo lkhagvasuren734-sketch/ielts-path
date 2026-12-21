@@ -111,7 +111,7 @@ export default function IeltsAudio() {
       )}
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
         <span className="font-medium">{t("Хэрэглээний англи: өгүүлбэрийн карт", "Practical English: sentence cards")}</span>
-        <Badge tone={(st.phrases.ai_ready ?? 0) === st.phrases.total ? "green" : "amber"}>{`AI Voice Generator: ${st.phrases.ai_ready ?? 0}/${st.phrases.total}`}</Badge>
+        <Badge tone={(st.phrases.ai_ready ?? 0) === st.phrases.total ? "green" : "amber"}>{`AI alternatives: ${st.phrases.ai_ready ?? 0}/${st.phrases.total}`}</Badge>
         <Badge tone="green">{`ready ${st.phrases.ready}/${st.phrases.total}`}</Badge>
         {st.phrases.none > 0 && <Badge tone="slate">{`none ${st.phrases.none}`}</Badge>}
         {st.phrases.error && <span className="text-red-600">{st.phrases.error}</span>}
@@ -124,7 +124,7 @@ export default function IeltsAudio() {
             <Badge tone={st.practical_previews.ready === st.practical_previews.total ? "green" : "amber"}>{`Samples ${st.practical_previews.ready}/${st.practical_previews.total} ready`}</Badge>
             <button className="btn-primary ml-auto" disabled={!st.practical_previews.configured || st.running || (st.phrases.ai_ready ?? 0) >= (st.phrases.ai_generated ?? 0)} onClick={() => run("practical-previews", false)}>{t("Бэлэн дууг оруулах", "Import prepared voices")}</button>
           </div>
-          <p className="mt-1 text-xs text-slate-600">{t("Шинэ дуу бэлэн болсон үед сурагчдад ашиглагдана. Хуучин дуу хадгалагдана.", "New AI Voice Generator recordings are used when available; the original recordings remain as a fallback.")}</p>
+          <p className="mt-1 text-xs text-slate-600">{t("Анхны дуу нь үндсэн сонголт. Шинэ AI дууг харьцуулж сонсох боломжтой.", "Original recordings are the default for learners. New AI recordings are retained for comparison and used only if an original is unavailable.")}</p>
           {!st.practical_previews.configured && <p className="mt-1 text-red-600">No prepared AI Voice Generator recordings.</p>}
           {st.practical_previews.error && <p className="mt-1 text-red-600">{st.practical_previews.error}</p>}
           <div className="mt-3 grid gap-3 md:grid-cols-2">

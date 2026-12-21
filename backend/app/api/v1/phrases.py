@@ -29,8 +29,10 @@ def _topic(t: dict, have: set[str] | None = None, ai_have: set[str] | None = Non
         for i, (en, mn, who) in enumerate(t["sentences"]):
             original = tts.phrase_key(en, tts.phrase_voice(t["slug"], i, who))
             new = ai_voice_phrases.preferred_key(t["slug"], i, en, ai_have or set())
+            # Use the preferred original recording; retain the alternative only if the original is missing.
+            selected = original if original in have else (new or original)
             out["sentences"].append({"en": en, "mn": mn, "voice": who,
-                                     "audio": new or original, "has_audio": bool(new or original in have),
+                                     "audio": selected, "has_audio": bool(original in have or new),
                                      "pic": pic(i)})
     return out
 
