@@ -80,7 +80,7 @@ b|These painkillers work well. Take one with water.|Эдгээр өвдөлт н
 a|Do you sell plasters and bandages?|Наалт болон боолт зардаг уу?
 b|Yes, they are on the shelf behind you.|Тийм, таны ард тавиур дээр байна.
 a|How much is it altogether?|Нийт хэд болох вэ?
-b|That's fifteen thousand tugrik.|Арван таван мянган төгрөг.
+b|That's fifteen dollars.|Арван таван доллар.
 a|Do I need to take this with food?|Энэ эмийг хоолтой хамт уух шаардлагатай юу?
 b|Yes, take it after you eat, not on an empty stomach.|Тийм ээ, хоолны дараа ууна. Өлөн элгэн дээрээ ууж болохгүй.
 b|If you don't feel better in three days, see a doctor.|Гурван өдрийн дараа дээрдэхгүй бол эмчид үзүүлээрэй.
@@ -97,14 +97,14 @@ a|Is there a monthly fee for the account?|Дансны сарын хураамж
 b|No, there are no monthly fees for students.|Үгүй, оюутнуудад сарын хураамж байхгүй.
 a|How long will it take to get my card?|Картаа хэдэн хоногт авах вэ?
 b|It will arrive by post within five working days.|Ажлын таван өдрийн дотор шуудангаар ирнэ.
-a|I'd like to deposit five hundred thousand tugrik.|Би дансандаа таван зуун мянган төгрөг хийх гэсэн юм.
+a|I'd like to deposit five hundred dollars.|Би дансандаа таван зуун доллар хийх гэсэн юм.
 b|Please fill in this deposit slip.|Энэ орлогын хуудсыг бөглөөрэй.
 a|I want to withdraw some cash, please.|Би бэлэн мөнгө авмаар байна.
 b|How much would you like to withdraw?|Хэдийг авах вэ?
 a|Could you tell me my account balance?|Миний дансны үлдэгдлийг хэлж өгөх үү?
-b|Your balance is two million three hundred thousand.|Таны үлдэгдэл хоёр сая гурван зуун мянган төгрөг байна.
+b|Your balance is two thousand three hundred dollars.|Таны үлдэгдэл хоёр мянга гурван зуун доллар байна.
 a|I'd like to transfer money abroad. What is the fee?|Би гадаад руу мөнгө шилжүүлэх гэсэн юм. Хураамж нь хэд вэ?
-b|The fee is ten thousand tugrik per transfer.|Шилжүүлэг бүрийн хураамж арван мянган төгрөг.
+b|The fee is ten dollars per transfer.|Шилжүүлэг бүрийн хураамж арван доллар.
 a|I've lost my bank card. What should I do?|Би банкны картаа гээчихлээ. Яах ёстой вэ?
 b|We will block it now and order you a new one.|Бид картыг тань одоо хааж, шинээр захиалж өгнө.
 a|How do I set up online banking?|Цахим банкны үйлчилгээнд хэрхэн бүртгүүлэх вэ?
@@ -189,8 +189,8 @@ a|Excuse me, where can I find the rice?|Уучлаарай, будаа хаан�
 b|It's in aisle three, next to the pasta.|Гуравдугаар эгнээнд, гоймонгийн хажууд байна.
 a|Do you have fresh bread today?|Өнөөдөр шинэхэн талх байна уу?
 b|Yes, the bakery section is at the back.|Тийм, талхны хэсэг хойд талд байна.
-a|How much are these apples per kilo?|Эдгээр алимын килограмм нь хэдэн төгрөг вэ?
-b|They are four thousand tugrik a kilo.|Кило нь дөрвөн мянган төгрөг.
+a|How much are these apples per kilo?|Эдгээр алимын килограмм нь хэдэн доллар вэ?
+b|They are four dollars a kilo.|Кило нь дөрвөн доллар.
 a|I'd like half a kilo of tomatoes, please.|Хагас килограмм улаан лооль өгөөч.
 b|Here you are. Anything else?|Энэ байна. Өөр юу авах вэ?
 a|Where are the frozen vegetables?|Хөлдөөсөн ногоо хаана байна вэ?
@@ -206,7 +206,7 @@ a|No, I don't. Can I get one today?|Үгүй, байхгүй. Өнөөдөр а�
 b|Yes, please fill in this short form.|Тийм, энэ богино маягтыг бөглөөрэй.
 a|Can I pay by card?|Картаар төлж болох уу?
 b|Of course. Please put your card in the machine.|Мэдээж. Картаа төхөөрөмжид хийнэ үү.
-b|Would you like a bag for five hundred tugrik?|Таван зуун төгрөгийн уут авах уу?
+b|Would you like a bag for fifty cents?|Тавин центийн уут авах уу?
 a|Yes, please. Could you pack the eggs carefully?|Тийм ээ. Өндгийг болгоомжтой савлаж өгөх үү?
 b|Here is your receipt. Thank you for shopping with us.|Энэ таны баримт. Манайд худалдан авалт хийсэнд баярлалаа.
 """),
@@ -242,7 +242,7 @@ b|Of course. Let me give you the address.|Мэдээж. Хаягийг хэль�
 a|How many bedrooms does it have?|Хэдэн унтлагын өрөөтэй вэ?
 b|It has two bedrooms, a kitchen and a bathroom.|Хоёр унтлагын өрөө, гал тогоо, ариун цэврийн өрөөтэй.
 a|How much is the rent per month?|Сарын түрээс хэд вэ?
-b|It's eight hundred thousand tugrik a month.|Сард найман зуун мянган төгрөг.
+b|It's eight hundred dollars a month.|Сард найман зуун доллар.
 a|Are the bills included in the price?|Төлбөрүүд үнэд багтсан уу?
 b|No, electricity and internet are extra.|Үгүй ээ, цахилгаан, интернэтийн төлбөр тусдаа.
 a|Is the flat furnished?|Байр тавилгатай юу?
@@ -265,8 +265,8 @@ a|Hello, I'd like to send this parcel to London.|Сайн байна уу, би 
 b|Please put it on the scale. Let me weigh it.|Жин дээр тавиарай. Би жинлэе.
 b|It weighs two kilos. Is there anything fragile inside?|Хоёр килограмм жинтэй байна. Дотор нь хагарч, эвдэрч болзошгүй зүйл бий юу?
 a|Yes, there are some glasses. Please be careful.|Тийм, шилэн аяга байгаа. Болгоомжтой байгаарай.
-a|How much does it cost to send by air mail?|Агаарын шуудангаар явуулахад хэдэн төгрөг вэ?
-b|It costs forty thousand tugrik.|Дөчин мянган төгрөг.
+a|How much does it cost to send by air mail?|Агаарын шуудангаар явуулахад хэдэн доллар вэ?
+b|It costs forty dollars.|Дөчин доллар.
 a|How long will it take to arrive?|Хэр удаан хугацаанд очих вэ?
 b|About seven to ten working days.|Ажлын долоогоос арван өдөр орчим.
 a|Is there a faster way to send it?|Илүү хурдан илгээх арга байна уу?
@@ -274,7 +274,7 @@ b|Yes, express delivery takes three days, but it costs more.|Тийм ээ, бу
 a|Could I have a tracking number, please?|Илгээмж хянах дугаар авч болох уу?
 b|Of course. It's on your receipt.|Мэдээж. Таны баримт дээр байгаа.
 a|I'd like three stamps for letters to Japan.|Япон руу илгээх захидлын гурван марк авъя.
-b|Here you are. That's six thousand tugrik.|Энэ байна. Зургаан мянган төгрөг.
+b|Here you are. That's six dollars.|Энэ байна. Зургаан доллар.
 a|Where can I post this letter?|Энэ захидлыг хаана шуудангаар илгээх вэ?
 b|The red postbox is outside, by the door.|Улаан шуудангийн хайрцаг гадаа, хаалганы дэргэд байна.
 a|I'm waiting for a parcel. Has it arrived?|Би илгээмж хүлээж байна. Ирсэн үү?
@@ -288,8 +288,8 @@ a|Thank you. That's all I need.|Баярлалаа. Миний хэрэг бүт
     _t("gym", "At the gym", "Фитнес зааланд", "gym", """
 a|Hello, I'd like to join the gym.|Сайн байна уу, би фитнес зааланд бүртгүүлэх гэсэн юм.
 b|Welcome. Would you like a monthly or a yearly membership?|Тавтай морил. Сарын эсвэл жилийн гишүүнчлэл авах уу?
-a|How much is the monthly membership?|Сарын эрх нь хэдэн төгрөг вэ?
-b|It's one hundred thousand tugrik a month.|Сард нэг зуун мянган төгрөг.
+a|How much is the monthly membership?|Сарын эрх нь хэдэн доллар вэ?
+b|It's one hundred dollars a month.|Сард нэг зуун доллар.
 a|What time does the gym open and close?|Заал хэдэн цагт нээгдэж, хэдэн цагт хаагддаг вэ?
 b|We are open from six in the morning until ten at night.|Бид өглөөний зургаагаас шөнийн арав хүртэл ажилладаг.
 a|Can I have a tour of the gym?|Заалтай танилцаж болох уу?
@@ -354,7 +354,7 @@ b|It takes about an hour, is that all right?|Нэг цаг орчим болно
 a|Can you blow-dry it and style it, please?|Үсийг минь сэнсээр хатаагаад хэлбэрт оруулж өгөх үү?
 b|Here is the mirror. Do you like it?|Толь энд байна. Таалагдаж байна уу?
 a|It looks wonderful. Thank you so much.|Гайхалтай харагдаж байна. Маш их баярлалаа.
-b|That's thirty thousand tugrik, please.|Гучин мянган төгрөг болно.
+b|That's thirty dollars, please.|Гучин доллар болно.
 a|Can I book my next appointment now?|Дараагийн цагаа одоо авч болох уу?
 b|Of course. How about next month, same day?|Мэдээж. Ирэх сард энэ өдөр байвал ямар вэ?
 """),
@@ -364,7 +364,7 @@ b|They are in stock. Would you like to add them to your basket?|Бэлэн ба�
 a|How long does delivery take?|Хүргэлт хэр удаан үргэлжлэх вэ?
 b|Standard delivery takes three to five working days.|Энгийн хүргэлт ажлын гурваас таван өдөрт хийгдэнэ.
 a|Is there a charge for delivery?|Хүргэлтийн төлбөртэй юу?
-b|Delivery is free for orders over fifty thousand tugrik.|Тавин мянган төгрөгөөс дээш захиалгад хүргэлт үнэгүй.
+b|Delivery is free for orders over fifty dollars.|Тавин доллараас дээш захиалгад хүргэлт үнэгүй.
 a|Can I pay when the parcel arrives?|Илгээмж ирэхэд төлж болох уу?
 b|Yes, you can choose cash on delivery at checkout.|Тийм ээ, тооцоо хийхдээ бараагаа хүлээн авахдаа төлөх сонголтыг сонгоно уу.
 a|I haven't received a confirmation email.|Би баталгаажуулах имэйл аваагүй байна.
