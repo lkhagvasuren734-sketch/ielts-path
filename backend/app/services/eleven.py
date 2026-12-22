@@ -160,20 +160,6 @@ def translate(google_voice: str, items: list[dict] | None = None) -> str:
     return same[idx % len(same)]["id"]
 
 
-def translate_all(voices: dict[str, str], items: list[dict] | None = None) -> dict[str, str]:
-    """Translate every speaker's Google voice, giving two speakers of one recording different voices whenever the roster allows it."""
-    items = roster() if items is None else items
-    out: dict[str, str] = {}
-    for sp, name in voices.items():
-        vid = translate(name, items)
-        if vid in out.values():
-            free = [v for v in items if v["g"] == _gender_of(name) and not v["child"] and v["id"] not in out.values()]
-            free = [v for v in free if v["accent"] == name[:5]] or free
-            vid = free[0]["id"] if free else vid
-        out[sp] = vid
-    return out
-
-
 FORMAL_USES = ("informative", "narration", "news", "educational")
 CASUAL_USES = ("conversational", "characters", "social")
 _AGE_STEP = {"child": 0, "young": 1, "adult": 2, "senior": 3}

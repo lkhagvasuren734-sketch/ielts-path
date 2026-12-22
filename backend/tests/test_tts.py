@@ -129,51 +129,63 @@ def test_compatible_google_ielts_recording_preserved(monkeypatch, seeded, db):
     assert not tts.compatible_google_audio({**test.content["parts"][0], "transcript": "Changed."}, old_hash)
 
 
-ELEVEN_ROSTER = [{"id": i, "name": i, "g": g, "accent": a, "child": False} for i, g, a in
-                 [("alice", "f", "en-GB"), ("lily", "f", "en-GB"), ("bella", "f", "en-US"), ("george", "m", "en-GB"), ("daniel", "m", "en-GB"), ("roger", "m", "en-US")]]
+def _openai(calls, limit=None):
+    import json
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if limit is not None and len(calls) >= limit:
+            return httpx.Response(400, json={"error": {"code": "insufficient_quota", "message": "secret text"}})
+        calls.append(json.loads(request.read()))
+        return httpx.Response(200, content=b"OA")
+    return httpx.Client(transport=httpx.MockTransport(handler))
 
 
-def test_ielts_sets_upgrade_pays_once_and_stops_on_error(monkeypatch, seeded, db):
-    from app.core.errors import AppError
-
+def test_ielts_sets_openai_pays_once_and_stops_on_error(monkeypatch, seeded, db):
     monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
     monkeypatch.setattr(tts.openai_tts, "active", lambda: False)
     monkeypatch.setattr(tts.eleven, "active", lambda: False)
     full = db.scalar(select(IeltsTest).where(IeltsTest.slug == "set-01-listening"))
     tts.generate_for_test(db, full, _mock([]))
     google = {r.part_index: r.data for r in db.scalars(select(IeltsAudio).where(IeltsAudio.test_id == full.id))}
+    monkeypatch.setattr(tts, "_ielts_set_tests", lambda db_, real=tts._ielts_set_tests: [t for t in real(db_) if t.content["set"] == 1])
 
-    monkeypatch.setattr(tts.eleven, "active", lambda: True)
-    monkeypatch.setattr(tts.eleven, "roster", lambda: ELEVEN_ROSTER)
-    texts, google_calls = [], []
+    monkeypatch.setattr(get_settings(), "openai_api_key", SecretStr("oa"))
+    monkeypatch.setattr(tts.eleven, "active", lambda: True)  # the site's own provider stays ElevenLabs
     turns = len(tts.parse_script(full.content["parts"][0]["transcript"]))
-
-    def limited(client, vid, text, *a, **k):  # the credits run out in the second section
-        if len(texts) >= turns:
-            raise AppError("tts_failed", "TTS: ElevenLabs returned 401 (quota_exceeded)", 502, "x")
-        texts.append(text)
-        return b"EL"
-    monkeypatch.setattr(tts.eleven, "synthesize", limited)
-    out = tts.generate_ielts_eleven(db, _mock(google_calls), sets=frozenset((1,)))
-    assert out == {"made": 1, "copied": 0, "skipped": 0, "failed": 1} and not google_calls
+    out = tts.generate_ielts_openai(db, _openai([], limit=turns))  # the credits run out in the second section
+    assert out == {"made": 1, "copied": 0, "skipped": 0, "failed": 1}
     rows = {r.part_index: r.data for r in db.scalars(select(IeltsAudio).where(IeltsAudio.test_id == full.id))}
-    assert rows[0].startswith(b"EL") and all(rows[i] == google[i] for i in (1, 2, 3))  # the rest still plays the old recording
-    assert "quota_exceeded" in tts.status(db)["ielts_eleven"]["error"]
+    assert rows[0].startswith(b"OA") and all(rows[i] == google[i] for i in (1, 2, 3))  # the rest still plays the old recording
+    assert tts.status(db)["ielts_openai"]["error"] == "OpenAI TTS returned 400 (insufficient_quota)"
 
-    monkeypatch.setattr(tts.eleven, "synthesize", lambda client, vid, text, *a, **k: b"EL")
-    assert tts.generate_ielts_eleven(db, _mock([]), sets=frozenset((1,))) == {"made": 3, "copied": 4, "skipped": 1, "failed": 0}
-    assert tts.generate_ielts_eleven(db, _mock([]), sets=frozenset((1,))) == {"made": 0, "copied": 0, "skipped": 8, "failed": 0}
-    st = tts.status(db)["ielts_eleven"]
-    assert (st["ready"], st["total"], st["first_ready"], st["first_total"], st["error"]) == (8, 96, 8, 24, None)
+    assert tts.generate_ielts_openai(db, _openai([])) == {"made": 3, "copied": 4, "skipped": 1, "failed": 0}
+    assert tts.generate_ielts_openai(db, _openai([])) == {"made": 0, "copied": 0, "skipped": 8, "failed": 0}
+    st = tts.status(db)
+    assert st["ielts_openai"] == {"configured": True, "total": 96, "ready": 8, "error": None}
+    assert all(p["state"] == "ready" for t in st["tests"] if t["slug"].startswith("set-01-") for p in t["parts"])
+    assert tts.generate_for_test(db, full, _mock([])) == {"made": 0, "skipped": 4}  # "Generate missing" does not replace them
 
 
-def test_ielts_speakers_never_share_an_eleven_voice(monkeypatch):
+def test_ielts_openai_voices_and_talks():
     from app.seed.ielts_sets import TESTS
 
     for t in TESTS:
         if t["skill"] == "listening":
             for p in t["content"]["parts"]:
-                turns = tts.parse_script(p["transcript"])
-                voices = tts.voice_map(p, turns)
-                ids = tts.eleven.translate_all({sp: voices[sp] for sp, _ in turns}, ELEVEN_ROSTER)
-                assert len(set(ids.values())) == len(ids), t["slug"]
+                voices = [v for v, _ in tts.openai_voices(p, tts.parse_script(p["transcript"])).values()]
+                assert len(set(voices)) == len(voices), t["slug"]
+    calls = []
+    talk = next(t for t in TESTS if t["slug"] == "set-10-listening")["content"]["parts"][1]  # has "Clothing:" in the middle of the talk
+    get_settings().openai_api_key, old = SecretStr("oa"), get_settings().openai_api_key
+    try:
+        tts.synthesize_ielts_openai(talk, _openai(calls))
+    finally:
+        get_settings().openai_api_key = old
+    assert {c["voice"] for c in calls} == {"marin"} and any("Clothing:" in c["input"] for c in calls)
+
+
+def test_silent_frames_match_the_clip_format():
+    clip = bytes([0xFF, 0xF3, 0x84, 0xC4]) + bytes(188)  # MPEG-2 Layer III, 24 kHz, 64 kbps
+    gap = tts.openai_tts.silence_like(clip, 480)
+    assert len(gap) == 20 * 192 and gap[:4] == bytes([0xFF, 0xF3, 0x84, 0xC4])
+    assert tts.openai_tts.silence_like(b"MP3", 400) == b""
