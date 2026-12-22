@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { LEAD_IN_SECONDS, playLeadIn } from "@/lib/leadIn";
 import { Icon } from "../icons";
 
 type Line = { speaker: string | null; text: string };
@@ -10,13 +11,16 @@ type Line = { speaker: string | null; text: string };
 /**
  * Plays the studio recording when one exists. Until recordings are uploaded, it falls back to the
  * browser's speech synthesis, with a different voice per speaker. Play count is limited (IELTS-style).
+ * With `leadIn` (IELTS lessons), every play starts with a few seconds of silence.
  */
-export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedChoice, maxPlays, onPlay }: {
-  exerciseId: string; audioUrl: string | null; hasScript: boolean; hasFile?: boolean; speedChoice?: boolean; maxPlays: number | null; onPlay?: (n: number) => void;
+export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedChoice, maxPlays, leadIn, onPlay }: {
+  exerciseId: string; audioUrl: string | null; hasScript: boolean; hasFile?: boolean; speedChoice?: boolean; maxPlays: number | null; leadIn?: boolean; onPlay?: (n: number) => void;
 }) {
   const { t } = useI18n();
   const [plays, setPlays] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [leading, setLeading] = useState(false);
+  const alive = useRef(true);
   const lines = useRef<Line[] | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const [speed, setSpeed] = useState(1);
@@ -24,31 +28,63 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedCho
   const clip = useRef<HTMLAudioElement | null>(null);
   const left = maxPlays ? maxPlays - plays : null;
 
-  useEffect(() => () => {
-    if (typeof window !== "undefined") window.speechSynthesis?.cancel();
-    audio.current?.pause();  // leaving the page must stop the recording
-    clip.current?.pause();
-    if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      if (typeof window !== "undefined") window.speechSynthesis?.cancel();
+      audio.current?.pause();  // leaving the page must stop the recording
+      clip.current?.pause();
+      if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
+    };
   }, []);
+
+  /** The lesson's recording as a local URL, downloaded once. */
+  async function loadFile() {
+    if (!blobUrl.current) {
+      const r = await fetch(`/api/backend/exercises/${exerciseId}/audio-file`, { credentials: "include" });
+      if (!r.ok) throw new Error("audio");
+      blobUrl.current = URL.createObjectURL(await r.blob());
+    }
+    return blobUrl.current;
+  }
 
   async function play() {
     if (playing || (left !== null && left <= 0)) return;
     const n = plays + 1;
     setPlays(n);
     onPlay?.(n);
-    if (audioUrl) {
+    if (leadIn) {
+      const a = new Audio();
+      clip.current = a;
+      setPlaying(true);
+      setLeading(true);
+      const silent = playLeadIn(a);
+      const file = audioUrl ? Promise.resolve(audioUrl) : hasFile ? loadFile().catch(() => null) : null;  // downloads during the silence
+      await silent;
+      const src = await file;
+      if (!alive.current) return;
+      setLeading(false);
+      if (src) {
+        try {
+          a.onended = a.onerror = () => setPlaying(false);
+          a.src = src;
+          a.playbackRate = speed;  // after src: a new source resets the speed
+          await a.play();
+          return;
+        } catch {
+          a.onended = a.onerror = null;
+          if (!alive.current) return;
+          /* fall back to the browser voice below */
+        }
+      }
+    } else if (audioUrl) {
       if (audio.current) audio.current.playbackRate = speed;
       audio.current?.play();
       return;
-    }
-    if (hasFile) {
+    } else if (hasFile) {
       try {
-        if (!blobUrl.current) {
-          const r = await fetch(`/api/backend/exercises/${exerciseId}/audio-file`, { credentials: "include" });
-          if (!r.ok) throw new Error("audio");
-          blobUrl.current = URL.createObjectURL(await r.blob());
-        }
-        const a = new Audio(blobUrl.current);
+        const a = new Audio(await loadFile());
         clip.current = a;
         a.playbackRate = speed;
         a.onended = () => setPlaying(false);
@@ -59,9 +95,12 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedCho
       } catch { setPlaying(false); /* fall back to the browser voice below */ }
     }
     if (!lines.current) {
-      const r = await api.get<{ lines: Line[] }>(`/exercises/${exerciseId}/audio-script`);
-      lines.current = r.lines;
+      try {
+        const r = await api.get<{ lines: Line[] }>(`/exercises/${exerciseId}/audio-script`);
+        lines.current = r.lines;
+      } catch (e) { setPlaying(false); throw e; }
     }
+    if (!alive.current) return;
     const synth = window.speechSynthesis;
     const voices = synth.getVoices().filter((v) => v.lang.startsWith("en"));
     const speakers = Array.from(new Set(lines.current.map((l) => l.speaker ?? "")));
@@ -87,6 +126,7 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedCho
         className="btn-accent rounded-full px-5">
         <Icon name="play" className="h-4 w-4" /> {playing ? "…" : t("lesson.listen")}
       </button>
+      {leading && <span className="text-sm text-slate-600" role="status">{t("lesson.leadIn", { n: LEAD_IN_SECONDS })}</span>}
       {speedChoice && (
         <div className="flex items-center gap-1" role="group" aria-label="Speed">
           {[0.5, 0.75, 1].map((v) => (

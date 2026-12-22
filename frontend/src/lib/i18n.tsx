@@ -64,6 +64,7 @@ const dict = {
   "lesson.submitted": { en: "Submitted. Feedback will appear in your Writing / Speaking history.",
                         mn: "Илгээгдлээ. Үнэлгээ Бичих / Ярих хэсгийн түүхэнд харагдана." },
   "lesson.listen": { en: "Play recording", mn: "Бичлэг тоглуулах" },
+  "lesson.leadIn": { en: "Get ready. The recording starts in {n} seconds.", mn: "Бэлдээрэй. Бичлэг {n} секундын дараа эхэлнэ." },
   "lesson.ttsNote": { en: "Preview voice (synthesised). Studio recordings will replace this.",
                       mn: "Түр хиймэл дуу хоолой. Студийн бичлэгээр солигдоно." },
   "lesson.playsLeft": { en: "{n} plays left", mn: "{n} удаа үлдсэн" },

@@ -139,7 +139,7 @@ export function ExerciseView({ ex, onResult, bilingual = false, cd = false }: { 
       <CdExercise ex={ex} answers={answers} setAnswer={(id, a) => setAnswers((prev) => ({ ...prev, [id]: a }))} result={result} busy={busy}
         ready={ready} error={error} onSubmit={submit} onRetry={retry} feedback={feedback} labels={{ check: busy ? t("common.loading") : t("lesson.check"), retry: t("lesson.tryAgain") }}
         audio={(ex.audio_url || ex.has_audio_transcript) ? (
-          <AudioPlayer exerciseId={ex.id} audioUrl={ex.audio_url} hasScript={ex.has_audio_transcript} hasFile={ex.has_audio_file} speedChoice={ex.speed_choice} maxPlays={ex.max_plays}
+          <AudioPlayer exerciseId={ex.id} audioUrl={ex.audio_url} hasScript={ex.has_audio_transcript} hasFile={ex.has_audio_file} speedChoice={ex.speed_choice} maxPlays={ex.max_plays} leadIn
             onPlay={(n) => { plays.current = n; }} />
         ) : null}
         speaking={(q, a, set, disabled) => <SpeakingInput value={a.transcript ?? ""} disabled={disabled} onChange={(v) => set({ ...a, transcript: v })}
