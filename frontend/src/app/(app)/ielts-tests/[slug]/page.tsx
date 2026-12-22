@@ -258,6 +258,7 @@ export default function IeltsTestRunner() {
   const introLines: Record<string, ReactNode> = {
     listening: <>
       <p>You will be listening to an audio clip during this test. You will not be permitted to pause or rewind the audio while answering the questions.</p>
+      <p>The voices in the recordings are AI-generated.</p>
       <p>The recording plays once only. It moves through all the parts by itself; the screen moves to the next part when its recording begins.</p>
     </>,
     reading: <p>The test clock will show you when there are 10 minutes and 5 minutes remaining.</p>,
