@@ -153,6 +153,8 @@ def seed_ielts(db: Session) -> None:
                 l.exercises.append(ex)
             m.lessons.append(l)
             added += 1
+    from app.seed.practice_tests import seed_practice_tests
+    added += seed_practice_tests(db, c)
     log.info("seeded IELTS course", extra=log_extra(lessons_added=added))
 
 

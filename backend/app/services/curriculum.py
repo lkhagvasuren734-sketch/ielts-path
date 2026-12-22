@@ -38,9 +38,15 @@ def ordered_lessons(course: Course, include_unpublished: bool = False) -> list[L
     return out
 
 
+PRACTICE_TEST_PREFIX = "practice-test-"  # slug of the full practice test modules in the IELTS course
+
+
 def required_previous(course: Course, lessons: list[Lesson], idx: int) -> Lesson | None:
-    """General English is one sequence. IELTS skills are independent: lessons unlock in order within a module."""
+    """General English is one sequence. IELTS skills are independent: lessons unlock in order within a module.
+    The parts of a full practice test are open from the start, so a low score in one part never blocks the rest."""
     if idx <= 0:
+        return None
+    if lessons[idx].module.slug.startswith(PRACTICE_TEST_PREFIX):
         return None
     prev = lessons[idx - 1]
     if course.track == Track.ielts_academic and prev.module_id != lessons[idx].module_id:

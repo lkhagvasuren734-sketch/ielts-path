@@ -25,6 +25,15 @@ function MnToggle({ en, mn }: { en?: string | null; mn?: string | null }) {
 
 export function BlockView({ b }: { b: ContentBlock }) {
   const items = (b.data?.items ?? []) as Record<string, string>[];
+  if (b.data?.collapsed) {
+    // a model answer: closed until the student opens it
+    return (
+      <details className="card p-5">
+        <summary className="cursor-pointer text-lg font-semibold text-navy-900">{b.heading}</summary>
+        <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-800">{b.body_en}</p>
+      </details>
+    );
+  }
   switch (b.block_type) {
     case "rule":
     case "text":

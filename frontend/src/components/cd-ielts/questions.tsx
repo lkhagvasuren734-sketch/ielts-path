@@ -271,7 +271,7 @@ export function QuestionGroups({ groups, mn, ...c }: Common & { groups: Group[];
                 if (t === "gap_fill" || t === "short") return <GapRun key={key} qs={r} title={title ? title.replace(/^\w/, (x) => x.toUpperCase()) : null} {...c} />;
                 if (t === "multi") return <Multi key={key} qs={r} {...c} />;
                 if (t === "matching") {
-                  const worded = (r[0].options ?? []).some((o) => o.text);
+                  const worded = (r[0].options ?? []).some((o) => o.text && o.text.toUpperCase() !== o.key.toUpperCase());
                   return worded ? <DragMatch key={key} qs={r} {...c} /> : <SelectMatch key={key} qs={r} {...c} />;
                 }
                 return <div key={key} className="space-y-4">{r.map((q) => <Choice key={q.n} q={q} {...c} />)}</div>;

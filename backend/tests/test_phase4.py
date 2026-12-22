@@ -232,7 +232,8 @@ def test_ielts_seed_is_additive_and_idempotent(db, seeded):
     from app.seed import run as seed_run
     from app.seed.content_ielts import IELTS_MODULES
     from app.seed.content_ielts_extra import EXTRA_LESSONS
-    expected = sum(len(m["lessons"]) for m in IELTS_MODULES) + sum(len(v) for v in EXTRA_LESSONS.values())
+    from app.seed.practice_tests import COUNT
+    expected = sum(len(m["lessons"]) for m in IELTS_MODULES) + sum(len(v) for v in EXTRA_LESSONS.values()) + 12 * COUNT  # + the full practice tests
     count = lambda: db.scalar(select(func.count()).select_from(Lesson).join(Module).join(Course)
                               .where(Course.slug == "ielts-academic"))
     assert count() == expected
