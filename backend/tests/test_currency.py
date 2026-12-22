@@ -71,7 +71,12 @@ def test_speaking_lessons_are_added_once(seeded):
     from app.models import Lesson
     from app.seed.listen_apply import add_speaking_lessons
     from app.seed.speaking_units import SPEAK
-    assert all(len(p) == 3 and all(en and mn for en, mn in p) for _t, _m, p in SPEAK.values())
+    from app.seed.speaking_units_b1 import SPEAK_B1
+    from app.seed.speaking_units_b2 import SPEAK_B2
+    from app.seed.speaking_units_c import SPEAK_C
+    allp = {**SPEAK, **SPEAK_B1, **SPEAK_B2, **SPEAK_C}
+    assert len(allp) == len(SPEAK) + len(SPEAK_B1) + len(SPEAK_B2) + len(SPEAK_C)  # no slug twice
+    assert all(len(p) == 3 and all(en and mn for en, mn in p) for _t, _m, p in allp.values())
     with SessionLocal() as db:
         first = add_speaking_lessons(db)
         db.commit()

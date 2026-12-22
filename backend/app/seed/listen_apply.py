@@ -115,9 +115,12 @@ def add_ielts_listening(db: Session) -> int:
 def add_speaking_lessons(db: Session) -> int:
     """A "Speaking: ..." lesson (record your answer) for the grammar units that had none, placed before the unit check."""
     from app.seed.speaking_units import SPEAK
+    from app.seed.speaking_units_b1 import SPEAK_B1
+    from app.seed.speaking_units_b2 import SPEAK_B2
+    from app.seed.speaking_units_c import SPEAK_C
     from app.seed.builder import speaking
     added = 0
-    for slug, (title, title_mn, prompts) in SPEAK.items():
+    for slug, (title, title_mn, prompts) in {**SPEAK, **SPEAK_B1, **SPEAK_B2, **SPEAK_C}.items():
         m = db.scalars(select(Module).where(Module.slug == slug)).first()
         if m is None or any(l.skill == S.speaking for l in m.lessons):
             continue
