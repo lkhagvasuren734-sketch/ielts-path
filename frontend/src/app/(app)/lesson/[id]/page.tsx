@@ -79,8 +79,9 @@ export default function LessonPage() {
       )}
 
       <div className="space-y-4">
-        {lesson.content_blocks.map((b) => <BlockView key={b.id} b={b} />)}
+        {lesson.content_blocks.filter((b) => !b.data?.collapsed).map((b) => <BlockView key={b.id} b={b} />)}
         {lesson.exercises.map((ex) => <ExerciseView key={ex.id} ex={ex} onResult={setLast} bilingual={lesson.course_slug === "general-a0" || lesson.course_slug === "general-a1"} cd={ielts} />)}
+        {lesson.content_blocks.filter((b) => b.data?.collapsed).map((b) => <BlockView key={b.id} b={b} />)}
       </div>
 
       {last && (

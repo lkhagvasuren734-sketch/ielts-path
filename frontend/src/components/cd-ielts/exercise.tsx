@@ -13,6 +13,9 @@ type Ans = { key?: string; text?: string; transcript?: string; duration_seconds?
 const TYPE: Record<string, string> = { mcq: "mcq", true_false_not_given: "tfng", yes_no_not_given: "ynng", matching: "matching" };
 const KEYED = new Set(Object.keys(TYPE));
 
+// a, b, c -> A, B, C; the numbers of a list of headings (i, ii, iii...) stay small, as on the test
+const shown = (q: QuestionPublic, key: string) => (q.options?.some((o) => o.key === "ii") ? key : key.toUpperCase());
+
 const wc = (t: string) => (t.trim().match(/\S+/g) ?? []).length;
 
 /**
@@ -36,23 +39,25 @@ export function CdExercise({ ex, answers, setAnswer, result, busy, ready, error,
   const num = new Map(objective.map((q, i) => [i + 1, q]));
   const qs: Q[] = objective.map((q, i) => ({
     n: i + 1, type: TYPE[q.question_type] ?? "gap_fill", prompt: q.prompt,
-    options: q.options?.map((o) => ({ key: o.key.toUpperCase(), text: o.text })),
+    options: q.options?.map((o) => ({ key: shown(q, o.key), text: o.text })),
   }));
   const flat: Record<string, string> = {};
   objective.forEach((q, i) => {
     const a = answers[q.id];
-    flat[String(i + 1)] = (KEYED.has(q.question_type) ? a?.key?.toUpperCase() : a?.text) ?? "";
+    flat[String(i + 1)] = (KEYED.has(q.question_type) ? a?.key && shown(q, a.key) : a?.text) ?? "";
   });
   const set = (k: string, v: string) => {
     const q = num.get(Number(k));
     if (!q || locked) return;
     if (KEYED.has(q.question_type)) {
-      const key = q.options?.find((o) => o.key.toUpperCase() === v)?.key;
+      const key = q.options?.find((o) => shown(q, o.key) === v)?.key;
       setAnswer(q.id, key ? { key } : {});
     } else setAnswer(q.id, { text: v });
   };
   const instr = ex.instructions_en ?? ex.instructions_mn ?? "";
-  const groups = qs.length ? groupsOf(qs, qs.length > 1 ? `Questions 1-${qs.length}: ${instr}` : `Question 1: ${instr}`) : [];
+  // a full practice test part already says which questions each instruction covers ("Questions 1-6: ...  Questions 7-13: ...")
+  const ranged = /^Questions? \d/.test(instr);
+  const groups = qs.length ? groupsOf(qs, ranged ? instr : qs.length > 1 ? `Questions 1-${qs.length}: ${instr}` : `Question 1: ${instr}`) : [];
   const answered = qs.filter((q) => flat[String(q.n)].trim()).length;
   const right = result?.results.filter((r) => r.is_correct).length;
   const go = (k: number) => {
@@ -114,7 +119,7 @@ export function CdExercise({ ex, answers, setAnswer, result, busy, ready, error,
         {typeof ex.data?.figure_svg === "string" && (
           // a map, plan or diagram the questions refer to (e.g. map labelling)
           // eslint-disable-next-line @next/next/no-img-element
-          <img alt="Map or diagram for the questions" className="mx-auto block max-h-[28rem] w-full max-w-2xl border border-[var(--cd-line)] bg-white p-2"
+          <img alt={typeof ex.data.figure_alt === "string" ? ex.data.figure_alt : "Map or diagram for the questions"} className="mx-auto block max-h-[28rem] w-full max-w-2xl border border-[var(--cd-line)] bg-white p-2"
             src={`data:image/svg+xml;utf8,${encodeURIComponent(ex.data.figure_svg)}`} />
         )}
         {ex.passage ? (
