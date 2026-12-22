@@ -30,7 +30,7 @@ function Verify() {
         {state === "working" && <p className="text-sm text-slate-600">{mn ? "Шалгаж байна…" : "Checking…"}</p>}
         {state === "ok" && (
           <>
-            <p role="status" className="rounded-xl bg-sage-50 px-4 py-3 text-sm text-sage-700">{mn ? "Имэйл баталгаажлаа. Үнэгүй туршилт эхэллээ." : "Email verified. Your free trial has started."}</p>
+            <p role="status" className="rounded-xl bg-sage-50 px-4 py-3 text-sm text-sage-700">{mn ? "Имэйл баталгаажлаа. Одоо суралцаж эхлээрэй." : "Email verified. You can start learning now."}</p>
             <Link href="/dashboard" className="btn-primary inline-block px-6 py-3">{mn ? "Суралцаж эхлэх" : "Start learning"}</Link>
           </>
         )}

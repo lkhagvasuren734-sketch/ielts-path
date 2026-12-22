@@ -46,6 +46,14 @@ services:
         sync: false
       - key: AI_DAILY_LIMIT_PER_USER
         value: "15"
+      # Email (account verification, password reset): paste the Brevo key and the verified sender in the Render dashboard
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+      # Public address of the website; links inside emails point here. Change it when you move to your own domain.
+      - key: FRONTEND_URL
+        value: https://ielts-path-web.onrender.com
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD

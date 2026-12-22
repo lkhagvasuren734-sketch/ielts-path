@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import { useMe } from "@/lib/me";
 import { errText, fmtDate, Notice, Section, useMn } from "./common";
 
 type Platform = { trial_enabled: boolean; trial_hours: number; price_mnt: number; duration_days: number };
@@ -36,6 +37,7 @@ export function PlatformSettings() {
         </div>
       </Section>
       <PlanPrices />
+      <EmailCheck />
     </form>
   );
 }
@@ -63,6 +65,45 @@ function PlanPrices() {
         ))}
       </div>
       {msg && <div className="mt-3"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
+    </Section></div>
+  );
+}
+
+type EmailStatus = { enabled: boolean; provider: string | null; sender: string | null; link_base: string; links_ok: boolean };
+
+function EmailCheck() {
+  const { mn, t } = useMn();
+  const { me } = useMe();
+  const [s, setS] = useState<EmailStatus | null>(null);
+  const [to, setTo] = useState<string | null>(null);
+  const [msg, setMsg] = useState<Msg>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { api.get<EmailStatus>("/admin/email").then(setS).catch((err) => setMsg({ kind: "error", text: errText(err, mn) })); }, [mn]);
+  const address = to ?? me?.user.email ?? "";
+  async function send() {
+    setBusy(true);
+    setMsg(null);
+    try {
+      const r = await api.post<{ ok: boolean; error: string | null }>("/admin/email/test", { to: address });
+      setMsg(r.ok ? { kind: "ok", text: t("Илгээгдлээ. Имэйлээ (spam хавтсыг оролцуулан) шалгана уу.", "Sent. Check the inbox, and the spam folder.") }
+        : { kind: "error", text: t(`Илгээж чадсангүй: ${r.error}`, `Not sent: ${r.error}`) });
+    } catch (err) { setMsg({ kind: "error", text: errText(err, mn) }); }
+    finally { setBusy(false); }
+  }
+  return (
+    <div className="mt-6"><Section title={t("Имэйл илгээлт", "Email sending")}>
+      <div className="space-y-3 text-sm">
+        {s && !s.enabled && <Notice kind="error">{t("Имэйл тохируулаагүй байна. Render дээр ielts-path-api → Environment хэсэгт BREVO_API_KEY, BREVO_SENDER_EMAIL-ийг оруулна уу.", "Email is not set up. In Render, open ielts-path-api → Environment and add BREVO_API_KEY and BREVO_SENDER_EMAIL.")}</Notice>}
+        {s?.enabled && <p className="text-slate-600">{t("Илгээгч", "Sender")}: <span className="font-medium text-navy-900">{s.sender}</span> ({s.provider === "brevo" ? "Brevo" : "SMTP"})</p>}
+        {s && !s.links_ok && <Notice kind="error">{t(`Имэйл доторх холбоос ${s.link_base} руу заасан тул сурагчдад нээгдэхгүй. Render дээр FRONTEND_URL-д сайтын хаягаа оруулна уу.`, `Links in emails point to ${s.link_base}, so students can't open them. Set FRONTEND_URL in Render to your site's address.`)}</Notice>}
+        {s?.enabled && (
+          <div className="flex flex-wrap items-center gap-3">
+            <input aria-label={t("Туршилтын имэйл хүлээн авах хаяг", "Address for the test email")} type="email" className="input max-w-72" value={address} onChange={(e) => setTo(e.target.value)} />
+            <button type="button" className="btn-outline" disabled={busy || !address} onClick={send}>{busy ? t("Илгээж байна…", "Sending…") : t("Туршилтын имэйл илгээх", "Send test email")}</button>
+          </div>
+        )}
+        {msg && <Notice kind={msg.kind}>{msg.text}</Notice>}
+      </div>
     </Section></div>
   );
 }
@@ -119,6 +160,7 @@ const ACTIONS: Record<string, [string, string]> = {
   "user.block": ["Бүртгэл хаасан", "Blocked account"], "user.unblock": ["Хаалт нээсэн", "Unblocked account"],
   "settings.update": ["Тохиргоо өөрчилсөн", "Changed settings"], "announcement.send": ["Зарлал илгээсэн", "Sent announcement"],
   "bank_transfer.confirm": ["Шилжүүлэг баталгаажуулсан", "Confirmed transfer"], "bank_transfer.reject": ["Шилжүүлэг татгалзсан", "Rejected transfer"],
+  "email.test": ["Туршилтын имэйл илгээсэн", "Sent a test email"],
   "bank_settings.update": ["Дансны тохиргоо өөрчилсөн", "Changed bank account"],
   "course.update": ["Курс засварласан", "Edited course"], "module.create": ["Модуль нэмсэн", "Added module"],
   "module.update": ["Модуль засварласан", "Edited module"], "lesson.create": ["Хичээл нэмсэн", "Added lesson"],

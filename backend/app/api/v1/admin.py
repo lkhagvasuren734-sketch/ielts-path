@@ -5,15 +5,18 @@ Every route requires an admin account. Every change writes an entry to the admin
 import uuid
 from typing import Any, Literal
 
-from fastapi import APIRouter, Query, Response
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, Query, Response
+from pydantic import BaseModel, EmailStr, Field
 
 from app.api.deps import DB, AdminUser
+from app.core import config
 from app.core.errors import AppError
+from app.core.rate_limit import rate_limit
 from app.models.enums import CEFRLevel, ContentBlockType, ExerciseType, LessonType, QuestionType, Skill
 from app.services import admin as svc
 from app.services import ai_voice_phrases, eleven, openai_tts, settings_store, tts
 from app.services import admin_content as cms
+from app.services import email as mail
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -82,6 +85,32 @@ def get_settings(admin: AdminUser, db: DB) -> dict:
 @router.put("/settings")
 def put_settings(data: SettingsIn, admin: AdminUser, db: DB) -> dict:
     return svc.update_platform_settings(db, admin, data.model_dump())
+
+
+# --- email check -----------------------------------------------------------------------------------
+class EmailTestIn(BaseModel):
+    to: EmailStr
+
+
+@router.get("/email")
+def email_status(admin: AdminUser) -> dict:
+    """What outgoing email is set up with. Never returns keys or passwords."""
+    s = config.get_settings()
+    brevo = bool(s.brevo_api_key and s.brevo_sender_email)
+    return {"enabled": s.email_enabled, "provider": "brevo" if brevo else "smtp" if s.email_enabled else None,
+            "sender": s.brevo_sender_email if brevo else s.smtp_from, "link_base": s.frontend_url,
+            "links_ok": "localhost" not in s.frontend_url and "127.0.0.1" not in s.frontend_url}
+
+
+@router.post("/email/test", dependencies=[Depends(rate_limit("email_test", 5))])
+def email_test(data: EmailTestIn, admin: AdminUser, db: DB) -> dict:
+    """Send one test message now and report the provider's answer."""
+    error = mail.deliver(data.to, "IELTS PATH: туршилтын имэйл / Test email",
+                         "Энэ бол туршилтын имэйл. Имэйл илгээх тохиргоо ажиллаж байна.\n\n---\n"
+                         f"This is a test email. Email sending works.\n\n{config.get_settings().frontend_url}")
+    svc.audit(db, admin, "email.test", details={"ok": error is None})
+    db.commit()
+    return {"ok": error is None, "error": error}
 
 
 class PlanPriceIn(BaseModel):
