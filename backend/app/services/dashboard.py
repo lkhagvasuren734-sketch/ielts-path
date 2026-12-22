@@ -26,7 +26,7 @@ def build_dashboard(db: Session, user: User) -> dict:
     except AppError:
         pass
     completed, total = (tree["completed_lessons"], tree["lesson_count"]) if tree else (0, 0)
-    recs = learning_engine.recommend(db, user, limit=3)
+    recs = learning_engine.recommend(db, user, limit=3, known=tree)
     next_lesson = recs[0] if recs else None
     streak, longest = current_streak(db, user)
     today = local_today(user)

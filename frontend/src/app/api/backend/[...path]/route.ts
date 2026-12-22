@@ -4,6 +4,9 @@ import {
   type Tokens,
 } from "@/lib/server/session";
 
+const MAX_BODY = 10 * 1024 * 1024; // the largest thing a page sends is a speaking recording (8 MB)
+const tooLarge = () => NextResponse.json({ error: { code: "too_large", message: "This file is too large.", message_mn: "Файл хэт том байна." } }, { status: 413 });
+
 /** Backend-for-frontend proxy: the browser never sees access or refresh tokens (httpOnly cookies only). */
 async function handle(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
@@ -14,7 +17,9 @@ async function handle(req: NextRequest, { params }: { params: Promise<{ path: st
 
   const url = `${BACKEND_URL}/${path.join("/")}${req.nextUrl.search}`;
   const hasBody = !["GET", "HEAD"].includes(req.method);
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return tooLarge();
   const body = hasBody ? await req.arrayBuffer() : undefined;
+  if (body && body.byteLength > MAX_BODY) return tooLarge();
   const ct = req.headers.get("content-type");
 
   const send = (access?: string) =>
@@ -31,19 +36,29 @@ async function handle(req: NextRequest, { params }: { params: Promise<{ path: st
 
   let { access, refresh } = await readTokens();
   let renewed: Tokens | null = null;
+  const unavailable = (d: { status: number; body: string }) =>
+    new NextResponse(d.body, { status: d.status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   if (!access && refresh) {
-    renewed = await refreshTokens(refresh, req);
+    const { tokens, down } = await refreshTokens(refresh, req);
+    if (down) return unavailable(down); // keep the sign-in: the API only needs a moment
+    renewed = tokens;
     access = renewed?.access_token;
   }
   let r = await send(access);
   if (r.status === 401 && refresh && !renewed) {
-    renewed = await refreshTokens(refresh, req);
+    const { tokens, down } = await refreshTokens(refresh, req);
+    if (down) return unavailable(down);
+    renewed = tokens;
     if (renewed) r = await send(renewed.access_token);
   }
 
   const res = new NextResponse(r.body, {
     status: r.status,
-    headers: { "content-type": r.headers.get("content-type") ?? "application/json" },
+    headers: {
+      "content-type": r.headers.get("content-type") ?? "application/json",
+      // Recordings say how long the browser may keep them. Everything else is personal and always fetched again.
+      "cache-control": r.ok ? (r.headers.get("cache-control") ?? "no-store") : "no-store",
+    },
   });
   if (renewed) setTokenCookies(res, renewed);
   else if (r.status === 401 && refresh) clearTokenCookies(res);

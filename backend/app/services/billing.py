@@ -30,6 +30,7 @@ from app.services.payments.gateway import GatewayError, get_gateway
 log = logging.getLogger("app.billing")
 
 MIN_CHECK_INTERVAL = timedelta(seconds=3)   # polling guard: at most one provider check per payment per 3 s
+FRESH = bank_transfer.FRESH
 FINAL = {PaymentStatus.paid, PaymentStatus.failed, PaymentStatus.cancelled, PaymentStatus.refunded}
 
 
@@ -223,7 +224,7 @@ def _activate(db: Session, p: Payment, now: datetime) -> Subscription:
 
 def verify_payment(db: Session, payment_id: uuid.UUID, source: str, force: bool = False) -> Payment:
     """Ask the provider about this payment and apply the result. Safe to call any number of times."""
-    p = db.scalar(select(Payment).where(Payment.id == payment_id).with_for_update())
+    p = db.scalar(select(Payment).where(Payment.id == payment_id).with_for_update(), execution_options=FRESH)
     if p is None:
         raise not_found("Payment")
     if p.status in FINAL:
@@ -292,7 +293,10 @@ def cancel_payment(db: Session, user: User, payment_id: uuid.UUID) -> Payment:
     p = get_user_payment(db, user, payment_id, refresh=True)  # it may have been paid a moment ago
     if p.status != PaymentStatus.pending:
         return p
-    p = db.scalar(select(Payment).where(Payment.id == payment_id).with_for_update())
+    p = db.scalar(select(Payment).where(Payment.id == payment_id).with_for_update(), execution_options=FRESH)
+    if p.status != PaymentStatus.pending:  # paid while we were asking: keep it
+        db.commit()
+        return p
     before = p.status
     p.status = PaymentStatus.cancelled
     _event(db, p, "cancelled_by_user", before)

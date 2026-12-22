@@ -1,6 +1,7 @@
 from datetime import date
 from typing import Literal
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -48,6 +49,16 @@ class ProfileUpdateIn(BaseModel):
     main_objective: LearningObjective | None = None
     reminder_time: str | None = Field(default=None, pattern=r"^[0-2][0-9]:[0-5][0-9]$")
     timezone: str | None = Field(default=None, max_length=64)
+
+    @field_validator("timezone")
+    @classmethod
+    def known_timezone(cls, v: str | None) -> str | None:
+        if v is not None:
+            try:
+                ZoneInfo(v)
+            except (KeyError, ValueError, OSError):
+                raise ValueError("Unknown timezone") from None
+        return v
 
     @field_validator("target_band")
     @classmethod

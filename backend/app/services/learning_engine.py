@@ -82,11 +82,11 @@ def course_slugs(user: User) -> list[str]:
     return slugs
 
 
-def candidate_lessons(db: Session, user: User) -> list[dict]:
+def candidate_lessons(db: Session, user: User, known: dict | None = None) -> list[dict]:
     out = []
     for slug in course_slugs(user):
         try:
-            tree = curriculum.course_tree(db, user, curriculum.load_course(db, slug))
+            tree = known if known and known["slug"] == slug else curriculum.course_tree(db, user, curriculum.load_course(db, slug))
         except AppError:
             continue
         for m in tree["modules"]:
@@ -96,8 +96,9 @@ def candidate_lessons(db: Session, user: User) -> list[dict]:
     return out
 
 
-def recommend(db: Session, user: User, limit: int = 3) -> list[dict]:
-    """Rank unlocked, unfinished lessons: extra practice first, then by skill need, then curriculum order."""
+def recommend(db: Session, user: User, limit: int = 3, known: dict | None = None) -> list[dict]:
+    """Rank unlocked, unfinished lessons: extra practice first, then by skill need, then curriculum order.
+    `known` is a course tree the caller has already built, so it isn't built twice."""
     scores = skill_profile(db, user)
     weights = adaptive.focus_weights(scores)
     extra = set(db.scalars(select(LessonProgress.lesson_id).where(
@@ -110,7 +111,7 @@ def recommend(db: Session, user: User, limit: int = 3) -> list[dict]:
         if not plan[0].passed and not plan[1].get("retake"):
             plan_hold = plan[0].lesson_id
     ranked = []
-    for i, l in enumerate(candidate_lessons(db, user)):
+    for i, l in enumerate(candidate_lessons(db, user, known)):
         if plan_id and str(l["id"]) == plan_id and not l["locked"]:
             ranked.append(((-1, 0, i), {**l, "reason": "exam_plan"}))
             continue

@@ -5,10 +5,12 @@ import uuid
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
-from app.core.errors import register_error_handlers
+from app.core.errors import error_body, register_error_handlers
 from app.core.logging import configure_logging, request_id_ctx
 
 log = logging.getLogger("app.request")
@@ -24,15 +26,19 @@ def create_app() -> FastAPI:
                         traces_sample_rate=settings.sentry_traces_sample_rate,
                         send_default_pii=False)  # never send emails, tokens or request bodies
 
+    # The API reference lists every admin endpoint, so it is only served on a developer's machine.
+    docs = settings.environment in ("development", "test")
     app = FastAPI(
         title=settings.app_name,
         version="0.1.0",
         description="IELTS Path — adaptive General English and IELTS preparation platform. "
                     "AI band estimates are never official IELTS scores.",
-        openapi_url=f"{settings.api_prefix}/openapi.json",
-        docs_url=f"{settings.api_prefix}/docs",
-        redoc_url=f"{settings.api_prefix}/redoc",
+        openapi_url=f"{settings.api_prefix}/openapi.json" if docs else None,
+        docs_url=f"{settings.api_prefix}/docs" if docs else None,
+        redoc_url=f"{settings.api_prefix}/redoc" if docs else None,
     )
+    app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)  # recordings are left as they are
+    max_body = settings.max_upload_mb * 1024 * 1024
     app.add_middleware(
         CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Authorization", "Content-Type"],
@@ -44,7 +50,12 @@ def create_app() -> FastAPI:
         token = request_id_ctx.set(rid)
         start = time.perf_counter()
         try:
-            response = await call_next(request)
+            size = request.headers.get("content-length", "")
+            if size.isdigit() and int(size) > max_body:
+                response = JSONResponse(status_code=413, content=error_body(
+                    "too_large", "This request is too large", "Илгээсэн мэдээлэл хэт том байна"))
+            else:
+                response = await call_next(request)
             ms = round((time.perf_counter() - start) * 1000, 1)
             response.headers["X-Request-ID"] = rid
             response.headers["X-Content-Type-Options"] = "nosniff"

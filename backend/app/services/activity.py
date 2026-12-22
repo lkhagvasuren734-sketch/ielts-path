@@ -10,9 +10,19 @@ from app.models import LearningActivity, LearningStreak, User
 from app.services.access import utcnow
 
 
+DEFAULT_TZ = "Asia/Ulaanbaatar"
+
+
+def user_tz(name: str | None) -> ZoneInfo:
+    """The student's timezone, or the default when the stored name isn't a real one."""
+    try:
+        return ZoneInfo(name or DEFAULT_TZ)
+    except (KeyError, ValueError, OSError):
+        return ZoneInfo(DEFAULT_TZ)
+
+
 def local_today(user: User, now: datetime | None = None) -> date:
-    tz = ZoneInfo(user.profile.timezone if user.profile and user.profile.timezone else "Asia/Ulaanbaatar")
-    return (now or utcnow()).astimezone(tz).date()
+    return (now or utcnow()).astimezone(user_tz(user.profile.timezone if user.profile else None)).date()
 
 
 def record_activity(db: Session, user: User, minutes: int = 0, lessons_completed: int = 0,

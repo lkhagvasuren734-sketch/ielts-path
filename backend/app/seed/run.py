@@ -37,7 +37,7 @@ from app.seed.vocab_modules import seed_vocab_modules
 from app.seed.content_a import A1_PRESENT_CONTINUOUS, A1_PRESENT_SIMPLE, A1_SENTENCES, A2_COMPARATIVES, A2_PAST_SIMPLE
 from app.seed.content_b import B1_CONDITIONALS, B1_PRESENT_PERFECT, B2_COMPLEX_SENTENCES, C1_ADVANCED, C2_NUANCE
 from app.seed.content_ielts import ACADEMIC_VOCAB, IELTS_MODULES, PLACEMENT
-from app.services.auth import _bootstrap_user, find_user_by_email
+from app.services.auth import _bootstrap_user, find_user_by_email, revoke_all_sessions
 from app.services.settings_store import get_setting, set_setting
 
 log = logging.getLogger("seed")
@@ -245,7 +245,11 @@ def ensure_admin(db: Session, strict: bool = True) -> None:
         db.add(user)
         db.flush()
         _bootstrap_user(db, user)
-    else:
+    elif user.role != Role.admin:
+        if not user.email_verified:
+            # Anyone could have signed up with this address: the admin password replaces theirs and signs them out.
+            user.password_hash, user.email_verified = hash_password(password), True
+            revoke_all_sessions(db, user.id)
         user.role = Role.admin
     log.info("admin ready: %s", email)
 

@@ -117,9 +117,10 @@ def _run(db: Session, target_type: AIFeedbackTarget, target_id: uuid.UUID) -> No
         db.commit()
         return
     level, band = _profile(db, target.user_id)
+    q = db.get(Question, target.question_id) if is_writing and target.question_id else None
+    db.commit()  # give the database connection back while the AI works (up to two minutes)
     try:
         if is_writing:
-            q = db.get(Question, target.question_id) if target.question_id else None
             result = provider.writing_feedback(WritingTask(
                 task_type=target.task_type, prompt=target.prompt, text=target.text, word_count=target.word_count,
                 min_words=q.min_words if q else None, learner_level=level, target_band=band))

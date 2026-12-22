@@ -15,8 +15,8 @@ Browser ──► Next.js (pages + BFF proxy, httpOnly cookies) ──► FastAP
   Mutating requests require a same-origin custom header (CSRF protection).
 - Role-based access (`student`, `admin`), entitlement checks (`trial` / `subscribed` / `expired`) enforced on the server.
 - Answer keys are never sent to students before they answer.
-- Rate limiting on auth endpoints (in-process; swap the store for Redis when running several API instances).
-- Security headers on API and web responses, structured JSON logs with request IDs and secret redaction.
+- Rate limiting on auth endpoints per address, plus per account for wrong passwords, emails and speech recognition (in-process; swap the store for Redis when running several API instances).
+- Security headers (including a content security policy in `frontend/next.config.ts`) on API and web responses, structured JSON logs with request IDs and secret redaction.
 - Google sign-in verifies the ID token signature, audience, issuer and verified email on the server.
 
 ### Payments (Phase 5 design, schema already in place)

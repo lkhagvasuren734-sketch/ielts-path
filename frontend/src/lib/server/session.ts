@@ -71,12 +71,33 @@ export function clientHeaders(req: NextRequest): Record<string, string> {
   return h;
 }
 
-export async function refreshTokens(refresh: string, req: NextRequest): Promise<Tokens | null> {
+/** `down` holds the API's answer when it could not be asked (asleep, restarting): the sign-in may still be fine. */
+export type Refreshed = { tokens: Tokens | null; down?: { status: number; body: string } };
+
+// A refresh token works once, and using it twice signs the student out (it looks like a stolen token). A page that loads
+// several things at the same moment sends the same token several times, so those requests share one refresh.
+const KEEP_MS = 30_000;
+const running = new Map<string, Promise<Refreshed>>();
+
+export function refreshTokens(refresh: string, req: NextRequest): Promise<Refreshed> {
+  let p = running.get(refresh);
+  if (!p) {
+    p = askRefresh(refresh, req);
+    running.set(refresh, p);
+    const forget = () => { running.delete(refresh); };
+    p.then((r) => { if (r.down) forget(); else setTimeout(forget, KEEP_MS).unref(); }, forget);
+  }
+  return p;
+}
+
+async function askRefresh(refresh: string, req: NextRequest): Promise<Refreshed> {
   const r = await backendFetch(`${BACKEND_URL}/auth/refresh`, {
     method: "POST",
     headers: { "content-type": "application/json", ...clientHeaders(req) },
     body: JSON.stringify({ refresh_token: refresh }),
     cache: "no-store",
   });
-  return r.ok ? ((await r.json()) as Tokens) : null;
+  if (r.ok) return { tokens: (await r.json()) as Tokens };
+  if (r.status >= 500 || r.status === 429) return { tokens: null, down: { status: r.status, body: await r.text() } };
+  return { tokens: null };
 }

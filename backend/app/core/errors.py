@@ -22,7 +22,7 @@ class AppError(Exception):
         self.details = details or {}
 
 
-def _body(code: str, message: str, message_mn: str | None = None, details=None) -> dict:
+def error_body(code: str, message: str, message_mn: str | None = None, details=None) -> dict:
     return {"error": {"code": code, "message": message, "message_mn": message_mn, "details": details,
                       "request_id": request_id_ctx.get()}}
 
@@ -30,24 +30,24 @@ def _body(code: str, message: str, message_mn: str | None = None, details=None) 
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def app_error(_: Request, exc: AppError):
-        return JSONResponse(status_code=exc.status_code, content=_body(exc.code, exc.message, exc.message_mn, exc.details))
+        return JSONResponse(status_code=exc.status_code, content=error_body(exc.code, exc.message, exc.message_mn, exc.details))
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(_: Request, exc: StarletteHTTPException):
-        return JSONResponse(status_code=exc.status_code, content=_body("http_error", str(exc.detail)),
+        return JSONResponse(status_code=exc.status_code, content=error_body("http_error", str(exc.detail)),
                             headers=getattr(exc, "headers", None))
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(_: Request, exc: RequestValidationError):
         errors = [{"loc": e.get("loc"), "msg": e.get("msg"), "type": e.get("type")} for e in exc.errors()]
         return JSONResponse(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-                            content=_body("validation_error", "Invalid request data",
+                            content=error_body("validation_error", "Invalid request data",
                                           "Оруулсан мэдээлэл буруу байна", errors))
 
     @app.exception_handler(Exception)
     async def unhandled(_: Request, exc: Exception):
         log.exception("unhandled error")
-        return JSONResponse(status_code=500, content=_body("internal_error", "Something went wrong",
+        return JSONResponse(status_code=500, content=error_body("internal_error", "Something went wrong",
                                                            "Алдаа гарлаа. Дахин оролдоно уу."))
 
 

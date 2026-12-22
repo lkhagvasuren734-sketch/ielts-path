@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.logging import log_extra
+from app.core.rate_limit import limiter, rate_limited
 from app.core.security import (
     create_access_token, hash_password, needs_rehash, new_opaque_token, sha256_hex, verify_password,
 )
@@ -19,6 +20,9 @@ from app.services.notifications import notify
 from app.services.settings_store import get_setting
 
 log = logging.getLogger("app.auth")
+
+# Wrong passwords allowed per account. The per-address limit alone can be dodged by faking or changing the address.
+LOGIN_FAILURES, LOGIN_FAILURE_WINDOW = 20, 15 * 60
 
 INVALID_LOGIN = AppError("invalid_credentials", "Email or password is incorrect", 401,
                          "Имэйл эсвэл нууц үг буруу байна")
@@ -71,8 +75,12 @@ def register(db: Session, email: str, password: str, full_name: str, language: L
 
 
 def authenticate(db: Session, email: str, password: str) -> User:
+    key = f"login-failed:{email.lower()}"
+    if limiter.reached(key, LOGIN_FAILURES, LOGIN_FAILURE_WINDOW):
+        raise rate_limited()
     user = find_user_by_email(db, email)
     if not verify_password(password, user.password_hash if user else None) or user is None:
+        limiter.hit(key, LOGIN_FAILURES, LOGIN_FAILURE_WINDOW)
         raise INVALID_LOGIN
     if not user.is_active:
         raise AppError("account_disabled", "This account is disabled", 403, "Энэ бүртгэл идэвхгүй болсон")
@@ -146,6 +154,11 @@ def revoke_refresh(db: Session, raw_refresh: str) -> None:
     db.commit()
 
 
+def revoke_all_sessions(db: Session, user_id: uuid.UUID) -> None:
+    db.execute(update(RefreshToken).where(RefreshToken.user_id == user_id, RefreshToken.revoked_at.is_(None))
+               .values(revoked_at=utcnow()))
+
+
 _jwk_client: jwt.PyJWKClient | None = None
 
 
@@ -176,6 +189,11 @@ def login_with_google(db: Session, claims: dict) -> User:
     if user is None:
         user = find_user_by_email(db, email)
         if user is not None:
+            if not user.email_verified:
+                # Nobody proved this address before, so whoever chose the password may not own it. Google has now
+                # proved the owner: drop that password and its sign-ins, or a stranger could keep a way in.
+                user.password_hash = None
+                revoke_all_sessions(db, user.id)
             user.google_sub = sub  # link Google to an existing account with the same verified email
             user.email_verified = True
         else:
