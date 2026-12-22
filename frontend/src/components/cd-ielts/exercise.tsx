@@ -111,6 +111,12 @@ export function CdExercise({ ex, answers, setAnswer, result, busy, ready, error,
 
       <div className="space-y-5 p-4 sm:p-5">
         {audio}
+        {typeof ex.data?.figure_svg === "string" && (
+          // a map, plan or diagram the questions refer to (e.g. map labelling)
+          // eslint-disable-next-line @next/next/no-img-element
+          <img alt="Map or diagram for the questions" className="mx-auto block max-h-[28rem] w-full max-w-2xl border border-[var(--cd-line)] bg-white p-2"
+            src={`data:image/svg+xml;utf8,${encodeURIComponent(ex.data.figure_svg)}`} />
+        )}
         {ex.passage ? (
           <div className="grid gap-4 lg:grid-cols-2">
             <article className="max-h-[70vh] min-w-0 overflow-y-auto border border-[var(--cd-line)] p-5">

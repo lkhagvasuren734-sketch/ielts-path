@@ -156,6 +156,27 @@ def seed_ielts(db: Session) -> None:
     log.info("seeded IELTS course", extra=log_extra(lessons_added=added))
 
 
+def apply_ielts_figures(db: Session) -> int:
+    """The IELTS course is seeded additively, so a map or diagram added to an existing exercise later is copied here."""
+    from app.seed.content_ielts_extra import EXTRA_LESSONS
+    c = db.scalar(select(Course).where(Course.slug == "ielts-academic"))
+    if c is None:
+        return 0
+    fixed = 0
+    for md in IELTS_MODULES:
+        for ld in md["lessons"] + EXTRA_LESSONS.get(md["slug"], []):
+            for ed in ld["exercises"]:
+                svg = (ed.get("data") or {}).get("figure_svg")
+                if not svg:
+                    continue
+                ex = db.scalar(select(Exercise).join(Lesson, Exercise.lesson_id == Lesson.id).join(Module, Lesson.module_id == Module.id)
+                               .where(Module.course_id == c.id, Module.slug == md["slug"], Lesson.slug == ld["slug"], Exercise.title == ed["title"]))
+                if ex is not None and (ex.data or {}).get("figure_svg") != svg:
+                    ex.data = {**(ex.data or {}), "figure_svg": svg}
+                    fixed += 1
+    return fixed
+
+
 def seed_placement(db: Session) -> None:
     if db.scalar(select(Assessment.id).where(Assessment.slug == PLACEMENT["slug"])):
         return
@@ -513,6 +534,7 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         sync_readings(db)
         stage("readings")
         seed_ielts(db)
+        apply_ielts_figures(db)
         stage("ielts")
         seed_placement(db)
         stage("placement")

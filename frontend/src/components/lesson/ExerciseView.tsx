@@ -167,6 +167,11 @@ export function ExerciseView({ ex, onResult, bilingual = false, cd = false }: { 
             onPlay={(n) => { plays.current = n; }} />
         </div>
       )}
+      {typeof ex.data?.figure_svg === "string" && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img alt="Map or diagram for the questions" className="mx-auto mb-6 block max-h-[28rem] w-full max-w-2xl rounded-xl border border-slate-200 bg-white p-2"
+          src={`data:image/svg+xml;utf8,${encodeURIComponent(ex.data.figure_svg)}`} />
+      )}
       {ex.passage && (
         <article className="mb-6 max-h-[28rem] overflow-y-auto whitespace-pre-line rounded-2xl bg-slate-50 p-5 text-[15px] leading-7 text-slate-800">
           {ex.passage}
