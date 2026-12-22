@@ -390,6 +390,7 @@ def generate_ielts_openai(db: Session, client: httpx.Client | None = None) -> di
 
 
 IELTS_ELEVEN_SLUG = "ielts-eleven"  # pseudo-slug: record the IELTS sets with ElevenLabs, within the credits left
+IELTS_ELEVEN_PAID_SLUG = "ielts-eleven-paid"  # the same, and the account's prepaid top-up may be used after the included credits
 
 
 def _eleven_pieces(part: dict) -> list[tuple[str, str, bool]]:
@@ -402,7 +403,7 @@ def _eleven_pieces(part: dict) -> list[tuple[str, str, bool]]:
 
 
 def ielts_eleven_cost(part: dict) -> int:
-    """Credits for one section: one per character sent."""
+    """The most credits one section can cost: one per character sent (API rates can be lower)."""
     return sum(len(eleven.spoken_text(text, pause)) for _, text, pause in _eleven_pieces(part))
 
 
@@ -415,8 +416,10 @@ def synthesize_ielts_eleven(part: dict, client: httpx.Client) -> tuple[bytes, di
     return audio, {sp: "el:" + vid for sp, vid in ids.items()}
 
 
-def generate_ielts_eleven(db: Session, client: httpx.Client | None = None) -> dict:
+def generate_ielts_eleven(db: Session, client: httpx.Client | None = None, *, paid: bool = False) -> dict:
     """Record the IELTS sets with ElevenLabs without going over the credits left in the billing period.
+
+    `paid` skips that limit: ElevenLabs then draws on the prepaid top-up, and the run stops when it refuses a request.
 
     A set starts only when all its missing sections fit, so no set is left with mixed voices for lack of credits. Each script is
     paid for once (single-part tests copy it), nothing falls back to Google, and old recordings stay until the new one is complete."""
@@ -438,7 +441,7 @@ def generate_ielts_eleven(db: Session, client: httpx.Client | None = None) -> di
             jobs = [(t, i, p, ielts_eleven_hash(p)) for t in tests for i, p in enumerate(t.content.get("parts", [])) if p.get("transcript")]
             missing = {h: p for _, _, p, h in jobs if not db.scalar(select(IeltsAudio.id).where(IeltsAudio.script_hash == h).limit(1))}
             cost = sum(ielts_eleven_cost(p) for p in missing.values())
-            if cost and cost > eleven.credits_left(client):
+            if not paid and cost and cost > eleven.credits_left(client):
                 result["waiting"] += 1
                 short += cost
                 continue
@@ -458,7 +461,7 @@ def generate_ielts_eleven(db: Session, client: httpx.Client | None = None) -> di
                 db.expire_all()  # do not keep the MP3s of the whole run in memory
         if short:
             left = eleven.credits_left(client)
-            _errors[IELTS_ELEVEN_SLUG] = f"{result['waiting']} sets are waiting for credits: they need {short:,}, {left:,} left"
+            _errors[IELTS_ELEVEN_SLUG] = f"{result['waiting']} sets are waiting for credits: they need up to {short:,}, {left:,} left"
         else:
             _errors.pop(IELTS_ELEVEN_SLUG, None)
     except AppError as e:
@@ -809,6 +812,8 @@ def run_in_background(slug: str | None, force: bool) -> bool:
                     generate_ielts_openai(db)
                 elif slug == IELTS_ELEVEN_SLUG:
                     generate_ielts_eleven(db)
+                elif slug == IELTS_ELEVEN_PAID_SLUG:
+                    generate_ielts_eleven(db, paid=True)
                 else:
                     generate(db, slug, force)
         finally:

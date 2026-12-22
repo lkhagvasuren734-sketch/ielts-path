@@ -256,3 +256,21 @@ def test_ielts_speakers_never_share_an_eleven_voice():
                 planned = tts.voice_map(p, turns)
                 ids = tts.eleven.translate_all({sp: planned[sp] for sp, _ in turns}, ELEVEN_ROSTER)
                 assert len(set(ids.values())) == len(ids), t["slug"]
+
+
+def test_ielts_sets_eleven_paid_run_stops_when_refused_and_continues(monkeypatch, seeded, db):
+    monkeypatch.setattr(get_settings(), "elevenlabs_api_key", SecretStr("el"))
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    monkeypatch.setattr(tts.eleven, "roster", lambda: ELEVEN_ROSTER)
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        if len(calls) > 100:
+            return httpx.Response(401, json={"detail": {"status": "quota_exceeded"}})
+        return httpx.Response(200, content=b"EL")
+    out = tts.generate_ielts_eleven(db, httpx.Client(transport=httpx.MockTransport(handler)), paid=True)
+    assert out["failed"] == 1 and out["made"] >= 1 and not any("subscription" in c or "google" in c for c in calls)
+    assert "quota_exceeded" in tts.status(db)["ielts_eleven"]["error"]
+    out2 = tts.generate_ielts_eleven(db, _Eleven(0).client(), paid=True)
+    assert out["made"] + out2["made"] == 48 and tts.status(db)["ielts_eleven"]["ready"] == 96

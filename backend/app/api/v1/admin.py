@@ -418,7 +418,7 @@ def ielts_audio_generate(data: AudioGenIn, admin: AdminUser, db: DB) -> dict:
         if not openai_tts.configured():
             raise AppError("tts_not_configured", "OPENAI_API_KEY is not set", 503, "OPENAI_API_KEY тохируулаагүй байна")
         return {"started": tts.run_in_background(data.slug, False)}
-    if data.slug == tts.IELTS_ELEVEN_SLUG:
+    if data.slug in (tts.IELTS_ELEVEN_SLUG, tts.IELTS_ELEVEN_PAID_SLUG):
         if not eleven.configured():
             raise AppError("tts_not_configured", "ELEVENLABS_API_KEY is not set", 503, "ELEVENLABS_API_KEY тохируулаагүй байна")
         if not eleven.roster():

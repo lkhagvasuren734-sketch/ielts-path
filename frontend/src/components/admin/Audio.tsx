@@ -128,9 +128,10 @@ export default function IeltsAudio() {
             <span className="font-medium">{t("IELTS тест, 1–12-р сет: ElevenLabs дуу", "IELTS tests, Sets 1–12: ElevenLabs voices")}</span>
             <Badge tone={st.ielts_eleven.ready === st.ielts_eleven.total ? "green" : "amber"}>{`ElevenLabs ${st.ielts_eleven.ready}/${st.ielts_eleven.total}`}</Badge>
             {st.ielts_eleven.error && <span className="text-red-600">{st.ielts_eleven.error}</span>}
-            <button className="btn-primary ml-auto" disabled={st.running || st.ielts_eleven.ready === st.ielts_eleven.total} onClick={() => run("ielts-eleven", false)}>{t("ElevenLabs дуугаар бичих", "Record with ElevenLabs")}</button>
+            <button className="btn-ghost ml-auto" disabled={st.running || st.ielts_eleven.ready === st.ielts_eleven.total} onClick={() => run("ielts-eleven", false)}>{t("Үлдсэн кредитэд багтааж бичих", "Record within credits left")}</button>
+            <button className="btn-primary" disabled={st.running || st.ielts_eleven.ready === st.ielts_eleven.total} onClick={() => run("ielts-eleven-paid", false)}>{t("Бүгдийг бичих (нэмэлт төлбөртэй)", "Record all (uses paid credits)")}</button>
           </div>
-          <p className="mt-1 text-xs text-slate-600">{t("Үлдсэн кредитэд бүтнээрээ багтах сетийг л бичнэ, нэмэлт төлбөр гаргахгүй. Хэсэг бүрийг нэг удаа бичээд ганц хэсгийн тестэд хуулна. Бусад сетийн хуучин бичлэг хэвээр үлдэнэ.", "Records only the sets that fit completely in the credits left, so there is no extra charge. Each section is recorded once and copied to the single-part test. Other sets keep their old recordings.")}</p>
+          <p className="mt-1 text-xs text-slate-600">{t("Эхний товч зөвхөн үлдсэн кредитэд бүтнээрээ багтах сетийг бичнэ. Хоёр дахь товч бүх сетийг бичих бөгөөд кредит дуусвал нэмж цэнэглэсэн мөнгөнөөс хасна. Хэсэг бүрийг нэг удаа бичнэ. Алдаа гарвал зогсоод, хуучин бичлэг хэвээр үлдэнэ.", "The first button records only the sets that fit completely in the credits left. The second records every set and, when the credits run out, uses your prepaid top-up. Each section is recorded once. If there is an error it stops, and old recordings stay in place.")}</p>
         </div>
       )}
       {st.ielts_openai && (
