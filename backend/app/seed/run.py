@@ -545,6 +545,9 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         stage("vocabulary")
         seed_vocab_modules(db)
         stage("vocabulary modules")
+        from app.seed.readings import sync_vocab_readings
+        sync_vocab_readings(db)
+        stage("vocabulary unit readings")
         from app.seed.core_path import sync_core_path
         sync_core_path(db)
         seed_ielts_tests(db)
