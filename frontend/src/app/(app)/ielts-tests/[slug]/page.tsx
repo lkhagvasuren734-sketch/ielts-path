@@ -8,6 +8,7 @@ import { HighlightText, type Mark } from "@/components/cd-ielts/highlight";
 import { THEMES, cdVars, type Theme } from "@/components/cd-ielts/theme";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { LEAD_IN_SECONDS, playLeadIn } from "@/lib/leadIn";
 import { useMe } from "@/lib/me";
 
 type Part = {
@@ -63,6 +64,7 @@ export default function IeltsTestRunner() {
   const [split, setSplit] = useState(50);
   const [volume, setVolume] = useState(0.8);
   const [playing, setPlaying] = useState<number | null>(null);
+  const [leading, setLeading] = useState(false);
   const [audioDone, setAudioDone] = useState(false);
   const [rec, setRec] = useState<string | null>(null);
   const player = useRef<HTMLAudioElement | null>(null);
@@ -124,8 +126,10 @@ export default function IeltsTestRunner() {
   const playPart = useCallback(async (t: Test, i: number) => {
     if (!alive.current) return;
     const part = t.parts[i];
+    let moved = false; // a failed recording can report its error twice; move on only once
     const next = () => {
-      if (!alive.current) return;
+      if (!alive.current || moved) return;
+      moved = true;
       const j = t.parts.findIndex((p, k) => k > i && p.has_audio);
       if (j >= 0) { setPartI(j); setCurrent(t.parts[j].questions[0]?.n ?? 0); body.current?.scrollTo(0, 0); void playPart(t, j); }
       else {
@@ -134,20 +138,27 @@ export default function IeltsTestRunner() {
         setNotice(mn ? "Бичлэг дууслаа. Хариултаа шалгах 2 минут байна." : "That is the end of the recording. You now have 2 minutes to check your answers.");
       }
     };
-    setPlaying(i);
-    if (part.has_file) {
+    // a few seconds of silence before each part, on one element for the whole test; the part downloads meanwhile
+    const a = player.current ?? new Audio();
+    player.current = a;
+    setPlaying(i); setLeading(true);
+    const silent = playLeadIn(a);
+    const file = part.has_file
+      ? fetch(`/api/backend/ielts-tests/${slug}/audio/${part.index}/file`, { cache: "force-cache" }).then((res) => (res.ok ? res.blob() : null)).catch(() => null)
+      : null;
+    await silent;
+    const blob = await file;
+    if (!alive.current) return;
+    setLeading(false);
+    if (blob) {
       try {
-        const res = await fetch(`/api/backend/ielts-tests/${slug}/audio/${part.index}/file`, { cache: "force-cache" });
-        if (res.ok && alive.current) {
-          const url = URL.createObjectURL(await res.blob());
-          const a = new Audio(url);
-          a.volume = volRef.current;
-          player.current = a;
-          a.onended = () => { URL.revokeObjectURL(url); next(); };
-          a.onerror = () => next();
-          await a.play().catch(() => next());
-          return;
-        }
+        const url = URL.createObjectURL(blob);
+        a.volume = volRef.current;
+        a.onended = () => { URL.revokeObjectURL(url); next(); };
+        a.onerror = () => next();
+        a.src = url;
+        await a.play().catch(() => next());
+        return;
       } catch { /* fall back to the browser voice */ }
     }
     try {
@@ -377,7 +388,7 @@ export default function IeltsTestRunner() {
               <div className="mx-auto max-w-5xl">
                 {test.skill === "listening" ? (
                   <div className="space-y-5">
-                    {playing !== null && <p className="flex items-center gap-2 text-[0.85em] text-[var(--cd-muted)]"><span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#d0021b]" />Audio is playing (Part {playing + 1})</p>}
+                    {playing !== null && <p className="flex items-center gap-2 text-[0.85em] text-[var(--cd-muted)]"><span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#d0021b]" />{leading ? `Part ${playing + 1} starts in ${LEAD_IN_SECONDS} seconds` : `Audio is playing (Part ${playing + 1})`}</p>}
                     {audioDone && <p className="text-[0.85em] text-[var(--cd-muted)]">The recording has finished.</p>}
                     {part.figure_svg && (
                       // eslint-disable-next-line @next/next/no-img-element
