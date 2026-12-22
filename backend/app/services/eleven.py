@@ -59,6 +59,21 @@ def _provider_error(r: httpx.Response) -> str:
     return f"ElevenLabs returned {r.status_code}"
 
 
+def credits_left(client: httpx.Client) -> int:
+    """Included credits left in this billing period; paid overage is never counted."""
+    try:
+        r = client.get(f"{BASE}/v1/user/subscription", headers=_headers())
+    except httpx.HTTPError as e:
+        raise AppError("eleven_failed", f"ElevenLabs unreachable: {e}", 502, "ElevenLabs-тай холбогдож чадсангүй")
+    if r.status_code != 200:
+        raise AppError("eleven_failed", f"Could not read the credits left. {_provider_error(r)}", 502, "ElevenLabs-ийн үлдэгдлийг уншиж чадсангүй")
+    try:
+        d = r.json()
+        return max(0, int(d["character_limit"]) - int(d["character_count"]))
+    except (ValueError, KeyError, TypeError):
+        raise AppError("eleven_failed", "Could not read the credits left", 502, "ElevenLabs-ийн үлдэгдлийг уншиж чадсангүй")
+
+
 def _accent(labels: dict) -> str:
     a = (labels.get("accent") or "").lower()
     for code, word in ACCENTS.items():
@@ -160,6 +175,20 @@ def translate(google_voice: str, items: list[dict] | None = None) -> str:
     return same[idx % len(same)]["id"]
 
 
+def translate_all(voices: dict[str, str], items: list[dict] | None = None) -> dict[str, str]:
+    """Translate every speaker's Google voice, giving two speakers of one recording different voices whenever the roster allows it."""
+    items = roster() if items is None else items
+    out: dict[str, str] = {}
+    for sp, name in voices.items():
+        vid = translate(name, items)
+        if vid in out.values():
+            free = [v for v in items if v["g"] == _gender_of(name) and not v["child"] and v["id"] not in out.values()]
+            free = [v for v in free if v["accent"] == name[:5]] or free
+            vid = free[0]["id"] if free else vid
+        out[sp] = vid
+    return out
+
+
 FORMAL_USES = ("informative", "narration", "news", "educational")
 CASUAL_USES = ("conversational", "characters", "social")
 _AGE_STEP = {"child": 0, "young": 1, "adult": 2, "senior": 3}
@@ -203,14 +232,20 @@ def child_voice(items: list[dict] | None = None) -> str | None:
     return kids[0]["id"] if kids else None
 
 
-def synthesize(client: httpx.Client, voice_id: str, text: str, pause: bool, rate: float | None = None, pause_ms: int | None = None) -> bytes:
+def spoken_text(text: str, pause: bool, pause_ms: int | None = None) -> str:
+    """The text sent to ElevenLabs. Every character of it is billed, the pause mark included."""
+    return f"{text} <break time=\"{min(3000, pause_ms or 700) / 1000:.1f}s\" />" if pause else text
+
+
+def synthesize(client: httpx.Client, voice_id: str, text: str, pause: bool, rate: float | None = None, pause_ms: int | None = None, *,
+               output_format: str = "mp3_44100_128") -> bytes:
     speed = max(0.7, min(1.2, float(rate or 1.0)))
-    body_text = f"{text} <break time=\"{min(3000, pause_ms or 700) / 1000:.1f}s\" />" if pause else text
+    body_text = spoken_text(text, pause, pause_ms)
     body = {"text": body_text, "model_id": MODEL, "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "speed": speed}}
     last: Exception | None = None
     for attempt in range(3):
         try:
-            r = client.post(f"{BASE}/v1/text-to-speech/{voice_id}", params={"output_format": "mp3_44100_128"}, json=body, headers=_headers())
+            r = client.post(f"{BASE}/v1/text-to-speech/{voice_id}", params={"output_format": output_format}, json=body, headers=_headers())
             if r.status_code in (429, 500, 503) and attempt < 2:
                 time.sleep(1 + attempt)
                 continue
