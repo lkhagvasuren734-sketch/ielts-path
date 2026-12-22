@@ -128,6 +128,25 @@ function Radio({ checked, onChange, name, label, letter, onFocus }: { checked: b
 function Choice({ q, answers, set, focusQ, current }: Common & { q: Q }) {
   const v = answers[String(q.n)] ?? "";
   const tf = q.type === "tfng" || q.type === "ynng";
+  // bare letters (map or plan labelling): one row of letters, as on the test, not "A  A"
+  const bare = !tf && !!q.options?.length && q.options.every((o) => o.text.trim().toUpperCase() === o.key.toUpperCase());
+  if (bare) {
+    return (
+      <div id={`q-${q.n}`} className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-[3px] py-1 ${current === q.n ? "bg-[var(--cd-current)]" : ""}`}>
+        <p className="min-w-[10em]"><b className="mr-2">{q.n}</b>{q.prompt}</p>
+        <div id={`qi-${q.n}`} tabIndex={-1} className="flex flex-wrap gap-1" role="radiogroup" aria-label={`Question ${q.n}`}>
+          {q.options!.map((o) => (
+            <label key={o.key} className={`flex cursor-pointer items-center gap-1.5 rounded-[3px] px-2 py-1 hover:bg-[var(--cd-hover)] ${v === o.key ? "bg-[var(--cd-selected)]" : ""}`}>
+              <input type="radio" name={`q${q.n}`} checked={v === o.key} onFocus={() => focusQ(q.n)}
+                onChange={() => { focusQ(q.n); set(String(q.n), o.key); }} onClick={() => v === o.key && set(String(q.n), "")}
+                className="h-[1em] w-[1em] accent-[var(--cd-accent)]" />
+              <b>{o.key}</b>
+            </label>
+          ))}
+        </div>
+      </div>
+    );
+  }
   return (
     <div id={`q-${q.n}`} className={`space-y-1 rounded-[3px] py-1 ${current === q.n ? "bg-[var(--cd-current)]" : ""}`}>
       <p><b className="mr-2">{q.n}</b>{q.prompt}</p>

@@ -2,6 +2,29 @@
 from app.models.enums import ContentBlockType as B, ExerciseType as E, LessonType as LT, Skill as S
 from app.seed.builder import fix, gap, mcq, speaking, tfng, writing
 
+MUSEUM_MAP = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 440' font-family='Arial, sans-serif' font-size='16'>
+<rect width='640' height='440' fill='#ffffff'/>
+<text x='320' y='28' text-anchor='middle' font-size='18' font-weight='bold' fill='#1d1f21'>City Museum: ground floor</text>
+<rect x='60' y='48' width='520' height='330' fill='#f7f7f2' stroke='#333' stroke-width='4'/>
+<rect x='60' y='48' width='170' height='110' fill='#e8eef7' stroke='#333' stroke-width='2'/>
+<rect x='410' y='48' width='170' height='110' fill='#e8eef7' stroke='#333' stroke-width='2'/>
+<rect x='225' y='170' width='190' height='110' fill='#e8eef7' stroke='#333' stroke-width='2'/>
+<rect x='60' y='268' width='150' height='110' fill='#e8eef7' stroke='#333' stroke-width='2'/>
+<rect x='430' y='268' width='150' height='110' fill='#e8eef7' stroke='#333' stroke-width='2'/>
+<g font-size='26' font-weight='bold' fill='#1d1f21' text-anchor='middle'>
+<circle cx='145' cy='103' r='20' fill='#fff' stroke='#333' stroke-width='2'/><text x='145' y='112'>C</text>
+<circle cx='495' cy='103' r='20' fill='#fff' stroke='#333' stroke-width='2'/><text x='495' y='112'>D</text>
+<circle cx='320' cy='225' r='20' fill='#fff' stroke='#333' stroke-width='2'/><text x='320' y='234'>B</text>
+<circle cx='135' cy='323' r='20' fill='#fff' stroke='#333' stroke-width='2'/><text x='135' y='332'>A</text>
+<circle cx='505' cy='323' r='20' fill='#fff' stroke='#333' stroke-width='2'/><text x='505' y='332'>E</text>
+</g>
+<rect x='270' y='372' width='100' height='12' fill='#ffffff'/>
+<path d='M320 430 L320 392 M308 404 L320 390 L332 404' stroke='#333' stroke-width='3' fill='none'/>
+<text x='380' y='420' fill='#1d1f21' font-weight='bold'>Main entrance</text>
+<circle cx='320' cy='352' r='7' fill='#d0021b'/><text x='306' y='357' text-anchor='end' fill='#d0021b' font-size='14' font-weight='bold'>You are here</text>
+</svg>"""
+
+
 # Each lesson: (slug, title, title_mn, lesson_type, skill, minutes, blocks[(type, heading, en, mn, data)], exercises[...])
 IELTS_MODULES = [
     dict(slug="ielts-listening", title="IELTS Listening", title_mn="IELTS Сонсгол", topic="ielts_listening",
@@ -33,7 +56,8 @@ IELTS_MODULES = [
                   exercises=[dict(title="Museum tour", type=E.listening_comprehension, skill=S.listening,
                                   instr="Listen to the guide and choose the correct location (A–E) for each place.",
                                   instr_mn="Хөтөчийг сонсоод газар бүрийн зөв байршлыг (A–E) сонгоно уу.",
-                                  data={"map": {"description": "Entrance at the bottom. A: left of entrance. B: centre. C: top-left. D: top-right. E: right of entrance."}},
+                                  data={"map": {"description": "Entrance at the bottom. A: left of entrance. B: centre. C: top-left. D: top-right. E: right of entrance."},
+                                        "figure_svg": MUSEUM_MAP},
                                   transcript="Guide: Welcome to the city museum. We're standing at the main entrance. On your left, just "
                                              "inside the door, is the gift shop. If you walk straight ahead to the centre of the building, you'll find "
                                              "the dinosaur hall. The café is in the top right-hand corner, and the children's area is opposite the café, "
