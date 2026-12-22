@@ -189,3 +189,88 @@ def test_silent_frames_match_the_clip_format():
     gap = tts.openai_tts.silence_like(clip, 480)
     assert len(gap) == 20 * 192 and gap[:4] == bytes([0xFF, 0xF3, 0x84, 0xC4])
     assert tts.openai_tts.silence_like(b"MP3", 400) == b""
+
+
+ELEVEN_ROSTER = [{"id": i, "name": i, "g": g, "accent": a, "child": False} for i, g, a in
+                 [("alice", "f", "en-GB"), ("lily", "f", "en-GB"), ("bella", "f", "en-US"), ("george", "m", "en-GB"), ("daniel", "m", "en-GB"), ("roger", "m", "en-US")]]
+
+
+class _Eleven:
+    """A fake ElevenLabs account that bills one credit per character sent."""
+    def __init__(self, left):
+        self.limit, self.used, self.formats = left, 0, set()
+
+    def client(self):
+        import json
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.url.path.endswith("/subscription"):
+                return httpx.Response(200, json={"character_count": self.used, "character_limit": self.limit})
+            self.used += len(json.loads(request.read())["text"])
+            self.formats.add(request.url.params["output_format"])
+            return httpx.Response(200, content=b"EL")
+        return httpx.Client(transport=httpx.MockTransport(handler))
+
+
+def test_ielts_sets_eleven_stays_within_the_credits(monkeypatch, seeded, db):
+    monkeypatch.setattr(get_settings(), "elevenlabs_api_key", SecretStr("el"))
+    monkeypatch.setattr(tts.eleven, "roster", lambda: ELEVEN_ROSTER)
+    acct = _Eleven(13000)
+    assert tts.generate_ielts_eleven(db, acct.client()) == {"made": 4, "copied": 4, "skipped": 0, "waiting": 11, "failed": 0}
+    assert 9000 < acct.used <= 13000 and acct.formats == {"mp3_44100_64"}  # only Set 11 fits; Set 12 needs more than what is left after it
+    st = tts.status(db)["ielts_eleven"]
+    assert st["ready"] == 8 and st["total"] == 96 and st["error"].startswith("11 sets are waiting for credits")
+
+    before = acct.used
+    assert tts.generate_ielts_eleven(db, acct.client())["made"] == 0 and acct.used == before  # pressing again spends nothing
+    acct.limit = 10**6
+    assert tts.generate_ielts_eleven(db, acct.client()) == {"made": 44, "copied": 44, "skipped": 8, "waiting": 0, "failed": 0}
+    st = tts.status(db)
+    assert st["ielts_eleven"]["ready"] == 96 and st["ielts_eleven"]["error"] is None
+    assert acct.used == sum(tts.ielts_eleven_cost(p) for t in tts._ielts_set_tests(db) if "part_of" not in t.content for p in t.content["parts"])
+    full = db.scalar(select(IeltsTest).where(IeltsTest.slug == "set-01-listening"))
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    assert tts.generate_for_test(db, full, _mock([])) == {"made": 0, "skipped": 4}
+
+
+def test_ielts_sets_eleven_spends_nothing_when_credits_are_unknown(monkeypatch, seeded, db):
+    monkeypatch.setattr(get_settings(), "elevenlabs_api_key", SecretStr("el"))
+    monkeypatch.setattr(tts.eleven, "roster", lambda: ELEVEN_ROSTER)
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        return httpx.Response(401, json={"detail": {"status": "missing_permissions"}})
+    out = tts.generate_ielts_eleven(db, httpx.Client(transport=httpx.MockTransport(handler)))
+    assert out["failed"] == 1 and out["made"] == 0 and calls == ["/v1/user/subscription"]
+    assert "missing_permissions" in tts.status(db)["ielts_eleven"]["error"]
+
+
+def test_ielts_speakers_never_share_an_eleven_voice():
+    from app.seed.ielts_sets import TESTS
+
+    for t in TESTS:
+        if t["skill"] == "listening":
+            for p in t["content"]["parts"]:
+                turns = tts._ielts_turns(p)
+                planned = tts.voice_map(p, turns)
+                ids = tts.eleven.translate_all({sp: planned[sp] for sp, _ in turns}, ELEVEN_ROSTER)
+                assert len(set(ids.values())) == len(ids), t["slug"]
+
+
+def test_ielts_sets_eleven_paid_run_stops_when_refused_and_continues(monkeypatch, seeded, db):
+    monkeypatch.setattr(get_settings(), "elevenlabs_api_key", SecretStr("el"))
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    monkeypatch.setattr(tts.eleven, "roster", lambda: ELEVEN_ROSTER)
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        if len(calls) > 100:
+            return httpx.Response(401, json={"detail": {"status": "quota_exceeded"}})
+        return httpx.Response(200, content=b"EL")
+    out = tts.generate_ielts_eleven(db, httpx.Client(transport=httpx.MockTransport(handler)), paid=True)
+    assert out["failed"] == 1 and out["made"] >= 1 and not any("subscription" in c or "google" in c for c in calls)
+    assert "quota_exceeded" in tts.status(db)["ielts_eleven"]["error"]
+    out2 = tts.generate_ielts_eleven(db, _Eleven(0).client(), paid=True)
+    assert out["made"] + out2["made"] == 48 and tts.status(db)["ielts_eleven"]["ready"] == 96

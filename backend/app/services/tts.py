@@ -100,9 +100,14 @@ def ielts_openai_hash(part: dict) -> str:
     return hashlib.sha256(f"ielts-openai-1|{script_hash(part, include_provider=False)}".encode()).hexdigest()
 
 
+def ielts_eleven_hash(part: dict) -> str:
+    """Hash of an IELTS set recording made by the credit-limited ElevenLabs run."""
+    return hashlib.sha256(f"ielts-eleven-1|{script_hash(part, include_provider=False)}".encode()).hexdigest()
+
+
 def current_ielts_audio(part: dict, saved_hash: str) -> bool:
-    """The saved IELTS recording matches the script: made by the active provider, by OpenAI, or a Google one that is still usable."""
-    return saved_hash in (script_hash(part), ielts_openai_hash(part)) or compatible_google_audio(part, saved_hash)
+    """The saved IELTS recording matches the script: made by the active provider, by a set run, or a Google one that is still usable."""
+    return saved_hash in (script_hash(part), ielts_openai_hash(part), ielts_eleven_hash(part)) or compatible_google_audio(part, saved_hash)
 
 
 def voice_map(part: dict, turns: list[tuple[str, str]]) -> dict[str, str]:
@@ -321,10 +326,15 @@ def openai_voices(part: dict, turns: list[tuple[str, str]]) -> dict[str, tuple[s
     return out
 
 
-def synthesize_ielts_openai(part: dict, client: httpx.Client) -> tuple[bytes, dict[str, str]]:
+def _ielts_turns(part: dict) -> list[tuple[str, str]]:
     turns = parse_script(part["transcript"])
     if len(turns) > 1 and not turns[0][0]:  # a talk without speaker labels: a "Word:" inside it is part of the talk
         turns = [("", " ".join(part["transcript"].split()))]
+    return turns
+
+
+def synthesize_ielts_openai(part: dict, client: httpx.Client) -> tuple[bytes, dict[str, str]]:
+    turns = _ielts_turns(part)
     voices = openai_voices(part, turns)
     audio = bytearray()
     for sp, text in turns:
@@ -377,6 +387,92 @@ def generate_ielts_openai(db: Session, client: httpx.Client | None = None) -> di
         if own:
             client.close()
     return {"made": made, "copied": copied, "skipped": skipped, "failed": failed}
+
+
+IELTS_ELEVEN_SLUG = "ielts-eleven"  # pseudo-slug: record the IELTS sets with ElevenLabs, within the credits left
+IELTS_ELEVEN_PAID_SLUG = "ielts-eleven-paid"  # the same, and the account's prepaid top-up may be used after the included credits
+
+
+def _eleven_pieces(part: dict) -> list[tuple[str, str, bool]]:
+    """(speaker, text, pause after it) for every request of one section."""
+    out = []
+    for sp, text in _ielts_turns(part):
+        pieces = _chunks(text)
+        out += [(sp, piece, j == len(pieces) - 1) for j, piece in enumerate(pieces)]
+    return out
+
+
+def ielts_eleven_cost(part: dict) -> int:
+    """The most credits one section can cost: one per character sent (API rates can be lower)."""
+    return sum(len(eleven.spoken_text(text, pause)) for _, text, pause in _eleven_pieces(part))
+
+
+def synthesize_ielts_eleven(part: dict, client: httpx.Client) -> tuple[bytes, dict[str, str]]:
+    planned = voice_map(part, _ielts_turns(part))
+    pieces = _eleven_pieces(part)
+    ids = eleven.translate_all({sp: planned[sp] for sp, _, _ in pieces})
+    # 64 kbps is plenty for one voice at a time and halves what the database has to hold
+    audio = b"".join(eleven.synthesize(client, ids[sp], text, pause, output_format="mp3_44100_64") for sp, text, pause in pieces)
+    return audio, {sp: "el:" + vid for sp, vid in ids.items()}
+
+
+def generate_ielts_eleven(db: Session, client: httpx.Client | None = None, *, paid: bool = False) -> dict:
+    """Record the IELTS sets with ElevenLabs without going over the credits left in the billing period.
+
+    `paid` skips that limit: ElevenLabs then draws on the prepaid top-up, and the run stops when it refuses a request.
+
+    A set starts only when all its missing sections fit, so no set is left with mixed voices for lack of credits. Each script is
+    paid for once (single-part tests copy it), nothing falls back to Google, and old recordings stay until the new one is complete."""
+    result = {"made": 0, "copied": 0, "skipped": 0, "waiting": 0, "failed": 0}
+    own = client is None
+    client = client or httpx.Client(timeout=120)
+
+    def saved(test, i):
+        return db.scalar(select(IeltsAudio).where(IeltsAudio.test_id == test.id, IeltsAudio.part_index == i))
+
+    try:
+        if not eleven.configured():
+            raise AppError("tts_not_configured", "ELEVENLABS_API_KEY is not set", 503, "ELEVENLABS_API_KEY тохируулаагүй байна")
+        sets: dict[int, list[IeltsTest]] = {}
+        for t in _ielts_set_tests(db):
+            sets.setdefault(t.content.get("set") or 0, []).append(t)
+        short = 0
+        for tests in sets.values():
+            jobs = [(t, i, p, ielts_eleven_hash(p)) for t in tests for i, p in enumerate(t.content.get("parts", [])) if p.get("transcript")]
+            missing = {h: p for _, _, p, h in jobs if not db.scalar(select(IeltsAudio.id).where(IeltsAudio.script_hash == h).limit(1))}
+            cost = sum(ielts_eleven_cost(p) for p in missing.values())
+            if not paid and cost and cost > eleven.credits_left(client):
+                result["waiting"] += 1
+                short += cost
+                continue
+            for test, i, part, h in jobs:
+                row = saved(test, i)
+                if row and row.script_hash == h:
+                    result["skipped"] += 1
+                    continue
+                same = db.scalar(select(IeltsAudio).where(IeltsAudio.script_hash == h).limit(1))
+                data, voices = (same.data, same.voices) if same else synthesize_ielts_eleven(part, client)
+                result["copied" if same else "made"] += 1
+                if row:
+                    row.script_hash, row.data, row.voices = h, data, voices
+                else:
+                    db.add(IeltsAudio(test_id=test.id, part_index=i, script_hash=h, data=data, voices=voices))
+                db.commit()
+                db.expire_all()  # do not keep the MP3s of the whole run in memory
+        if short:
+            left = eleven.credits_left(client)
+            _errors[IELTS_ELEVEN_SLUG] = f"{result['waiting']} sets are waiting for credits: they need up to {short:,}, {left:,} left"
+        else:
+            _errors.pop(IELTS_ELEVEN_SLUG, None)
+    except AppError as e:
+        db.rollback()
+        result["failed"] = 1
+        _errors[IELTS_ELEVEN_SLUG] = e.message
+        log.warning("ElevenLabs recording of the IELTS sets stopped: %s", e.message)
+    finally:
+        if own:
+            client.close()
+    return result
 
 
 def speed_choice(course) -> bool:
@@ -714,6 +810,10 @@ def run_in_background(slug: str | None, force: bool) -> bool:
                     generate_for_leveltest(db, None, force)
                 elif slug == IELTS_OPENAI_SLUG:
                     generate_ielts_openai(db)
+                elif slug == IELTS_ELEVEN_SLUG:
+                    generate_ielts_eleven(db)
+                elif slug == IELTS_ELEVEN_PAID_SLUG:
+                    generate_ielts_eleven(db, paid=True)
                 else:
                     generate(db, slug, force)
         finally:
@@ -728,6 +828,7 @@ def status(db: Session) -> dict:
 
     rows = []
     openai = {"configured": openai_tts.configured(), "total": 0, "ready": 0}
+    el = {"configured": eleven.configured(), "total": 0, "ready": 0}
     # Never load the MP3 bytes here (the admin page polls this): ask the database for hash and size only.
     have = {(r[0], r[1]): (r[2], r[3]) for r in db.execute(select(IeltsAudio.test_id, IeltsAudio.part_index, IeltsAudio.script_hash, func.length(IeltsAudio.data)))}
     for t in db.scalars(select(IeltsTest).where(IeltsTest.skill == "listening").order_by(IeltsTest.order_index)).all():
@@ -740,12 +841,14 @@ def status(db: Session) -> dict:
             if t.slug.startswith("set-"):
                 openai["total"] += 1
                 openai["ready"] += bool(a and a[0] == ielts_openai_hash(p))
+                el["total"] += 1
+                el["ready"] += bool(a and a[0] == ielts_eleven_hash(p))
             parts.append({"part": i, "chars": len(p["transcript"]),
                           "state": "none" if not a else ("ready" if current_ielts_audio(p, a[0]) else "stale"),
                           "google_compatible": google_compatible, "kb": (a[1] or 0) // 1024 if a else 0})
         if parts:
             rows.append({"slug": t.slug, "title": t.title, "parts": parts, "error": _errors.get(t.slug)})
-    return {"configured": configured(), "running": _running.locked(), "tests": rows, "ielts_openai": {**openai, "error": _errors.get(IELTS_OPENAI_SLUG)}, "lessons": lesson_status(db), "samples": samples_status(db), "phrases": phrase_status(db), "practical_previews": ai_voice_phrases.status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}
+    return {"configured": configured(), "running": _running.locked(), "tests": rows, "ielts_openai": {**openai, "error": _errors.get(IELTS_OPENAI_SLUG)}, "ielts_eleven": {**el, "error": _errors.get(IELTS_ELEVEN_SLUG)}, "lessons": lesson_status(db), "samples": samples_status(db), "phrases": phrase_status(db), "practical_previews": ai_voice_phrases.status(db), "leveltest": __import__("app.services.level_test", fromlist=["x"]).level_audio_status(db)}
 
 
 def get_audio(db: Session, slug: str, part: int) -> bytes:
