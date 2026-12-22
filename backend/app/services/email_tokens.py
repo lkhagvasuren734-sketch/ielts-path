@@ -15,6 +15,7 @@ from app.models import EmailToken, RefreshToken, User
 from app.services import auth as auth_service
 from app.services.access import utcnow
 from app.services.email import send_email
+from app.services.settings_store import get_setting
 
 log = logging.getLogger("app.email_tokens")
 
@@ -55,10 +56,13 @@ def send_verification(db: Session, user: User, tasks: BackgroundTasks) -> None:
         return
     raw = _issue(db, user, "verify", timedelta(hours=s.verify_token_hours))
     link = f"{s.frontend_url.rstrip('/')}/verify-email?token={raw}"
+    trial = bool(get_setting(db, "trial_enabled")) and user.trial_started_at is None
+    mn = "Имэйлээ баталгаажуулж, үнэгүй туршилтаа эхлүүлэх бол" if trial else "Имэйлээ баталгаажуулах бол"
+    en = "verify your email and start your free trial" if trial else "verify your email"
     tasks.add_task(send_email, user.email, "IELTS PATH: имэйлээ баталгаажуулна уу / Verify your email",
-                   f"Сайн байна уу, {user.full_name}!\n\nИмэйлээ баталгаажуулж, үнэгүй туршилтаа эхлүүлэх бол энэ холбоосоор орно уу:\n{link}\n\n"
+                   f"Сайн байна уу, {user.full_name}!\n\n{mn} энэ холбоосоор орно уу:\n{link}\n\n"
                    f"Холбоос {s.verify_token_hours} цагийн дотор хүчинтэй.\n\n---\n"
-                   f"Hello {user.full_name}! Open this link to verify your email and start your free trial:\n{link}\n\n"
+                   f"Hello {user.full_name}! Open this link to {en}:\n{link}\n\n"
                    "If you did not create this account, ignore this message.")
 
 

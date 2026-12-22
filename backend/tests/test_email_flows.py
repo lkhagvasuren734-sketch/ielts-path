@@ -121,3 +121,61 @@ def test_brevo_api_payload(monkeypatch):
         get_settings.cache_clear()
     assert seen["url"] == "https://api.brevo.com/v3/smtp/email" and seen["key"] == "k" * 20
     assert seen["body"]["to"] == [{"email": "a@b.co"}] and seen["body"]["sender"]["email"] == "no-reply@example.test"
+
+
+def test_verification_email_only_promises_a_trial_when_there_is_one(client, seeded, mailbox, db):
+    from app.services.settings_store import set_setting
+    register(client)
+    assert "free trial" in mailbox[0][1]
+    set_setting(db, "trial_enabled", False)
+    db.commit()
+    register(client, email="second@example.com")
+    assert "free trial" not in mailbox[1][1] and "туршилт" not in mailbox[1][1]
+    assert "verify your email:" in mailbox[1][1]
+
+
+def _admin(client, db):
+    from app.models import User
+    from app.models.enums import Role
+    h = auth_headers(register(client, email="admin@example.com", name="Admin"))
+    db.query(User).filter(User.email == "admin@example.com").one().role = Role.admin
+    db.commit()
+    return h
+
+
+def test_admin_email_check_reports_missing_setup_and_is_admin_only(client, seeded, db):
+    admin = _admin(client, db)
+    student = auth_headers(register(client))
+    A = "/api/v1/admin/email"
+    assert client.get(A, headers=student).status_code == 403
+    assert client.post(A + "/test", headers=student, json={"to": "a@example.com"}).status_code == 403
+    s = client.get(A, headers=admin).json()
+    assert s["enabled"] is False and s["links_ok"] is False
+    assert client.post(A + "/test", headers=admin, json={"to": "a@example.com"}).json() == {"ok": False, "error": "Email is not configured"}
+
+
+def test_admin_email_test_shows_why_brevo_refused(client, seeded, db, monkeypatch):
+    import io
+    import urllib.error
+
+    from app.services import email as mail
+    admin = _admin(client, db)
+    monkeypatch.setenv("BREVO_API_KEY", "secret-key-value")
+    monkeypatch.setenv("BREVO_SENDER_EMAIL", "no-reply@example.test")
+    monkeypatch.setenv("FRONTEND_URL", "https://site.example.test")
+    get_settings.cache_clear()
+
+    def refuse(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 401, "Unauthorized", {}, io.BytesIO(b'{"message":"Key not found","code":"unauthorized"}'))
+    monkeypatch.setattr(mail.urllib.request, "urlopen", refuse)
+    try:
+        s = client.get("/api/v1/admin/email", headers=admin)
+        r = client.post("/api/v1/admin/email/test", headers=admin, json={"to": "a@example.com"})
+    finally:
+        for k in ("BREVO_API_KEY", "BREVO_SENDER_EMAIL", "FRONTEND_URL"):
+            monkeypatch.delenv(k)
+        get_settings.cache_clear()
+    assert s.json() == {"enabled": True, "provider": "brevo", "sender": "no-reply@example.test",
+                        "link_base": "https://site.example.test", "links_ok": True}
+    assert "secret-key-value" not in s.text
+    assert r.json() == {"ok": False, "error": "Brevo HTTP 401: Key not found"}
