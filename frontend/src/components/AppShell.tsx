@@ -38,6 +38,8 @@ const GROUPS: { en: string; mn: string; hrefs: string[] }[] = [
   { en: "Account", mn: "Бүртгэл", hrefs: ["/feedback", "/membership", "/profile", "/admin"] },
 ];
 const MOBILE_PRIMARY = ["/dashboard", "/learning", "/vocabulary", "/ielts"];
+// The More menu covers the bottom bar, so it lists IELTS Practice again beside IELTS Tests: with only one of the two there, the other looks missing.
+const inMoreMenu = (href: string) => !MOBILE_PRIMARY.includes(href) || href === "/ielts";
 
 /** IELTS Path › section › page, like the path bar at the top of Render. Sub-pages (a lesson, a result) show their parent page. */
 function Breadcrumb({ pathname }: { pathname: string }) {
@@ -143,7 +145,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("nav.more")}>
             <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-slate-200" />
             <div className="grid grid-cols-3 gap-2">
-              {nav.filter((n) => !MOBILE_PRIMARY.includes(n.href)).map((n) => (
+              {nav.filter((n) => inMoreMenu(n.href)).map((n) => (
                 <Link key={n.href} href={n.href} onClick={() => setMoreOpen(false)}
                   className={`flex flex-col items-center gap-1.5 rounded-2xl p-3 text-xs font-medium ${isActive(n.href) ? "bg-sky-50 text-navy-800 ring-1 ring-sky-400" : "bg-slate-50 text-slate-700"}`}>
                   <Icon name={n.icon} className="h-6 w-6" />
