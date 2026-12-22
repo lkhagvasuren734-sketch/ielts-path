@@ -9,6 +9,9 @@ import { ErrorNote } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
+/** Only pages of this site: "//host" and "/\\host" would send the student to another website after signing in. */
+const safeNext = (next: string | null) => (next && /^\/(?![/\\])[^\\\s]*$/.test(next) ? next : "/dashboard");
+
 function LoginForm() {
   const { t, lang } = useI18n();
   const router = useRouter();
@@ -19,7 +22,7 @@ function LoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const go = useCallback(() => router.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard"), [router, next]);
+  const go = useCallback(() => router.replace(safeNext(next)), [router, next]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

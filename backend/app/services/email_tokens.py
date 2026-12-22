@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.errors import AppError
+from app.core.rate_limit import limiter
 from app.core.security import hash_password, new_opaque_token, sha256_hex
 from app.models import EmailToken, RefreshToken, User
 from app.services import auth as auth_service
@@ -16,6 +17,8 @@ from app.services.access import utcnow
 from app.services.email import send_email
 
 log = logging.getLogger("app.email_tokens")
+
+MAILS_PER_HOUR = 5  # per account and purpose, so nobody can use the site to flood an inbox
 
 BAD_TOKEN = AppError("invalid_token", "This link is invalid or has expired", 400,
                      "Холбоос буруу эсвэл хугацаа нь дууссан байна")
@@ -47,6 +50,9 @@ def send_verification(db: Session, user: User, tasks: BackgroundTasks) -> None:
     s = get_settings()
     if not s.email_enabled or user.email_verified:
         return
+    if not limiter.hit(f"mail-verify:{user.id}", MAILS_PER_HOUR, 3600):
+        log.warning("verification email limit reached")
+        return
     raw = _issue(db, user, "verify", timedelta(hours=s.verify_token_hours))
     link = f"{s.frontend_url.rstrip('/')}/verify-email?token={raw}"
     tasks.add_task(send_email, user.email, "IELTS PATH: имэйлээ баталгаажуулна уу / Verify your email",
@@ -71,6 +77,9 @@ def request_reset(db: Session, email: str, tasks: BackgroundTasks) -> None:
         return
     user = auth_service.find_user_by_email(db, email)
     if user is None or not user.is_active or user.password_hash is None and user.google_sub is None:
+        return
+    if not limiter.hit(f"mail-reset:{user.id}", MAILS_PER_HOUR, 3600):
+        log.warning("password reset email limit reached")
         return
     raw = _issue(db, user, "reset", timedelta(minutes=s.reset_token_minutes))
     link = f"{s.frontend_url.rstrip('/')}/reset-password?token={raw}"

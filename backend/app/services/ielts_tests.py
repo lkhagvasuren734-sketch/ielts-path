@@ -2,7 +2,7 @@
 import uuid
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, defer
 
 from app.core.errors import AppError, not_found
 from app.models import IeltsAudio, IeltsTest, IeltsTestAttempt, User
@@ -51,10 +51,27 @@ def _public(test: IeltsTest, audio_parts: set[int] | None = None) -> dict:
             "question_count": sum(len(p["questions"]) for p in parts)}
 
 
+_summaries: dict[uuid.UUID, tuple] = {}  # test id -> (updated_at, question count, minutes per part)
+
+
+def _summary(db: Session, tests: list[IeltsTest]) -> dict[uuid.UUID, tuple]:
+    """Question counts for the list. Reading every full test (texts, transcripts, keys) on each visit is slow, so the
+    counts are kept until the test changes."""
+    stale = [t.id for t in tests if t.id not in _summaries or _summaries[t.id][0] != t.updated_at]
+    if stale:
+        for tid, changed, content in db.execute(select(IeltsTest.id, IeltsTest.updated_at, IeltsTest.content).where(IeltsTest.id.in_(stale))):
+            parts = content.get("parts", [])
+            _summaries[tid] = (changed, sum(len(p.get("questions", [])) for p in parts) or len(parts), [p.get("minutes") for p in parts])
+    return _summaries
+
+
 def list_tests(db: Session, user: User) -> list[dict]:
-    tests = db.scalars(select(IeltsTest).where(IeltsTest.is_published.is_(True)).order_by(IeltsTest.skill, IeltsTest.order_index)).all()
-    attempts = db.scalars(select(IeltsTestAttempt).where(IeltsTestAttempt.user_id == user.id).order_by(IeltsTestAttempt.created_at)).all()
-    by_test: dict[uuid.UUID, list[IeltsTestAttempt]] = {}
+    tests = db.scalars(select(IeltsTest).where(IeltsTest.is_published.is_(True)).order_by(IeltsTest.skill, IeltsTest.order_index)
+                       .options(defer(IeltsTest.content))).all()
+    summary = _summary(db, tests)
+    attempts = db.execute(select(IeltsTestAttempt.id, IeltsTestAttempt.test_id, IeltsTestAttempt.band)
+                          .where(IeltsTestAttempt.user_id == user.id).order_by(IeltsTestAttempt.created_at)).all()
+    by_test: dict[uuid.UUID, list] = {}
     for a in attempts:
         by_test.setdefault(a.test_id, []).append(a)
     out = []
@@ -63,8 +80,8 @@ def list_tests(db: Session, user: User) -> list[dict]:
         bands = [a.band for a in mine if a.band is not None]
         out.append({"slug": t.slug, "skill": t.skill, "title": t.title, "title_mn": t.title_mn, "description": t.description,
                     "description_mn": t.description_mn, "minutes": t.minutes,
-                    "question_count": sum(len(p.get("questions", [])) for p in t.content.get("parts", [])) or len(t.content.get("parts", [])),
-                    "part_minutes": [p.get("minutes") for p in t.content.get("parts", [])], "attempts": len(mine), "best_band": max(bands) if bands else None,
+                    "question_count": summary[t.id][1],
+                    "part_minutes": summary[t.id][2], "attempts": len(mine), "best_band": max(bands) if bands else None,
                     "last_attempt_id": mine[-1].id if mine else None})
     return out
 

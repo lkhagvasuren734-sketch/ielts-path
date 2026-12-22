@@ -17,6 +17,8 @@ from app.services.notifications import notify
 from app.services.settings_store import get_setting
 
 PROVIDER = "bank_transfer"
+# Read the row again once we hold its lock: a copy loaded earlier in the request can miss a payment confirmed meanwhile.
+FRESH = {"populate_existing": True}
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no 0/O/1/I to avoid typing mistakes
 
 
@@ -65,7 +67,7 @@ def start(db: Session, user: User, plan: SubscriptionPlan, idem_hash: str, amoun
 
 def mark_sent(db: Session, user: User, payment_id: uuid.UUID) -> Payment:
     from app.services.billing import _event
-    p = db.scalar(select(Payment).where(Payment.id == payment_id).with_for_update())
+    p = db.scalar(select(Payment).where(Payment.id == payment_id).with_for_update(), execution_options=FRESH)
     if p is None or p.user_id != user.id or p.provider != PROVIDER:
         raise not_found("Payment")
     if p.status != PaymentStatus.pending:
@@ -96,7 +98,7 @@ def admin_list(db: Session, status: str | None) -> list[tuple[Payment, User]]:
 
 def confirm(db: Session, admin: User, payment_id: uuid.UUID, amount_received: int, note: str | None) -> Payment:
     from app.services.billing import _activate, _event
-    p = db.scalar(select(Payment).where(Payment.id == payment_id, Payment.provider == PROVIDER).with_for_update())
+    p = db.scalar(select(Payment).where(Payment.id == payment_id, Payment.provider == PROVIDER).with_for_update(), execution_options=FRESH)
     if p is None:
         raise not_found("Payment")
     if p.status == PaymentStatus.paid:
@@ -124,7 +126,7 @@ def confirm(db: Session, admin: User, payment_id: uuid.UUID, amount_received: in
 
 def reject(db: Session, admin: User, payment_id: uuid.UUID, reason: str) -> Payment:
     from app.services.billing import _event
-    p = db.scalar(select(Payment).where(Payment.id == payment_id, Payment.provider == PROVIDER).with_for_update())
+    p = db.scalar(select(Payment).where(Payment.id == payment_id, Payment.provider == PROVIDER).with_for_update(), execution_options=FRESH)
     if p is None:
         raise not_found("Payment")
     if p.status != PaymentStatus.pending:

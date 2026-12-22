@@ -10,7 +10,6 @@ the notification rows are the single source those channels would read from.
 """
 import logging
 from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -19,6 +18,7 @@ from app.core.logging import configure_logging, log_extra
 from app.models import LearningActivity, User, UserProfile
 from app.models.enums import NotificationType
 from app.services.access import get_access_state, utcnow
+from app.services.activity import user_tz
 from app.services.notifications import notify
 from app.services.billing import expire_stale, membership_notices
 from app.services.reports import notify_weekly
@@ -37,7 +37,7 @@ def run(db: Session, now: datetime | None = None) -> dict:
         membership_notices(db, user)
         if not get_access_state(db, user).has_premium:
             continue
-        local = now.astimezone(ZoneInfo(p.timezone or "Asia/Ulaanbaatar"))
+        local = now.astimezone(user_tz(p.timezone))
         if local.weekday() == 0 and local.hour >= 9:  # Monday morning: weekly report notice
             before = len(db.new)
             notify_weekly(db, user)
