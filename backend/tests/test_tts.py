@@ -127,3 +127,53 @@ def test_compatible_google_ielts_recording_preserved(monkeypatch, seeded, db):
     assert status["parts"][0]["state"] == "ready"
     assert status["parts"][0]["google_compatible"] is True
     assert not tts.compatible_google_audio({**test.content["parts"][0], "transcript": "Changed."}, old_hash)
+
+
+ELEVEN_ROSTER = [{"id": i, "name": i, "g": g, "accent": a, "child": False} for i, g, a in
+                 [("alice", "f", "en-GB"), ("lily", "f", "en-GB"), ("bella", "f", "en-US"), ("george", "m", "en-GB"), ("daniel", "m", "en-GB"), ("roger", "m", "en-US")]]
+
+
+def test_ielts_sets_upgrade_pays_once_and_stops_on_error(monkeypatch, seeded, db):
+    from app.core.errors import AppError
+
+    monkeypatch.setattr(get_settings(), "google_tts_api_key", SecretStr("k"))
+    monkeypatch.setattr(tts.openai_tts, "active", lambda: False)
+    monkeypatch.setattr(tts.eleven, "active", lambda: False)
+    full = db.scalar(select(IeltsTest).where(IeltsTest.slug == "set-01-listening"))
+    tts.generate_for_test(db, full, _mock([]))
+    google = {r.part_index: r.data for r in db.scalars(select(IeltsAudio).where(IeltsAudio.test_id == full.id))}
+
+    monkeypatch.setattr(tts.eleven, "active", lambda: True)
+    monkeypatch.setattr(tts.eleven, "roster", lambda: ELEVEN_ROSTER)
+    texts, google_calls = [], []
+    turns = len(tts.parse_script(full.content["parts"][0]["transcript"]))
+
+    def limited(client, vid, text, *a, **k):  # the credits run out in the second section
+        if len(texts) >= turns:
+            raise AppError("tts_failed", "TTS: ElevenLabs returned 401 (quota_exceeded)", 502, "x")
+        texts.append(text)
+        return b"EL"
+    monkeypatch.setattr(tts.eleven, "synthesize", limited)
+    out = tts.generate_ielts_eleven(db, _mock(google_calls), sets=frozenset((1,)))
+    assert out == {"made": 1, "copied": 0, "skipped": 0, "failed": 1} and not google_calls
+    rows = {r.part_index: r.data for r in db.scalars(select(IeltsAudio).where(IeltsAudio.test_id == full.id))}
+    assert rows[0].startswith(b"EL") and all(rows[i] == google[i] for i in (1, 2, 3))  # the rest still plays the old recording
+    assert "quota_exceeded" in tts.status(db)["ielts_eleven"]["error"]
+
+    monkeypatch.setattr(tts.eleven, "synthesize", lambda client, vid, text, *a, **k: b"EL")
+    assert tts.generate_ielts_eleven(db, _mock([]), sets=frozenset((1,))) == {"made": 3, "copied": 4, "skipped": 1, "failed": 0}
+    assert tts.generate_ielts_eleven(db, _mock([]), sets=frozenset((1,))) == {"made": 0, "copied": 0, "skipped": 8, "failed": 0}
+    st = tts.status(db)["ielts_eleven"]
+    assert (st["ready"], st["total"], st["first_ready"], st["first_total"], st["error"]) == (8, 96, 8, 24, None)
+
+
+def test_ielts_speakers_never_share_an_eleven_voice(monkeypatch):
+    from app.seed.ielts_sets import TESTS
+
+    for t in TESTS:
+        if t["skill"] == "listening":
+            for p in t["content"]["parts"]:
+                turns = tts.parse_script(p["transcript"])
+                voices = tts.voice_map(p, turns)
+                ids = tts.eleven.translate_all({sp: voices[sp] for sp, _ in turns}, ELEVEN_ROSTER)
+                assert len(set(ids.values())) == len(ids), t["slug"]

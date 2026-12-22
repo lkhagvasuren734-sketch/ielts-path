@@ -7,7 +7,7 @@ import { Badge, errText, Notice, Section, useMn } from "./common";
 
 type LessonCounts = { total: number; ready: number; stale: number; none: number; chars: number; kb: number };
 
-type St = { configured: boolean; running: boolean; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: LessonCounts & { by_level?: Record<string, LessonCounts>; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number; google_compatible?: boolean }[] }[] };
+type St = { configured: boolean; running: boolean; ielts_eleven?: { active: boolean; total: number; ready: number; first_total: number; first_ready: number; error: string | null }; phrases: { total: number; ready: number; none: number; error: string | null }; leveltest: { total: number; ready: number; none: number; error: string | null }; samples: { exercise_id: string; lesson_id: string; title: string; level: string; accent: string; speed: number; state: string }[]; lessons: LessonCounts & { by_level?: Record<string, LessonCounts>; error: string | null }; tests: { slug: string; title: string; error: string | null; parts: { part: number; chars: number; state: string; kb: number; google_compatible?: boolean }[] }[] };
 
 type Vo = { provider: string; key_set: boolean; voices: { total: number; female: number; male: number; child: number; voices: { name: string; g: string; accent: string; child: boolean }[] } };
 
@@ -122,6 +122,18 @@ export default function IeltsAudio() {
         {st.leveltest.error && <span className="text-red-600">{st.leveltest.error}</span>}
         <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("leveltest", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
       </div>
+      {st.ielts_eleven?.active && (
+        <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-medium">{t("IELTS тест, 1–12-р сет: ElevenLabs", "IELTS tests, Sets 1–12: ElevenLabs")}</span>
+            <Badge tone={st.ielts_eleven.ready === st.ielts_eleven.total ? "green" : "amber"}>{`ElevenLabs ${st.ielts_eleven.ready}/${st.ielts_eleven.total}`}</Badge>
+            {st.ielts_eleven.error && <span className="text-red-600">{st.ielts_eleven.error}</span>}
+            <button className="btn-ghost ml-auto" disabled={st.running || st.ielts_eleven.first_ready === st.ielts_eleven.first_total} onClick={() => run("ielts-eleven-1-3", false)}>{t("Зөвхөн 1–3-р сет", "Only Sets 1–3")}</button>
+            <button className="btn-primary" disabled={st.running || st.ielts_eleven.ready === st.ielts_eleven.total} onClick={() => run("ielts-eleven", false)}>{t("Бүгдийг ElevenLabs болгох", "Upgrade all to ElevenLabs")}</button>
+          </div>
+          <p className="mt-1 text-xs text-slate-600">{t("Хэсэг бүрийг нэг удаа бичээд ганц хэсгийн тестэд хуулна. Кредит дуусвал зогсоно, хуучин бичлэг хэвээр үлдэнэ.", "Records each section once and copies it to the single-part test. Stops if credits run out; old recordings stay in place.")}</p>
+        </div>
+      )}
       <ul className="mt-3 space-y-2 text-sm">
         {st.tests.map((x) => (
           <li key={x.slug} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2">
