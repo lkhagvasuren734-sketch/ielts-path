@@ -21,24 +21,26 @@ export function PlatformSettings() {
     catch (err) { setMsg({ kind: "error", text: errText(err, mn) }); }
   }
   return (
-    <form onSubmit={save}>
-      <Section title={t("Гишүүнчлэл ба туршилт", "Membership and trial")}>
-        <div className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div><label className="label" htmlFor="du">{t("Хугацаа (хоног)", "Length (days)")}</label>
-              <input id="du" type="number" min={1} max={366} className="input" value={s.duration_days} onChange={(e) => setS({ ...s, duration_days: Number(e.target.value) })} /></div>
-            <div><label className="label" htmlFor="th">{t("Туршилт (цаг)", "Free trial (hours)")}</label>
-              <input id="th" type="number" min={1} max={720} className="input" value={s.trial_hours} onChange={(e) => setS({ ...s, trial_hours: Number(e.target.value) })} /></div>
+    <>
+      <form onSubmit={save}>
+        <Section title={t("Гишүүнчлэл ба туршилт", "Membership and trial")}>
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div><label className="label" htmlFor="du">{t("Хугацаа (хоног)", "Length (days)")}</label>
+                <input id="du" type="number" min={1} max={366} className="input" value={s.duration_days} onChange={(e) => setS({ ...s, duration_days: Number(e.target.value) })} /></div>
+              <div><label className="label" htmlFor="th">{t("Туршилт (цаг)", "Free trial (hours)")}</label>
+                <input id="th" type="number" min={1} max={720} className="input" value={s.trial_hours} onChange={(e) => setS({ ...s, trial_hours: Number(e.target.value) })} /></div>
+            </div>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.trial_enabled} onChange={(e) => setS({ ...s, trial_enabled: e.target.checked })} />
+              {t("Шинэ хэрэглэгчдэд үнэгүй туршилт өгөх", "Give new users a free trial")}</label>
+            <p className="text-xs text-slate-500">{t("Үнийн өөрчлөлт зөвхөн шинэ төлбөрт хамаарна. Аль хэдийн үүссэн нэхэмжлэх анхны дүнгээрээ үлдэнэ. Автомат сунгалт байхгүй.", "Price changes apply to new checkouts only; open invoices keep their amount. Nothing renews automatically.")}</p>
+            <div className="flex items-center gap-3"><button className="btn-primary">{t("Хадгалах", "Save")}</button>{msg && <Notice kind={msg.kind}>{msg.text}</Notice>}</div>
           </div>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.trial_enabled} onChange={(e) => setS({ ...s, trial_enabled: e.target.checked })} />
-            {t("Шинэ хэрэглэгчдэд үнэгүй туршилт өгөх", "Give new users a free trial")}</label>
-          <p className="text-xs text-slate-500">{t("Үнийн өөрчлөлт зөвхөн шинэ төлбөрт хамаарна. Аль хэдийн үүссэн нэхэмжлэх анхны дүнгээрээ үлдэнэ. Автомат сунгалт байхгүй.", "Price changes apply to new checkouts only; open invoices keep their amount. Nothing renews automatically.")}</p>
-          <div className="flex items-center gap-3"><button className="btn-primary">{t("Хадгалах", "Save")}</button>{msg && <Notice kind={msg.kind}>{msg.text}</Notice>}</div>
-        </div>
-      </Section>
-      <PlanPrices />
+        </Section>
+        <PlanPrices />
+      </form>
       <EmailCheck />
-    </form>
+    </>
   );
 }
 
