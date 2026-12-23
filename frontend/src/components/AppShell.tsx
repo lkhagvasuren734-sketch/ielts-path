@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "./icons";
 import { LanguageToggle, Logo } from "./ui";
 import { TrialBanner } from "./TrialBanner";
@@ -65,6 +65,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { t, lang } = useI18n();
   const { me, logout } = useMe();
   const [moreOpen, setMoreOpen] = useState(false);
+  useEffect(() => {
+    if (!moreOpen) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setMoreOpen(false); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [moreOpen]);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const nav = me?.user.role === "admin" ? [...NAV, { href: "/admin", key: "nav.admin" as DictKey, icon: "admin" }] : NAV;
 
@@ -141,9 +147,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {moreOpen && (
         <div className="fixed inset-0 z-50 bg-navy-950/40 lg:hidden" onClick={() => setMoreOpen(false)}>
-          <div className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
+          <div className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("nav.more")}>
-            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-slate-200" />
+            <div className="relative mb-4 flex h-8 items-center justify-center">
+              <button onClick={() => setMoreOpen(false)} aria-label="Close" className="absolute inset-x-0 inset-y-0 mx-auto flex w-24 items-center justify-center">
+                <span className="h-1.5 w-10 rounded-full bg-slate-300" />
+              </button>
+              <button onClick={() => setMoreOpen(false)} aria-label="Close" className="absolute right-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-lg leading-none text-slate-600">×</button>
+            </div>
             <div className="grid grid-cols-3 gap-2">
               {nav.filter((n) => inMoreMenu(n.href)).map((n) => (
                 <Link key={n.href} href={n.href} onClick={() => setMoreOpen(false)}
