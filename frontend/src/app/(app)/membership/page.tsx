@@ -11,13 +11,13 @@ import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
 
 type Upgrade = { plan_code: string; from_plan_code: string; price_mnt: number; full_price_mnt: number; days_left: number };
-type Plan = { months?: number; list_price_mnt?: number | null; discount_percent?: number; scopes?: string[]; id: string; code: string; name_en: string; name_mn: string; price_mnt: number; duration_days: number; trial_hours: number };
+type Plan = { months?: number; list_price_mnt?: number | null; discount_percent?: number; scopes?: string[]; info_en?: string | null; info_mn?: string | null; id: string; code: string; name_en: string; name_mn: string; price_mnt: number; duration_days: number; trial_hours: number };
 type Pay = { id: string; status: string; amount_mnt: number; created_at: string; paid_at: string | null; sandbox: boolean; receipt_id: string | null };
 type Status = {
   access: { state: string; trial_seconds_left: number; subscription_expires_at: string | null; trial_ends_at: string | null };
   payments_enabled: boolean; sandbox: boolean; pending_payment_id: string | null; pending_payment_method: string | null;
   methods: { qpay: boolean; bank_transfer: boolean };
-  subscriptions: { id: string; status: string; starts_at: string | null; expires_at: string | null; price_paid_mnt: number | null }[];
+  subscriptions: { id: string; plan_code: string; plan_name_en: string; plan_name_mn: string; status: string; starts_at: string | null; expires_at: string | null; price_paid_mnt: number | null }[];
 };
 
 export default function MembershipPage() {
@@ -40,7 +40,12 @@ export default function MembershipPage() {
     api.get<Status>("/billing/status").then(setStatus);
     api.get<Pay[]>("/billing/payments").then(setHistory).catch(() => undefined);
   }, []);
-  useEffect(() => { api.get<Plan[]>("/billing/plans").then(setPlans); api.get<Upgrade[]>("/billing/upgrades").then(setUpgrades).catch(() => undefined); load(); }, [load]);
+  useEffect(() => { api.get<Plan[]>("/billing/plans").then((ps) => {
+    // Links from the IELTS pages open this page with the IELTS plan already chosen.
+    const want = new URLSearchParams(window.location.search).get("plan");
+    if (want && ps.some((p) => p.code === want)) setSelected(want);
+    setPlans(ps);
+  }); api.get<Upgrade[]>("/billing/upgrades").then(setUpgrades).catch(() => undefined); load(); }, [load]);
   const onPaid = useCallback(() => { load(); void reload(); }, [load, reload]);
   if (!plans || !status) return <Spinner />;
   const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(mn ? "mn-MN" : "en-GB", { dateStyle: "medium" }) : "—");
@@ -48,6 +53,8 @@ export default function MembershipPage() {
   const available = (["qpay", "bank_transfer"] as const).filter((m) => status.methods[m]);
   const chosen = method ?? (status.pending_payment_method && available.includes(status.pending_payment_method as "qpay")
     ? (status.pending_payment_method as "qpay" | "bank_transfer") : available[0]);
+  const activeUntil = (code: string) => status.subscriptions.filter((s) => s.plan_code === code && s.status === "active" && s.expires_at && new Date(s.expires_at) > new Date())
+    .map((s) => s.expires_at as string).sort((x, y) => Date.parse(y) - Date.parse(x))[0];
   const resume = (m: string) => (status.pending_payment_method === m ? status.pending_payment_id : null);
 
   return (
@@ -103,17 +110,18 @@ export default function MembershipPage() {
           {p.months && p.months > 1 && (
             <p className="mx-6 mt-5 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{mn ? "6 сараар төлсөн ч бүх түвшин нэг дор нээгдэхгүй. Түвшин бүрийн шалгалтад тэнцсэнээр дараагийн түвшин нээгдэнэ." : "Paying for 6 months does not open every level at once. Each next level opens when you pass the previous level's exam."}</p>
           )}
+          {(p.info_en || p.info_mn) && <p className="px-6 pt-5 text-navy-900">{pick(p.info_en ?? "", p.info_mn ?? null)}</p>}
           <dl className="grid grid-cols-2 gap-4 p-6 sm:grid-cols-4">
             {[[mn ? "Үнэ" : "Price", `${p.price_mnt.toLocaleString("en-US")} ₮`], [mn ? "Хугацаа" : "Duration", mn ? `${p.duration_days} хоног` : `${p.duration_days} days`],
-              [mn ? "Сунгалт" : "Renewal", mn ? "Сар бүр (гараар)" : "Monthly (manual)"], [mn ? "Үнэгүй" : "Free", mn ? "Түвшин бүрийн 1-р хичээл" : "First lesson of every level"]].map(([k, v]) => (
+              [mn ? "Сунгалт" : "Renewal", mn ? "Сар бүр (гараар)" : "Monthly (manual)"], [mn ? "Үнэгүй" : "Free", mn ? "Түвшин болон IELTS чадвар бүрийн 1-р хичээл, IELTS сонсох тестийн 1 хэсэг" : "First lesson of every level and IELTS skill, and one IELTS Listening section"]].map(([k, v]) => (
               <div key={k}><dt className="text-xs text-slate-500">{k}</dt><dd className="font-semibold text-navy-900">{v}</dd></div>
             ))}
           </dl>
           <div className="border-t border-slate-100 p-6">
             {status.payments_enabled ? (
               <>
-                {a.state === "subscribed" && (
-                  <p className="mb-3 text-sm text-slate-600">{mn ? `Одоо сунгавал ${fmt(a.subscription_expires_at)}-с хойш 30 хоног нэмэгдэнэ.` : `Renewing now adds 30 days after ${fmt(a.subscription_expires_at)}.`}</p>
+                {activeUntil(p.code) && (
+                  <p className="mb-3 text-sm text-slate-600">{mn ? `Одоо сунгавал ${fmt(activeUntil(p.code))}-с хойш ${p.duration_days} хоног нэмэгдэнэ.` : `Renewing now adds ${p.duration_days} days after ${fmt(activeUntil(p.code))}.`}</p>
                 )}
                 {available.length > 1 && (
                   <div className="mb-4 inline-flex rounded-xl bg-slate-100 p-1 text-sm">
@@ -162,7 +170,7 @@ export default function MembershipPage() {
           <h3 className="mb-3 font-semibold text-navy-900">{mn ? "Гишүүнчлэлийн түүх" : "Membership history"}</h3>
           <ul className="divide-y divide-slate-100 text-sm">
             {status.subscriptions.map((s) => (
-              <li key={s.id} className="flex justify-between py-2"><span>{fmt(s.starts_at)} – {fmt(s.expires_at)}</span><span>{({ active: mn ? "Идэвхтэй" : "Active", expired: mn ? "Дууссан" : "Expired", pending: mn ? "Хүлээгдэж буй" : "Pending",
+              <li key={s.id} className="flex justify-between py-2"><span>{pick(s.plan_name_en, s.plan_name_mn)} · {fmt(s.starts_at)} – {fmt(s.expires_at)}</span><span>{({ active: mn ? "Идэвхтэй" : "Active", expired: mn ? "Дууссан" : "Expired", pending: mn ? "Хүлээгдэж буй" : "Pending",
                   cancelled: mn ? "Цуцалсан" : "Cancelled" } as Record<string, string>)[s.status] ?? s.status}</span></li>
             ))}
           </ul>

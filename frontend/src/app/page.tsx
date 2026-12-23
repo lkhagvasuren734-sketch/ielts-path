@@ -208,7 +208,7 @@ export default function Landing() {
         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
           <div>
             <h2 className="text-3xl font-bold tracking-tight">{t("IELTS PATH membership", "IELTS PATH гишүүнчлэл")}</h2>
-            <p className="mt-3 text-slate-600">{t("The first lesson of every level is free. Pay only for the levels you need, renew when you're ready, and get 20% off when you pay for 6 months.", "Түвшин бүрийн 1-р хичээл үнэгүй. Хэрэгтэй түвшнийхээ төлбөрийг л төлж, бэлэн болмогц сунгана. 6 сараар төлбөл 20% хөнгөлөлт.")}</p>
+            <p className="mt-3 text-slate-600">{t("The first lesson of every level and IELTS skill is free, and so is one IELTS Listening section. Pay only for the levels you need, renew when you're ready, and get 20% off when you pay for 6 months.", "Түвшин болон IELTS чадвар бүрийн 1-р хичээл, IELTS сонсох тестийн 1 хэсэг үнэгүй. Хэрэгтэй түвшнийхээ төлбөрийг л төлж, бэлэн болмогц сунгана. 6 сараар төлбөл 20% хөнгөлөлт.")}</p>
           </div>
           <div className="card p-6">
             {monthly.length > 0 ? (

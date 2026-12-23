@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ErrorNote, ProgressBar, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { useMe } from "@/lib/me";
 
 type QR = { n: number; part: number; type: string; prompt: string; your_answer: string | null; correct_answer: string | null; is_correct: boolean; explanation: string | null; explanation_mn: string | null };
 type Task = { title: string; prompt: string; part?: number; text: string; words: number; min_words: number; band: number; bands: Record<string, number>; flags: string[]; tips: { en: string; mn: string }[]; model_answer?: string | null;
@@ -14,7 +15,7 @@ type Task = { title: string; prompt: string; part?: number; text: string; words:
 type Attempt = {
   id: string; band: number; seconds_used: number | null; test: { slug: string; skill: string; title: string; title_mn: string | null };
   result: { skill: string; raw?: number; total?: number; percent?: number; parts?: { title: string; correct: number; total: number }[];
-    types?: { type: string; label: string; label_mn: string; correct: number; total: number }[]; questions?: QR[]; tasks?: Task[] };
+    types?: { type: string; label: string; label_mn: string | null; correct: number; total: number }[]; questions?: QR[]; tasks?: Task[] };
 };
 
 const CRIT: Record<string, { en: string; mn: string }> = {
@@ -51,6 +52,7 @@ export default function ResultPage() {
         <p className="mt-3 text-xs text-navy-200">{mn ? "Энэ нь тооцоолсон дүн бөгөөд албан ёсны IELTS band биш." : "This is an estimate, not an official IELTS band."}</p>
       </div>
 
+      <FullPlanOffer mn={mn} />
       {objective && (
         <>
           <section className="grid gap-4 sm:grid-cols-2">
@@ -63,13 +65,13 @@ export default function ResultPage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <h2 className="mb-3 font-semibold text-navy-900">{mn ? "Асуултын төрлөөр" : "By question type"}</h2>
               {r.types?.map((t) => (
-                <div key={t.type} className="mb-3"><div className="flex justify-between text-sm"><span>{mn ? t.label_mn : t.label}</span><b>{t.correct}/{t.total}</b></div>
+                <div key={t.type} className="mb-3"><div className="flex justify-between text-sm"><span>{(mn && t.label_mn) || t.label}</span><b>{t.correct}/{t.total}</b></div>
                   <ProgressBar value={(100 * t.correct) / t.total} color={t.correct === t.total ? "bg-sage-500" : t.correct / t.total >= 0.5 ? "bg-amber-500" : "bg-red-500"} /></div>
               ))}
             </div>
           </section>
           {weakest && <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            {mn ? `Хамгийн их алдсан төрөл: ${weakest.label_mn} (${weakest.correct}/${weakest.total}). Энэ төрлийн дасгалыг давтаарай.` : `Weakest question type: ${weakest.label} (${weakest.correct}/${weakest.total}). Practise this type next.`}</p>}
+            {mn ? `Хамгийн их алдсан төрөл: ${weakest.label_mn || weakest.label} (${weakest.correct}/${weakest.total}). Энэ төрлийн дасгалыг давтаарай.` : `Weakest question type: ${weakest.label} (${weakest.correct}/${weakest.total}). Practise this type next.`}</p>}
 
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -135,5 +137,23 @@ export default function ResultPage() {
         <Link href={`/ielts-tests/${a.test.slug}`} className="btn-accent">{mn ? "Дахин өгөх" : "Retake"}</Link>
       </div>
     </div>
+  );
+}
+
+/** Shown after the free section to students whose plan does not include IELTS. */
+function FullPlanOffer({ mn }: { mn: boolean }) {
+  const { me } = useMe();
+  const [price, setPrice] = useState<number | null>(null);
+  const has = !me || me.access.state === "admin" || (me.access.has_premium && ["*", "IELTS"].some((s) => me.access.scopes?.includes(s)));
+  useEffect(() => {
+    if (!has) api.get<{ code: string; price_mnt: number }[]>("/billing/plans").then((ps) => setPrice(ps.find((p) => p.code === "ielts")?.price_mnt ?? null)).catch(() => undefined);
+  }, [has]);
+  if (has) return null;
+  return (
+    <section className="rounded-2xl border border-sage-200 bg-sage-50 p-5">
+      <h2 className="font-semibold text-sage-800">{mn ? "IELTS-ийн бүх дасгал, тестийг нээх үү?" : "Ready for the full IELTS plan?"}</h2>
+      <p className="mt-1 text-sm text-sage-800">{mn ? "IELTS дасгалын бүх хичээл, 4 чадварын бүх тест төлбөр төлмөгц нээгдэнэ." : "Every IELTS Practice lesson and every test for the four skills opens as soon as you pay."}</p>
+      <Link href="/membership?plan=ielts" className="btn-accent mt-3 inline-flex">{mn ? "IELTS багц авах" : "Get the IELTS plan"}{price ? ` · ${price.toLocaleString("en-US")} ₮` : ""}</Link>
+    </section>
   );
 }

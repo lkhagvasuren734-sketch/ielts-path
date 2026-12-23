@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { IeltsLevelAdvice } from "@/components/IeltsLevelAdvice";
 import { Icon } from "@/components/icons";
 import { ErrorNote, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
@@ -30,6 +31,7 @@ export default function CoursePage() {
   }, [course?.cefr_level, course?.track]);
   if (error) return <ErrorNote message={error} />;
   if (!course) return <Spinner />;
+  const plansHref = course.track === "ielts_academic" ? "/membership?plan=ielts" : "/membership";
   const pct = course.lesson_count ? (course.completed_lessons / course.lesson_count) * 100 : 0;
 
   const body = (
@@ -53,10 +55,12 @@ export default function CoursePage() {
           </p>
         )}
       </div>
+      {course.track === "ielts_academic" && <div className="mt-4"><IeltsLevelAdvice /></div>}
       {course.subscription_locked && (
         <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700" role="status">
-          {lang === "mn" ? "🔒 Эхний хичээл үнэгүй. Бусад хичээл төлбөр төлж нээгдэнэ. " : "🔒 The first lesson is free. The other lessons open after payment. "}
-          <Link href="/membership" className="font-semibold text-sage-700 hover:underline">{lang === "mn" ? "Багц сонгох →" : "Choose a plan →"}</Link>
+          {lang === "mn" ? (course.track === "ielts_academic" ? "🔒 Чадвар бүрийн эхний хичээл үнэгүй. Бусад хичээл төлбөр төлж нээгдэнэ. " : "🔒 Эхний хичээл үнэгүй. Бусад хичээл төлбөр төлж нээгдэнэ. ")
+            : (course.track === "ielts_academic" ? "🔒 The first lesson of each skill is free. The other lessons open after payment. " : "🔒 The first lesson is free. The other lessons open after payment. ")}
+          <Link href={plansHref} className="font-semibold text-sage-700 hover:underline">{lang === "mn" ? "Багц сонгох →" : "Choose a plan →"}</Link>
         </div>
       )}
       {course.level_locked && (
@@ -102,7 +106,7 @@ export default function CoursePage() {
                 return (
                   <li key={l.id} className="min-w-0">
                     {l.locked && l.lock_reason === "subscription_required" ? (
-                      <Link href="/membership" title={t("lesson.locked.subscription_required")} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 opacity-80 transition hover:opacity-100">{inner}</Link>
+                      <Link href={plansHref} title={t("lesson.locked.subscription_required")} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 opacity-80 transition hover:opacity-100">{inner}</Link>
                     ) : l.locked ? (
                       <div className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 opacity-80" aria-disabled>{inner}</div>
                     ) : (

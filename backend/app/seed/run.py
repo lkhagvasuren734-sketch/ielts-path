@@ -72,7 +72,7 @@ GENERAL_COURSES = [
 PLAN_ROWS = [
     ("a1a2", "Pre-A1 to A2 levels", "Pre-A1-A2 түвшин", 29900), ("b1", "B1 level", "B1 түвшин", 29900),
     ("b2", "B2 level", "B2 түвшин", 39900), ("c1", "C1 level", "C1 түвшин", 39900), ("c2", "C2 level", "C2 түвшин", 39900),
-    ("ielts", "IELTS", "IELTS", 49900), ("b2plus", "B2+ bundle (B2, C1, C2, IELTS)", "B2+ багц (B2, C1, C2, IELTS)", 69900),
+    ("ielts", "IELTS (Practice + Tests)", "IELTS (дасгал + тест)", 49900), ("b2plus", "B2+ bundle (B2, C1, C2, IELTS)", "B2+ багц (B2, C1, C2, IELTS)", 69900),
     ("a1b1_6m", "Pre-A1 to B1 · 6 months", "Pre-A1-B1 · 6 сар", six_month_price("a1b1_6m")),
     ("b2c2_6m", "B2-C2 · 6 months", "B2-C2 · 6 сар", six_month_price("b2c2_6m")),
 ]
@@ -336,8 +336,11 @@ PRACTICE_PREFIXES = {"listening-practice": ("Listening", "Сонсох"), "speak
                      "writing-practice": ("Writing", "Бичих")}
 
 
+IELTS_SKILL_MODULES = ("ielts-listening", "ielts-reading", "ielts-writing", "ielts-speaking")
+
+
 def apply_free_model(db: Session) -> None:
-    """Free access = the first lesson of every course (level). Runs on every start: it only fills gaps, so lessons an admin
+    """Free access = the first lesson of every course (level), and of each skill in IELTS Practice. It only fills gaps, so lessons an admin
     opened or closed later are left alone. The old 24-hour trial is switched off once (an admin can turn it on again)."""
     from app.models import Course
     if db.get(AppSetting, "free_model_v2") is None:
@@ -348,6 +351,13 @@ def apply_free_model(db: Session) -> None:
                    for l in sorted(m.lessons, key=lambda l: l.order_index) if l.is_published]
         if lessons and not any(not l.is_premium for l in lessons):
             lessons[0].is_premium = False
+    if db.get(AppSetting, "free_ielts_skills_v1") is None:  # once, so an admin can close them again
+        ielts = db.scalar(select(Course).where(Course.slug == "ielts-academic"))
+        if ielts is not None:
+            for m in ielts.modules:
+                if m.slug in IELTS_SKILL_MODULES and m.lessons:
+                    min(m.lessons, key=lambda l: l.order_index).is_premium = False
+            set_setting(db, "free_ielts_skills_v1", True, description="The first IELTS Practice lesson of each skill is free")
     db.commit()
 
 

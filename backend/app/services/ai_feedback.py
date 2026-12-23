@@ -20,7 +20,7 @@ from app.core.errors import AppError, not_found
 from app.core.logging import log_extra
 from app.models import AIFeedback, Question, SpeakingAttempt, User, UserProfile, WritingSubmission
 from app.models.enums import AIFeedbackTarget, FeedbackStatus, NotificationType
-from app.services.access import utcnow
+from app.services.access import get_access_state, utcnow
 from app.services.ai.provider import AIFailed, AIRefused, SpeakingTask, WritingTask, get_provider
 from app.services.ai.schemas import round_band
 from app.services.notifications import notify
@@ -31,6 +31,7 @@ DISCLAIMER_EN = "Estimated band for practice only. This is not an official IELTS
 DISCLAIMER_MN = "Зөвхөн дадлагад зориулсан ойролцоо оноо. Албан ёсны IELTS оноо биш."
 STUCK_AFTER = timedelta(minutes=10)
 MIN_SPEAKING_WORDS = 5
+FREE_AI_TOTAL = 5  # AI feedback costs money: students who have not paid get this many in total, on the free IELTS lessons
 
 Job = tuple[AIFeedbackTarget, uuid.UUID]
 
@@ -50,7 +51,12 @@ def status_for_user(db: Session, user: User) -> dict:
 
 
 def _can_queue(db: Session, user: User) -> bool:
-    return get_provider() is not None and quota_used_today(db, user.id) < get_settings().ai_daily_limit_per_user
+    if get_provider() is None or quota_used_today(db, user.id) >= get_settings().ai_daily_limit_per_user:
+        return False
+    if get_access_state(db, user).has_premium:
+        return True
+    used = db.scalar(select(func.count()).select_from(AIFeedback).where(AIFeedback.user_id == user.id, AIFeedback.provider != "rubric")) or 0
+    return used < FREE_AI_TOTAL
 
 
 def queue_writing(db: Session, user: User, ws: WritingSubmission) -> Job | None:

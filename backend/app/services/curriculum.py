@@ -54,6 +54,11 @@ def required_previous(course: Course, lessons: list[Lesson], idx: int) -> Lesson
     return prev
 
 
+def needs_placement(user: User, course: Course) -> bool:
+    """The placement test decides the General English level. It never blocks IELTS, which opens as soon as it is paid for."""
+    return course.track != Track.ielts_academic and bool(user.profile and user.profile.placement_required)
+
+
 def lesson_lock(user: User, lesson: Lesson, prev: Lesson | None, progress: dict, has_premium: bool,
                 placement_required: bool, level_locked: bool = False) -> str | None:
     """Return a lock reason, or None when the lesson can be opened."""
@@ -81,7 +86,7 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
     lessons = ordered_lessons(course)
     progress = progress_map(db, user.id, [l.id for l in lessons])
     access = get_access_state(db, user)
-    placement_required = bool(user.profile and user.profile.placement_required)
+    placement_required = needs_placement(user, course)
     prev_of = {l.id: required_previous(course, lessons, i) for i, l in enumerate(lessons)}
     level_locked = course_level_locked(user, course)
     modules = []
@@ -149,7 +154,7 @@ def open_lesson(db: Session, user: User, lesson_id: uuid.UUID) -> tuple[Lesson, 
     progress = progress_map(db, user.id, [lesson.id] + ([prev.id] if prev else []))
     access = get_access_state(db, user)
     reason = lesson_lock(user, lesson, prev, progress, access.covers(course_scope(lesson.module.course)),
-                         bool(user.profile and user.profile.placement_required),
+                         needs_placement(user, lesson.module.course),
                          course_level_locked(user, lesson.module.course))
     if reason == "subscription_required":
         raise subscription_required()

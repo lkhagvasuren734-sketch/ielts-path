@@ -1,9 +1,12 @@
 """Practice IELTS sets: timed parts per skill (3 reading passages, 4 listening sections), hidden answer keys, grading and bands, review of each answer, history."""
+from datetime import timedelta
+
 from app.seed.ielts_sets import TESTS
 from sqlalchemy import select
 
 from app.models import User
 from app.models.enums import CEFRLevel
+from app.services.access import utcnow
 from tests.conftest import auth_headers, register as _register
 
 BASE = "/api/v1/ielts-tests"
@@ -138,8 +141,17 @@ def test_each_part_is_its_own_test(client, seeded):
     assert client.get(f"{BASE}/set-01-listening-part-4/audio/0", headers=h).json()["lines"]
 
 
-def test_ielts_needs_b1_exam_and_ielts_plan(client, seeded, db):
-    tokens = _register(client, email="low@example.com")
-    h = auth_headers(tokens)
-    assert client.get(f"{BASE}/set-01-reading", headers=h).status_code == 409
-    assert client.get(BASE, headers=h).json()[0]["locked"] == "level_locked"
+def test_one_free_section_for_everyone_and_the_rest_needs_payment(client, seeded, db):
+    h = auth_headers(_register(client, email="low@example.com"))  # no level yet
+    u = db.scalar(select(User).where(User.email == "low@example.com"))
+    u.trial_ends_at = utcnow() - timedelta(days=1)
+    db.commit()
+    tests = {t["slug"]: t for t in client.get(BASE, headers=h).json()}
+    assert [s for s, t in tests.items() if t["locked"] is None] == ["set-01-listening-part-1"] == [s for s, t in tests.items() if t["free"]]
+    assert client.get(f"{BASE}/set-01-listening-part-1", headers=h).status_code == 200
+    assert client.get(f"{BASE}/set-01-listening-part-1/audio/0", headers=h).json()["lines"]
+    r = client.post(f"{BASE}/set-01-listening-part-1/submit", headers=h, json={"answers": _keys("set-01-listening-part-1")})
+    assert r.status_code == 200 and r.json()["result"]["raw"] == 10
+    for path in ("set-01-reading", "set-01-listening-part-2", "set-01-listening/audio/0", "set-01-listening/audio/0/file"):
+        assert client.get(f"{BASE}/{path}", headers=h).status_code == 402, path
+    assert client.post(f"{BASE}/set-01-reading/submit", headers=h, json={"answers": {"1": "x"}}).status_code == 402

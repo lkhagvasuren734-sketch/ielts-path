@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ErrorNote, Spinner } from "@/components/ui";
@@ -218,7 +219,8 @@ export default function IeltsTestRunner() {
     });
   }, [partI, current]);
 
-  if (error) return <div className="mx-auto max-w-lg"><ErrorNote message={(mn && error.messageMn) || error.message} /></div>;
+  if (error) return <div className="mx-auto max-w-lg"><ErrorNote message={(mn && error.messageMn) || error.message} />
+    {error.code === "subscription_required" && <Link href="/membership?plan=ielts" className="btn-accent mt-4">{mn ? "Багц сонгох" : "Choose a plan"}</Link>}</div>;
   if (!test) return <Spinner />;
 
   const part = test.parts[partI];
