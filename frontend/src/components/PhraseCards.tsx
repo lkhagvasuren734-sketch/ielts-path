@@ -100,11 +100,11 @@ export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slu
           {i > 0 && <span className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2 text-2xl leading-8 text-slate-600">‹</span>}
           {i < phrases.length - 1 && <span className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2 text-2xl leading-8 text-slate-600">›</span>}
         </div>
-        <div className="flex h-[9.5rem] flex-col items-center justify-center gap-2 border-t border-amber-900/10 bg-[#fdf3dc] px-5 text-center">
+        <div className="flex min-h-[9.5rem] flex-col items-center justify-center gap-2 border-t border-amber-900/10 bg-[#fdf3dc] px-4 py-3 text-center sm:px-5">
           <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${p.voice === "b" ? "bg-sky-100 text-sky-800" : "bg-rose-100 text-rose-800"}`}>
             {isQuestion ? "?" : "•"} {p.voice === "b" ? "B" : "A"}
           </span>
-          <p className="text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{p.en}</p>
+          <p className="text-lg font-semibold leading-snug text-slate-900 sm:text-2xl">{p.en}</p>
           {mn && <p className="text-sm leading-snug text-slate-600 sm:text-base">{p.mn}</p>}
         </div>
       </div>
