@@ -38,7 +38,7 @@ const dict = {
   "auth.google": { en: "Continue with Google", mn: "Google-ээр үргэлжлүүлэх" },
   "auth.or": { en: "or", mn: "эсвэл" },
   "trial.left": { en: "Free trial: {t} left", mn: "Үнэгүй туршилт: {t} үлдсэн" },
-  "trial.expired": { en: "Only the first lesson of every level is free. Choose a plan to unlock the rest. Your progress is saved.", mn: "Түвшин бүрийн 1-р хичээл л үнэгүй. Бусдыг нээхийн тулд багц сонгоно уу. Таны ахиц хадгалагдсан." },
+  "trial.expired": { en: "The first lesson of every level and IELTS skill is free. Choose a plan to unlock the rest. Your progress is saved.", mn: "Түвшин болон IELTS чадвар бүрийн 1-р хичээл үнэгүй. Бусдыг нээхийн тулд багц сонгоно уу. Таны ахиц хадгалагдсан." },
   "trial.subscribe": { en: "View membership", mn: "Гишүүнчлэл харах" },
   "common.loading": { en: "Loading…", mn: "Ачаалж байна…" },
   "common.save": { en: "Save", mn: "Хадгалах" },

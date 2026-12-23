@@ -58,7 +58,7 @@ export default function LevelsPage() {
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>{mn ? "Pre-A1, A1, A2: өөрөө сонгож үзнэ. Бүх гишүүдэд нээлттэй." : "Pre-A1, A1, A2: choose it yourself. Open to every member."}</li>
           <li>{mn ? "B1-C2: өмнөх түвшний шалгалтад тэнцсэнээр дараагийн түвшин нээгдэнэ." : "B1-C2: pass the previous level's exam to open the next level."}</li>
-          <li>{mn ? "IELTS: B1 шалгалтад тэнцсэний дараа нээгдэнэ." : "IELTS: opens after you pass the B1 exam."}</li>
+          <li>{mn ? "IELTS: төлбөр төлмөгц нээгдэнэ. Эхлээд B1 түвшнээ дуусгахыг зөвлөж байна." : "IELTS: opens as soon as you pay. We recommend finishing B1 first."}</li>
         </ul>
         <p className="mt-3 text-xs text-slate-500">{mn ? "IELTS-ийн оноо нь ойролцоо жишиг бөгөөд албан ёсны харьцуулалт биш." : "IELTS equivalents are rough guides, not an official conversion."}</p>
         <Link href="/membership" className="btn-outline mt-3 inline-flex">{mn ? "Багцуудыг харах" : "See plans"}</Link>

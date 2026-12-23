@@ -5,10 +5,13 @@ import { useEffect, useState } from "react";
 import { ErrorNote, PageHeader, Spinner, SKILL_STYLE } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { IeltsLevelAdvice } from "@/components/IeltsLevelAdvice";
+
+const BUY = "/membership?plan=ielts";
 
 type TestCard = {
   slug: string; skill: string; title: string; title_mn: string | null; description: string | null; description_mn: string | null;
-  minutes: number; locked?: string | null; part_minutes?: number[]; question_count: number; attempts: number; best_band: number | null; last_attempt_id: string | null;
+  minutes: number; free?: boolean; locked?: string | null; part_minutes?: number[]; question_count: number; attempts: number; best_band: number | null; last_attempt_id: string | null;
 };
 type Hist = { id: string; slug: string; skill: string; title: string; title_mn: string | null; band: number | null; raw: number | null; total: number | null; created_at: string };
 
@@ -36,6 +39,7 @@ export default function IeltsTestsPage() {
   const isPart = (t: TestCard) => /-part-\d+$/.test(t.slug);
   const shown = tests.filter((t) => t.skill === skill && !isPart(t));
   const partsOf = (t: TestCard) => tests.filter((x) => isPart(x) && x.slug.startsWith(`${t.slug}-part-`)).sort((a, b) => a.slug.localeCompare(b.slug));
+  const free = tests.find((t) => t.free);
   const bestBySkill = (s: string) => Math.max(0, ...tests.filter((t) => t.skill === s).map((t) => t.best_band ?? 0));
 
   return (
@@ -46,12 +50,14 @@ export default function IeltsTestsPage() {
         {mn ? "Эдгээр тестийг энэ платформд зориулан бичсэн (Cambridge-ийн жинхэнэ тест биш). Band оноо нь тооцоолсон дүн бөгөөд албан ёсны IELTS үр дүн биш."
           : "These tests were written for this platform (they are not Cambridge test papers). Band scores are estimates, not official IELTS results."}
       </p>
-      {tests[0]?.locked && (
+      <IeltsLevelAdvice />
+      {tests.some((t) => t.locked) && (
         <div role="status" className="rounded-xl border border-navy-200 bg-navy-50 px-4 py-3 text-sm text-navy-900">
-          {tests[0].locked === "level_locked"
-            ? (mn ? "IELTS хичээл, тестүүд B1 түвшний шалгалтад тэнцсэний дараа нээгдэнэ." : "IELTS lessons and tests open after you pass the B1 level exam.")
-            : (mn ? "IELTS багц (49,900 ₮) эсвэл B2+ багц (69,900 ₮) шаардлагатай." : "An IELTS plan (49,900 MNT) or the B2+ bundle (69,900 MNT) is required.")}{" "}
-          <Link href={tests[0].locked === "level_locked" ? "/learning" : "/membership"} className="font-semibold underline">{tests[0].locked === "level_locked" ? (mn ? "Хичээл рүү" : "Go to lessons") : (mn ? "Багц авах" : "Get a plan")}</Link>
+          {mn ? "Нэг хэсгийг үнэгүй өгч үзээрэй. Бусад тест төлбөр төлмөгц нээгдэнэ." : "Try one section for free. The other tests open as soon as you pay."}
+          <span className="mt-2 flex flex-wrap gap-2">
+            {free && <Link href={`/ielts-tests/${free.slug}`} className="btn-accent">{mn ? "Үнэгүй хэсгийг эхлэх (Сонсох, 1-р хэсэг)" : "Start the free section (Listening Part 1)"}</Link>}
+            <Link href={BUY} className="btn-outline">{mn ? "Багц сонгох" : "Choose a plan"}</Link>
+          </span>
         </div>
       )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -80,13 +86,14 @@ export default function IeltsTestsPage() {
             </div>
             <div className="flex flex-wrap gap-2 sm:justify-end">
               {t.last_attempt_id && <Link href={`/ielts-tests/result/${t.last_attempt_id}`} className="btn-outline">{mn ? "Сүүлийн үр дүн" : "Last result"}</Link>}
-              <Link href={`/ielts-tests/${t.slug}`} className="btn-accent">{t.attempts ? (mn ? "Дахин өгөх" : "Retake") : (mn ? "Бүтнээр нь эхлэх" : "Full test")}</Link>
+              <Link href={t.locked ? BUY : `/ielts-tests/${t.slug}`} className={t.locked ? "btn-outline" : "btn-accent"}>{t.locked && "🔒 "}{t.attempts ? (mn ? "Дахин өгөх" : "Retake") : (mn ? "Бүтнээр нь эхлэх" : "Full test")}</Link>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
             {partsOf(t).map((p, i) => (
-              <Link key={p.slug} href={`/ielts-tests/${p.slug}`}
+              <Link key={p.slug} href={p.locked ? BUY : `/ielts-tests/${p.slug}`}
                 className="rounded-xl border border-slate-200 px-3 py-2 text-sm hover:border-navy-300">
+                {p.locked && "🔒 "}{p.free && tests.some((x) => x.locked) && <span className="chip mr-2 bg-sage-100 text-sage-700">{mn ? "Үнэгүй" : "Free"}</span>}
                 <span className="font-semibold text-navy-900">{SKILL_NAME[t.skill][mn ? "mn" : "en"]} Part {i + 1}</span>
                 <span className="ml-2 text-xs text-slate-500">{p.minutes} {mn ? "мин" : "min"} · {p.question_count} {t.skill === "writing" || t.skill === "speaking" ? (mn ? "даалгавар" : "tasks") : (mn ? "асуулт" : "q")}{p.best_band ? ` · ${p.best_band.toFixed(1)}` : ""}</span>
               </Link>

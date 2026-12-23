@@ -48,7 +48,8 @@ def test_next_level_is_locked_until_exam_passed(client, db, seeded):
     r = client.get(f"/api/v1/lessons/{first['id']}", headers=h)
     assert r.status_code == 409 and r.json()["error"]["code"] == "level_locked"
     listed = {c["slug"]: c["level_locked"] for c in client.get("/api/v1/courses", headers=h).json()}
-    assert listed["general-a1"] is False and listed["general-a2"] is False and listed["general-b1"] is True and listed["ielts-academic"] is True
+    assert listed["general-a1"] is False and listed["general-a2"] is False and listed["general-b1"] is True
+    assert listed["ielts-academic"] is False  # IELTS has no level lock, only a payment lock
 
 
 def test_passing_level_exam_moves_student_up(client, db, seeded):

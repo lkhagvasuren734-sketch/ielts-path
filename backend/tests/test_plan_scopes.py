@@ -23,6 +23,7 @@ def test_public_plans_and_prices(client, seeded):
     assert {c: p["price_mnt"] for c, p in plans.items()} == {"a1a2": 29900, "b1": 29900, "b2": 39900, "c1": 39900, "c2": 39900,
                                                               "ielts": 49900, "b2plus": 69900, "a1b1_6m": 143520, "b2c2_6m": 191520}
     assert plans["b2plus"]["scopes"] == ["B2", "C1", "C2", "IELTS"]
+    assert all(p["info_en"] and p["info_mn"] for p in plans.values())  # the payment page says what each plan includes
 
 
 def test_each_plan_opens_only_its_levels(client, seeded, db):
@@ -64,3 +65,32 @@ def test_seed_syncs_plan_prices_to_the_price_list(db):
     db.commit()
     db.refresh(p)
     assert p.price_mnt == dict((c, pr) for c, _, _, pr in PLAN_ROWS)["b2plus"] == 69900
+
+
+def test_ielts_plan_opens_practice_and_tests_without_the_b1_exam(client, seeded, db):
+    for i, (code, status) in enumerate({"b1": 402, "ielts": 200, "b2plus": 200}.items()):
+        email = f"s{i}@example.com"
+        h = auth_headers(register(client, email=email))
+        # Says B1 but has not taken the placement test: that must not hold back something they paid for.
+        client.post("/api/v1/profile/onboarding", headers=h, json={"self_reported_level": "B1", "target_band": "6.0",
+                                                                  "daily_study_minutes": 30, "main_objective": "ielts_academic"})
+        _grant(db, db.scalar(select(User).where(User.email == email)), code)
+        course = client.get("/api/v1/courses/ielts-academic", headers=h).json()
+        assert course["level_locked"] is False and course["subscription_locked"] is (status == 402)
+        for m in course["modules"]:
+            assert client.get(f"/api/v1/lessons/{m['lessons'][0]['id']}", headers=h).status_code == status, (code, m["slug"])
+        assert client.get("/api/v1/ielts-tests/set-02-reading", headers=h).status_code == status
+
+
+def test_first_ielts_practice_lesson_of_each_skill_is_free(client, seeded, db):
+    from app.seed.run import apply_free_model
+    apply_free_model(db)
+    h = auth_headers(register(client))
+    user = db.scalar(select(User).where(User.email == "student@example.com"))
+    user.trial_ends_at = utcnow() - timedelta(days=1)
+    db.commit()
+    course = client.get("/api/v1/courses/ielts-academic", headers=h).json()
+    free = [(m["slug"], x) for m in course["modules"] for x in m["lessons"] if not x["locked"]]
+    assert [(slug, x["slug"]) for slug, x in free] == [("ielts-listening", "section-1-form-completion"), ("ielts-reading", "tfng"),
+                                                       ("ielts-writing", "task-1-line-graph"), ("ielts-speaking", "part-1")]
+    assert all(client.get(f"/api/v1/lessons/{x['id']}", headers=h).status_code == 200 for _, x in free)

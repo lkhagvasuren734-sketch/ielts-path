@@ -11,7 +11,7 @@ from app.core.config import get_settings
 from app.core.rate_limit import rate_limit
 from app.models import Payment, Receipt, Subscription, SubscriptionPlan
 from app.services import bank_transfer, billing
-from app.services.access import PLAN_SCOPES, SIX_MONTH_DISCOUNT_PERCENT, SIX_MONTH_PLANS, get_access_state
+from app.services.access import PLAN_INFO, PLAN_SCOPES, SIX_MONTH_DISCOUNT_PERCENT, SIX_MONTH_PLANS, get_access_state
 from app.services.payments.gateway import get_gateway
 from app.services.settings_store import get_setting, set_setting
 
@@ -46,7 +46,8 @@ def plans(db: DB) -> list[dict]:
                                                  SubscriptionPlan.code != "monthly").order_by(SubscriptionPlan.price_mnt, SubscriptionPlan.code))
     trial = get_setting(db, "trial_hours")
     return [{"id": p.id, "code": p.code, "name_en": p.name_en, "name_mn": p.name_mn, "price_mnt": p.price_mnt,
-             "duration_days": p.duration_days, "scopes": list(PLAN_SCOPES.get(p.code, ())), **_six(p), "renewal": "manual", "trial_hours": trial} for p in rows]
+             "duration_days": p.duration_days, "scopes": list(PLAN_SCOPES.get(p.code, ())),
+             "info_en": PLAN_INFO.get(p.code, (None, None))[0], "info_mn": PLAN_INFO.get(p.code, (None, None))[1], **_six(p), "renewal": "manual", "trial_hours": trial} for p in rows]
 
 
 @router.get("/upgrades")
@@ -78,7 +79,7 @@ def status(user: CurrentUser, db: DB) -> dict:
         "sandbox": gw.sandbox if gw else s.payment_sandbox,
         "pending_payment_id": pending.id if pending else None,
         "pending_payment_method": pending.provider if pending else None,
-        "subscriptions": [{"id": x.id, "status": x.status, "starts_at": x.starts_at, "expires_at": x.expires_at,
+        "subscriptions": [{"id": x.id, "plan_code": x.plan.code, "plan_name_en": x.plan.name_en, "plan_name_mn": x.plan.name_mn, "status": x.status, "starts_at": x.starts_at, "expires_at": x.expires_at,
                            "price_paid_mnt": x.price_paid_mnt} for x in subs],
     }
 

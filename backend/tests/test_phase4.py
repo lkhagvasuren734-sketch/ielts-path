@@ -274,3 +274,26 @@ def test_corrections_must_quote_the_learners_own_words():
     assert keep_real_quotes(fb, "My brother he like football.") == 1  # the second quote was never written
     assert [c.original for c in fb.corrections] == ["he like"]
     assert fb.corrections[0].kind == "error" and fb.corrections[0].why_mn == "" and fb.corrections[0].practice_en == ""
+
+
+def test_students_who_have_not_paid_get_a_few_ai_checks_in_total(client, db, seeded, fake_ai, monkeypatch):
+    """The free IELTS writing and speaking lessons use AI feedback, so an unpaid account has a fixed total, not a daily one."""
+    from datetime import timedelta
+    from app.models import User
+    from app.seed.run import apply_free_model
+    from app.services import ai_feedback
+    from app.services.access import utcnow
+    monkeypatch.setattr(ai_feedback, "FREE_AI_TOTAL", 1)
+    apply_free_model(db)
+    h = _onboard(client)
+    db.scalar(select(User).where(User.email == "student@example.com")).trial_ends_at = utcnow() - timedelta(days=1)
+    db.commit()
+    course = client.get("/api/v1/courses/ielts-academic", headers=h).json()
+    lesson = next(m for m in course["modules"] if m["slug"] == "ielts-writing")["lessons"][0]
+    ex = next(e for e in client.get(f"/api/v1/lessons/{lesson['id']}", headers=h).json()["exercises"]
+              if any(q["question_type"] == "open_writing" for q in e["questions"]))
+    for _ in range(2):
+        r = client.post(f"/api/v1/exercises/{ex['id']}/submit", headers=h,
+                        json={"answers": [{"question_id": q["id"], "text": TEXT} for q in ex["questions"]]})
+        assert r.status_code == 200 and r.json()["results"][0]["rubric"]["score"] > 0
+    assert len(fake_ai.calls) == 1
