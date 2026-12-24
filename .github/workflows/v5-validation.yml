@@ -1,0 +1,69 @@
+name: IELTS PATH V5 validation
+on:
+  push:
+    branches: [v5-humanisation]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v5-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ielts
+          POSTGRES_PASSWORD: ielts
+          POSTGRES_DB: ielts_path_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 6
+    env:
+      DATABASE_URL: postgresql+psycopg://ielts:ielts@localhost:5432/ielts_path_test
+      ENVIRONMENT: test
+      AI_PROVIDER: disabled
+      PAYMENT_PROVIDER: disabled
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Offline content checks and audio source lock
+        run: |
+          python scripts/v5_validate_offline.py
+          python scripts/v5_audio_guard.py verify-source
+      - name: Install test dependencies
+        working-directory: backend
+        run: python -m pip install -r requirements-dev.txt
+      - name: Focused backend regression suite
+        working-directory: backend
+        run: |
+          python -m pytest -q tests/test_v5_reading_repair.py tests/test_v5_pilot.py tests/test_v5_feedback.py tests/test_answer_feedback.py tests/test_readings.py tests/test_grammar_patches.py tests/test_full_listening.py
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      BACKEND_URL: http://localhost:8000/api/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
