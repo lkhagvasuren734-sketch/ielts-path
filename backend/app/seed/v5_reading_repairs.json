@@ -1,0 +1,588 @@
+[
+  {
+    "course": "general-b1",
+    "unit": "b1-future-forms-review",
+    "original": "'We've decided: we're going to move to the countryside,' says Ruby. 'We're selling our flat next month, and the removal van is coming on the fifteenth.' Her husband will start his new job in September. The train leaves at seven, so he'll get up at six. 'I think it will be quiet there,' she says. 'Perhaps I will learn to grow vegetables. I'm sure we'll miss the city at first, but I know we'll be happier. The children are going to start a new school, so they'll make new friends. Look at those dark clouds! It's going to rain, so let's go inside.'\n\nThere are still a few things to organise. The children will change schools in September, and the school is meeting the family next week. Ruby is going to sell her piano, because there won't be enough room. Her neighbours are planning a farewell dinner on Saturday. 'We'll keep in touch,' she promises. 'I'm sure the visitors will come in summer.'\n\nThere are still a few things to organise. The children will change schools in September, and the school is meeting the family next week. Ruby is going to sell her piano, because there won't be enough room. Her neighbours are planning a farewell dinner on Saturday. 'We'll keep in touch,' she promises. 'I'm sure the visitors will come in summer.'\n\nThere are still a few things to organise. The children will change schools in September, and the school is meeting the family next week. Anna is going to sell her piano, because there won't be enough room. Her neighbours are planning a farewell dinner on Saturday. 'We'll keep in touch,' she promises. 'I'm sure the visitors will come in summer.'",
+    "passage": "'We've decided: we're going to move to the countryside,' says Ruby. 'We're selling our flat next month, and the removal van is coming on the fifteenth.' Her husband will start his new job in September. The train leaves at seven, so he'll get up at six. 'I think it will be quiet there,' she says. 'Perhaps I will learn to grow vegetables. I'm sure we'll miss the city at first, but I know we'll be happier. The children are going to start a new school, so they'll make new friends. Look at those dark clouds! It's going to rain, so let's go inside.'\n\nThere are still a few things to organise. The children will change schools in September, and the school is meeting the family next week. Ruby is going to sell her piano, because there won't be enough room. Her neighbours are planning a farewell dinner on Saturday. 'We'll keep in touch,' she promises. 'I'm sure you'll come to visit in summer.'",
+    "questions": [
+      {
+        "order": 7,
+        "old": "The family will buy a dog.",
+        "new": "The family has already bought its new house.",
+        "key": "c",
+        "explanation": "Not Given: The move is mentioned, not a purchase."
+      },
+      {
+        "order": 8,
+        "old": "The family is selling the piano.",
+        "new": "The school is meeting the family next week.",
+        "key": "a",
+        "explanation": "True: The second paragraph gives the meeting next week."
+      },
+      {
+        "order": 9,
+        "old": "The family will buy a dog.",
+        "new": "The children will travel to their new school by bus.",
+        "key": "c",
+        "explanation": "Not Given: The new school is mentioned, not the transport."
+      },
+      {
+        "order": 10,
+        "old": "The family is selling the piano.",
+        "new": "The neighbours are planning a farewell dinner.",
+        "key": "a",
+        "explanation": "True: Their neighbours are planning a farewell dinner on Saturday."
+      }
+    ]
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-gerunds-infinitives",
+    "original": "I've always wanted to learn to ride a horse. Last month I decided to take lessons. My teacher, Mr James, suggested starting with a quiet horse. 'Don't forget to hold the reins gently,' he said. At first I was afraid of falling, but I managed to stay on. I enjoy being outside, and I love feeling the wind. After two weeks I stopped worrying and began to relax. I'm looking forward to riding in the mountains next summer. My friends keep asking me to show them my skills, and I promise to take them with me. I'm interested in joining a riding club, too.\n\nRiding has taught me to be patient. I used to hate waiting, but now I don't mind standing quietly with the horse before a lesson. Mr James advised me to practise breathing slowly, and it really helps. Next month he wants me to try jumping over a small fence. I'm a little afraid, but I'm determined to do it. I would recommend riding to anyone who wants to relax.\n\nRiding has taught me to be patient. I used to hate waiting, but now I don't mind standing quietly with the horse before a lesson. Mr James advised me to practise breathing slowly, and it really helps. Next month he wants me to try jumping over a small fence. I'm a little afraid, but I'm determined to do it. I would recommend riding to anyone who wants to relax.",
+    "passage": "I've always wanted to learn to ride a horse. Last month I decided to take lessons. My teacher, Mr James, suggested starting with a quiet horse. 'Don't forget to hold the reins gently,' he said. At first I was afraid of falling, but I managed to stay on. I enjoy being outside, and I love feeling the wind. After two weeks I stopped worrying and began to relax. I'm looking forward to riding in the mountains next summer. My friends keep asking me to show them my skills, and I promise to take them with me. I'm interested in joining a riding club, too.\n\nRiding has taught me to be patient. I used to hate waiting, but now I don't mind standing quietly with the horse before a lesson. Mr James advised me to practise breathing slowly, and it really helps. Next month he wants me to try jumping over a small fence. I'm a little afraid, but I'm determined to do it. I would recommend riding to anyone who wants to relax.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "The writer owns a horse.",
+        "new": "The writer takes riding lessons at weekends.",
+        "key": "c",
+        "explanation": "Not Given: No lesson days are specified."
+      },
+      {
+        "order": 8,
+        "old": "Mr James advised the writer to practise breathing slowly.",
+        "new": "Mr James wants the writer to try a small jump next month.",
+        "key": "a",
+        "explanation": "True: The teacher wants the writer to try jumping over a small fence."
+      }
+    ]
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-present-perfect-continuous",
+    "original": "Owen has been training for the London marathon for six months. He has been running four times a week, and he has been eating more carefully. 'I'm tired because I've been getting up at five o'clock,' he says. His coach, who has been working with him since March, is pleased. 'He has been improving steadily.' Owen's knee has been hurting recently, so he has been resting more and swimming instead. His family has been supporting him all the way. 'My wife has been cooking healthy meals, and my children have been cheering me up,' he says. The race is in two weeks, and Owen feels ready.\n\nThe race is in September, and the weather has been getting colder. Owen has been practising on hills, because the course is steep near the end. His sister has been cooking healthy meals for him, and she has been cycling beside him on long runs. He says the hardest part has been staying motivated on rainy mornings. He has been keeping a diary to record his times.\n\nThe race is in September, and the weather has been getting colder. Owen has been practising on hills, because the course is steep near the end. His sister has been cooking healthy meals for him, and she has been cycling beside him on long runs. He says the hardest part has been staying motivated on rainy mornings. He has been keeping a diary to record his times.\n\nThe race is in September, and the weather has been getting colder. John has been practising on hills, because the course is steep near the end. His sister has been cooking healthy meals for him, and she has been cycling beside him on long runs. He says the hardest part has been staying motivated on rainy mornings. He has been keeping a diary to record his times.",
+    "passage": "Owen has been training for the London marathon for six months. He has been running four times a week, and he has been eating more carefully. 'I'm tired because I've been getting up at five o'clock,' he says. His coach, who has been working with him since March, is pleased. 'He has been improving steadily.' Owen's knee has been hurting recently, so he has been resting more and swimming instead. His family has been supporting him all the way. 'My wife has been cooking healthy meals, and my children have been cheering me up,' he says. The race is in two weeks, and Owen feels ready.\n\nThe race is in September, and the weather has been getting colder. Owen has been practising on hills, because the course is steep near the end. His sister has been cooking healthy meals for him, and she has been cycling beside him on long runs. He says the hardest part has been staying motivated on rainy mornings. He has been keeping a diary to record his times.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Owen has run a marathon before.",
+        "new": "Owen's coach has completed the London marathon.",
+        "key": "c",
+        "explanation": "Not Given: The coach's own race experience is not stated."
+      },
+      {
+        "order": 8,
+        "old": "Owen's sister has been cycling beside him.",
+        "new": "Owen has been recording his running times in a diary.",
+        "key": "a",
+        "explanation": "True: The last sentence says he keeps a diary to record his times."
+      }
+    ]
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-present-perfect-vs-past-simple",
+    "original": "Tim became interested in photography when she was fifteen. She bought her first camera in 2015, and she took her first professional photos two years later. Since then she has worked for three magazines and has travelled to more than twenty countries. Last year she won a national prize for a picture of a snow leopard. 'I have never been so proud,' she says. She has just opened her own studio, and she has already received several orders. 'When did you realise this was your career?' asks a reporter. 'In 2018, when a newspaper published my photos on its front page.'\n\nHer latest project is a book about mountain wildlife. She started it in 2020, and she has already spent eight months in the field. During one trip she lost a lens in a river, and she has never found it. A publisher has shown interest, but nothing has been signed yet. Tim says that patience is the most important quality a photographer can have.\n\nHer latest project is a book about mountain wildlife. She started it in 2020, and she has already spent eight months in the field. During one trip she lost a lens in a river, and she has never found it. A publisher has shown interest, but nothing has been signed yet. Tim says that patience is the most important quality a photographer can have.",
+    "passage": "Tina became interested in photography when she was fifteen. She bought her first camera in 2015, and she took her first professional photos two years later. Since then she has worked for three magazines and has travelled to more than twenty countries. Last year she won a national prize for a picture of a snow leopard. 'I have never been so proud,' she says. She has just opened her own studio, and she has already received several orders. 'When did you realise this was your career?' asks a reporter. 'In 2018, when a newspaper published my photos on its front page.'\n\nHer latest project is a book about mountain wildlife. She started it in 2020, and she has already spent eight months in the field. During one trip she lost a lens in a river, and she has never found it. A publisher has shown interest, but nothing has been signed yet. Tina says that patience is the most important quality a photographer can have.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "The book will be published next year.",
+        "new": "Tina has a twin sister who also takes photographs.",
+        "key": "c",
+        "explanation": "Not Given: No siblings are mentioned."
+      },
+      {
+        "order": 8,
+        "old": "Tim lost a lens in a river.",
+        "new": "A publisher has expressed interest in Tina's book.",
+        "key": "a",
+        "explanation": "True: A publisher has shown interest, but nothing has been signed."
+      },
+      {
+        "order": 0,
+        "old": "When did Tim buy her first camera?",
+        "new": "When did Tina buy her first camera?",
+        "key": "a",
+        "explanation": "Tina bought her first camera in 2015."
+      },
+      {
+        "order": 6,
+        "old": "Tim lost a lens in a river.",
+        "new": "Tina lost a lens in a river.",
+        "key": "a",
+        "explanation": "True: she lost a lens in a river."
+      }
+    ]
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-question-tags",
+    "original": "'It's a lovely evening, isn't it?' says Jake. 'You don't mind the cold, do you?' His wife smiles. 'No, I don't. We can sit outside for a while, can't we?' They bring two cups of tea to the garden. 'You've turned off the lights, haven't you?' 'Yes, I have.' 'And the children are asleep, aren't they?' 'They went to bed an hour ago, didn't they?' Jake looks at the stars. 'You like this place, don't you?' 'I love it,' she says. 'We should stay here for ever, shouldn't we?' They laugh and finish their tea. 'Tomorrow will be sunny, won't it?' 'I hope so!'\n\nLater they talk about their holiday. 'We booked the tickets, didn't we?' asks Jake. 'Yes, we did. You'll pack the maps, won't you?' 'Of course. It won't rain in the mountains, will it?' 'I hope not. We've got warm coats, haven't we?' They laugh, because they have asked the same questions every year. Then the tea gets cold, and they go inside.\n\nLater they talk about their holiday. 'We booked the tickets, didn't we?' asks Jake. 'Yes, we did. You'll pack the maps, won't you?' 'Of course. It won't rain in the mountains, will it?' 'I hope not. We've got warm coats, haven't we?' They laugh, because they have asked the same questions every year. Then the tea gets cold, and they go inside.\n\nLater they talk about their holiday. 'We booked the tickets, didn't we?' asks Ben. 'Yes, we did. You'll pack the maps, won't you?' 'Of course. It won't rain in the mountains, will it?' 'I hope not. We've got warm coats, haven't we?' They laugh, because they have asked the same questions every year. Then the tea gets cold, and they go inside.",
+    "passage": "'It's a lovely evening, isn't it?' says Jake. 'You don't mind the cold, do you?' His wife smiles. 'No, I don't. We can sit outside for a while, can't we?' They bring two cups of tea to the garden. 'You've turned off the lights, haven't you?' 'Yes, I have.' 'And the children are asleep, aren't they?' 'They went to bed an hour ago, didn't they?' Jake looks at the stars. 'You like this place, don't you?' 'I love it,' she says. 'We should stay here for ever, shouldn't we?' They laugh and take another sip of tea. 'Tomorrow will be sunny, won't it?' 'I hope so!'\n\nLater they talk about their holiday. 'We booked the tickets, didn't we?' asks Jake. 'Yes, we did. You'll pack the maps, won't you?' 'Of course. It won't rain in the mountains, will it?' 'I hope not. We've got warm coats, haven't we?' They laugh, because they have asked the same questions every year. Then the tea gets cold, and they go inside.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "They are going to the mountains by car.",
+        "new": "They bought their holiday tickets online.",
+        "key": "c",
+        "explanation": "Not Given: They booked tickets, but the method is unspecified."
+      },
+      {
+        "order": 8,
+        "old": "Jake and his wife have asked the same questions every year.",
+        "new": "They go inside when their tea gets cold.",
+        "key": "a",
+        "explanation": "True: At the end of the second paragraph the tea gets cold and they go inside."
+      },
+      {
+        "order": 9,
+        "old": "They are going to the mountains by car.",
+        "new": "They are planning to stay in a hotel.",
+        "key": "c",
+        "explanation": "Not Given: Accommodation is not discussed."
+      }
+    ]
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-reported-statements",
+    "original": "Ella told her friend about her interview yesterday. 'The manager said that the company was growing fast,' she explained. 'She told me that they needed new people. She asked me about my experience, and I said that I had worked in a hotel for two years. She said that she was impressed. Then she told me that the job would start in April. I said that I could start immediately, and she replied that she would call me by Friday.' Her friend said, 'I think you'll get it.' Ella answered that she hoped so, but that she was very nervous.\n\nElla's friend asked whether she was nervous. Ella said that she had felt calm during the interview, although she had been worried before it. She told her friend that the manager had shown her the office and had introduced her to the team. The manager had also said that a decision would be made by Friday. Ella added that she would phone if she hadn't heard anything.\n\nElla's friend asked whether she was nervous. Ella said that she had felt calm during the interview, although she had been worried before it. She told her friend that the manager had shown her the office and had introduced her to the team. The manager had also said that a decision would be made by Friday. Ella added that she would phone if she hadn't heard anything.",
+    "passage": "Ella told her friend about her interview yesterday. 'The manager said that the company was growing fast,' she explained. 'She told me that they needed new people. She asked me about my experience, and I said that I had worked in a hotel for two years. She said that she was impressed. Then she told me that the job would start in April. I said that I could start immediately, and she replied that she would call me by Friday.' Her friend said, 'I think you'll get it.' Ella answered that she hoped so, but that she was very nervous.\n\nElla's friend asked whether she was nervous. Ella said that she had felt calm during the interview, although she had been worried before it. She told her friend that the manager had shown her the office and had introduced her to the team. The manager had also said that a decision would be made by Friday. Ella added that she would phone if she hadn't heard anything.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "The office is near Ella's house.",
+        "new": "Ella travelled to the interview by bus.",
+        "key": "c",
+        "explanation": "Not Given: The mode of transport is not mentioned."
+      },
+      {
+        "order": 8,
+        "old": "The manager showed Ella the office.",
+        "new": "The manager introduced Ella to the team.",
+        "key": "a",
+        "explanation": "True: Ella says the manager introduced her to the team."
+      }
+    ]
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-state-activity-verbs",
+    "original": "Megan works in a phone shop. She knows a lot about every model, and she understands what customers want. Today a man is asking about a new phone. 'I don't like this one,' he says. 'It seems too big.' Megan is showing him a smaller model. 'This one belongs to our best range. It costs a bit more, but I think it's worth it.' The man is thinking about the price. 'I need to see the camera.' Megan is taking a photo of the shop to show him. 'It looks great, doesn't it?' The man smiles. 'I'm having a difficult time choosing, but I love this one!'\n\nThe man finally decides on the smaller phone. 'It feels light, and it fits my pocket,' he says. While Megan is preparing the paperwork, he is checking the battery information on the box. He wants a case as well, and Megan is showing him three colours. 'I prefer the blue one,' he says. He is paying by card when his own phone starts ringing.\n\nThe man finally decides on the smaller phone. 'It feels light, and it fits my pocket,' he says. While Megan is preparing the paperwork, he is checking the battery information on the box. He wants a case as well, and Megan is showing him three colours. 'I prefer the blue one,' he says. He is paying by card when his own phone starts ringing.\n\nThe man finally decides on the smaller phone. 'It feels light, and it fits my pocket,' he says. While Sarah is preparing the paperwork, he is checking the battery information on the box. He wants a case as well, and Sarah is showing him three colours. 'I prefer the blue one,' he says. He is paying by card when his own phone starts ringing.",
+    "passage": "Megan works in a phone shop. She knows a lot about every model, and she understands what customers want. Today a man is asking about a new phone. 'I don't like this one,' he says. 'It seems too big.' Megan is showing him a smaller model. 'This one belongs to our best range. It costs a bit more, but I think it's worth it.' The man is thinking about the price. 'I need to see the camera.' Megan is taking a photo of the shop to show him. 'It looks great, doesn't it?' The man smiles. 'I'm having a difficult time choosing, but I love this one!'\n\nThe man finally decides on the smaller phone. 'It feels light, and it fits my pocket,' he says. While Megan is preparing the paperwork, he is checking the battery information on the box. He wants a case as well, and Megan is showing him three colours. 'I prefer the blue one,' he says. He is paying by card when his own phone starts ringing.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "The man buys a second phone for his wife.",
+        "new": "The customer has used this brand before.",
+        "key": "c",
+        "explanation": "Not Given: The passage doesn't mention his previous phone brand."
+      },
+      {
+        "order": 8,
+        "old": "The man wants a case for the phone.",
+        "new": "The man checks battery information while Megan prepares the paperwork.",
+        "key": "a",
+        "explanation": "True: He checks the box while Megan prepares the paperwork."
+      },
+      {
+        "order": 9,
+        "old": "The man buys a second phone for his wife.",
+        "new": "Megan is working until six that evening.",
+        "key": "c",
+        "explanation": "Not Given: Her shift hours are not stated."
+      },
+      {
+        "order": 10,
+        "old": "The man wants a case for the phone.",
+        "new": "The customer is paying by card when his phone rings.",
+        "key": "a",
+        "explanation": "True: His own phone rings while he is paying by card."
+      }
+    ]
+  },
+  {
+    "course": "general-b1",
+    "unit": "conditionals",
+    "original": "'If I had studied harder, I would have gone to a better university,' says Zoe. 'If I won the lottery, I'd buy a house for my parents.' He also says, 'If I lived near the sea, I would swim every day.' Zoe is thirty and works in a bank. He often thinks about his life. 'If I hadn't missed that bus, I wouldn't have met my wife,' he says with a smile. 'She was on the same bus, and we started talking.' He tells his students: 'If you work hard, you will succeed. If you don't try, you won't know what you can do. And if you make a mistake, learn from it.'\n\nZoe wonders what he would do differently. If he had more time, he would learn the guitar. If he were braver, he would change jobs. But he adds that if he moved to another city, he would miss his friends. His wife says he should stop worrying. 'If you keep thinking about the past,' she tells him, 'you'll never enjoy the present.'\n\nZoe wonders what he would do differently. If he had more time, he would learn the guitar. If he were braver, he would change jobs. But he adds that if he moved to another city, he would miss his friends. His wife says he should stop worrying. 'If you keep thinking about the past,' she tells him, 'you'll never enjoy the present.'",
+    "passage": "'If I had studied harder, I would have gone to a better university,' says Zoe. 'If I won the lottery, I'd buy a house for my parents.' He also says, 'If I lived near the sea, I would swim every day.' Zoe is thirty and works in a bank. He often thinks about his life. 'If I hadn't missed that bus, I wouldn't have met my wife,' he says with a smile. 'She was on the same bus, and we started talking.' He has some advice for young people: 'If you work hard, you will succeed. If you don't try, you won't know what you can do. And if you make a mistake, learn from it.'\n\nZoe wonders what he would do differently. If he had more time, he would learn the guitar. If he were braver, he would change jobs. But he adds that if he moved to another city, he would miss his friends. His wife says he should stop worrying. 'If you keep thinking about the past,' she tells him, 'you'll never enjoy the present.'",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Zoe's wife works in a hospital.",
+        "new": "Zoe's wife grew up near the sea.",
+        "key": "c",
+        "explanation": "Not Given: Her birthplace is not mentioned."
+      },
+      {
+        "order": 8,
+        "old": "Zoe would miss his friends if he moved.",
+        "new": "If Zoe had more time, he would learn to play the guitar.",
+        "key": "a",
+        "explanation": "True: He says he would learn the guitar if he had more time."
+      }
+    ]
+  },
+  {
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "original": "Alice has lived in Prague for a year. She has made a lot of friends and she has learned to cook Czech food. She hasn't visited every region yet, but she has seen the most famous castles. 'I have changed a lot,' she says. 'I've become more independent. I have also improved my German, because many people here speak it.' Her mother has called her every Sunday since she left. Alice has just booked a ticket home for the summer. She hasn't decided what to do after the holiday. 'I haven't made up my mind,' she says. 'Maybe I will stay another year.'\n\nLife in Prague has not always been easy. Alice has struggled with the cold winters, and she has missed her family's cooking. She has also found the tram system confusing, although she has now bought a monthly pass. Her university has offered her a place on a summer course, which she has accepted. Her flatmate, who has lived in the city for three years, has helped her a great deal.\n\nLife in Prague has not always been easy. Alice has struggled with the cold winters, and she has missed her family's cooking. She has also found the tram system confusing, although she has now bought a monthly pass. Her university has offered her a place on a summer course, which she has accepted. Her flatmate, who has lived in the city for three years, has helped her a great deal.",
+    "passage": "Alice has lived in Prague for a year. She has made a lot of friends and she has learned to cook Czech food. She hasn't visited every region yet, but she has seen the most famous castles. 'I have changed a lot,' she says. 'I've become more independent. I have also improved my German, because I've been practising it with a friend.' Her mother has called her every Sunday since she left. Alice has just booked a ticket home for the summer. She hasn't decided what to do after the holiday. 'I haven't made up my mind,' she says. 'Maybe I will stay another year.'\n\nLife in Prague has not always been easy. Alice has struggled with the cold winters, and she has missed her family's cooking. She has also found the tram system confusing, although she has now bought a monthly pass. Her university has offered her a place on a summer course, which she has accepted. Her flatmate, who has lived in the city for three years, has helped her a great deal.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Alice has a part-time job in a café.",
+        "new": "Alice is studying architecture at university.",
+        "key": "c",
+        "explanation": "Not Given: Her university is mentioned, not her subject."
+      },
+      {
+        "order": 8,
+        "old": "Alice has accepted a place on a summer course.",
+        "new": "Alice has bought a monthly tram pass.",
+        "key": "a",
+        "explanation": "True: The second paragraph says she has bought a monthly pass."
+      }
+    ]
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-adverb-position",
+    "original": "Four years ago, Adam suddenly decided to leave his job. He had always dreamed of running a restaurant, and he quickly found a small place in the city centre. He didn't open it immediately, however; he spent six months carefully planning the menu. 'I rarely sleep more than five hours,' he admits. Fortunately, the restaurant was an instant success. People still queue outside at weekends. 'I definitely made the right choice,' he says, 'although it hasn't always been easy.' He hardly ever takes a day off, and he almost never eats at home. Strangely enough, his wife says he is happier than before. 'He probably works harder now, but he certainly smiles more.'\n\nThe restaurant has since become a local favourite. Adam still works there almost every day, and he personally greets the guests at the door. Critics have generally praised the food, although one reviewer thought the desserts were slightly too sweet. He is currently planning a second branch, which he hopes to open next year. 'I would definitely do it all again,' he says, smiling.\n\nThe restaurant has since become a local favourite. Adam still works there almost every day, and he personally greets the guests at the door. Critics have generally praised the food, although one reviewer thought the desserts were slightly too sweet. He is currently planning a second branch, which he hopes to open next year. 'I would definitely do it all again,' he says, smiling.",
+    "passage": "Four years ago, Adam suddenly decided to leave his job. He had always dreamed of running a restaurant, and he quickly found a small place in the city centre. He didn't open it immediately, however; he spent six months carefully planning the menu. 'I rarely sleep more than five hours,' he admits. Fortunately, the restaurant was an instant success. People still queue outside at weekends. 'I definitely made the right choice,' he says, 'although it hasn't always been easy.' He hardly ever takes a day off, and he almost never eats at home. Strangely enough, his wife says he is happier than before. 'He probably works harder now, but he certainly smiles more.'\n\nThe restaurant has since become a local favourite. Adam still works there almost every day, and he personally greets the guests at the door. Critics have generally praised the food, although one reviewer thought the desserts were slightly too sweet. He is currently planning a second branch, which he hopes to open next year. 'I would definitely do it all again,' he says, smiling.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Adam studied cooking in France.",
+        "new": "Adam borrowed money from his brother to open the restaurant.",
+        "key": "c",
+        "explanation": "Not Given: The restaurant's funding is not specified."
+      },
+      {
+        "order": 8,
+        "old": "Adam is planning a second branch.",
+        "new": "One reviewer felt the desserts were slightly too sweet.",
+        "key": "a",
+        "explanation": "True: One reviewer thought the desserts were slightly too sweet."
+      }
+    ]
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-be-used-to",
+    "original": "When Olivia moved to Seoul, she wasn't used to eating spicy food, and she couldn't get used to the crowded underground. Now, two years later, she has got used to both. 'I am used to getting up early and walking everywhere,' she says. 'I'm still not used to the humid summers, though.' Her sister, who studies in Munich, had a different problem. 'I wasn't used to the cold at first, but I got used to it. I'm used to cycling in the snow now!' Both sisters used to live in the same house, and they miss each other. 'We're used to talking every day on the phone,' says Olivia, 'so the time difference is the hardest thing to get used to.'\n\nOlivia has also changed her habits. She is used to eating with chopsticks, and she no longer gets lost on the underground. Although she misses home, she says she is not used to feeling lonely any more, because she has made friends at work. Her sister, on the other hand, says she will never get used to the bitter German winters. They talk on the phone every Sunday.\n\nOlivia has also changed her habits. She is used to eating with chopsticks, and she no longer gets lost on the underground. Although she misses home, she says she is not used to feeling lonely any more, because she has made friends at work. Her sister, on the other hand, says she will never get used to the bitter German winters. They talk on the phone every Sunday.",
+    "passage": "When Olivia moved to Seoul, she wasn't used to eating spicy food, and she couldn't get used to the crowded underground. Now, two years later, she has got used to both. 'I am used to getting up early and walking everywhere,' she says. 'I'm still not used to the humid summers, though.' Her sister, who studies in Munich, had a different problem. 'I wasn't used to the cold at first, but I got used to it. I'm used to cycling in the snow now!' Both sisters used to live in the same house, and they miss each other. 'We're used to talking every day on the phone,' says Olivia, 'so the time difference is the hardest thing to get used to.'\n\nOlivia has also changed her habits. She is used to eating with chopsticks, and she no longer gets lost on the underground. Although she misses home, she says she no longer feels lonely, because she has made friends at work. Her sister, on the other hand, says she will never get used to the bitter German winters. They make a point of having a longer phone call every Sunday.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Olivia wants to stay in Seoul for good.",
+        "new": "Olivia has been promoted at work.",
+        "key": "c",
+        "explanation": "Not Given: She has made friends at work; no promotion is mentioned."
+      },
+      {
+        "order": 8,
+        "old": "Olivia has made friends at work.",
+        "new": "Olivia no longer loses her way on the underground.",
+        "key": "a",
+        "explanation": "True: She no longer gets lost on the underground."
+      }
+    ]
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-have-something-done",
+    "original": "Next month Nina is getting married, and she has had a lot done. She had her dress made by a tailor, and she is having her hair done on the morning of the wedding. Her mother has had the whole house painted, and the garden has been cleaned. 'We're having the food delivered by a restaurant,' she says. 'I have my shoes repaired, because they were broken.' Her brother is going to have his photo taken with the bride. Her father had his suit cleaned yesterday. 'I'd like to get my car washed before I drive her,' he says. Nina laughs. 'It's good to have so many things done for me. But next week I'll have to do the shopping myself!'\n\nThere is still a lot to do. Nina is having her invitations printed, and her fiancé has had his suit cleaned. The photographer, whom they had booked a year ago, is having a new camera delivered. 'I'm going to have my nails done on Friday,' says Nina, 'and then I think I can finally relax.' Her mother laughs. 'You never relax before a wedding.'\n\nThere is still a lot to do. Nina is having her invitations printed, and her fiancé has had his suit cleaned. The photographer, whom they had booked a year ago, is having a new camera delivered. 'I'm going to have my nails done on Friday,' says Nina, 'and then I think I can finally relax.' Her mother laughs. 'You never relax before a wedding.'",
+    "passage": "Next month Nina is getting married, and she has had a lot done. She had her dress made by a tailor, and she is having her hair done on the morning of the wedding. Her mother has had the whole house painted, and the garden has been cleaned. 'We're having the food delivered by a restaurant,' she says. 'I've had my shoes repaired because they were damaged.' Her brother is going to have his photo taken with the bride. Her father had his suit cleaned yesterday. 'I'd like to get my car washed before I drive her,' he says. Nina laughs. 'It's good to have so many things done for me. But next week I'll have to do the shopping myself!'\n\nThere is still a lot to do. Nina is having her invitations printed, and her fiancé has had his suit cleaned. The photographer, whom they had booked a year ago, is having a new camera delivered. 'I'm going to have my nails done on Friday,' says Nina, 'and then I think I can finally relax.' Her mother laughs. 'You never relax before a wedding.'",
+    "questions": [
+      {
+        "order": 7,
+        "old": "The wedding will be held abroad.",
+        "new": "The wedding invitations are going to be blue.",
+        "key": "c",
+        "explanation": "Not Given: The invitations are being printed, but their colour is unspecified."
+      },
+      {
+        "order": 8,
+        "old": "Nina's fiancé has had his suit cleaned.",
+        "new": "The photographer is arranging to have a new camera delivered.",
+        "key": "a",
+        "explanation": "True: The photographer is having a new camera delivered."
+      }
+    ]
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-mixed-conditionals",
+    "original": "'If I had accepted that job in Canada, I would be living there now,' says Paul. 'I'd probably have a bigger salary, and my children would speak perfect English.' He looks out of the window. 'But if I were a different person, I wouldn't have made that decision in the first place.' His wife smiles. 'If we hadn't stayed, we wouldn't have this house, and your mother wouldn't be so close.' Paul nods. 'If I weren't so stubborn, I might have asked for a better salary here.' Their daughter, who is listening, says: 'If you had gone, I wouldn't be here — I wouldn't have met my best friend!' The family laughs, and the conversation ends.\n\nPaul does not truly regret his choice. If he had left, his parents would not be living so close to the grandchildren today, and his wife would not have started her own business. 'If I had to decide again, I think I'd choose the same,' he says. Their eldest daughter, who is learning English at school, says she would love to visit Canada one day.\n\nPaul does not truly regret his choice. If he had left, his parents would not be living so close to the grandchildren today, and his wife would not have started her own business. 'If I had to decide again, I think I'd choose the same,' he says. Their eldest daughter, who is learning English at school, says she would love to visit Canada one day.",
+    "passage": "'If I had accepted that job in Canada, I would be living there now,' says Paul. 'I'd probably have a bigger salary, and my children would speak perfect English.' He looks out of the window. 'But if I were a different person, I wouldn't have made that decision in the first place.' His wife smiles. 'If we hadn't stayed, we wouldn't have this house, and your mother wouldn't be so close.' Paul nods. 'If I weren't so stubborn, I might have asked for a better salary here.' Their daughter, who is listening, says: 'If you had gone, I wouldn't be here — I wouldn't have met my best friend!' The family laughs, and the conversation ends.\n\nPaul does not truly regret his choice. If he had left, his parents would not be living so close to the grandchildren today, and his wife would not have started her own business. 'If I had to decide again, I think I'd choose the same,' he says. Their eldest daughter, who is learning English at school, says she would love to visit Canada one day.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Paul's wife studied economics.",
+        "new": "The Canadian employer offered to pay for the family's flights.",
+        "key": "c",
+        "explanation": "Not Given: The job offer is described, not relocation benefits."
+      },
+      {
+        "order": 8,
+        "old": "Paul's wife started her own business.",
+        "new": "Paul says he would probably make the same decision again.",
+        "key": "a",
+        "explanation": "True: He thinks he would choose the same if he had to decide again."
+      },
+      {
+        "order": 1,
+        "old": "What does his wife say about staying?",
+        "new": "What does his wife say about staying?",
+        "key": "a",
+        "option_fix": {
+          "old": "They have a house and her mother nearby.",
+          "new": "They have a house and Paul's mother lives nearby."
+        },
+        "explanation": "Paul's wife says they have this house and his mother is close."
+      }
+    ]
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-past-modals-deduction",
+    "original": "When Fiona came home, the birthday cake had disappeared. 'It can't have been the dog,' she said. 'He was outside all day.' 'It might have been Jake,' said her mother. 'He came while we were out.' 'It can't have been Jake. He doesn't like sweet things,' said Fiona. They noticed chocolate on the carpet. 'Somebody must have carried the cake through the living room,' her mother said. Then they heard a noise from under the table. It was the cat, sitting on the missing cake! 'She must have jumped on the table when we left the window open,' Fiona said. Her mother sighed. 'We should have closed it. We'll have to buy another cake.'\n\nIn the end they found out the truth. Fiona's cousin had visited that morning with his small daughter, who must have wanted a piece of cake. The child couldn't have eaten the whole cake, so they searched the kitchen and found the rest in the fridge. Fiona's mother should have told her earlier that guests were coming. Everyone laughed, and they shared what was left.\n\nIn the end they found out the truth. Fiona's cousin had visited that morning with his small daughter, who must have wanted a piece of cake. The child couldn't have eaten the whole cake, so they searched the kitchen and found the rest in the fridge. Fiona's mother should have told her earlier that guests were coming. Everyone laughed, and they shared what was left.",
+    "passage": "When Fiona came home, the birthday cake had disappeared. 'It can't have been the dog,' she said. 'He was outside all day.' 'It might have been Jake,' said her mother. 'He came while we were out.' 'It can't have been Jake. He doesn't like sweet things,' said Fiona. They noticed chocolate on the carpet. 'Somebody must have carried the cake through the living room,' her mother said. Then they heard a noise from under the table. It was the cat, sitting on a piece of the missing cake! 'She must have got into the house when we left the window open,' Fiona said. Her mother sighed. 'We should have closed it. We might have to buy another cake.'\n\nIn the end they found out the truth. Fiona's cousin had visited that morning with his small daughter, who must have wanted a piece of cake. The child couldn't have eaten the whole cake. Her father must have cut a slice for her and put the rest in the fridge, where they found it. Fiona's mother should have told her earlier that guests were coming. Everyone laughed, and they shared what was left.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "The dog was punished.",
+        "new": "The cousin bought the cake at a bakery.",
+        "key": "c",
+        "explanation": "Not Given: The text doesn't say who bought or made the cake."
+      },
+      {
+        "order": 8,
+        "old": "The rest of the cake was found in the fridge.",
+        "new": "Fiona's mother had not told her about the visitors in advance.",
+        "key": "a",
+        "explanation": "True: Her mother should have told her earlier that guests were coming."
+      },
+      {
+        "order": 2,
+        "old": "Who had taken the cake?",
+        "new": "Who was sitting on a piece of the missing cake?",
+        "key": "a",
+        "explanation": "The cat was sitting on a piece of cake. The rest was in the fridge."
+      }
+    ]
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-third-conditional",
+    "original": "'If I had listened to my teacher, I wouldn't have failed the exam,' admits Daniel. 'If I hadn't stayed up all night playing games, I would have understood the questions.' He also regrets selling his bicycle. 'If I hadn't sold it, I could have cycled to work and saved money.' His sister disagrees. 'If you hadn't failed, you wouldn't have changed your habits,' she says. 'And if you hadn't sold the bike, you wouldn't have bought the guitar.' Daniel laughs. 'You're right. If I hadn't bought it, I wouldn't have met my band.' He now studies two hours every evening and says that, had he started earlier, he might have passed with distinction.\n\nDaniel's mother has a more cheerful view. 'If you hadn't failed, you might not have learned to work so hard,' she says. Since then he has studied every evening, and he has joined a group that meets in the library. If he had known about the group earlier, he says, he would have joined it in his first year. This time he expects to pass.\n\nDaniel's mother has a more cheerful view. 'If you hadn't failed, you might not have learned to work so hard,' she says. Since then he has studied every evening, and he has joined a group that meets in the library. If he had known about the group earlier, he says, he would have joined it in his first year. This time he expects to pass.",
+    "passage": "'If I had listened to my teacher, I wouldn't have failed the exam,' admits Daniel. 'If I hadn't stayed up all night playing games, I would have understood the questions.' He also regrets selling his bicycle. 'If I hadn't sold it, I could have cycled to work and saved money.' His sister disagrees. 'If you hadn't failed, you wouldn't have changed your habits,' she says. 'And if you hadn't sold the bike, you wouldn't have bought the guitar.' Daniel laughs. 'You're right. If I hadn't bought it, I wouldn't have met my band.' He now studies two hours every evening and says that, had he started earlier, he might have passed with distinction.\n\nDaniel's mother has a more cheerful view. 'If you hadn't failed, you might not have learned to work so hard,' she says. Since then he has studied every evening, and he has joined a group that meets in the library. If he had known about the group earlier, he says, he would have joined it in his first year. This time he expects to pass.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Daniel is studying engineering.",
+        "new": "Daniel's next exam will take place in June.",
+        "key": "c",
+        "explanation": "Not Given: The next exam's date is not given."
+      },
+      {
+        "order": 8,
+        "old": "Daniel has joined a study group that meets in the library.",
+        "new": "Daniel would have joined the study group in his first year if he had known about it.",
+        "key": "a",
+        "explanation": "True: He says that if he had known about the group earlier, he would have joined in his first year."
+      }
+    ]
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-wish-if-only",
+    "original": "Everyone has wishes. Ruby wishes she lived in a bigger flat, and her husband wishes he didn't have to work on Saturdays. Their son wishes he could play the drums, but the neighbours wish he wouldn't. 'If only I had more free time,' says Ruby. 'I wish I had learned to drive when I was younger.' Her husband regrets not buying a car last year. 'I wish I had listened to you.' Their daughter wishes the weather were warmer. 'If only it would stop snowing!' she says. Grandfather, however, has a different view. 'I wish you would stop complaining and enjoy what you have,' he says. 'When I was young, I wished for much less.'\n\nNot all wishes are about the home. Their son's teacher wishes the pupils would read more, and the neighbours wish that the street lights worked properly. Ruby's husband says he wishes he had kept in touch with his old friends from university. 'If only I could turn back time,' he laughs, 'I would call them every month.' Ruby tells him it's never too late to start.\n\nNot all wishes are about the home. Their son's teacher wishes the pupils would read more, and the neighbours wish that the street lights worked properly. Ruby's husband says he wishes he had kept in touch with his old friends from university. 'If only I could turn back time,' he laughs, 'I would call them every month.' Ruby tells him it's never too late to start.\n\nNot all wishes are about the home. Their son's teacher wishes the pupils would read more, and the neighbours wish that the street lights worked properly. Anna's husband says he wishes he had kept in touch with his old friends from university. 'If only I could turn back time,' he laughs, 'I would call them every month.' Anna tells him it's never too late to start.",
+    "passage": "Everyone has wishes. Ruby wishes she lived in a bigger flat, and her husband wishes he didn't have to work on Saturdays. Their son wishes he could play the drums, but the neighbours wish he wouldn't. 'If only I had more free time,' says Ruby. 'I wish I had learned to drive when I was younger.' Her husband regrets not buying a car last year. 'I wish I had listened to you.' Their daughter wishes the weather were warmer. 'If only it would stop snowing!' she says. Grandfather, however, has a different view. 'I wish you would stop complaining and enjoy what you have,' he says. 'When I was young, I wished for much less.'\n\nNot all wishes are about the home. Their son's teacher wishes the pupils would read more, and the neighbours wish that the street lights worked properly. Ruby's husband says he wishes he had kept in touch with his old friends from university. 'If only I could turn back time,' he laughs, 'I would call them every month.' Ruby tells him it's never too late to start.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Their son has drum lessons every week.",
+        "new": "The neighbours have written to the council about the street lights.",
+        "key": "c",
+        "explanation": "Not Given: Their wish is stated, not whether they complained to the council."
+      },
+      {
+        "order": 8,
+        "old": "The neighbours wish the street lights worked properly.",
+        "new": "Their son's teacher would like the pupils to read more.",
+        "key": "a",
+        "explanation": "True: The teacher wishes the pupils would read more."
+      },
+      {
+        "order": 9,
+        "old": "Their son has drum lessons every week.",
+        "new": "Ruby's husband has the telephone number of one of his old university friends.",
+        "key": "c",
+        "explanation": "Not Given: He regrets losing touch; his contact details are not described."
+      },
+      {
+        "order": 10,
+        "old": "The neighbours wish the street lights worked properly.",
+        "new": "Ruby encourages her husband to get back in touch with his old friends.",
+        "key": "a",
+        "explanation": "True: Ruby says it is never too late to start."
+      }
+    ]
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-ellipsis-substitution",
+    "original": "'Which one do you prefer?' Ruby asked, pointing at two scarves. 'The blue one,' I said. 'I'd like to buy one too, but I can't afford to.' 'Neither can I,' she replied. 'Shall we ask Jake? He might know.' 'I think so.' We walked to the shop, where Jake was repairing a clock. 'Do you know a good place for presents?' 'I do. There is one near the station, if you don't mind walking.' 'I don't.' He smiled. 'And so do I, actually; I'll join you after lunch.' We bought a scarf and a book, and Ruby wrapped both. 'I wanted to,' she said, 'and now I have.'\n\nAt the station, the shop assistant suggested a leather wallet. 'It's lovely,' Ruby said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Ruby, and she was right. It was a good afternoon, and neither of us regretted the walk.\n\nAt the station, the shop assistant suggested a leather wallet. 'It's lovely,' Ruby said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Ruby, and she was right. It was a good afternoon, and neither of us regretted the walk.\n\nAt the station, the shop assistant suggested a leather wallet. 'It's lovely,' Anna said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Anna, and she was right. It was a good afternoon, and neither of us regretted the walk.",
+    "passage": "'Which one do you prefer?' Ruby asked, pointing at two scarves. 'The blue one,' I said. 'I'd like to buy one too, but I can't afford to.' 'Neither can I,' she replied. 'Shall we ask Jake? He might know.' 'I think so.' We walked to the shop, where Jake was repairing a clock. 'Do you know a good place for presents?' 'I do. There is one near the station, if you don't mind walking.' 'I don't.' He smiled. 'Nor do I, actually; I'll join you after lunch.' Earlier that day we had bought a scarf and a book, and Ruby had wrapped both. 'I wanted to,' she said, 'and now I have.'\n\nAt the station, the shop assistant suggested a leather wallet. 'It's lovely,' Ruby said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Ruby, and she was right. It was a good afternoon, and neither of us regretted the walk.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "The gift was for Jake's birthday.",
+        "new": "The recipient had recommended the shop near the station.",
+        "key": "c",
+        "explanation": "Not Given: Jake recommends the shop, but the recipient is not identified."
+      },
+      {
+        "order": 8,
+        "old": "They finally chose a small notebook.",
+        "new": "The speakers judge the wallet by its usefulness to the recipient, not only its appearance.",
+        "key": "a",
+        "explanation": "True: Although Ruby likes its appearance, she asks whether the recipient would use it."
+      },
+      {
+        "order": 10,
+        "old": "They finally chose a small notebook.",
+        "new": "Neither of the two shoppers regards the walk as wasted time.",
+        "key": "a",
+        "explanation": "True: Neither shopper regrets the walk."
+      }
+    ]
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-future-in-the-past",
+    "original": "In 2015, Mary was about to leave her village. She was going to study medicine in the capital, and she thought she would be back within a year. She had no idea that she would never return for good. She was to become a surgeon and, later, the head of a major hospital. Her mother had hoped she would take over the family shop, but she would later understand her daughter's choice. 'I was going to call every day,' Mary remembers, 'but my schedule was never going to allow it.' The train was just leaving when she waved from the window, unaware of what lay ahead.\n\nThe first years were hard. Mary was to share a room with three other students, and she was supposed to cover her costs by working at weekends. 'I thought I was going to give up in the first term,' she says. Instead she met a professor who was to become her mentor for the next decade. Years later she would tell younger doctors that the worst moment had been the turning point.\n\nThe first years were hard. Mary was to share a room with three other students, and she was supposed to cover her costs by working at weekends. 'I thought I was going to give up in the first term,' she says. Instead she met a professor who was to become her mentor for the next decade. Years later she would tell younger doctors that the worst moment had been the turning point.",
+    "passage": "In 2015, Mary was about to leave her village. She was going to study medicine in the capital, and she thought she would be back within a year. She had no idea that she would never return for good. She was to become a surgeon and, later, the head of a major hospital. Her mother had hoped she would take over the family shop, but she would later understand her daughter's choice. 'I was going to call every day,' Mary remembers, 'but my schedule was never going to allow it.' The train was just leaving when she waved from the window, unaware of what lay ahead.\n\nThe first years were hard. Mary was to share a room with three other students, and she was supposed to cover her costs by working at weekends. 'I thought I was going to give up in the first term,' she says. Instead she met a professor who was to become her mentor for the next decade. Years later she would tell younger doctors that the worst moment had been the turning point.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Mary's mother opened a second shop.",
+        "new": "Mary's professor had trained abroad.",
+        "key": "c",
+        "explanation": "Not Given: The professor's education is not described."
+      },
+      {
+        "order": 8,
+        "old": "Mary was to share a room with three other students.",
+        "new": "The person Mary met at university would influence her career for the next decade.",
+        "key": "a",
+        "explanation": "True: He or she was to become her mentor for the next decade."
+      }
+    ]
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-have-get",
+    "original": "Having moved to a new city, Helen soon realised that getting anything done took time. She had the locks changed, got the flat painted and had a new internet connection installed within a fortnight, but getting a bank account proved far harder. 'I got turned away twice,' she recalls, 'because I hadn't had my documents translated.' Eventually she got a colleague to help. 'You wouldn't believe how much you can get done when you know the right person,' she laughs. She has since got used to the system and now has her post redirected, her laundry collected and her bills paid automatically.\n\nNot everything has gone smoothly, however. Helen had her bag stolen on the underground, and she got no help from the transport office, which insisted that she fill in three forms. She has since had a safer bag made by a local craftsman, and she gets her friends to meet her at stations. Looking back, she believes that getting settled is as much about attitude as about paperwork.\n\nNot everything has gone smoothly, however. Helen had her bag stolen on the underground, and she got no help from the transport office, which insisted that she fill in three forms. She has since had a safer bag made by a local craftsman, and she gets her friends to meet her at stations. Looking back, she believes that getting settled is as much about attitude as about paperwork.",
+    "passage": "Having moved to a new city, Helen soon realised that getting anything done took time. She had the locks changed, got the flat painted and had a new internet connection installed within a fortnight, but getting a bank account proved far harder. 'I got turned away twice,' she recalls, 'because I hadn't had my documents translated.' Eventually she got a colleague to help. 'You wouldn't believe how much you can get done when you know the right person,' she laughs. She has since got used to the system and now has her post redirected, her laundry collected and her bills paid automatically.\n\nNot everything has gone smoothly, however. Helen had her bag stolen on the underground, and she got no help from the transport office, which insisted that she fill in three forms. She has since had a safer bag made by a local craftsman, and she gets her friends to meet her at stations. Looking back, she believes that getting settled is as much about attitude as about paperwork.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Helen plans to buy her own flat.",
+        "new": "Helen was reimbursed by her insurance provider.",
+        "key": "c",
+        "explanation": "Not Given: The theft and the transport office's response are described, but no insurer is mentioned."
+      },
+      {
+        "order": 8,
+        "old": "Helen had a bag stolen on the underground.",
+        "new": "After the theft, Helen commissioned a bag intended to be more secure.",
+        "key": "a",
+        "explanation": "True: She had a safer bag made by a local craftsman."
+      }
+    ]
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "original": "'It would appear that the climate is changing faster than we thought,' says Dr Chris. 'There seems to be a link between rising temperatures and heavier rainfall, although it is difficult to be certain.' He is careful with his claims. 'This may suggest that coastal cities are at risk. It could be argued that the evidence is still limited, and further research is probably needed.' Critics say he is too cautious. 'In my view, a scientist should not overstate,' he replies. 'I tend to think that honesty about uncertainty builds trust, to some extent at least.'\n\nNot everyone shares his caution. A younger colleague argues that the available data are, on the whole, clear enough to justify immediate action. 'It seems to me that waiting is itself a decision,' she says. Dr Chris accepts that this is a fair point, although he maintains that policy should rest on firm evidence. Both agree, at least, that more measuring stations are needed along the coast.\n\nNot everyone shares his caution. A younger colleague argues that the available data are, on the whole, clear enough to justify immediate action. 'It seems to me that waiting is itself a decision,' she says. Dr Chris accepts that this is a fair point, although he maintains that policy should rest on firm evidence. Both agree, at least, that more measuring stations are needed along the coast.",
+    "passage": "'It would appear that the climate is changing faster than we thought,' says Dr Chris. 'There seems to be a link between rising temperatures and heavier rainfall, although it is difficult to be certain.' He is careful with his claims. 'This may suggest that coastal cities are at risk. It could be argued that the evidence is still limited, and further research is probably needed.' Critics say he is too cautious. 'In my view, a scientist should not overstate,' he replies. 'I tend to think that honesty about uncertainty builds trust, to some extent at least.'\n\nNot everyone shares his caution. A younger colleague argues that the available data are, on the whole, clear enough to justify immediate action. 'It seems to me that waiting is itself a decision,' she says. Dr Chris accepts that this is a fair point, although he maintains that policy should rest on firm evidence. Both agree, at least, that more measuring stations are needed along the coast.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Dr Chris has written a book on climate.",
+        "new": "The scientists have submitted a joint proposal to a government ministry.",
+        "key": "c",
+        "explanation": "Not Given: They share a recommendation, but no formal proposal is described."
+      },
+      {
+        "order": 8,
+        "old": "Both scientists agree that more measuring stations are needed.",
+        "new": "The younger colleague treats postponing action as a policy choice rather than a neutral position.",
+        "key": "a",
+        "explanation": "True: The colleague argues that waiting is itself a decision."
+      }
+    ]
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-participle-clauses",
+    "original": "Having missed the last bus, Ryan decided to walk. Walking along the empty road, he thought about his day. Exhausted by the long shift, he stopped to rest. Having been warned about wolves, he carried a torch. Sitting on a stone, he heard a noise. Frightened, he stood up, only to see a lost sheep, looking just as scared as he was. Laughing at himself, he led the sheep to a nearby farm. Given a bowl of hot soup by the farmer, he felt much better. Having thanked the family, he continued his journey, arriving home just before dawn.\n\nReaching the village at last, he found his family still awake. Having expected him much earlier, they had been sitting by the window, worried and unable to sleep. Surprised to see him with a sheep, his sister burst out laughing. Told the whole story, they insisted that he rest. Next morning, woken by the smell of fresh bread, Ryan decided that the walk had been worth it after all.\n\nReaching the village at last, he found his family still awake. Having expected him much earlier, they had been sitting by the window, worried and unable to sleep. Surprised to see him with a sheep, his sister burst out laughing. Told the whole story, they insisted that he rest. Next morning, woken by the smell of fresh bread, Ryan decided that the walk had been worth it after all.",
+    "passage": "Having missed the last bus, Ryan decided to walk. Walking along the empty road, he thought about his day. Exhausted by the long shift, he stopped to rest. Having been warned about wolves, he carried a torch. Sitting on a stone, he heard a noise. Frightened, he stood up, only to see a lost sheep, looking just as scared as he was. Laughing at himself, he led the sheep to a nearby farm. Given a bowl of hot soup by the farmer, he felt much better. Having thanked the family, he continued his journey with the sheep, which the farmer had asked him to bring to its owner in the village. He reached home just before dawn.\n\nReaching the village at last, he found his family still awake. Having expected him much earlier, they had been sitting by the window, worried and unable to sleep. Surprised to see him with a sheep, his sister burst out laughing. Told the whole story, they insisted that he rest. Next morning, woken by the smell of fresh bread, Ryan decided that the walk had been worth it after all.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "Ryan works as a driver.",
+        "new": "The farmer had been searching for the sheep since the previous afternoon.",
+        "key": "c",
+        "explanation": "Not Given: We are not told whether the farmer had searched for the sheep."
+      },
+      {
+        "order": 8,
+        "old": "Ryan's family were awake when he arrived.",
+        "new": "Ryan's sister found the unexpected sight of the sheep amusing.",
+        "key": "a",
+        "explanation": "True: Her brother's arrival with a sheep makes her burst out laughing."
+      }
+    ]
+  },
+  {
+    "course": "general-c2",
+    "unit": "c2-unreal-past",
+    "original": "It's high time the council did something about the river. Residents would rather it were cleaned before summer, and some behave as if the problem did not exist. Suppose the flooding of last year had happened in winter: the damage would have been far worse. If only the warnings had been taken seriously, many homes might have been saved. One resident, Mr Jake, wishes he had moved his family earlier. 'I'd rather you didn't blame the weather,' he told the officials. 'It's time we admitted that we were simply unprepared.' The council insists it acted as though every warning mattered.\n\nThe debate at the town hall grew heated. A young engineer argued that it was time residents stopped waiting for officials and organised the clean-up themselves. An older neighbour replied that he'd rather the money were spent properly than wasted on amateur efforts. Mr Jake, who had listened in silence, suggested that both sides were behaving as if the river were somebody else's problem. The meeting ended with a promise of a joint committee.\n\nThe debate at the town hall grew heated. A young engineer argued that it was time residents stopped waiting for officials and organised the clean-up themselves. An older neighbour replied that he'd rather the money were spent properly than wasted on amateur efforts. Mr Jake, who had listened in silence, suggested that both sides were behaving as if the river were somebody else's problem. The meeting ended with a promise of a joint committee.\n\nThe debate at the town hall grew heated. A young engineer argued that it was time residents stopped waiting for officials and organised the clean-up themselves. An older neighbour replied that he'd rather the money were spent properly than wasted on amateur efforts. Mr Ben, who had listened in silence, suggested that both sides were behaving as if the river were somebody else's problem. The meeting ended with a promise of a joint committee.",
+    "passage": "It's high time the council did something about the river. Residents would rather it were cleaned before summer, and some behave as if the problem did not exist. Suppose the flooding of last year had happened in winter: the damage would have been far worse. If only the warnings had been taken seriously, many homes might have been saved. One resident, Mr Jake, wishes he had moved his family earlier. 'I'd rather you didn't blame the weather,' he told the officials. 'It's time we admitted that we were simply unprepared.' The council insists it acted as though every warning mattered.\n\nThe debate at the town hall grew heated. A young engineer argued that it was time residents stopped waiting for officials and organised the clean-up themselves. An older neighbour replied that he'd rather the money were spent properly than wasted on amateur efforts. Mr Jake, who had listened in silence, suggested that both sides were behaving as if the river were somebody else's problem. The meeting ended with a promise of a joint committee.",
+    "questions": [
+      {
+        "order": 7,
+        "old": "The engineer lives next to the river.",
+        "new": "The young engineer is employed by the council.",
+        "key": "c",
+        "explanation": "Not Given: The engineer advocates action from residents, but their employer is not stated."
+      },
+      {
+        "order": 8,
+        "old": "The meeting ended with a promise of a joint committee.",
+        "new": "The older neighbour's objection concerns whether the available money will be used effectively.",
+        "key": "a",
+        "explanation": "True: He contrasts spending properly with wasting money on amateur efforts."
+      },
+      {
+        "order": 9,
+        "old": "The engineer lives next to the river.",
+        "new": "The proposed joint committee will consist of six members.",
+        "key": "c",
+        "explanation": "Not Given: The committee's membership and size are unspecified."
+      },
+      {
+        "order": 10,
+        "old": "The meeting ended with a promise of a joint committee.",
+        "new": "Mr Jake criticises both sides for treating responsibility for the river as someone else's.",
+        "key": "a",
+        "explanation": "True: He says both sides behave as if the river were somebody else's problem."
+      }
+    ]
+  }
+]

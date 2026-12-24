@@ -98,7 +98,7 @@ def sync_readings(db: Session) -> int:
                     if clean != ex.passage:
                         ex.passage = clean
                         deduped += 1
-                if para and ex.passage and para not in ex.passage:
+                if para and ex.passage and para not in ex.passage and len(ex.questions) < len(questions):
                     ex.passage = ex.passage + "\n\n" + para
                     n = len(ex.questions)
                     for i, q in enumerate(questions[-2:]):
