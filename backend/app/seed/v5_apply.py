@@ -84,6 +84,58 @@ def apply_reading_repairs(db):
         totals = [a+b for a,b in zip(totals, counts)]
     return totals
 
+def repair_block(block, spec):
+    if block.transcript is not None or block.media_url is not None:
+        raise ValueError("Refusing a media or transcript block")
+    old = (spec["old_en"], spec["old_mn"])
+    new = (spec["en"], spec["mn"])
+    current = (block.body_en, block.body_mn)
+    if current == new:
+        return 0
+    if current != old:
+        raise ValueError("Lesson text changed since audit: " + spec["unit"] + "/" + spec["heading"])
+    block.body_en, block.body_mn = new
+    return 1
+
+def apply_pilot_blocks(db):
+    from sqlalchemy import select
+    from app.models import Course, Module, Lesson, LessonContent
+    specs = json.loads(Path(__file__).with_name("v5_pilot_blocks.json").read_text(encoding="utf-8"))
+    changed = 0
+    for spec in specs:
+        if spec["lesson"] in ("listen-it", "listening") or spec["heading"].lower().startswith("listening"):
+            raise ValueError("Listening lessons are locked")
+        row = db.scalars(select(LessonContent).join(Lesson).join(Module).join(Course).where(
+            Course.slug == spec["course"], Module.slug == spec["unit"],
+            Lesson.slug == spec["lesson"], Lesson.skill != "listening",
+            LessonContent.heading == spec["heading"]
+        )).one()
+        changed += repair_block(row, spec)
+    return changed
+
+def repair_ielts_question(content):
+    # Do not replace entire IELTS tests or touch any transcript, voice or other part field.
+    old = "Surname: Hargreaves — Name: Daniel ______"
+    new = "Name: Daniel ______"
+    result = copy.deepcopy(content)
+    q = result["parts"][0]["questions"][0]
+    if q.get("n") != 1 or q.get("answer", {}).get("accepted") != ["hargreaves"] or q.get("prompt") not in (old, new):
+        raise ValueError("IELTS Set 1 question has changed; review before editing")
+    q["prompt"] = new
+    return result
+
+def apply_ielts_question(db):
+    from sqlalchemy import select
+    from app.models import IeltsTest
+    changed = 0
+    for slug in ("set-01-listening", "set-01-listening-part-1"):
+        test = db.scalars(select(IeltsTest).where(IeltsTest.slug == slug, IeltsTest.skill == "listening")).one()
+        new = repair_ielts_question(test.content)
+        if new != test.content:
+            test.content = new
+            changed += 1
+    return changed
+
 def run(apply=False):
     from sqlalchemy import text
     from app.db.session import SessionLocal
@@ -92,6 +144,8 @@ def run(apply=False):
         db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
         before = fingerprints(db)
         counts = apply_reading_repairs(db)
+        blocks = apply_pilot_blocks(db)
+        ielts = apply_ielts_question(db)
         db.flush()
         if fingerprints(db) != before:
             raise RuntimeError("Protected audio fingerprint changed; rolling back")
@@ -99,7 +153,7 @@ def run(apply=False):
             db.commit()
         else:
             db.rollback()
-        print(f"{'Applied' if apply else 'Dry-run (rolled back)'}: {counts[0]} reading passages, {counts[1]} questions; audio fingerprints unchanged")
+        print(f"{'Applied' if apply else 'Dry-run (rolled back)'}: {counts[0]} reading passages, {counts[1]} reading questions, {blocks} lesson blocks, {ielts} IELTS question copies; audio fingerprints unchanged")
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)

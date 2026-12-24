@@ -1,0 +1,552 @@
+[
+  {
+    "course": "general-a0",
+    "unit": "a0-hello-be",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Greet people and say who you are with the verb be.\n• Learn how it works: What is 'be'?; am, is, are: which one?; Short forms.\n• Avoid a typical mistake: “I student.” → “I am a student.”\n• Use it yourself in: Use it: Hello! I am, you are, he is.",
+    "old_mn": "Энэ нэгжид: Сайн уу! I am, you are, he is — өөрийгөө танилцуулах.\nМэндлээд, be үйл үгээр өөрийгөө танилцуулах.\nТүгээмэл алдаа: I student. → I am a student.. Англи хэлэнд үйл үг (am/is/are) заавал хэрэгтэй.",
+    "en": "Say your name and tell someone what you do. Use I am, you are and he/she is. Try the short forms I'm, you're and she's.",
+    "mn": "Нэрээ хэлж, юу хийдгээ танилцуулна. I am, you are, he/she is болон I'm, you're, she's товчилсон хэлбэрийг хэрэглэнэ."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-hello-be",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I am (I'm) a student.\n   • You are (You're) late.\n   • She is (She's) my friend.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is 'be'?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би сурагч. / Чи оройтсон. / Тэр миний найз.",
+    "en": "It's your first English class.\nTeacher: Hi! I'm Sara.\nYou: Hi! I'm ___. I'm a student.\nPoint to a classmate. Say: She is my friend. Or: He is my friend.",
+    "mn": "Англи хэлний эхний хичээл. Багш Hi! I'm Sara гэж танилцуулбал нэрээ хэлээд I'm a student гэж хариулаарай. Ангийн найзаа She is my friend эсвэл He is my friend гэж танилцуулаарай."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-be-questions",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Ask and answer: What's your name? Where are you from? Are you a student?\n• Learn how it works: Questions with be: swap the places; Short answers; Negatives: add not.\n• Avoid a typical mistake: “You are a student?” → “Are you a student?”\n• Use it yourself in: Use it: Questions and negatives with be.",
+    "old_mn": "Энэ нэгжид: Be үйл үгтэй асуулт ба үгүйсгэл.\nАсууж, хариулах: What's your name? Where are you from?\nТүгээмэл алдаа: You are a student? → Are you a student?. Асуултад are-ийг you-ийн өмнө тавина.",
+    "en": "Ask a new friend three simple questions. Answer with Yes, I am or No, I'm not. Use not to say what isn't true.",
+    "mn": "Шинэ найзаасаа гурван энгийн асуулт асууна. Yes, I am эсвэл No, I'm not гэж хариулж, үгүйсгэхдээ not хэрэглэнэ."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-be-questions",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • What is your name? (What's your name?)\n   • Where are you from?\n   • How old are you?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Questions with be: swap the places”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Таны нэр хэн бэ? / Та хаанаас вэ? / Та хэдэн настай вэ?",
+    "en": "A new classmate sits next to you.\nA: Are you a student?\nB: Yes, I am.\nA: Are you from Seoul?\nB: No, I'm not. I'm from Ulaanbaatar.\nChange the city and practise both roles.",
+    "mn": "Шинэ ангийн хүүхэд хажууд суулаа. Яриаг уншаад хотын нэрийг сольж, асууж хариулах хоёр дүрийг давтаарай."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-this-that-prices",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Point to things and ask the price: How much is this? How much are these?\n• Learn how it works: this and that; these and those; Singular and plural nouns.\n• Avoid a typical mistake: “This are my keys.” → “These are my keys.”\n• Use it yourself in: Use it: this, that, these, those and prices.",
+    "old_mn": "Энэ нэгжид: Заах төлөөний үг: this, that, these, those ба үнэ.\nЭд зүйлийг заан үнийг асуух: How much is this?\nТүгээмэл алдаа: This are my keys. → These are my keys.. Олон тоо: these.",
+    "en": "Point to one thing or several things. Ask a shop assistant about their price.",
+    "mn": "Нэг болон олон зүйлийг зааж, дэлгүүрийн худалдагчаас үнийг асууна."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-this-that-prices",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • This is my phone. / These are my keys.\n   • How much is that bag?\n   • How much are those shoes?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “this and that”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Энэ миний утас. / Эдгээр миний түлхүүр. / Тэр цүнх хэд вэ? / Тэр гутал хэд вэ?",
+    "en": "You're in a shop. A hat is near you. Two pairs of shoes are far away.\nSay: How much is this hat?\nNow ask about the shoes: How much are those shoes?\nPoint to something near you and ask its price.",
+    "mn": "Дэлгүүрт ойрхон байгаа малгайг this, хол байгаа гутлуудыг those гэж зааж үнийг асуугаарай. Дараа нь ойр байгаа нэг зүйл сонго."
+  },
+  {
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Build your first English sentences with am, is and are: Subject + be + information.\n• Learn how it works: What is 'be'?; am, is, are: which one?; Short forms.\n• Avoid a typical mistake: “I student.” → “I am a student.”\n• Use it yourself in: Writing: Introduce yourself; Speaking: Say hello.",
+    "old_mn": "Энэ нэгжид: 'Be' үйл үгтэй энгийн өгүүлбэр.\nam, is, are ашиглан анхны англи өгүүлбэрүүдээ бүтээе: Эзэн + be + мэдээлэл.\nТүгээмэл алдаа: I student. → I am a student.. 'am' үйл үг дутуу байна.",
+    "en": "Introduce yourself in three short sentences. Choose am, is or are, and use a/an before a singular job or role.",
+    "mn": "Өөрийгөө гурван богино өгүүлбэрээр танилцуулна. am, is, are-г зөв сонгож, ганц тооны ажил мэргэжлийн өмнө a/an хэрэглэнэ."
+  },
+  {
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I am from Mongolia.\n   • She is a teacher.\n   • We are not tired.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is 'be'?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би Монголоос ирсэн. / Тэр (эмэгтэй) багш. / Бид ядраагүй байна.",
+    "en": "You join an English group chat. Write your first message:\nHi! I'm ___. I'm from ___. I'm a/an ___.\nA classmate writes 'I student.' What is missing? Check the rule below.",
+    "mn": "Англи хэлний групп чатад өөрийгөө дээрх загвараар танилцуул. Ангийн найз I student гэж бичжээ. Ямар үг дутсаныг дүрмээс шалга."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-articles-plurals",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Use a or an with one thing, and add -s for more than one.\n• Learn how it works: a and an; the; Regular plurals.\n• Avoid a typical mistake: “I am student.” → “I am a student.”\n• Use it yourself in: Use it: a / an and plural nouns.",
+    "old_mn": "Энэ нэгжид: a / an ба олон тооны нэр үг.\nГанц зүйлд a эсвэл an хэрэглэж, олон зүйлд нэр үгэнд -s залгана.\nТүгээмэл алдаа: I am student. → I am a student.. Ганц мэргэжил, зүйлийн өмнө a/an хэрэглэнэ.",
+    "en": "Use a/an for one unfamiliar thing, the for a specific thing, and plural forms to count objects. Listen to the initial sound in your head rather than deciding by spelling alone.",
+    "mn": "Анх дурдсан ганц зүйлийн өмнө a/an, тодорхой зүйлийн өмнө the, олон зүйлд олон тооны хэлбэр хэрэглэнэ. a/an-г эхний авиаг харгалзан сонгоно."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-articles-plurals",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • a + consonant sound: a car, a horse, a uniform\n   • an + vowel sound: an egg, an idea, an hour\n   • one book → two books, one box → three boxes\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “a and an”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: a + гийгүүлэгч авиа / an + эгшиг авиа / нэг ном → хоёр ном",
+    "en": "You're packing for a class: a notebook, an umbrella, two pens and three books.\nWhy is it an umbrella but a uniform?\nWhat is in your bag? Write three items, including one plural.",
+    "mn": "Хичээлдээ цүнхээ бэлдэж байна. Жишээг уншаад an umbrella, a uniform яагаад ялгаатайг бод. Цүнхэнд байгаа гурван зүйлээ бич; нэг нь олон тоотой байг."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-this-that",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Point to things near and far, one or many.\n• Learn how it works: this and that; these and those; Singular and plural nouns.\n• Avoid a typical mistake: “This books are new.” → “These books are new.”\n• Use it yourself in: Use it: this, that, these, those.",
+    "old_mn": "Энэ нэгжид: Заах төлөөний үг: this, that, these, those.\nОйр, хол байгаа нэг эсвэл олон зүйлийг заах.\nТүгээмэл алдаа: This books are new. → These books are new.. Олон тоо → these.",
+    "en": "Describe where objects are with this/that and these/those. Match the noun and verb to one or more than one.",
+    "mn": "Зүйлийн ойр, хол байршлыг this/that, these/those-оор илэрхийлж, нэр үг ба үйл үгийг ганц эсвэл олон тоонд тохируулна."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-this-that",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • this pen / these pens (near)\n   • that house / those houses (far)\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “this and that”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: энэ үзэг / эдгээр үзэг / тэр байшин / тэдгээр байшин",
+    "en": "You're showing a visitor around your home.\nThis is my desk. These are my photos.\nThat is my neighbour's house. Those are their bikes.\nPick two real objects: one near you, one far away. Describe them.",
+    "mn": "Гэртээ зочин дагуулан явж байна гэж төсөөл. Жишээний адил ойр байгаа нэг зүйл, хол байгаа нэг зүйлийг англиар зааж тайлбарла."
+  },
+  {
+    "course": "general-a2",
+    "unit": "past-simple",
+    "lesson": "grammar-explanation",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Talk about finished actions in the past: I visited, she went, did you see?\n• Learn how it works: When do we use the Past Simple?; The forms of a verb; Regular verbs: add -ed.\n• Avoid a typical mistake: “I didn't went to school.” → “I didn't go to school.”\n• Use it yourself in: Writing: My last holiday; Speaking: Tell a story.",
+    "old_mn": "Энэ нэгжид: Өнгөрсөн энгийн цаг.\nӨнгөрсөнд дууссан үйлийн тухай ярих: I visited, she went, did you see?\nТүгээмэл алдаа: I didn't went to school. → I didn't go to school.. Didn't-ийн дараа үндсэн хэлбэр.",
+    "en": "Tell a short story about a finished day. Use regular and irregular past forms, and ask a follow-up question with did.",
+    "mn": "Өнгөрсөн нэг өдрийн талаар богино яриа өрнүүлнэ. Дүрэмтэй, дүрэмгүй өнгөрсөн цагийн үйл үг ба did-тэй асуулт хэрэглэнэ."
+  },
+  {
+    "course": "general-a2",
+    "unit": "past-simple",
+    "lesson": "grammar-explanation",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I visited Rome last summer.\n   • We didn't have time.\n   • Did you watch the Naadam?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “When do we use the Past Simple?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би өнгөрсөн зун Ромд очсон. / Бидэнд цаг байгаагүй. / Чи Наадам үзсэн үү?",
+    "en": "A friend asks how your weekend went.\n'I visited my cousin. We went to a café, but we didn't stay long.'\nWhich verbs describe finished actions? Why is it didn't stay, not didn't stayed?\nWrite two things you did yesterday.",
+    "mn": "Найз тань амралтын өдрийг асуулаа. Дээрх ярианаас дууссан үйлдлийг ол. didn't stay яагаад зөв болохыг бодоод өчигдөр хийсэн хоёр зүйлээ бич."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-past-simple-questions",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Ask and answer about the past with did and didn't.\n• Learn how it works: The verb be: was and were; Negatives: did not + base verb; Questions: Did + subject + base verb.\n• Avoid a typical mistake: “I didn't went to work.” → “I didn't go to work.”\n• Use it yourself in: Use it: Past Simple: questions and negatives.",
+    "old_mn": "Энэ нэгжид: Өнгөрсөн энгийн цаг: асуулт ба үгүйсгэл.\ndid, didn't-ээр өнгөрсний тухай асууж, хариулах.\nТүгээмэл алдаа: I didn't went to work. → I didn't go to work.. didn't-ийн дараа үндсэн хэлбэр.",
+    "en": "Use did with the base verb to ask and answer about past events. Use was/were for questions about states or places.",
+    "mn": "Өнгөрсөн үйл явдлыг did + үйл үгийн үндсэн хэлбэрээр асууж хариулна. Байдал, байршлыг was/were-ээр асууна."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-past-simple-questions",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I didn't watch TV.\n   • Did you watch TV? — Yes, I did.\n   • What did you watch?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “The verb be: was and were”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би ТВ үзээгүй. / Чи ТВ үзсэн үү? — Тийм. / Чи юу үзсэн бэ?",
+    "en": "Your friend missed class yesterday. Send a message:\nWere you ill? Did you see the homework? What did you do yesterday?\nWrite a short reply using one positive and one negative sentence.",
+    "mn": "Найз тань өчигдөр хичээлдээ ирээгүй. Жишээ асуултыг уншаад нэг батлах, нэг үгүйсгэх өгүүлбэртэй богино хариу бич."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-adverbs-manner",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Say how something is done: slowly, carefully, well. Make adjectives stronger: very, quite, really.\n• Learn how it works: What is an adverb of manner?; Forming the adverb: adjective + -ly; Irregular: good → well, fast, hard, late.\n• Avoid a typical mistake: “She speaks English good.” → “She speaks English well.”\n• Use it yourself in: Use it: Adverbs of manner and modifiers.",
+    "old_mn": "Энэ нэгжид: Үйлдлийн байдлыг заах дайвар үг ба эрчим илэрхийлэгч үгс.\nҮйлийг яаж хийснийг хэлэх: slowly, carefully, well. Тэмдэг нэрийг хүчитгэх: very, quite, really.\nТүгээмэл алдаа: She speaks English good. → She speaks English well.. good нь тэмдэг нэр, дайвар нь well.",
+    "en": "Explain how an action happens using carefully, slowly, fast or well. Choose an adjective for a noun and an adverb for an action.",
+    "mn": "Үйлдлийг хэрхэн хийснийг carefully, slowly, fast, well гэх үгээр тайлбарлана. Нэр үгэнд тэмдэг нэр, үйлдэлд дайвар үг сонгоно."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-adverbs-manner",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • He walks slowly.\n   • She plays the piano beautifully.\n   • It's really cold and quite windy.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is an adverb of manner?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Тэр удаан алхдаг. / Тэр төгөлдөр хуурыг гоё тоглодог. / Үнэхээр хүйтэн, нэлээн салхитай байна.",
+    "en": "You're giving a friend directions in a busy station.\n'Walk slowly. Listen carefully. The announcement is really quiet.'\nWhich words describe actions? Which word makes quiet stronger?\nGive one more helpful instruction.",
+    "mn": "Олон хүнтэй буудалд найздаа заавар өгч байна. Аль үг үйлдлийг тодотгож, аль нь quiet-ийн утгыг эрчимжүүлж байгааг ол. Нэг заавар нэмж бич."
+  },
+  {
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Connect the past to now: I have lived here for ten years. Have you ever been to Japan?\n• Learn how it works: What does the Present Perfect connect?; Form: have / has + past participle; Three main uses.\n• Avoid a typical mistake: “I have seen him yesterday.” → “I saw him yesterday.”\n• Use it yourself in: Writing: Paragraph: experiences; Speaking: Talk about experiences.",
+    "old_mn": "Энэ нэгжид: Одоо төгс цаг.\nӨнгөрснийг одоотой холбох: I have lived here for ten years. Have you ever been to Japan?\nТүгээмэл алдаа: I have seen him yesterday. → I saw him yesterday.. 'Yesterday' → Past Simple.",
+    "en": "Connect a past experience or unfinished period to the present. Decide when a finished time requires the past simple instead.",
+    "mn": "Өнгөрсөн туршлага эсвэл одоо үргэлжилж буй хугацааг одоо цагтай холбож сурна. Дууссан хугацаанд past simple сонгохыг ялгана."
+  },
+  {
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I have never eaten sushi.\n   • Has she finished her essay yet?\n   • We've known each other since school.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What does the Present Perfect connect?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би хэзээ ч суши идэж үзээгүй. / Тэр эссэгээ бичиж дууссан уу? / Бид сургуулиас хойш бие биенээ таньдаг.",
+    "en": "A colleague asks whether you're ready for a meeting: 'I've printed the report, but I haven't checked the figures yet.'\nWhich action is complete? What still needs doing? Compare with 'I printed it yesterday.'\nWrite a two-sentence update about a task of your own.",
+    "mn": "Хамт ажилладаг хүн уулзалтад бэлэн эсэхийг асуулаа. Дууссан болон хараахан хийгээгүй ажлыг ялга. Өчигдөр гэсэн дууссан хугацаатай өгүүлбэртэй харьцуулаад өөрийн ажлын тухай хоёр өгүүлбэр бич."
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-present-perfect-vs-past-simple",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Choose between unfinished time and results now (have done) and finished past time (did).\n• Learn how it works: The main difference; Time words decide; Change of question.\n• Avoid a typical mistake: “I have seen him yesterday.” → “I saw him yesterday.”\n• Use it yourself in: Use it: Present Perfect or Past Simple?.",
+    "old_mn": "Энэ нэгжид: Одоо төгссөн үү, өнгөрсөн энгийн үү?.\nДуусаагүй хугацаа, одоогийн үр дүн (have done) болон дууссан өнгөрсөн цаг (did)-ийг ялгах.\nТүгээмэл алдаа: I have seen him yesterday. → I saw him yesterday.. Yesterday — дууссан цаг.",
+    "en": "Choose a tense based on whether you report a present result or a specific finished time. Ask follow-up questions naturally.",
+    "mn": "Одоогийн үр дүн эсвэл тодорхой дууссан цагийг илэрхийлэхдээ тохирох цагийг сонгоно. Үргэлжлүүлэн асуулт асууна."
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-present-perfect-vs-past-simple",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I've finished my report. (it's ready now)\n   • I finished it at 5 pm. (finished time)\n   • Have you seen Ella today? / Did you see Ella yesterday?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “The main difference”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Тайлангаа дуусгасан (одоо бэлэн). / 5 цагт дуусгасан. / Өнөөдөр / өчигдөр",
+    "en": "A friend texts, 'I've found a new job!' You reply, 'That's great! When did you start?'\nWhy does the conversation switch tense? Now write a similar exchange about something you have recently done.",
+    "mn": "Найз тань шинэ ажил олсноо мэдэгдлээ. Яагаад хоёр дахь асуултын цаг өөрчлөгдсөнийг тайлбарлаад саяхан хийсэн зүйлийнхээ талаар ижил яриа зохио."
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-present-perfect-continuous",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Talk about activities that started in the past and are still going, or have just stopped with a visible result.\n• Learn how it works: What is it?; Form: have / has been + verb-ing; For and since: how long?.\n• Avoid a typical mistake: “I am waiting here for an hour.” → “I have been waiting here for an hour.”\n• Use it yourself in: Use it: Present Perfect Continuous.",
+    "old_mn": "Энэ нэгжид: Одоо төгс үргэлжилсэн цаг.\nӨнгөрсөнд эхэлж одоо ч үргэлжилж буй, эсвэл саяхан зогсож үр дагавар нь харагдаж буй үйл.\nТүгээмэл алдаа: I am waiting here for an hour. → I have been waiting here for an hour.. Өнгөрснөөс одоо хүртэл + for → төгссөн үргэлжилсэн.",
+    "en": "Describe an ongoing or recent activity and explain a current result. Distinguish duration with for and starting points with since.",
+    "mn": "Үргэлжилж буй эсвэл саяхан зогссон үйлдэл, одоогийн үр дүнг тайлбарлана. Үргэлжилсэн хугацаанд for, эхлэх цэгт since хэрэглэнэ."
+  },
+  {
+    "course": "general-b1",
+    "unit": "b1-present-perfect-continuous",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I've been waiting for 20 minutes.\n   • How long have you been living here?\n   • She's been crying. Her eyes are red.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is it?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би 20 минут хүлээж байна. / Энд хэр удаан амьдарч байна? / Тэр уйлсан бололтой. Нүд нь улайсан байна.",
+    "en": "Your friend arrives late, out of breath. 'I've been running because the bus broke down.'\nWhat explains the visible result? Try another example using since this morning. When would you say 'I've finished' instead?",
+    "mn": "Найз тань амьсгаадсаар хоцорч иржээ. Одоогийн байдлыг ямар үйлдэл тайлбарлаж байна вэ? since this morning-тай өөр жишээ хэлээд I've finished-ээс ялгааг бод."
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-question-formation",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Form subject and object questions, negative questions and polite clarification (Could you clarify…?).\n• Learn how it works: Subject vs object questions; Negative questions; Prepositions at the end.\n• Avoid a typical mistake: “Who did call you?” → “Who called you?”\n• Use it yourself in: Use it: Question formation and clarifying.",
+    "old_mn": "Энэ нэгжид: Асуулт зохиох ба тодруулж асуух.\nЭзэн, объектын асуулт, үгүйсгэсэн асуулт, тодруулах эелдэг асуулт.\nТүгээмэл алдаа: Who did call you? → Who called you?. Эзэн асуултад did хэрэггүй.",
+    "en": "Ask for precise information without sounding unnecessarily blunt. Distinguish subject questions from object questions and form polite clarification requests.",
+    "mn": "Хэт шулуун сонсогдохгүйгээр нарийн мэдээлэл асууна. Үйлийг хэн хийснийг асуух болон үйлдлийн тусагдахууныг асуух асуултыг ялгана."
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-question-formation",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • Who wrote this? / Who did you ask?\n   • Why haven't you called?\n   • What do you mean by 'flexible'?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Subject vs object questions”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Үүнийг хэн бичсэн бэ? / Чи хэнээс асуусан бэ? / Яагаад залгаагүй юм бэ? / 'flexible' гэж юу гэсэн үг вэ?",
+    "en": "At a job interview, the interviewer says the hours are 'flexible'. Ask what that means: 'Could you clarify how shifts are allocated?'\nCompare 'Who organises shifts?' with 'Who do I contact about shifts?' Write one polite follow-up and one direct question.",
+    "mn": "Ажлын ярилцлагад цагийн хуваарийг flexible гэж хэллээ. Жишээг харьцуулан эелдэг тодруулга болон нэг шууд асуулт зохио."
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-comparatives-the-more",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Link two changes (The more you practise, the better you get), modify comparisons (much, slightly) and use as … as.\n• Learn how it works: the + comparative, the + comparative; Modifiers; as … as and not as … as.\n• Avoid a typical mistake: “The more you study, more you learn.” → “The more you study, the more you learn.”\n• Use it yourself in: Use it: Comparatives: the more… the more, modifiers.",
+    "old_mn": "Энэ нэгжид: Харьцуулалт: the more… the more ба эрчим илэрхийлэгч үг.\nХоёр өөрчлөлтийг холбох (The more you practise, the better you get), харьцуулалтыг нарийвчлах (much, slightly).\nТүгээмэл алдаа: The more you study, more you learn. → The more you study, the more you learn.. Хоёр хэсэгт хоёуланд нь the хэрэгтэй.",
+    "en": "Express proportional changes and precise differences, without making comparisons stronger than the evidence supports.",
+    "mn": "Хоёр өөрчлөлтийн хамаарал болон зөрүүг нарийн илэрхийлж, баримтаас хэтрүүлсэн харьцуулалт хийхгүй сурна."
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-comparatives-the-more",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • The earlier you start, the sooner you finish.\n   • It's far more expensive than I expected.\n   • This is twice as long as that.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “the + comparative, the + comparative”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Эрт эхэлбэл эрт дуусна. / Миний бодсоноос хавьгүй үнэтэй. / Энэ тэр өөрөөс хоёр дахин урт.",
+    "en": "Two English courses cost £120 and £180 and last 4 and 6 weeks. Which is more expensive overall? Which costs the same per week?\nCompare them with twice as, slightly or considerably only when justified. Then finish: The more time I spend practising, ...",
+    "mn": "Хоёр сургалтын үнэ £120, £180, хугацаа 4, 6 долоо хоног. Нийт үнэ болон долоо хоногийн үнийг харьцуул. twice as, slightly, considerably-г тохирсон үед хэрэглээд өгүүлбэрийг гүйцээ."
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-adjective-order-nouns",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Put several adjectives in the natural order (a beautiful old wooden table) and use the + adjective for groups (the rich, the elderly).\n• Learn how it works: Order before a noun; Usually two or three adjectives; the + adjective.\n• Avoid a typical mistake: “a wooden old table” → “an old wooden table”\n• Use it yourself in: Use it: Adjective order and adjectives as nouns.",
+    "old_mn": "Энэ нэгжид: Тэмдэг нэрийн дараалал ба тэмдэг нэрийг нэр үгийн утгаар хэрэглэх.\nХэд хэдэн тэмдэг нэрийг зөв дарааллаар (a beautiful old wooden table), the + adjective (the rich, the elderly).\nТүгээмэл алдаа: a wooden old table → an old wooden table. Нас материалын өмнө.",
+    "en": "Describe objects clearly using natural adjective order. Use the + adjective for groups of people carefully, without treating everyone as identical.",
+    "mn": "Зүйлийг байгалийн сонсогдох тэмдэг нэрийн дарааллаар тодорхойлж, the + adjective хэлбэрээр хүмүүсийн бүлгийг ерөнхийлөхдөө болгоомжтой хэрэглэнэ."
+  },
+  {
+    "course": "general-b2",
+    "unit": "b2-adjective-order-nouns",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • a beautiful old wooden chair\n   • the rich and the poor\n   • the elderly need care\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Order before a noun”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: сайхан хуучин модон сандал / баян ба ядуу / өндөр настнуудад анхаарал хэрэгтэй",
+    "en": "You're selling a desk online. Which sounds natural: 'an old wooden desk' or 'a wooden old desk'? Add one adjective about its size.\nIn a community notice, compare 'older residents' with 'the elderly'. Which sounds more specific and respectful in context?",
+    "mn": "Хуучин ширээ зарах зар бичиж байна. Аль дараалал байгалийн сонсогдохыг сонгоод хэмжээ тодотгох үг нэм. Ахмад хүмүүсийн талаар зар бичихдээ хоёр хэллэгийн ялгааг бод."
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-have-get",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Use have and get as main verbs, causatives and in fixed expressions: have a word with, get round to, get away with.\n• Learn how it works: have as a main verb; have + object + verb; get as a main verb.\n• Avoid a typical mistake: “I'm having two brothers.” → “I have two brothers.”\n• Use it yourself in: Use it: Lexical and grammatical uses of have and get.",
+    "old_mn": "Энэ нэгжид: have, get-ийн хэрэглээ.\nhave, get-ийг үндсэн үйл үг, causative, тогтсон хэллэгт хэрэглэх: have a word with, get round to.\nТүгээмэл алдаа: I'm having two brothers. → I have two brothers.. Эзэмшихэд continuous биш.",
+    "en": "Use have and get for services, arrangements, experiences and idiomatic meanings. Notice agency and whether an experience was intentional.",
+    "mn": "have, get-ийг үйлчилгээ, зохицуулалт, тохиолдсон үйл явдал болон хэлц утгаар хэрэглэнэ. Хэн үйлдсэн, санаатай эсэхийг ялгана."
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-have-get",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I had my hair cut.\n   • She got him to sign it.\n   • We got caught in the rain.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “have as a main verb”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би үсээ засуулсан. / Тэр түүнийг гарын үсэг зуруулсан. / Бид борооны дор баригдсан.",
+    "en": "Imagine you manage an office move: 'We had the locks changed. I got a colleague to check the inventory. We got locked out.'\nWhich clause describes arranging a service, persuading someone, or an unplanned event? Rewrite one for a formal incident report.",
+    "mn": "Оффис нүүлгэж байна гэж төсөөл. Гурван өгүүлбэрээс үйлчилгээ захиалсан, хүнээр ажил хийлгэсэн, санамсаргүй тохиолдлыг ялга. Нэгийг албан тайлангийн хэлээр өөрчлөн бич."
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-discourse-markers",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Organise speech and writing with linkers of addition, contrast, cause, result, sequence and attitude.\n• Learn how it works: Addition and emphasis; Contrast and concession; Cause, result, purpose.\n• Avoid a typical mistake: “Although it was cold, however we went out.” → “Although it was cold, we went out. / It was cold; however, we went out.”\n• Use it yourself in: Use it: Discourse markers and linkers.",
+    "old_mn": "Энэ нэгжид: Яриа, бичвэрийн уялдаа холбоог хангах хэллэг.\nНэмэх, эсрэг, шалтгаан, үр дүн, дараалал, хандлагын холбоос үгээр яриа бичгийг зохион байгуулах.\nТүгээмэл алдаа: Although it was cold, however we went out. → Although it was cold, we went out. / It was cold; however, we went out.. Холбоос, however хамт хэрэглэхгүй.",
+    "en": "Choose linkers that reveal the actual relationship between ideas. Adjust register and avoid redundant connectors.",
+    "mn": "Санаануудын бодит логик холбоог илтгэх холбоос сонгож, хэлний өнгө аясыг тохируулан давхардсан холбоосоос зайлсхийнэ."
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-discourse-markers",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • Costs rose. Consequently, prices went up.\n   • Admittedly, it is risky; nevertheless, I'll try.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Addition and emphasis”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Зардал өсөв. Тиймээс үнэ нэмэгдэв. / Эрсдэлтэй гэдгийг хүлээн зөвшөөрч байна, гэсэн ч би оролдоно.",
+    "en": "A council is considering a car-free street. 'The proposal would reduce traffic. Local businesses fear fewer customers.' Link the ideas to signal concession, then rewrite them to signal opposing viewpoints. Would consequently be defensible here? Why?",
+    "mn": "Хотын зөвлөл автомашингүй гудамж хэлэлцэж байна. Хоёр санааг буулт хийсэн өнгө аясаар, дараа нь эсрэг байр сууриар холбо. consequently тохирох эсэхийг үндэслэ."
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-habits-would-will",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Describe present and past habits, including annoying ones: He will leave his socks everywhere! She would sing while she cooked.\n• Learn how it works: Past habits: would and used to; Present habits: will; be always / keep -ing.\n• Avoid a typical mistake: “I would have a dog when I was a child.” → “I used to have a dog when I was a child.”\n• Use it yourself in: Use it: Habits: would, will, keep, be always -ing.",
+    "old_mn": "Энэ нэгжид: Зуршил: would, will, keep, be always -ing.\nОдоо ба өнгөрсөн зуршил, ялангуяа залхмаар зуршлыг илэрхийлэх.\nТүгээмэл алдаа: I would have a dog when I was a child. → I used to have a dog when I was a child.. Төлөв → used to.",
+    "en": "Distinguish remembered repeated actions from past states and use habitual will or always -ing to imply attitude. Control the tone of complaints.",
+    "mn": "Өнгөрсөн давтагдсан үйлдэл ба өнгөрсөн байдлыг ялган, habitual will болон always -ing-ийн хандлага илэрхийлэх утгыг тохируулна."
+  },
+  {
+    "course": "general-c1",
+    "unit": "c1-habits-would-will",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • When I was little, my father would read to me every night.\n   • My neighbour will play loud music at 2 a.m.!\n   • She's always complaining about her job.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Past habits: would and used to”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Бага байхад аав маань надад орой бүр ном уншиж өгдөг байсан. / Хөрш маань шөнийн 2 цагт чанга хөгжим тоглуулдаг юм! / Тэр ажлынхаа талаар байнга гомдоллодог.",
+    "en": "A former flatmate says, 'He would make coffee every morning. He used to live above the café. He's always leaving his cups in the sink.'\nWhich phrases imply nostalgia, state or irritation? Rewrite the complaint as a neutral request.",
+    "mn": "Хуучин хамт амьдардаг байсан хүний тухай гурван өгүүлбэрийн дурсамж, байдал, бухимдлыг ялга. Гомдлыг төвийг сахисан хүсэлт болгон өөрчил."
+  },
+  {
+    "course": "general-c2",
+    "unit": "c2-tense-for-distance",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Use past and continuous forms to sound polite, tentative or distant.\n• Learn how it works: Past for politeness; Continuous for tentativeness; Unreal past.\n• Avoid a typical mistake: “It's time we leave.” → “It's time we left.”\n• Use it yourself in: Use it: Tense for politeness and distance.",
+    "old_mn": "Энэ нэгжид: Эелдэг, албархуу байдлыг цагийн хэлбэрээр илэрхийлэх.\nӨнгөрсөн, үргэлжилсэн хэлбэрээр эелдэг, болгоомжтой сонсогдох.\nТүгээмэл алдаа: It's time we leave. → It's time we left.. It's time + өнгөрсөн.",
+    "en": "Manipulate grammatical distance for tact, tentativeness or criticism. Explain how the same message changes with the relationship and context.",
+    "mn": "Эелдэг байдал, эргэлзээ, шүүмжлэлийн өнгө аясыг цагийн хэлбэрээр тохируулж, харилцаа ба нөхцөлөөс хамаарах утгын өөрчлөлтийг тайлбарлана."
+  },
+  {
+    "course": "general-c2",
+    "unit": "c2-tense-for-distance",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I was wondering if you could…\n   • It's high time you got a job.\n   • I'd rather you didn't tell anyone.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Past for politeness”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Та … боломжтой болов уу гэж бодож байсан юм / Чи ажилд орох цаг нь аль хэдийн болсон. / Хэнд ч хэлэхгүй байсан нь дээр.",
+    "en": "Your supervisor has missed a deadline. Compare 'I want you to send the report' with 'I was wondering whether you might send the report today.' Now draft a tactful reminder, then a firmer version for a repeated delay. Explain the trade-off between politeness and clarity.",
+    "mn": "Удирдлага хугацаандаа тайлан өгөөгүй. Шууд болон зөөлрүүлсэн хүсэлтийг харьцуул. Эхний сануулга, давтагдсан хоцролтын үед илүү шийдэмгий сануулга зохиож, эелдэг байдал ба ойлгомжийн тэнцвэрийг тайлбарла."
+  },
+  {
+    "course": "general-c2",
+    "unit": "c2-unreal-past",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Use past forms for present or future meaning: It's high time we left. I'd rather you didn't. He acts as if he owned the place.\n• Learn how it works: It's (high/about) time + past; would rather / would sooner; as if / as though, suppose / supposing / what if.\n• Avoid a typical mistake: “It's time we go home.” → “It's time we went home.”\n• Use it yourself in: Use it: Unreal past: it's time, would rather, as if, suppose.",
+    "old_mn": "Энэ нэгжид: Бодит бус нөхцөлийг өнгөрсөн цагийн хэлбэрээр илэрхийлэх: it's time, would rather, as if, suppose.\nӨнгөрсөн хэлбэрээр одоо, ирээдүйг илэрхийлэх: It's high time we left. I'd rather you didn't.\nТүгээмэл алдаа: It's time we go home. → It's time we went home.. It's time + эзэн + өнгөрсөн цаг.",
+    "en": "Use unreal past forms to communicate preferences, counterfactuals and implicit criticism. Distinguish hypothetical distance from actual past time.",
+    "mn": "Өнгөрсөн цагийн хэлбэрээр бодит бус төсөөлөл, хүсэл, далд шүүмжлэл илэрхийлж, бодит өнгөрсөн хугацаанаас ялгана."
+  },
+  {
+    "course": "general-c2",
+    "unit": "c2-unreal-past",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • It's high time you found a job.\n   • I'd rather you didn't smoke here.\n   • She looked at me as if I were mad.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “It's (high/about) time + past”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Чи аль эрт ажил олох ёстой байсан. / Энд тамхи татахгүй байгаасай. / Тэр над руу галзуу хүн харж байгаа юм шиг харсан.",
+    "en": "At a residents' meeting, compare 'It's time the council acted', 'I'd rather residents weren't blamed' and 'Suppose the river flooded again'. Which conveys criticism, preference or a scenario? Rewrite each for a public statement and discuss the shift in force.",
+    "mn": "Оршин суугчдын хурлын гурван хэллэгийн шүүмжлэл, хүсэл, төсөөллийг ялга. Олон нийтэд зориулсан мэдэгдлийн хэлээр өөрчилж, хэллэгийн хүч хэрхэн өөрчлөгдөхийг тайлбарла."
+  },
+  {
+    "course": "general-c2",
+    "unit": "c2-advanced-conditionals",
+    "lesson": "rule",
+    "heading": "Learning objectives",
+    "old_en": "• Goal: Use were to, should, had, but for, otherwise, provided that and inverted conditionals.\n• Learn how it works: Inverted conditionals; were to; Other linkers.\n• Avoid a typical mistake: “Should you will need anything…” → “Should you need anything…”\n• Use it yourself in: Use it: Advanced conditionals.",
+    "old_mn": "Энэ нэгжид: Ахисан түвшний нөхцөлт өгүүлбэр.\nwere to, should, had, but for, otherwise, provided that болон урвуу дараалалтай нөхцөл.\nТүгээмэл алдаа: Should you will need anything… → Should you need anything…. 'should'-ийн дараа үндсэн хэлбэр.",
+    "en": "Use inverted and implicit conditionals in formal contexts while protecting the logical relationship. Distinguish possibility, contingency and counterfactual inference.",
+    "mn": "Албан нөхцөлд урвуу болон далд нөхцөлт өгүүлбэрийг логик холбоог алдагдуулахгүй хэрэглэнэ. Боломж, нөхцөл, бодит бус дүгнэлтийг ялгана."
+  },
+  {
+    "course": "general-c2",
+    "unit": "c2-advanced-conditionals",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • Should you have any questions, please ask.\n   • Had we left earlier, we wouldn't have missed it.\n   • But for the rain, the event would have been perfect.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Inverted conditionals”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Асуулт байвал асуугаарай. / Эрт гарсан бол хоцрохгүй байсан. / Бороо ороогүй бол арга хэмжээ төгс болох байсан.",
+    "en": "A project review says: 'Had the survey been completed sooner, we might have detected the fault. Should costs rise again, the plan will be reconsidered.' Transform both into if-clauses. Does either statement claim that the event actually occurred? Draft a contingency using provided that.",
+    "mn": "Төслийн үнэлгээний хоёр өгүүлбэрийг if-тэй хэлбэрт шилжүүл. Тэд үйл явдал бодитоор болсон гэж үзэж байгаа эсэхийг ялга. provided that ашиглан нэг нөхцөлт төлөвлөгөө бич."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-reading",
+    "lesson": "tfng",
+    "heading": "The difference",
+    "old_en": "TRUE: the text says the same thing. FALSE: the text says the opposite. NOT GIVEN: the text doesn't give this information. Don't use your own knowledge.",
+    "old_mn": "TRUE: текстэд яг ийм утгатай. FALSE: текстэд эсрэгээр бичсэн. NOT GIVEN: текстэд энэ мэдээлэл байхгүй. Өөрийн мэдлэгээ бүү ашигла.",
+    "en": "True means the statement agrees with the passage; False means the passage contradicts it; Not Given means the necessary information is absent. Try this: 'The museum opened in 2012 and admission is free.' 'It opened in 2012' = True; 'It opened in 2015' = False; 'It closes on Mondays' = Not Given. Underline the words that prove your decision. A plausible guess is not evidence.",
+    "mn": "True нь эхтэй таарсан, False нь эхийн мэдээлэлтэй зөрсөн, Not Given нь шийдэхэд шаардлагатай мэдээлэл байхгүй гэсэн үг. Жишээгээр гурвыг ялгаад шийдвэрээ нотлох үгийг доогуур зур. Өөрийн мэдлэгээр таамаглахгүй."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-reading",
+    "lesson": "matching-headings",
+    "heading": "Strategy",
+    "old_en": "Read the first and last sentence of each paragraph to identify the main idea. Headings summarise the whole paragraph, not one detail.",
+    "old_mn": "Догол мөрийн эхний болон сүүлийн өгүүлбэрийг уншиж, бүхэл догол мөрийн гол санааг тодорхойл. Гарчиг нь ганц дэлгэрэнгүй мэдээлэл биш, нийт агуулгыг илэрхийлнэ.",
+    "en": "Skim the entire paragraph before choosing a heading. State its main point in your own words; then eliminate headings that match only an example or repeated keyword. The first and last sentences often help, but the main point can occur anywhere. Ask: what is the writer doing here—explaining a cause, giving evidence, or proposing a solution?",
+    "mn": "Гарчиг сонгохын өмнө догол мөрийг бүхэлд нь гүйлгэн унш. Гол санааг өөрийн үгээр хэлж, зөвхөн жишээ эсвэл давтагдсан үгтэй таарч буй гарчгийг хас. Гол санаа аль ч өгүүлбэрт байж болно."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-reading",
+    "lesson": "multiple-choice-and-sentence-completion",
+    "heading": "Strategy",
+    "old_en": "Read the question stem first, then scan the passage for the matching section. Answers come in passage order for sentence completion. Copy words exactly from the passage and keep to the word limit.",
+    "old_mn": "Эхлээд асуултыг уншаад, текстээс харгалзах хэсгийг хайж ол. Өгүүлбэр гүйцээх даалгаварт хариултууд текстийн дарааллаар гарна. Үгийг текстээс яг хуулж, үгийн хязгаарыг баримтал.",
+    "en": "For multiple choice, underline what the question actually asks and locate the relevant evidence; compare every option, not just the first plausible one. For sentence completion, read around the gap and predict the grammar (noun, verb, number). Use the required words from the passage, observe the word limit, and check spelling and agreement. These completion questions generally follow passage order.",
+    "mn": "Сонгох асуултад яг юуг асуусныг олж, эхээс нотолгоо хай. Бүх хувилбарыг шалга. Нөхөх даалгаварт хоосон зайд орох үгийн аймгийг таамаглаад эхээс шаардлагатай үгийг авч, үгийн тооны хязгаар, зөв бичих дүрмийг шалга."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-writing",
+    "lesson": "task-1-line-graph",
+    "heading": "Structure",
+    "old_en": "1) Paraphrase the question. 2) Overview: 2 main trends (no numbers). 3) Body 1 and Body 2: key details with data. Write at least 150 words in about 20 minutes. Don't give opinions.",
+    "old_mn": "1) Асуултыг өөрөөр илэрхийл. 2) Ерөнхий тойм: 2 гол чиг хандлага (тоогүй). 3) Гол хэсэг 1, 2: тоо баримттай дэлгэрэнгүй. 150+ үг, ~20 минут. Өөрийн санаа бүү бич.",
+    "en": "Spend about 20 minutes and write at least 150 words. First identify the unit, time period and categories. Write an introduction in your own words; give an overview of the most important patterns; group key details into two paragraphs and compare figures accurately. For the chart below, all three countries rise, but South Korea remains highest and Mongolia rises substantially. Use specific figures to support comparisons; an overview need not list numbers. Do not invent causes or give opinions.",
+    "mn": "20 минут орчимд дор хаяж 150 үг бич. Хэмжих нэгж, хугацаа, ангиллыг тодорхойл. Оршилд даалгаврыг өөрийн үгээр илэрхийлж, ерөнхий дүр зурагт гол чиг хандлагыг бич. Дэлгэрэнгүй мэдээллийг бүлэглэн тоогоор харьцуул. Эхэд байхгүй шалтгаан, хувийн үзэл бодол нэмж болохгүй."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-writing",
+    "lesson": "task-2-opinion",
+    "heading": "How it is assessed",
+    "old_en": "Examiners use four criteria: Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Write at least 250 words in about 40 minutes.",
+    "old_mn": "Шалгагч дөрвөн шалгуураар үнэлнэ: даалгаврын хариулт (Task Response), уялдаа холбоо (Coherence and Cohesion), үгийн сангийн хэрэглээ (Lexical Resource), дүрмийн олон төрөл ба зөв хэрэглээ (Grammatical Range and Accuracy). 250+ үг, ~40 минут.",
+    "en": "Write at least 250 words in about 40 minutes. Before writing, underline the issue and the exact instruction (agree/disagree, extent, or both views). State your position clearly and maintain it. In each body paragraph, develop one central claim with a reason and a relevant example or explanation. Check all four assessment criteria: Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Prioritise accurate, appropriate language over memorised 'advanced' phrases.",
+    "mn": "40 минут орчимд дор хаяж 250 үг бич. Асуултын сэдэв, яг юу шаардаж буйг ялга. Байр сууриа тодорхой хадгалж, гол санаа бүрийг тайлбар, шалтгаан, тохирох жишээгээр хөгжүүл. Дөрвөн шалгуурыг шалга: даалгаврын хариулт, уялдаа холбоо, үгийн сан, дүрмийн төрөлжилт ба зөв хэрэглээ."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-writing",
+    "lesson": "task-1-bar-chart",
+    "heading": "Comparing, not listing",
+    "old_en": "In a bar chart, group the data: say which categories are highest and lowest, which are similar and where the biggest differences are. Use comparatives (twice as many as, slightly higher than) instead of listing every number.",
+    "old_mn": "Баганан графикт өгөгдлийг бүлэглэ: аль нь хамгийн өндөр, хамгийн бага, аль нь төстэй, хаана хамгийн их ялгаа байгааг хэл. Тоо бүрийг жагсаахын оронд харьцуулах хэлбэр (twice as many as, slightly higher than) ашигла.",
+    "en": "Group categories by meaningful similarities and differences. In the chart below, buses are the most common choice for undergraduates, while cars are the most common for postgraduates. Cycling rates are similar. Select a few figures to support those observations. Compare percentage-point differences accurately: 42% minus 25% is 17 percentage points, not 17 percent. Avoid listing every bar without interpretation.",
+    "mn": "Ангиллыг утгатай төстэй ба ялгаатай байдлаар бүлэглэ. Доорх графикт бакалаврын оюутнууд автобусаар, магистрын оюутнууд машинаар хамгийн их зорчиж байна. Дугуйн үзүүлэлт ойролцоо. Гол санааг тоогоор нотол; 42%-25% нь 17 хувийн пункт юм."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-writing",
+    "lesson": "task-1-process",
+    "heading": "Process language",
+    "old_en": "Describe the stages in order with sequencers (first, next, after that, once, finally). Use the passive voice for man-made processes: 'The milk is heated to 72°C'. Your overview states how many stages there are and where the process begins and ends.",
+    "old_mn": "Үе шатуудыг дарааллаар нь (first, next, after that, once, finally) тайлбарла. Хүний оролцоотой үйл явцыг тайлбарлахдаа үйлдэгдэх хэв ашигла: 'The milk is heated to 72°C'. Тоймд хэдэн үе шаттай, хаанаас эхэлж хаана дуусахыг бич.",
+    "en": "Identify the start, end and major stages. Use logical grouping rather than assuming every diagram gives an explicit stage count. Describe the sequence using time links such as once, after and before. Use passive forms when the action matters more than the actor, and active forms when an actor is important or the process is natural. Check that each stage in the diagram is represented without inventing details.",
+    "mn": "Эхлэл, төгсгөл, үндсэн шатуудыг тодорхойл. Үйл явцыг логик бүлэгт хувааж once, after, before зэрэг холбоос хэрэглэ. Үйлдэл чухал бол идэвхгүй хэв, гүйцэтгэгч чухал эсвэл байгалийн үйл явц бол идэвхтэй хэв тохирно. Диаграмд байхгүй мэдээлэл нэмэхгүй."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-writing",
+    "lesson": "task-2-advantages-disadvantages",
+    "heading": "Plan before you write",
+    "old_en": "Spend 5 minutes planning. Introduction: paraphrase + your position. Body 1: advantages with an example. Body 2: disadvantages with an example. Conclusion: weigh them up. If the question asks whether advantages outweigh disadvantages, you must give a clear answer.",
+    "old_mn": "5 минут төлөвлө. Удиртгал: асуултыг өөрөөр илэрхийлж, байр сууриа хэл. Гол хэсэг 1: давуу тал, жишээтэй. Гол хэсэг 2: сул тал, жишээтэй. Дүгнэлт: хоёр талыг харьцуулан нэгтгэж, байр сууриа бататга. Давуу тал сул талаас давамгайлах эсэхийг асуувал тодорхой хариул.",
+    "en": "Read whether the question asks only for advantages and disadvantages or whether one outweighs the other. Plan a response to that exact instruction. For each side, select a significant point, explain its consequence and provide a relevant example. If weighing advantages against disadvantages, explain why one side matters more, not just how many points you listed. Leave time to check that your conclusion follows your argument.",
+    "mn": "Давуу ба сул талыг л асууж байна уу, эсвэл нэг нь нөгөөгөөсөө давамгай эсэхийг асууж байна уу гэдгийг ялга. Тал бүрийн гол санааг үр дагавар, жишээгээр тайлбарла. Давамгай талыг асуувал санааны тоогоор бус ач холбогдлоор нь дүгнэ."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-writing",
+    "lesson": "task-2-problem-solution",
+    "heading": "Link causes to solutions",
+    "old_en": "Give two clear causes of the problem, then a realistic solution for each. Explain how each solution works and who should be responsible (government, schools, individuals).",
+    "old_mn": "Асуудлын хоёр тодорхой шалтгааныг хэлээд, тус бүрд бодит шийдэл санал болго. Шийдэл хэрхэн ажиллах, хэн хариуцах (засгийн газар, сургууль, хувь хүн) ёстойг тайлбарла.",
+    "en": "Identify whether the prompt asks for causes, effects, problems or solutions. Build a cause–effect chain before proposing a response. Example: unreliable buses make car travel necessary; more frequent buses can reduce that dependence if routes serve commuters. Explain who would act, how the solution addresses the stated problem, and any realistic limitations. Avoid generic solutions unrelated to your argument.",
+    "mn": "Асуулт шалтгаан, үр дагавар, асуудал эсвэл шийдлийн алийг шаардаж байгааг тогтоо. Шалтгаан–үр дагаврын холбоог тодруулж, тухайн асуудалд чиглэсэн шийдэл дэвшүүл. Хэн хэрэгжүүлэх, яаж нөлөөлөх, бодит хязгаарлалтыг тайлбарла."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-speaking",
+    "lesson": "part-1",
+    "heading": "Strategy",
+    "old_en": "Answer in 2–3 sentences: answer + reason + example. Don't memorise answers.",
+    "old_mn": "2–3 өгүүлбэрээр хариул: хариулт + шалтгаан + жишээ. Цээжилсэн хариулт бүү хэрэглэ.",
+    "en": "Respond directly, then add a relevant detail if it feels natural. For 'Do you enjoy cooking?', try 'Sometimes. I usually cook at weekends because I have more time.' There is no fixed sentence count: a short answer can be appropriate, while a why question invites explanation. Practise talking about your real habits; avoid memorised speeches.",
+    "mn": "Асуултад шууд хариулаад тохирох мэдээллийг байгалийн байдлаар нэм. Заавал тогтсон тооны өгүүлбэр хэлэх шаардлагагүй; why асуултад шалтгаанаа тайлбарла. Бодит дадлынхаа талаар ярьж, цээжилсэн урт хариултаас зайлсхий."
+  },
+  {
+    "course": "ielts-academic",
+    "unit": "ielts-speaking",
+    "lesson": "part-3-discussion",
+    "heading": "Strategy",
+    "old_en": "Part 3 needs longer, more abstract answers. Give opinions, compare, speculate about the future.",
+    "old_mn": "3-р хэсэгт илүү дэлгэрэнгүй, ерөнхий буюу хийсвэр сэдвээр үндэслэлтэй хариулна. Санаа бодол илэрхийлж, харьцуулж, ирээдүйг таамагла.",
+    "en": "Part 3 moves from personal experience to broader questions. Give a clear view, qualify it when necessary and explain a reason or example. If asked whether cities should restrict cars, compare the benefits with the needs of people who cannot easily use public transport. You do not need specialist knowledge: show how you can develop a coherent answer and respond to follow-up questions.",
+    "mn": "Part 3-т хувийн туршлагаас нийгмийн өргөн хүрээний асуудал руу шилжинэ. Байр сууриа тодорхой хэлж, шаардлагатай бол нөхцөлтэйгөөр тайлбарлан шалтгаан, жишээ өг. Мэргэжлийн мэдлэгээс илүү логиктой хариу хөгжүүлэх, үргэлжлүүлэн асуултад хариулах чадвар чухал."
+  },
+  {
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "heading": "What is 'be'?",
+    "old_en": "Be is the most important verb in English. We use it to say who we are, what we are like and where we are.\nI am Ben. She is a doctor. We are students. It is cold.\nEnglish needs a verb in every sentence, so we always say am, is or are.",
+    "old_mn": "be нь англи хэлний хамгийн чухал үйл үг. Бид хэн болох, ямар байх, хаана байхаа хэлэхэд хэрэглэнэ. Монголоор «Би Бен» гэхэд үйл үг шаардлагагүй, харин англиар өгүүлбэр бүрд үйл үг заавал байх ёстой тул am, is, are хэрэглэнэ.",
+    "en": "Use be to say who someone is, how they are or where they are.\nI am Ben. She is a doctor. We are students. It is cold.\nUse am, is or are in present-tense descriptions with be. Other verbs can form sentences without be: I work. She likes tea.",
+    "mn": "Хэн болох, ямар байдалтай, хаана байгааг хэлэхдээ be үйл үг хэрэглэнэ.\nI am Ben. She is a doctor. We are students. It is cold.\nОдоо цагт be-ээр илэрхийлэх өгүүлбэрт am, is, are-г хэрэглэнэ. Харин өөр үндсэн үйл үгтэй бол be хэрэггүй: I work. She likes tea."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-hello-be",
+    "lesson": "rule",
+    "heading": "What is 'be'?",
+    "old_en": "Be is the most important verb in English. We use it to say who we are, what we are like and where we are.\nI am Ben. She is a doctor. We are students. It is cold.\nEnglish needs a verb in every sentence, so we always say am, is or are.",
+    "old_mn": "be нь англи хэлний хамгийн чухал үйл үг. Бид хэн болох, ямар байх, хаана байхаа хэлэхэд хэрэглэнэ. Монголоор «Би Бен» гэхэд үйл үг шаардлагагүй, харин англиар өгүүлбэр бүрд үйл үг заавал байх ёстой тул am, is, are хэрэглэнэ.",
+    "en": "Use be to say who someone is, how they are or where they are.\nI am Ben. She is a doctor. We are students. It is cold.\nUse am, is or are in present-tense descriptions with be. Other verbs can form sentences without be: I work. She likes tea.",
+    "mn": "Хэн болох, ямар байдалтай, хаана байгааг хэлэхдээ be үйл үг хэрэглэнэ.\nI am Ben. She is a doctor. We are students. It is cold.\nОдоо цагт be-ээр илэрхийлэх өгүүлбэрт am, is, are-г хэрэглэнэ. Харин өөр үндсэн үйл үгтэй бол be хэрэггүй: I work. She likes tea."
+  }
+]
