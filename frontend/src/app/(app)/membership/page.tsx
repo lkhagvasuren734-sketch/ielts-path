@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BankTransfer } from "@/components/BankTransfer";
 import { Checkout } from "@/components/Checkout";
 import { PageHeader, Spinner } from "@/components/ui";
@@ -36,7 +36,8 @@ export default function MembershipPage() {
   const [history, setHistory] = useState<Pay[]>([]);
   const { reload } = useMe();
   const [method, setMethod] = useState<"qpay" | "bank_transfer" | null>(null);
-  const [autoPay, setAutoPay] = useState(false); // opened from a price card on the home page (?pay=1)
+  const [autoPay, setAutoPay] = useState(false); // show the QR code without pressing the pay button
+  const invoices = useRef(new Map<string, string>()); // QPay invoices opened on this page, by plan
   const load = useCallback(() => {
     api.get<Status>("/billing/status").then(setStatus);
     api.get<Pay[]>("/billing/payments").then(setHistory).catch(() => undefined);
@@ -58,7 +59,11 @@ export default function MembershipPage() {
     });
     load();
   }, [load]);
-  const onPaid = useCallback(() => { load(); void reload(); }, [load, reload]);
+  const onPaid = useCallback(() => {
+    load();
+    api.get<Upgrade[]>("/billing/upgrades").then(setUpgrades).catch(() => undefined);
+    void reload();
+  }, [load, reload]);
   if (!plans || !status) return <Spinner />;
   const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(mn ? "mn-MN" : "en-GB", { dateStyle: "medium" }) : "—");
   const a = status.access;
@@ -67,6 +72,9 @@ export default function MembershipPage() {
     ? (status.pending_payment_method as "qpay" | "bank_transfer") : available[0]);
   const activeUntil = (code: string) => status.subscriptions.filter((s) => s.plan_code === code && s.status === "active" && s.expires_at && new Date(s.expires_at) > new Date())
     .map((s) => s.expires_at as string).sort((x, y) => Date.parse(y) - Date.parse(x))[0];
+  // Choosing a plan or the QPay tab shows the QR code, except where it could make someone pay too much:
+  // a plan they already have, or one they can move up to for less.
+  const showsQr = (code: string) => !activeUntil(code) && !upgrades.some((u) => u.plan_code === code);
   const resume = (m: string) => (status.pending_payment_method === m ? status.pending_payment_id : null);
 
   return (
@@ -89,7 +97,7 @@ export default function MembershipPage() {
           <p className="mt-1 text-sm text-sage-800">{mn ? "Идэвхтэй багцаа дараагийн түвшин рүү ахиулахдаа зөвхөн үнийн зөрүүг төлнө. Үлдсэн хоног шинэ түвшин дээр хэвээр үргэлжилнэ." : "Pay only the price difference. The days you have left carry over to the new level."}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {upgrades.map((u) => (
-              <button key={u.plan_code} onClick={() => (u.price_mnt === 0 ? freeUpgrade(u.plan_code) : (setSelected(u.plan_code), setUseUpgrade(true), setAutoPay(false)))}
+              <button key={u.plan_code} onClick={() => (u.price_mnt === 0 ? freeUpgrade(u.plan_code) : (setSelected(u.plan_code), setUseUpgrade(true), setAutoPay(true)))}
                 className="rounded-xl border border-sage-300 bg-white px-4 py-2 text-left text-sm">
                 <b>{u.from_plan_code.toUpperCase()} → {u.plan_code.toUpperCase()}</b> · {u.price_mnt === 0 ? (mn ? "Үнэгүй шилжих" : "Free switch") : `${u.price_mnt.toLocaleString("en-US")} ₮`}
                 <span className="ml-2 text-xs text-slate-500">{mn ? `${u.days_left} хоног үлдсэн` : `${u.days_left} days left`}</span>
@@ -101,7 +109,7 @@ export default function MembershipPage() {
       <h2 className="mb-3 text-lg font-semibold text-navy-900">{mn ? "Багцаа сонгох" : "Choose a plan"}</h2>
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {plans.map((p) => (
-          <button key={p.id} onClick={() => { setSelected(p.code); setUseUpgrade(false); setAutoPay(false); }} aria-pressed={(selected ?? plans[0].code) === p.code}
+          <button key={p.id} onClick={() => { setSelected(p.code); setUseUpgrade(false); setAutoPay(showsQr(p.code)); }} aria-pressed={(selected ?? plans[0].code) === p.code}
             className={`rounded-2xl border p-4 text-left transition ${(selected ?? plans[0].code) === p.code ? "border-navy-800 bg-navy-800 text-white" : "border-slate-200 bg-white hover:border-navy-300"}`}>
             <div className="font-semibold">{pick(p.name_en, p.name_mn)}</div>
             {p.list_price_mnt && <div className="text-xs line-through opacity-70">{p.list_price_mnt.toLocaleString("en-US")} ₮ · −{p.discount_percent}%</div>}
@@ -138,15 +146,15 @@ export default function MembershipPage() {
                 {available.length > 1 && (
                   <div className="mb-4 inline-flex rounded-xl bg-slate-100 p-1 text-sm">
                     {available.map((m) => (
-                      <button key={m} onClick={() => { setMethod(m); setAutoPay(false); }}
+                      <button key={m} onClick={() => { setMethod(m); setAutoPay(m === "qpay" && (useUpgrade || showsQr(p.code))); }}
                         className={`rounded-lg px-4 py-1.5 font-medium ${chosen === m ? "bg-white text-navy-900 shadow-sm" : "text-slate-600"}`}>
                         {m === "qpay" ? "QPay" : mn ? "Банкны шилжүүлэг" : "Bank transfer"}
                       </button>
                     ))}
                   </div>
                 )}
-                {chosen === "qpay" && <Checkout planCode={p.code} upgrade={useUpgrade} autoStart={autoPay} resumeId={resume("qpay")} onPaid={onPaid} />}
-                {chosen === "bank_transfer" && <BankTransfer planCode={p.code} upgrade={useUpgrade} resumeId={resume("bank_transfer")} onPaid={onPaid} />}
+                {chosen === "qpay" && <Checkout key={useUpgrade ? "upgrade" : "full"} invoices={invoices.current} planCode={p.code} upgrade={useUpgrade} autoStart={autoPay} resumeId={resume("qpay")} onPaid={onPaid} />}
+                {chosen === "bank_transfer" && <BankTransfer key={useUpgrade ? "upgrade" : "full"} planCode={p.code} upgrade={useUpgrade} resumeId={resume("bank_transfer")} onPaid={onPaid} />}
               </>
             ) : (
               <div className="rounded-xl bg-amber-soft px-4 py-3 text-sm text-amber-900">

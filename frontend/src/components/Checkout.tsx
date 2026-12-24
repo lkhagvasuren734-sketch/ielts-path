@@ -25,7 +25,7 @@ function useCountdown(until: string | null) {
   return left;
 }
 
-export function Checkout({ planCode, upgrade = false, autoStart = false, resumeId, onPaid }: { planCode: string; upgrade?: boolean; autoStart?: boolean; resumeId: string | null; onPaid: () => void }) {
+export function Checkout({ planCode, upgrade = false, autoStart = false, invoices, resumeId, onPaid }: { planCode: string; upgrade?: boolean; autoStart?: boolean; invoices: Map<string, string>; resumeId: string | null; onPaid: () => void }) {
   const { lang } = useI18n();
   const mn = lang === "mn";
   const [p, setP] = useState<PaymentView | null>(null);
@@ -68,12 +68,25 @@ export function Checkout({ planCode, upgrade = false, autoStart = false, resumeI
     } finally { setBusy(false); }
   }
 
-  // Arriving from a price card on the home page: show the QR code without another click.
+  // Show the QR code without another click. Going back to a plan shows the invoice already opened for it on this page.
+  const invoiceKey = `${planCode}:${upgrade}`;
+  async function show() {
+    const known = invoices.get(invoiceKey);
+    if (known) {
+      setBusy(true);
+      const open = await api.get<PaymentView>(`/billing/payments/${known}`).catch(() => null);
+      // Not one about to run out: the server would replace it with a new invoice too.
+      if (open?.status === "pending" && open.expires_at && new Date(open.expires_at).getTime() - Date.now() > 120_000) { setP(open); setBusy(false); return; }
+      if (open?.status === "paid") { setP(open); setBusy(false); onPaid(); return; }
+    }
+    await start();
+  }
   useEffect(() => {
     if (!autoStart || autoStarted.current) return;
     autoStarted.current = true;
-    void start();
+    if (!p) void show();
   });
+  useEffect(() => { if (p?.status === "pending") invoices.set(invoiceKey, p.id); }, [p?.id, p?.status, invoices, invoiceKey]);
   const scrollToQr = autoStart && p?.status === "pending";
   useEffect(() => { if (scrollToQr) qrRef.current?.scrollIntoView({ block: "center" }); }, [scrollToQr]);
 
