@@ -21,7 +21,7 @@ def _grant(db, user, code):
 def test_public_plans_and_prices(client, seeded):
     plans = {p["code"]: p for p in client.get("/api/v1/billing/plans").json()}
     assert {c: p["price_mnt"] for c, p in plans.items()} == {"a1a2": 19000, "b1": 29900, "b2": 29900, "c1": 39900, "c2": 39900,
-                                                              "ielts": 49900, "b2plus": 69900, "a1b1_6m": 143520, "b2c2_6m": 191520}
+                                                              "ielts": 49900, "b2plus": 69900, "a1a2_6m": 91200, "b2c2_6m": 191520}
     assert plans["b2plus"]["scopes"] == ["B1", "B2", "C1", "C2", "IELTS"]
     assert all(p["info_en"] and p["info_mn"] for p in plans.values())  # the payment page says what each plan includes
 
@@ -59,6 +59,33 @@ def test_b1plus_bundle_opens_every_level_without_exams(client, seeded, db):
         listed = {c["slug"]: c for c in client.get("/api/v1/courses", headers=h).json()}
         assert not any(listed[f"general-{lv}"]["level_locked"] for lv in ("b1", "b2", "c1", "c2"))
         assert listed["general-a1"]["subscription_locked"] is True  # lower levels are not in the bundle
+
+
+def test_b1plus_bundle_opens_lessons_in_any_order_but_suggests_them_in_order(client, seeded, db):
+    h = auth_headers(register(client))
+    client.post("/api/v1/profile/onboarding", headers=h, json={"self_reported_level": "B1", "target_band": "6.0",
+                                                              "daily_study_minutes": 30, "main_objective": "general_english"})
+    user = db.scalar(select(User).where(User.email == "student@example.com"))
+    user.profile.placement_required = False
+    user.profile.current_level = "B1"
+    _grant(db, user, "b1")
+
+    def lessons(slug):
+        course = client.get(f"/api/v1/courses/{slug}", headers=h).json()
+        return [x for m in course["modules"] for x in m["lessons"]]
+
+    b1 = lessons("general-b1")
+    late = next(x for x in b1[2:] if x["slug"] != "level-exam")
+    assert late["lock_reason"] == "complete_previous"  # a single-level plan keeps the lesson order
+    assert client.get(f"/api/v1/lessons/{late['id']}", headers=h).status_code == 409
+    _grant(db, user, "b2plus")
+    assert client.get(f"/api/v1/lessons/{late['id']}", headers=h).status_code == 200
+    for slug in ("general-b1", "general-b2", "general-c1", "general-c2", "ielts-academic"):
+        assert not any(x["locked"] for x in lessons(slug)), slug
+    db.expire_all()
+    from app.services.learning_engine import recommend
+    general = [r for r in recommend(db, user, limit=50) if r["course_slug"] == "general-b1" and r["slug"] != "level-exam"]
+    assert [str(r["id"]) for r in general] == [b1[0]["id"]]  # the daily plan still goes through the course step by step
 
 
 def test_seed_renames_the_old_b1_c2_plan_without_crashing(client, seeded, db):

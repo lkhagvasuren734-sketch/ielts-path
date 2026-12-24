@@ -219,7 +219,7 @@ def update_platform_settings(db: Session, admin: User, data: dict) -> dict:
 
 
 def list_plans(db: Session) -> list[dict]:
-    rows = db.scalars(select(SubscriptionPlan).where(SubscriptionPlan.code != "monthly").order_by(SubscriptionPlan.price_mnt, SubscriptionPlan.code))
+    rows = db.scalars(select(SubscriptionPlan).where(SubscriptionPlan.code != "monthly", SubscriptionPlan.is_active.is_(True)).order_by(SubscriptionPlan.price_mnt, SubscriptionPlan.code))
     return [{"code": p.code, "name_mn": p.name_mn, "name_en": p.name_en, "price_mnt": p.price_mnt, "duration_days": p.duration_days} for p in rows]
 
 

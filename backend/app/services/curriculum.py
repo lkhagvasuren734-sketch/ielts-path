@@ -92,6 +92,7 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
     placement_required = needs_placement(user, course, access)
     prev_of = {l.id: required_previous(course, lessons, i) for i, l in enumerate(lessons)}
     level_locked = course_level_locked(user, course, access)
+    any_order = access.skips_exams(course_scope(course))
     modules = []
     total_done = 0
     for m in sorted(course.modules, key=lambda m: m.order_index):
@@ -102,7 +103,9 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
             if not l.is_published:
                 continue
             p = progress.get(l.id)
-            reason = lesson_lock(user, l, prev_of[l.id], progress, access.covers(course_scope(course)), placement_required, level_locked)
+            covered = access.covers(course_scope(course))
+            in_order = lesson_lock(user, l, prev_of[l.id], progress, covered, placement_required, level_locked)
+            reason = lesson_lock(user, l, None, progress, covered, placement_required, level_locked) if any_order else in_order
             status = p.status if p else ProgressStatus.not_started
             done += status == ProgressStatus.completed
             items.append({
@@ -110,6 +113,7 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
                 "skill": l.skill, "order_index": l.order_index, "estimated_minutes": l.estimated_minutes,
                 "is_premium": l.is_premium, "status": status, "best_score": p.best_score if p else None,
                 "locked": reason is not None, "lock_reason": reason,
+                "in_order": in_order is None,  # what to suggest next still follows the course order when every lesson is open
             })
         total_done += done
         modules.append({
@@ -156,6 +160,8 @@ def open_lesson(db: Session, user: User, lesson_id: uuid.UUID) -> tuple[Lesson, 
     nxt = lessons[idx + 1] if idx is not None and idx + 1 < len(lessons) else None
     progress = progress_map(db, user.id, [lesson.id] + ([prev.id] if prev else []))
     access = get_access_state(db, user)
+    if access.skips_exams(course_scope(lesson.module.course)):
+        prev = None  # the bundle opens lessons in any order
     reason = lesson_lock(user, lesson, prev, progress, access.covers(course_scope(lesson.module.course)),
                          needs_placement(user, lesson.module.course, access),
                          course_level_locked(user, lesson.module.course, access))
