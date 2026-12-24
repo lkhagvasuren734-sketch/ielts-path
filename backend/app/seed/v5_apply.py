@@ -90,12 +90,23 @@ def repair_block(block, spec):
     old = (spec["old_en"], spec["old_mn"])
     new = (spec["en"], spec["mn"])
     current = (block.body_en, block.body_mn)
-    if current == new:
-        return 0
-    if current != old:
+    if current not in (old, new):
         raise ValueError("Lesson text changed since audit: " + spec["unit"] + "/" + spec["heading"])
-    block.body_en, block.body_mn = new
-    return 1
+    changed = current != new
+    if "note_en" in spec:
+        original_data = block.data or {}
+        data = copy.deepcopy(original_data)
+        # Study notes appear inside the model-answer disclosure, not in the answer itself.
+        for field, value in (("v5_review_en", spec["note_en"]), ("v5_review_mn", spec["note_mn"])):
+            if field in data and data[field] != value:
+                raise ValueError("Model answer review note has changed since audit")
+            data[field] = value
+        if data != original_data:
+            block.data = data
+            changed = True
+    if current != new:
+        block.body_en, block.body_mn = new
+    return int(changed)
 
 def apply_pilot_blocks(db):
     from sqlalchemy import select

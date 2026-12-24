@@ -32,6 +32,12 @@ export function BlockView({ b }: { b: ContentBlock }) {
       <details className="card p-5">
         <summary className="cursor-pointer text-lg font-semibold text-navy-900">{b.heading}</summary>
         <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-800">{b.body_en}</p>
+        {typeof b.data?.v5_review_en === "string" && (
+          <div className="mt-4 border-t border-slate-200 pt-4">
+            <h4 className="mb-2 font-semibold text-navy-900">Learn from this answer</h4>
+            <MnToggle en={b.data.v5_review_en} mn={typeof b.data.v5_review_mn === "string" ? b.data.v5_review_mn : null} />
+          </div>
+        )}
       </details>
     );
   }
