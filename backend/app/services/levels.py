@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Course, Lesson, User
 from app.models.enums import CEFR_ORDER, CEFRLevel, NotificationType, Role, Track
+from app.services.access import AccessState
 from app.services.notifications import notify
 
 LEVEL_EXAM_SLUG = "level-exam"
@@ -21,14 +22,17 @@ def course_scope(course: Course) -> str | None:
     return course.cefr_level.value if course.cefr_level else None
 
 
-def course_level_locked(user: User, course: Course) -> bool:
+def course_level_locked(user: User, course: Course, access: AccessState) -> bool:
     """A1 and A2 are open to everyone. B1 and above open once the student has reached the level (placement or the
-    previous level exam). IELTS has no level lock: whoever pays for it can start right away (the site only recommends B1 first)."""
+    previous level exam). IELTS has no level lock: whoever pays for it can start right away (the site only recommends B1 first).
+    The B1+ bundle opens all its levels at once."""
     if user.role == Role.admin:
         return False
     if course.track != Track.general_english or not course.cefr_level:
         return False
     if CEFR_ORDER.index(course.cefr_level.value) <= CEFR_ORDER.index("A2"):  # Pre-A1, A1 and A2 are always open
+        return False
+    if access.skips_exams(course_scope(course)):
         return False
     return CEFR_ORDER.index(course.cefr_level.value) > CEFR_ORDER.index(user_level(user))
 

@@ -70,9 +70,9 @@ GENERAL_COURSES = [
 
 
 PLAN_ROWS = [
-    ("a1a2", "Pre-A1 to A2 levels", "Pre-A1-A2 түвшин", 29900), ("b1", "B1 level", "B1 түвшин", 29900),
-    ("b2", "B2 level", "B2 түвшин", 39900), ("c1", "C1 level", "C1 түвшин", 39900), ("c2", "C2 level", "C2 түвшин", 39900),
-    ("ielts", "IELTS (Practice + Tests)", "IELTS (дасгал + тест)", 49900), ("b2plus", "B2+ bundle (B2, C1, C2, IELTS)", "B2+ багц (B2, C1, C2, IELTS)", 69900),
+    ("a1a2", "Pre-A1 to A2 levels", "Pre-A1-A2 түвшин", 19000), ("b1", "B1 level", "B1 түвшин", 29900),
+    ("b2", "B2 level", "B2 түвшин", 29900), ("c1", "C1 level", "C1 түвшин", 39900), ("c2", "C2 level", "C2 түвшин", 39900),
+    ("ielts", "IELTS (Practice + Tests)", "IELTS (дасгал + тест)", 49900), ("b2plus", "B1+ bundle (B1, B2, C1, C2, IELTS)", "B1+ багц (B1, B2, C1, C2, IELTS)", 69900),
     ("a1b1_6m", "Pre-A1 to B1 · 6 months", "Pre-A1-B1 · 6 сар", six_month_price("a1b1_6m")),
     ("b2c2_6m", "B2-C2 · 6 months", "B2-C2 · 6 сар", six_month_price("b2c2_6m")),
 ]
