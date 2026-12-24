@@ -19,8 +19,10 @@
 - IELTS Set 1 listening Q1: remove answer embedded in the question in both test and standalone part, with no transcript or answer-key changes.
 - 22 separate reading passages and 58 question corrections from the P0 repair.
 
-## Expanded A0–A2 warm-ups
-All 96 existing warm-ups in the A0, A1 and A2 tracks are now individually rewritten (24, 38 and 34 respectively), including grammar and vocabulary units. This includes 87 additional contextual bilingual activities beyond the initial pilots. Units without a warm-up, other explanations and exercises, and full editorial review remain in scope for subsequent batches.
+## Expanded A0–C2 warm-ups
+All 238 existing general-English warm-ups have been individually rewritten: A0 24, A1 38, A2 34, B1 35, B2 45, C1 34, C2 28. This includes 217 additions beyond the original 21 pilots. Advanced levels now use more demanding tasks, including ambiguity, evidential strength, register, argumentation, inference and pragmatic nuance. Each warm-up is bilingual.
+
+This is coverage of existing warm-up blocks, not a claim that every lesson or exercise has now been editorially reviewed. Modules without a warm-up and non-warm-up grammar explanations, vocabulary examples and practice exercises require separate review.
 
 ## Release gate
 1. Apply unit tests for repair functions; run the guarded dry-run on a compatible isolated database snapshot.
