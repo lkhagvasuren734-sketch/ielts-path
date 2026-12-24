@@ -12,10 +12,13 @@ from app.models.enums import Role, SubscriptionStatus
 # Which parts of the platform each paid plan opens. "monthly" is the legacy all-access plan (also used for admin grants).
 PLAN_SCOPES: dict[str, tuple[str, ...]] = {
     "a1a2": ("A0", "A1", "A2"), "b1": ("B1",), "b2": ("B2",), "c1": ("C1",), "c2": ("C2",), "ielts": ("IELTS",),
-    "b2plus": ("B2", "C1", "C2", "IELTS"), "monthly": ("*",),
+    # The B1+ bundle. It keeps its first code (it was sold as B2+) so that existing subscriptions and payments stay linked.
+    "b2plus": ("B1", "B2", "C1", "C2", "IELTS"), "monthly": ("*",),
     # 6-month plans: pay for six months at a discount. They open nothing early: higher levels still open only by passing the exams.
     "a1b1_6m": ("A0", "A1", "A2", "B1"), "b2c2_6m": ("B2", "C1", "C2"),
 }
+# Plans whose levels open at once, without the placement test or the level exams in between.
+PLANS_WITHOUT_EXAM_LOCK = ("b2plus",)
 SIX_MONTH_DISCOUNT_PERCENT = 20
 # code -> (months, monthly list price). The plan price is list price * months, minus the discount.
 SIX_MONTH_PLANS: dict[str, tuple[int, int]] = {"a1b1_6m": (6, 29900), "b2c2_6m": (6, 39900)}
@@ -33,8 +36,8 @@ PLAN_INFO: dict[str, tuple[str, str]] = {
            "C2 түвшний бүх хичээл, шалгалт. C2 түвшний сурагчдад: C1 шалгалт эсвэл түвшин тогтоох шалгалтаар нээгдэнэ."),
     "ielts": ("All IELTS Practice lessons and all timed IELTS Tests. Opens right away; best after B1.",
               "IELTS дасгалын бүх хичээл, хугацаатай бүх IELTS тест. Төлмөгц нээгдэнэ; B1 түвшнээ дуусгасан сурагчдад тохиромжтой."),
-    "b2plus": ("All B2, C1 and C2 lessons, IELTS Practice and IELTS Tests. Best from B2: IELTS opens right away, each level opens when you reach it.",
-               "B2, C1, C2 түвшний бүх хичээл, IELTS дасгал, IELTS тест. B2-оос дээш түвшинд тохиромжтой: IELTS төлмөгц нээгдэнэ, түвшин бүр тухайн түвшинд хүрэхэд нээгдэнэ."),
+    "b2plus": ("All B1, B2, C1 and C2 lessons, IELTS Practice and IELTS Tests. Every level opens right away, with no exam needed in between.",
+               "B1, B2, C1, C2 түвшний бүх хичээл, IELTS дасгал, IELTS тест. Төлмөгц бүх түвшин шууд нээгдэнэ, дундын шалгалт шаардахгүй."),
     "a1b1_6m": ("All Pre-A1, A1, A2 and B1 lessons for 6 months. Best for beginners; B1 opens when you reach it.",
                 "Pre-A1, A1, A2, B1 түвшний бүх хичээл 6 сар. Анхан шатны сурагчдад тохиромжтой; B1 тухайн түвшинд хүрэхэд нээгдэнэ."),
     "b2c2_6m": ("All B2, C1 and C2 lessons for 6 months. Best from B2; each level opens when you reach it.",
@@ -57,9 +60,13 @@ class AccessState:
     trial_seconds_left: int
     subscription_expires_at: datetime | None
     scopes: tuple[str, ...] = ()  # ("*",) = everything; otherwise level codes ("A1".."C2", "IELTS")
+    open_scopes: tuple[str, ...] = ()  # levels a bundle opens without the placement test or the level exams
 
     def covers(self, scope: str | None) -> bool:
         return self.has_premium and (not scope or "*" in self.scopes or scope in self.scopes)
+
+    def skips_exams(self, scope: str | None) -> bool:
+        return self.has_premium and scope in self.open_scopes
 
 
 def utcnow() -> datetime:
@@ -77,14 +84,19 @@ def active_subscription(db: Session, user_id, now: datetime | None = None) -> Su
     )
 
 
-def active_scopes(db: Session, user_id, now: datetime) -> tuple[str, ...]:
+def active_scopes(db: Session, user_id, now: datetime) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """(everything the running plans pay for, the part of it that needs no exams)"""
     rows = db.scalars(
         select(Subscription).where(Subscription.user_id == user_id, Subscription.status == SubscriptionStatus.active,
                                    Subscription.starts_at <= now, Subscription.expires_at > now))
     out: set[str] = set()
+    no_exams: set[str] = set()
     for sub in rows:
-        out.update(PLAN_SCOPES.get(sub.plan.code, ("*",)))
-    return tuple(sorted(out))
+        scopes = PLAN_SCOPES.get(sub.plan.code, ("*",))
+        out.update(scopes)
+        if sub.plan.code in PLANS_WITHOUT_EXAM_LOCK:
+            no_exams.update(scopes)
+    return tuple(sorted(out)), tuple(sorted(no_exams))
 
 
 def get_access_state(db: Session, user: User, now: datetime | None = None) -> AccessState:
@@ -96,7 +108,7 @@ def get_access_state(db: Session, user: User, now: datetime | None = None) -> Ac
     if user.role == Role.admin:
         return AccessState("admin", True, user.trial_ends_at, trial_left, sub.expires_at if sub else None, ("*",))
     if sub:
-        return AccessState("subscribed", True, user.trial_ends_at, trial_left, sub.expires_at, active_scopes(db, user.id, now))
+        return AccessState("subscribed", True, user.trial_ends_at, trial_left, sub.expires_at, *active_scopes(db, user.id, now))
     if trial_left > 0:
         return AccessState("trial", True, user.trial_ends_at, trial_left, None, ("*",))
     return AccessState("expired", False, user.trial_ends_at, 0, None)

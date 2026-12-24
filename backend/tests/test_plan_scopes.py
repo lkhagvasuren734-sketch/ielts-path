@@ -1,4 +1,4 @@
-"""Per-level plans: each plan opens only its own levels for 30 days; B2+ bundle opens B2, C1, C2 and IELTS."""
+"""Per-level plans: each plan opens only its own levels for 30 days; the B1+ bundle opens B1, B2, C1, C2 and IELTS at once."""
 from datetime import timedelta
 
 from sqlalchemy import select
@@ -20,9 +20,9 @@ def _grant(db, user, code):
 
 def test_public_plans_and_prices(client, seeded):
     plans = {p["code"]: p for p in client.get("/api/v1/billing/plans").json()}
-    assert {c: p["price_mnt"] for c, p in plans.items()} == {"a1a2": 29900, "b1": 29900, "b2": 39900, "c1": 39900, "c2": 39900,
+    assert {c: p["price_mnt"] for c, p in plans.items()} == {"a1a2": 19000, "b1": 29900, "b2": 29900, "c1": 39900, "c2": 39900,
                                                               "ielts": 49900, "b2plus": 69900, "a1b1_6m": 143520, "b2c2_6m": 191520}
-    assert plans["b2plus"]["scopes"] == ["B2", "C1", "C2", "IELTS"]
+    assert plans["b2plus"]["scopes"] == ["B1", "B2", "C1", "C2", "IELTS"]
     assert all(p["info_en"] and p["info_mn"] for p in plans.values())  # the payment page says what each plan includes
 
 
@@ -35,6 +35,30 @@ def test_each_plan_opens_only_its_levels(client, seeded, db):
     _grant(db, user, "b2plus")
     a = get_access_state(db, user)
     assert all(a.covers(x) for x in ("B1", "B2", "C1", "C2", "IELTS")) and not a.covers("A1")
+
+
+def test_b1plus_bundle_opens_every_level_without_exams(client, seeded, db):
+    def first_lessons(h):
+        out = {}
+        for lv in ("b1", "b2", "c1", "c2"):
+            course = client.get(f"/api/v1/courses/general-{lv}", headers=h).json()
+            lesson = next(x for m in course["modules"] for x in m["lessons"] if x["is_premium"])
+            out[lv] = (course["level_locked"], client.get(f"/api/v1/lessons/{lesson['id']}", headers=h).status_code)
+        return out
+
+    for i, level in enumerate(("A1", "B1")):  # B1 here still has the placement test to do
+        email = f"bundle{i}@example.com"
+        h = auth_headers(register(client, email=email))
+        client.post("/api/v1/profile/onboarding", headers=h, json={"self_reported_level": level, "target_band": "6.0",
+                                                                  "daily_study_minutes": 30, "main_objective": "general_english"})
+        user = db.scalar(select(User).where(User.email == email))
+        _grant(db, user, "c1")  # a single-level plan still waits for the exam
+        assert first_lessons(h)["c1"] == (True, 409)
+        _grant(db, user, "b2plus")
+        assert first_lessons(h) == {lv: (False, 200) for lv in ("b1", "b2", "c1", "c2")}
+        listed = {c["slug"]: c for c in client.get("/api/v1/courses", headers=h).json()}
+        assert not any(listed[f"general-{lv}"]["level_locked"] for lv in ("b1", "b2", "c1", "c2"))
+        assert listed["general-a1"]["subscription_locked"] is True  # lower levels are not in the bundle
 
 
 def test_seed_renames_the_old_b1_c2_plan_without_crashing(client, seeded, db):

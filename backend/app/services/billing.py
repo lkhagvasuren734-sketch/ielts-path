@@ -68,8 +68,11 @@ def upgrade_offer(db: Session, user: User, target_code: str, now: datetime | Non
                                                     Subscription.starts_at <= now, Subscription.expires_at > now)):
         code = sub.plan.code
         if code in LEVEL_LADDER and LEVEL_LADDER.index(code) < LEVEL_LADDER.index(target_code) and (sub.price_paid_mnt or 0) > 0:
-            diff = target.price_mnt - sub.plan.price_mnt
-            if diff >= 0 and (best is None or diff < best[2]):
+            if target.price_mnt < sub.plan.price_mnt:
+                continue
+            # A student who paid more than today's price (before a price cut) gets credit for what they paid.
+            diff = max(0, target.price_mnt - max(sub.plan.price_mnt, sub.price_paid_mnt or 0))
+            if best is None or diff < best[2]:
                 best = (sub, target, diff)
     return best
 

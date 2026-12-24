@@ -44,7 +44,7 @@ def list_courses(user: CurrentUser, db: DB, track: Track | None = None, level: C
     out = []
     for c in courses:
         item = CourseSummary.model_validate(c)
-        item.level_locked, item.estimated_minutes = course_level_locked(user, c), int(minutes.get(c.id) or 0)
+        item.level_locked, item.estimated_minutes = course_level_locked(user, c, access), int(minutes.get(c.id) or 0)
         item.subscription_locked = user.role != Role.admin and not access.covers(course_scope(c))
         item.lesson_count, item.module_count, item.completed_lessons = counts.get(c.id, 0), mods.get(c.id, 0), done.get(c.id, 0)
         out.append(item)

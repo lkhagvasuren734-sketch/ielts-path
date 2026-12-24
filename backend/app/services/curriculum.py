@@ -8,7 +8,7 @@ from app.core.errors import AppError, not_found, subscription_required
 from app.models import Course, Exercise, Lesson, LessonProgress, Module, User
 from app.models.enums import ProgressStatus, Role, Track
 from app.services.levels import course_level_locked, course_scope, exam_variant, is_level_exam
-from app.services.access import get_access_state
+from app.services.access import AccessState, get_access_state
 
 
 def progress_map(db: Session, user_id: uuid.UUID, lesson_ids: list[uuid.UUID]) -> dict[uuid.UUID, LessonProgress]:
@@ -54,8 +54,11 @@ def required_previous(course: Course, lessons: list[Lesson], idx: int) -> Lesson
     return prev
 
 
-def needs_placement(user: User, course: Course) -> bool:
-    """The placement test decides the General English level. It never blocks IELTS, which opens as soon as it is paid for."""
+def needs_placement(user: User, course: Course, access: AccessState) -> bool:
+    """The placement test decides the General English level. It never blocks IELTS, which opens as soon as it is paid for,
+    or the levels of the B1+ bundle."""
+    if access.skips_exams(course_scope(course)):
+        return False
     return course.track != Track.ielts_academic and bool(user.profile and user.profile.placement_required)
 
 
@@ -86,9 +89,9 @@ def course_tree(db: Session, user: User, course: Course) -> dict:
     lessons = ordered_lessons(course)
     progress = progress_map(db, user.id, [l.id for l in lessons])
     access = get_access_state(db, user)
-    placement_required = needs_placement(user, course)
+    placement_required = needs_placement(user, course, access)
     prev_of = {l.id: required_previous(course, lessons, i) for i, l in enumerate(lessons)}
-    level_locked = course_level_locked(user, course)
+    level_locked = course_level_locked(user, course, access)
     modules = []
     total_done = 0
     for m in sorted(course.modules, key=lambda m: m.order_index):
@@ -154,8 +157,8 @@ def open_lesson(db: Session, user: User, lesson_id: uuid.UUID) -> tuple[Lesson, 
     progress = progress_map(db, user.id, [lesson.id] + ([prev.id] if prev else []))
     access = get_access_state(db, user)
     reason = lesson_lock(user, lesson, prev, progress, access.covers(course_scope(lesson.module.course)),
-                         needs_placement(user, lesson.module.course),
-                         course_level_locked(user, lesson.module.course))
+                         needs_placement(user, lesson.module.course, access),
+                         course_level_locked(user, lesson.module.course, access))
     if reason == "subscription_required":
         raise subscription_required()
     if reason:
