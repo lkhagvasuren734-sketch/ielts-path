@@ -304,3 +304,14 @@ def test_bank_and_qpay_side_by_side(client, db, seeded, qpay):
     b = _bank_checkout(client, h).json()
     client.post(f"/api/v1/billing/payments/{b['id']}/cancel", headers=h)
     assert qpay.cancelled == []  # never asks QPay to cancel a bank reference
+
+
+def test_qpay_after_bank_transfer_gets_its_own_qr(client, db, seeded, qpay):
+    admin_h = _admin(client, db)
+    _setup_bank(client, admin_h)
+    h = _user(client)
+    bank = _bank_checkout(client, h).json()
+    p = _checkout(client, h).json()
+    assert p["id"] != bank["id"] and p["method"] == "qpay" and p["qr_image"]
+    assert _checkout(client, h).json()["id"] == p["id"]          # the open QPay invoice is still reused
+    assert _bank_checkout(client, h).json()["id"] == bank["id"]  # and so is the open transfer

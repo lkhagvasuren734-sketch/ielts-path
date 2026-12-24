@@ -5,7 +5,7 @@ import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
 export type BankPayment = {
-  id: string; status: "pending" | "paid" | "failed" | "expired" | "cancelled" | "refunded"; amount_mnt: number;
+  id: string; plan: { code: string } | null; status: "pending" | "paid" | "failed" | "expired" | "cancelled" | "refunded"; amount_mnt: number;
   reference: string | null; marked_sent_at: string | null; expires_at: string | null; failure_reason: string | null;
   bank: { bank_name: string; account_number: string; account_holder: string } | null;
 };
@@ -39,7 +39,11 @@ export function BankTransfer({ planCode, upgrade = false, resumeId, onPaid }: { 
     const next = await api.get<BankPayment>(`/billing/payments/${id}`).catch(() => null);
     if (next) { setP(next); if (next.status === "paid") onPaid(); }
   }, [onPaid]);
-  useEffect(() => { if (resumeId) void refresh(resumeId); }, [resumeId, refresh]);
+  useEffect(() => {
+    if (!resumeId) return;
+    // The open transfer may be for another plan: its amount and reference must not appear under this plan.
+    api.get<BankPayment>(`/billing/payments/${resumeId}`).then((open) => { if (open.plan?.code === planCode) setP(open); }).catch(() => undefined);
+  }, [resumeId, planCode]);
   useEffect(() => {
     if (p?.status !== "pending" || !p.marked_sent_at) return;
     const t = setInterval(() => void refresh(p.id), 30000);

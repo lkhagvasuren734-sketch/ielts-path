@@ -152,8 +152,9 @@ def start_checkout(db: Session, user: User, plan_code: str, idempotency_key: str
                        "Онлайн төлбөр одоогоор идэвхжээгүй байна")
     now = utcnow()
     # Reuse an open invoice for the same plan instead of creating duplicates (double clicks, two tabs).
+    # Only one from this provider: an open bank transfer for the plan has no QR code.
     open_payment = db.scalar(select(Payment).where(
-        Payment.user_id == user.id, Payment.plan_id == plan.id, Payment.status == PaymentStatus.pending,
+        Payment.user_id == user.id, Payment.plan_id == plan.id, Payment.provider == gw.name, Payment.status == PaymentStatus.pending,
         Payment.amount_mnt == amount, Payment.expires_at > now + timedelta(minutes=2)).order_by(Payment.created_at.desc()).limit(1))
     if open_payment is not None:
         return open_payment
