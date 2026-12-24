@@ -541,6 +541,23 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         if not force and not create_admin and row is not None and (row.value or {}).get("value") == digest:
             stage("content unchanged, nothing to do")
             return
+        # The V5 branch must never trigger the broad legacy content re-seed on an
+        # existing audio-bearing database, even if a seed-file digest has changed.
+        # V5 text-only updates are a separate transactional, fingerprint-checked command.
+        from app.models import ExerciseAudio, IeltsAudio, IeltsTest, SpeechClip
+        protected = any(db.scalar(select(model.id).limit(1)) is not None
+                        for model in (ExerciseAudio, IeltsAudio, SpeechClip))
+        protected = protected or db.scalar(select(Exercise.id).where(
+            (Exercise.audio_transcript.is_not(None)) | (Exercise.audio_url.is_not(None))).limit(1)) is not None
+        protected = protected or db.scalar(select(LessonContent.id).where(
+            (LessonContent.transcript.is_not(None)) | (LessonContent.media_url.is_not(None))).limit(1)) is not None
+        protected = protected or db.scalar(select(IeltsTest.id).where(IeltsTest.skill == "listening").limit(1)) is not None
+        if protected:
+            log.warning("V5 audio lock: legacy reseeding skipped. Apply reviewed text-only changes with app.seed.v5_apply after staging verification.")
+            if create_admin:
+                ensure_admin(db)
+                db.commit()
+            return
         seed_plans_and_settings(db)
         stage("plans")
         seed_general(db)
