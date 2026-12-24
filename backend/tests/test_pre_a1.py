@@ -35,7 +35,7 @@ def test_exam_has_ten_versions_and_reading_texts_have_passages(db, seeded):
 
 
 def test_pre_a1_is_open_and_covered_by_the_a1_a2_plans(client, db, seeded):
-    assert "A0" in PLAN_SCOPES["a1a2"] and "A0" in PLAN_SCOPES["a1b1_6m"]
+    assert "A0" in PLAN_SCOPES["a1a2"] and "A0" in PLAN_SCOPES["a1a2_6m"]
     h = auth_headers(register(client))
     client.post("/api/v1/profile/onboarding", headers=h, json={"self_reported_level": "A0", "daily_study_minutes": 30,
                                                               "main_objective": "general_english"})

@@ -115,7 +115,7 @@ def recommend(db: Session, user: User, limit: int = 3, known: dict | None = None
         if plan_id and str(l["id"]) == plan_id and not l["locked"]:
             ranked.append(((-1, 0, i), {**l, "reason": "exam_plan"}))
             continue
-        if l["locked"] or l["status"] == ProgressStatus.completed:
+        if l["locked"] or not l["in_order"] or l["status"] == ProgressStatus.completed:
             continue
         if plan_hold and l["id"] == plan_hold:
             ranked.append(((2, 0, i), {**l, "reason": "extra_practice"}))

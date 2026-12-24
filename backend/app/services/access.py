@@ -15,17 +15,21 @@ PLAN_SCOPES: dict[str, tuple[str, ...]] = {
     # The B1+ bundle. It keeps its first code (it was sold as B2+) so that existing subscriptions and payments stay linked.
     "b2plus": ("B1", "B2", "C1", "C2", "IELTS"), "monthly": ("*",),
     # 6-month plans: pay for six months at a discount. They open nothing early: higher levels still open only by passing the exams.
-    "a1b1_6m": ("A0", "A1", "A2", "B1"), "b2c2_6m": ("B2", "C1", "C2"),
+    "a1a2_6m": ("A0", "A1", "A2"), "b2c2_6m": ("B1", "B2", "C1", "C2"),  # sold as B1-C2; it keeps its first code
+    # No longer sold (see RETIRED_PLANS). Students who bought it keep B1 until it ends.
+    "a1b1_6m": ("A0", "A1", "A2", "B1"),
 }
-# Plans whose levels open at once, without the placement test or the level exams in between.
+# Plans whose lessons all open at once: no placement test, no level exams in between, and lessons in any order.
 PLANS_WITHOUT_EXAM_LOCK = ("b2plus",)
+# Taken off sale, but kept in the database because running subscriptions and payments point to them.
+RETIRED_PLANS = ("a1b1_6m",)
 SIX_MONTH_DISCOUNT_PERCENT = 20
 # code -> (months, monthly list price). The plan price is list price * months, minus the discount.
-SIX_MONTH_PLANS: dict[str, tuple[int, int]] = {"a1b1_6m": (6, 29900), "b2c2_6m": (6, 39900)}
+SIX_MONTH_PLANS: dict[str, tuple[int, int]] = {"a1a2_6m": (6, 19000), "b2c2_6m": (6, 39900)}
 # One line on the payment page: what the plan includes and which level it suits.
 PLAN_INFO: dict[str, tuple[str, str]] = {
-    "a1a2": ("All Pre-A1, A1 and A2 lessons and level exams. Best for beginners.",
-             "Pre-A1, A1, A2 түвшний бүх хичээл, түвшний шалгалт. Анхан шатны сурагчдад тохиромжтой."),
+    "a1a2": ("All A0, A1 and A2 lessons and level exams. Best for beginners.",
+             "A0, A1, A2 түвшний бүх хичээл, түвшний шалгалт. Анхан шатны сурагчдад тохиромжтой."),
     "b1": ("All B1 lessons and the B1 exam. For students at B1: it opens after the A2 exam or the placement test.",
            "B1 түвшний бүх хичээл, шалгалт. B1 түвшний сурагчдад: A2 шалгалт эсвэл түвшин тогтоох шалгалтаар нээгдэнэ."),
     "b2": ("All B2 lessons and the B2 exam. For students at B2: it opens after the B1 exam or the placement test.",
@@ -36,12 +40,12 @@ PLAN_INFO: dict[str, tuple[str, str]] = {
            "C2 түвшний бүх хичээл, шалгалт. C2 түвшний сурагчдад: C1 шалгалт эсвэл түвшин тогтоох шалгалтаар нээгдэнэ."),
     "ielts": ("All IELTS Practice lessons and all timed IELTS Tests. Opens right away; best after B1.",
               "IELTS дасгалын бүх хичээл, хугацаатай бүх IELTS тест. Төлмөгц нээгдэнэ; B1 түвшнээ дуусгасан сурагчдад тохиромжтой."),
-    "b2plus": ("All B1, B2, C1 and C2 lessons, IELTS Practice and IELTS Tests. Every level opens right away, with no exam needed in between.",
-               "B1, B2, C1, C2 түвшний бүх хичээл, IELTS дасгал, IELTS тест. Төлмөгц бүх түвшин шууд нээгдэнэ, дундын шалгалт шаардахгүй."),
-    "a1b1_6m": ("All Pre-A1, A1, A2 and B1 lessons for 6 months. Best for beginners; B1 opens when you reach it.",
-                "Pre-A1, A1, A2, B1 түвшний бүх хичээл 6 сар. Анхан шатны сурагчдад тохиромжтой; B1 тухайн түвшинд хүрэхэд нээгдэнэ."),
-    "b2c2_6m": ("All B2, C1 and C2 lessons for 6 months. Best from B2; each level opens when you reach it.",
-                "B2, C1, C2 түвшний бүх хичээл 6 сар. B2-оос дээш түвшинд тохиромжтой; түвшин бүр тухайн түвшинд хүрэхэд нээгдэнэ."),
+    "b2plus": ("All B1, B2, C1 and C2 lessons, IELTS Practice and IELTS Tests. Every lesson opens right away, in any order and with no exam needed in between.",
+               "B1, B2, C1, C2 түвшний бүх хичээл, IELTS дасгал, IELTS тест. Төлмөгц бүх хичээл шууд нээгдэнэ: дараалал, дундын шалгалт шаардахгүй."),
+    "a1a2_6m": ("All A0, A1 and A2 lessons and level exams for 6 months. Best for beginners.",
+                "A0, A1, A2 түвшний бүх хичээл, түвшний шалгалт 6 сар. Анхан шатны сурагчдад тохиромжтой."),
+    "b2c2_6m": ("All B1, B2, C1 and C2 lessons for 6 months. Best from B1; each level opens when you reach it.",
+                "B1, B2, C1, C2 түвшний бүх хичээл 6 сар. B1-ээс дээш түвшинд тохиромжтой; түвшин бүр тухайн түвшинд хүрэхэд нээгдэнэ."),
 }
 # The level ladder for upgrades inside a running 30-day plan (pay only the price difference, keep the days left).
 LEVEL_LADDER = ["a1a2", "b1", "b2", "c1", "c2"]
@@ -60,7 +64,7 @@ class AccessState:
     trial_seconds_left: int
     subscription_expires_at: datetime | None
     scopes: tuple[str, ...] = ()  # ("*",) = everything; otherwise level codes ("A1".."C2", "IELTS")
-    open_scopes: tuple[str, ...] = ()  # levels a bundle opens without the placement test or the level exams
+    open_scopes: tuple[str, ...] = ()  # levels a bundle opens in full: no placement test, level exam or lesson order
 
     def covers(self, scope: str | None) -> bool:
         return self.has_premium and (not scope or "*" in self.scopes or scope in self.scopes)

@@ -107,7 +107,7 @@ export default function MembershipPage() {
               {p.list_price_mnt && <p className="mt-1 text-sm text-navy-200">{mn ? `${p.months} сар × үнэ = ${p.list_price_mnt.toLocaleString("en-US")} ₮, ${p.discount_percent}% хөнгөлөлт` : `${p.months} months = ${p.list_price_mnt.toLocaleString("en-US")} MNT, ${p.discount_percent}% off`}</p>}
               <p className="mt-2 text-4xl font-bold">{(up ? up.price_mnt : p.price_mnt).toLocaleString("en-US")} <span className="text-lg font-medium text-navy-200">MNT</span></p></>); })()}
           </div>
-          {p.months && p.months > 1 && (
+          {p.months && p.months > 1 && p.scopes?.some((x) => !["A0", "A1", "A2"].includes(x)) && (
             <p className="mx-6 mt-5 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{mn ? "6 сараар төлсөн ч бүх түвшин нэг дор нээгдэхгүй. Түвшин бүрийн шалгалтад тэнцсэнээр дараагийн түвшин нээгдэнэ." : "Paying for 6 months does not open every level at once. Each next level opens when you pass the previous level's exam."}</p>
           )}
           {(p.info_en || p.info_mn) && <p className="px-6 pt-5 text-navy-900">{pick(p.info_en ?? "", p.info_mn ?? null)}</p>}
