@@ -23,3 +23,15 @@ def test_sets_use_the_full_listening():
     for n in FULL_LISTENING:
         t = by[f"set-{n:02d}-listening"]
         assert t["minutes"] == 30 and f"set-{n:02d}-listening-part-4" in by
+
+
+def test_set_1_listening_q1_does_not_reveal_surname():
+    part = FULL_LISTENING[1][0]
+    question = part["questions"][0]
+    assert question["prompt"] == "Name: Daniel ______"
+    assert "hargreaves" in question["answer"]["accepted"]
+    assert "hargreaves" not in question["prompt"].lower()
+    assert "Daniel Hargreaves" in part["transcript"]
+    by = {t["slug"]: t for t in TESTS}
+    for slug in ("set-01-listening", "set-01-listening-part-1"):
+        assert by[slug]["content"]["parts"][0]["questions"][0]["prompt"] == "Name: Daniel ______"

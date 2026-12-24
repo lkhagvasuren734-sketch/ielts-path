@@ -2,8 +2,9 @@
 
 Every unit gets one reading lesson ("read-it") placed just before the unit's final check. Texts are our own and sit in
 readings_<level>.py as {unit slug: (title, passage, questions)}. The sync is additive: a unit that already has a reading
-lesson is left alone, and the final lesson keeps the highest order number (level exams draw from it)."""
+lesson is retained and may be extended or stripped of accidentally repeated paragraphs. The final lesson keeps the highest order number (level exams draw from it)."""
 import logging
+import re
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -45,16 +46,34 @@ def _extras() -> dict[str, dict]:
     return out
 
 
+def _dedupe_reading_passage(passage: str) -> str:
+    """Remove exact, substantial duplicate paragraphs; retain order and every distinct word.
+    Short repeated lines may be deliberate, and unchanged texts are returned byte-for-byte.
+    """
+    seen: set[str] = set()
+    kept: list[str] = []
+    removed = False
+    for paragraph in re.split(r"\n\s*\n", passage):
+        key = paragraph.strip()
+        if len(key) > 50 and key in seen:
+            removed = True
+            continue
+        kept.append(paragraph)
+        seen.add(key)
+    return "\n\n".join(kept) if removed else passage
+
+
 def _extend(data, extra):
     title, passage, questions = data
     para, ng, true = extra
-    return title, passage + "\n\n" + para, [*questions, tfng(ng, "Not Given"), tfng(true, "True")], para
+    return title, _dedupe_reading_passage(passage + "\n\n" + para), [*questions, tfng(ng, "Not Given"), tfng(true, "True")], para
 
 
 def sync_readings(db: Session) -> int:
     added = 0
     extras = _extras()
     updated = 0
+    deduped = 0
     for course_slug, readings in _all_readings().items():
         course = db.scalar(select(Course).where(Course.slug == course_slug))
         if course is None:
@@ -71,7 +90,15 @@ def sync_readings(db: Session) -> int:
             existing = next((l for l in m.lessons if l.slug == "read-it"), None)
             if existing is not None:
                 ex = existing.exercises[0] if existing.exercises else None
-                if para and ex is not None and ex.passage and para not in ex.passage:
+                # V5 audio preservation: this repair is exclusively for silent reading exercises.
+                if ex is None or ex.skill != S.reading or ex.audio_transcript is not None or ex.audio_url is not None:
+                    continue
+                if course_slug in extras and ex.passage:
+                    clean = _dedupe_reading_passage(ex.passage)
+                    if clean != ex.passage:
+                        ex.passage = clean
+                        deduped += 1
+                if para and ex.passage and para not in ex.passage:
                     ex.passage = ex.passage + "\n\n" + para
                     n = len(ex.questions)
                     for i, q in enumerate(questions[-2:]):
@@ -92,5 +119,5 @@ def sync_readings(db: Session) -> int:
             m.lessons.append(lr)
             db.flush()
             added += 1
-    log.info("reading lessons added: %d, extended: %d", added, updated)
+    log.info("reading lessons added: %d, extended: %d, duplicate paragraphs repaired in: %d", added, updated, deduped)
     return added

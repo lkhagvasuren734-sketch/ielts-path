@@ -119,3 +119,39 @@ def test_a1_core_path_hides_overlaps_once(db, seeded):
     hidden.is_published = True
     db.commit()
     assert sync_core_path(db) == 0 and hidden.is_published
+
+
+def test_v5_deduplication_preserves_distinct_text_and_intentional_short_repetition():
+    from app.seed.readings import _dedupe_reading_passage, _extend
+    para = "This is a distinct, substantial paragraph that must occur only once."
+    original = "Yes.\n\nYes.\n\n" + para
+    assert _dedupe_reading_passage(original) == original
+    assert _dedupe_reading_passage(original + "\n\n" + para) == original
+    title, passage, questions, appended = _extend(("Title", original, []), (para, "Not stated", "True statement"))
+    assert title == "Title" and passage == original and appended == para
+    assert len(questions) == 2
+
+
+def test_v5_repairs_existing_duplicate_without_replacing_questions(db, seeded):
+    from app.seed.readings import _dedupe_reading_passage
+    sync_readings(db)
+    db.commit()
+    course = db.scalar(select(Course).where(Course.slug == "general-b1"))
+    module = next(m for m in course.modules if m.slug == "present-perfect")
+    lesson = next(l for l in module.lessons if l.slug == "read-it")
+    ex = lesson.exercises[0]
+    original = _dedupe_reading_passage(ex.passage)
+    extra = _extras()["general-b1"]["present-perfect"][0]
+    assert extra in original and ex.audio_transcript is None and ex.audio_url is None
+    before_ids = [q.id for q in ex.questions]
+    ex.passage = original + "\n\n" + extra
+    db.commit()
+    sync_readings(db)
+    db.commit()
+    db.refresh(ex)
+    assert ex.passage == original
+    assert [q.id for q in ex.questions] == before_ids
+    assert ex.audio_transcript is None and ex.audio_url is None
+    sync_readings(db)
+    db.commit()
+    assert ex.passage == original
