@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useState } from "react";
 import { PasswordChecklist, passwordRules } from "@/components/PasswordChecklist";
 import { PasswordInput } from "@/components/PasswordInput";
 import { GoogleButton } from "@/components/GoogleButton";
 import { ErrorNote } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { withNext } from "@/lib/next";
 
-export default function RegisterPage() {
+function RegisterForm() {
   const { t, lang } = useI18n();
   const router = useRouter();
+  const next = useSearchParams().get("next");
   const [form, setForm] = useState({ full_name: "", email: "", password: "" });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -21,7 +23,7 @@ export default function RegisterPage() {
   const rules = passwordRules(form.password);
   const strongOk = rules.length && rules.letter && rules.digit;
   const matches = form.password === again;
-  const go = useCallback(() => router.replace("/onboarding"), [router]);
+  const go = useCallback(() => router.replace(withNext("/onboarding", next)), [router, next]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -85,8 +87,12 @@ export default function RegisterPage() {
         </>
       )}
       <p className="mt-6 text-center text-sm text-slate-600">
-        {t("auth.haveAccount")} <Link href="/login" className="font-semibold text-sage-700 hover:underline">{t("auth.login")}</Link>
+        {t("auth.haveAccount")} <Link href={withNext("/login", next)} className="font-semibold text-sage-700 hover:underline">{t("auth.login")}</Link>
       </p>
     </div>
   );
+}
+
+export default function RegisterPage() {
+  return <Suspense><RegisterForm /></Suspense>;
 }
