@@ -36,22 +36,34 @@ export default function MembershipPage() {
   const [history, setHistory] = useState<Pay[]>([]);
   const { reload } = useMe();
   const [method, setMethod] = useState<"qpay" | "bank_transfer" | null>(null);
+  const [autoPay, setAutoPay] = useState(false); // opened from a price card on the home page (?pay=1)
   const load = useCallback(() => {
     api.get<Status>("/billing/status").then(setStatus);
     api.get<Pay[]>("/billing/payments").then(setHistory).catch(() => undefined);
   }, []);
-  useEffect(() => { api.get<Plan[]>("/billing/plans").then((ps) => {
-    // Links from the IELTS pages open this page with the IELTS plan already chosen.
-    const want = new URLSearchParams(window.location.search).get("plan");
-    if (want && ps.some((p) => p.code === want)) setSelected(want);
-    setPlans(ps);
-  }); api.get<Upgrade[]>("/billing/upgrades").then(setUpgrades).catch(() => undefined); load(); }, [load]);
+  useEffect(() => {
+    Promise.all([api.get<Plan[]>("/billing/plans"), api.get<Upgrade[]>("/billing/upgrades").catch(() => [] as Upgrade[])]).then(([ps, ups]) => {
+      // Links from the home page and the IELTS pages open this page with a plan already chosen.
+      const params = new URLSearchParams(window.location.search);
+      const want = params.get("plan");
+      if (want && ps.some((p) => p.code === want)) {
+        setSelected(want);
+        // Someone who can move up to this plan for less picks that offer first, instead of a full-price invoice.
+        if (params.get("pay") && !ups.some((u) => u.plan_code === want)) { setAutoPay(true); setMethod("qpay"); }
+        // Reloading the page after paying must not open a new invoice.
+        if (params.get("pay")) window.history.replaceState(null, "", `/membership?plan=${encodeURIComponent(want)}`);
+      }
+      setUpgrades(ups);
+      setPlans(ps);
+    });
+    load();
+  }, [load]);
   const onPaid = useCallback(() => { load(); void reload(); }, [load, reload]);
   if (!plans || !status) return <Spinner />;
   const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(mn ? "mn-MN" : "en-GB", { dateStyle: "medium" }) : "—");
   const a = status.access;
   const available = (["qpay", "bank_transfer"] as const).filter((m) => status.methods[m]);
-  const chosen = method ?? (status.pending_payment_method && available.includes(status.pending_payment_method as "qpay")
+  const chosen = method && available.includes(method) ? method : (status.pending_payment_method && available.includes(status.pending_payment_method as "qpay")
     ? (status.pending_payment_method as "qpay" | "bank_transfer") : available[0]);
   const activeUntil = (code: string) => status.subscriptions.filter((s) => s.plan_code === code && s.status === "active" && s.expires_at && new Date(s.expires_at) > new Date())
     .map((s) => s.expires_at as string).sort((x, y) => Date.parse(y) - Date.parse(x))[0];
@@ -77,7 +89,7 @@ export default function MembershipPage() {
           <p className="mt-1 text-sm text-sage-800">{mn ? "Идэвхтэй багцаа дараагийн түвшин рүү ахиулахдаа зөвхөн үнийн зөрүүг төлнө. Үлдсэн хоног шинэ түвшин дээр хэвээр үргэлжилнэ." : "Pay only the price difference. The days you have left carry over to the new level."}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {upgrades.map((u) => (
-              <button key={u.plan_code} onClick={() => (u.price_mnt === 0 ? freeUpgrade(u.plan_code) : (setSelected(u.plan_code), setUseUpgrade(true)))}
+              <button key={u.plan_code} onClick={() => (u.price_mnt === 0 ? freeUpgrade(u.plan_code) : (setSelected(u.plan_code), setUseUpgrade(true), setAutoPay(false)))}
                 className="rounded-xl border border-sage-300 bg-white px-4 py-2 text-left text-sm">
                 <b>{u.from_plan_code.toUpperCase()} → {u.plan_code.toUpperCase()}</b> · {u.price_mnt === 0 ? (mn ? "Үнэгүй шилжих" : "Free switch") : `${u.price_mnt.toLocaleString("en-US")} ₮`}
                 <span className="ml-2 text-xs text-slate-500">{mn ? `${u.days_left} хоног үлдсэн` : `${u.days_left} days left`}</span>
@@ -89,7 +101,7 @@ export default function MembershipPage() {
       <h2 className="mb-3 text-lg font-semibold text-navy-900">{mn ? "Багцаа сонгох" : "Choose a plan"}</h2>
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {plans.map((p) => (
-          <button key={p.id} onClick={() => { setSelected(p.code); setUseUpgrade(false); }} aria-pressed={(selected ?? plans[0].code) === p.code}
+          <button key={p.id} onClick={() => { setSelected(p.code); setUseUpgrade(false); setAutoPay(false); }} aria-pressed={(selected ?? plans[0].code) === p.code}
             className={`rounded-2xl border p-4 text-left transition ${(selected ?? plans[0].code) === p.code ? "border-navy-800 bg-navy-800 text-white" : "border-slate-200 bg-white hover:border-navy-300"}`}>
             <div className="font-semibold">{pick(p.name_en, p.name_mn)}</div>
             {p.list_price_mnt && <div className="text-xs line-through opacity-70">{p.list_price_mnt.toLocaleString("en-US")} ₮ · −{p.discount_percent}%</div>}
@@ -126,14 +138,14 @@ export default function MembershipPage() {
                 {available.length > 1 && (
                   <div className="mb-4 inline-flex rounded-xl bg-slate-100 p-1 text-sm">
                     {available.map((m) => (
-                      <button key={m} onClick={() => setMethod(m)}
+                      <button key={m} onClick={() => { setMethod(m); setAutoPay(false); }}
                         className={`rounded-lg px-4 py-1.5 font-medium ${chosen === m ? "bg-white text-navy-900 shadow-sm" : "text-slate-600"}`}>
                         {m === "qpay" ? "QPay" : mn ? "Банкны шилжүүлэг" : "Bank transfer"}
                       </button>
                     ))}
                   </div>
                 )}
-                {chosen === "qpay" && <Checkout planCode={p.code} upgrade={useUpgrade} resumeId={resume("qpay")} onPaid={onPaid} />}
+                {chosen === "qpay" && <Checkout planCode={p.code} upgrade={useUpgrade} autoStart={autoPay} resumeId={resume("qpay")} onPaid={onPaid} />}
                 {chosen === "bank_transfer" && <BankTransfer planCode={p.code} upgrade={useUpgrade} resumeId={resume("bank_transfer")} onPaid={onPaid} />}
               </>
             ) : (

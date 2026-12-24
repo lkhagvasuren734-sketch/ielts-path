@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { LanguageToggle, Logo } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
+import { withNext } from "@/lib/next";
 
 type Plan = { code: string; name_en: string; name_mn: string; price_mnt: number; months?: number };
 
@@ -15,8 +16,13 @@ export default function Landing() {
   const mn = lang === "mn";
   const t = (en: string, m: string) => (mn ? m : en);
   const [plans, setPlans] = useState<Plan[]>([]);
-  const [signedIn, setSignedIn] = useState(false);
-  useEffect(() => { api.get("/auth/me").then(() => setSignedIn(true)).catch(() => {}); }, []);
+  const [signedIn, setSignedIn] = useState<boolean | null>(null); // null until the check answers
+  useEffect(() => { api.get("/auth/me").then(() => setSignedIn(true)).catch(() => setSignedIn(false)); }, []);
+  // Opens the QPay QR code for the plan; visitors without an account create one first and then land on it.
+  const payHref = (code: string) => {
+    const to = `/membership?plan=${encodeURIComponent(code)}&pay=1`;
+    return signedIn === false ? withNext("/register", to) : to;
+  };
   useEffect(() => { api.get<Plan[]>("/billing/plans").then(setPlans).catch(() => {}); }, []);
   const monthly = plans.filter((p) => !p.months || p.months === 1);
 
@@ -214,9 +220,12 @@ export default function Landing() {
             {monthly.length > 0 ? (
               <ul className="grid gap-3 sm:grid-cols-2">
                 {monthly.map((p) => (
-                  <li key={p.code} className="rounded-xl border border-slate-200 px-4 py-3">
+                  <li key={p.code}>
+                    <Link href={payHref(p.code)} prefetch={false} className="group block h-full rounded-xl border border-slate-200 px-4 py-3 transition hover:border-sky-500 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">
                     <p className="text-sm text-slate-600">{mn ? p.name_mn : p.name_en}</p>
                     <p className="mt-1 text-2xl font-bold">{p.price_mnt.toLocaleString("en-US")} <span className="text-sm font-semibold text-slate-500">₮ / {t("1 month", "1 сар")}</span></p>
+                    <p className="mt-2 text-sm font-semibold text-sky-600 group-hover:underline">{t("Pay with QPay", "QPay-ээр төлөх")} <span aria-hidden>→</span></p>
+                    </Link>
                   </li>
                 ))}
               </ul>

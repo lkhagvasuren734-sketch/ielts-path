@@ -5,7 +5,7 @@ import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
 export type PaymentView = {
-  id: string; status: "pending" | "paid" | "failed" | "expired" | "cancelled" | "refunded"; amount_mnt: number;
+  id: string; plan: { code: string } | null; status: "pending" | "paid" | "failed" | "expired" | "cancelled" | "refunded"; amount_mnt: number;
   sandbox: boolean; qr_image: string | null; qr_text: string | null; short_url: string | null;
   deeplinks: { name: string; description?: string; logo?: string; link: string }[];
   expires_at: string | null; paid_at: string | null; failure_reason: string | null;
@@ -25,13 +25,15 @@ function useCountdown(until: string | null) {
   return left;
 }
 
-export function Checkout({ planCode, upgrade = false, resumeId, onPaid }: { planCode: string; upgrade?: boolean; resumeId: string | null; onPaid: () => void }) {
+export function Checkout({ planCode, upgrade = false, autoStart = false, resumeId, onPaid }: { planCode: string; upgrade?: boolean; autoStart?: boolean; resumeId: string | null; onPaid: () => void }) {
   const { lang } = useI18n();
   const mn = lang === "mn";
   const [p, setP] = useState<PaymentView | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const attemptKey = useRef<string | null>(null);
+  const autoStarted = useRef(false);
+  const qrRef = useRef<HTMLDivElement>(null);
   const left = useCountdown(p?.status === "pending" ? p.expires_at : null);
 
   const refresh = useCallback(async (id: string) => {
@@ -42,7 +44,11 @@ export function Checkout({ planCode, upgrade = false, resumeId, onPaid }: { plan
     } catch { /* keep the last known state; next poll retries */ }
   }, [onPaid]);
 
-  useEffect(() => { if (resumeId) void refresh(resumeId); }, [resumeId, refresh]);
+  useEffect(() => {
+    if (!resumeId || autoStart) return;
+    // The open invoice may be for another plan: its QR code must not appear under this plan's price.
+    api.get<PaymentView>(`/billing/payments/${resumeId}`).then((open) => { if (open.plan?.code === planCode) setP(open); }).catch(() => undefined);
+  }, [resumeId, autoStart, planCode]);
   useEffect(() => {
     if (p?.status !== "pending") return;
     const t = setInterval(() => void refresh(p.id), POLL_MS);
@@ -61,6 +67,15 @@ export function Checkout({ planCode, upgrade = false, resumeId, onPaid }: { plan
       attemptKey.current = null;
     } finally { setBusy(false); }
   }
+
+  // Arriving from a price card on the home page: show the QR code without another click.
+  useEffect(() => {
+    if (!autoStart || autoStarted.current) return;
+    autoStarted.current = true;
+    void start();
+  });
+  const scrollToQr = autoStart && p?.status === "pending";
+  useEffect(() => { if (scrollToQr) qrRef.current?.scrollIntoView({ block: "center" }); }, [scrollToQr]);
 
   async function cancel() {
     if (!p) return;
@@ -110,7 +125,7 @@ export function Checkout({ planCode, upgrade = false, resumeId, onPaid }: { plan
 
   const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
   return (
-    <div className="grid gap-5 sm:grid-cols-[220px_1fr]">
+    <div ref={qrRef} className="grid gap-5 sm:grid-cols-[220px_1fr]">
       <div className="flex flex-col items-center">
         {p.qr_image ? (
           // eslint-disable-next-line @next/next/no-img-element

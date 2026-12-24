@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import GoalPlanView from "@/components/GoalPlanView";
 import { LEVELS } from "@/lib/levels";
 import { MeProvider, useMe } from "@/lib/me";
+import { safeNext, withNext } from "@/lib/next";
 import type { CEFR, Me } from "@/lib/types";
 
 const SOURCES = [["facebook", "Facebook", "Facebook"], ["instagram", "Instagram", "Instagram"], ["internet", "Интернэт", "Internet"],
@@ -33,6 +34,8 @@ function Onboarding() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   if (loading || !me) return <Spinner />;
+  // Set when the student came here on the way to a page, e.g. paying for the plan picked on the home page.
+  const nextPage = () => new URLSearchParams(window.location.search).get("next");
 
   async function finish() {
     setBusy(true);
@@ -53,8 +56,9 @@ function Onboarding() {
 
   // Back on the first step: the account was just created, so the way back is to sign out and register again (e.g. a mistyped email).
   async function wrongEmail() {
+    const to = withNext("/register", nextPage());
     await logout();
-    router.replace("/register");
+    router.replace(to);
   }
 
   const bandNum = Number(band);
@@ -69,7 +73,7 @@ function Onboarding() {
         <h1 className="mt-8 mb-4 text-2xl font-bold text-navy-900">{mn ? "Таны суралцах төлөвлөгөө" : "Your learning plan"}</h1>
         <GoalPlanView />
         <div className="mt-8 flex justify-end">
-          <button className="btn-accent" onClick={() => router.replace(done.profile?.placement_required ? "/level-test" : "/dashboard")}>{mn ? "Эхлэх" : "Start learning"}</button>
+          <button className="btn-accent" onClick={() => router.replace(safeNext(nextPage(), done.profile?.placement_required ? "/level-test" : "/dashboard"))}>{mn ? "Эхлэх" : "Start learning"}</button>
         </div>
       </div>
     );

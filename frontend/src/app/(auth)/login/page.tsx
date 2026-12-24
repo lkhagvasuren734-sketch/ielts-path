@@ -8,9 +8,7 @@ import { GoogleButton } from "@/components/GoogleButton";
 import { ErrorNote } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-
-/** Only pages of this site: "//host" and "/\\host" would send the student to another website after signing in. */
-const safeNext = (next: string | null) => (next && /^\/(?![/\\])[^\\\s]*$/.test(next) ? next : "/dashboard");
+import { safeNext, withNext } from "@/lib/next";
 
 function LoginForm() {
   const { t, lang } = useI18n();
@@ -63,7 +61,7 @@ function LoginForm() {
         </>
       )}
       <p className="mt-6 text-center text-sm text-slate-600">
-        {t("auth.noAccount")} <Link href="/register" className="font-semibold text-sage-700 hover:underline">{t("auth.register")}</Link>
+        {t("auth.noAccount")} <Link href={withNext("/register", next)} className="font-semibold text-sage-700 hover:underline">{t("auth.register")}</Link>
       </p>
     </div>
   );
