@@ -10,7 +10,7 @@ export function WrongAnswerFeedback({ f }: { f: AnswerFeedback }) {
   const { lang, pick } = useI18n();
   const mn = lang === "mn";
   const [val, setVal] = useState("");
-  const [res, setRes] = useState<{ is_correct: boolean; correct_answer: string | null } | null>(null);
+  const [res, setRes] = useState<{ is_correct: boolean; correct_answer: string | null; explanation_en?: string | null; explanation_mn?: string | null } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const p = f.practice;
@@ -33,7 +33,7 @@ export function WrongAnswerFeedback({ f }: { f: AnswerFeedback }) {
       )}
       {p && (
         <div className="rounded-lg bg-white/70 p-3">
-          <p className="font-semibold text-navy-900">{mn ? "Дахин оролд" : "Try again"}: <span className="font-normal text-slate-800">{p.prompt}</span></p>
+          <p className="font-semibold text-navy-900">{mn ? "Бататгах дасгал" : "Quick practice"}: <span className="font-normal text-slate-800">{p.prompt}</span></p>
           {!res && (p.options ? (
             <div className="mt-2 flex flex-wrap gap-2">
               {p.options.map((o) => (
@@ -43,14 +43,14 @@ export function WrongAnswerFeedback({ f }: { f: AnswerFeedback }) {
             </div>
           ) : (
             <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (val.trim()) void check({ text: val }); }}>
-              <input className="input flex-1" value={val} onChange={(e) => setVal(e.target.value)} aria-label="Your answer" />
+              <input className="input flex-1" value={val} onChange={(e) => setVal(e.target.value)} aria-label={mn ? "Таны хариулт" : "Your answer"} />
               <button className="btn-primary" disabled={busy || !val.trim()}>{mn ? "Шалгах" : "Check"}</button>
             </form>
           ))}
           {res && (
-            <p className={`mt-2 font-semibold ${res.is_correct ? "text-sage-700" : "text-red-700"}`}>
+            <div role="status" className="mt-2"><p className={`font-semibold ${res.is_correct ? "text-sage-700" : "text-red-700"}`}>
               {res.is_correct ? (mn ? "✓ Зөв!" : "✓ Correct!") : `${mn ? "✗ Зөв хариулт" : "✗ The answer is"}: ${res.correct_answer ?? ""}`}
-            </p>
+            </p>{(res.explanation_en || res.explanation_mn) && <p className="mt-1 text-sm text-slate-700">{pick(res.explanation_en ?? "", res.explanation_mn ?? "")}</p>}</div>
           )}
           {err && <p className="mt-1 text-xs text-red-700">{err}</p>}
         </div>

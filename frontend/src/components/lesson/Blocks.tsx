@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { ContentBlock } from "@/lib/types";
 import { useI18n } from "@/lib/i18n";
 import { BarChart, LineChart, ProcessDiagram } from "./LineChart";
@@ -8,15 +8,16 @@ import { BarChart, LineChart, ProcessDiagram } from "./LineChart";
 function MnToggle({ en, mn }: { en?: string | null; mn?: string | null }) {
   const { lang } = useI18n();
   const [showMn, setShowMn] = useState(lang === "mn");
+  const translationId = useId();
   return (
     <div>
       {en && <p className="whitespace-pre-line leading-relaxed text-slate-800">{en}</p>}
       {mn && (
         <div className="mt-2">
-          <button type="button" onClick={() => setShowMn(!showMn)} className="text-xs font-semibold text-sage-700 hover:underline">
+          <button type="button" onClick={() => setShowMn(!showMn)} aria-expanded={showMn} aria-controls={translationId} className="text-xs font-semibold text-sage-700 hover:underline">
             {showMn ? "Монгол тайлбар нуух" : "Монгол тайлбар харах"}
           </button>
-          {showMn && <p className="mt-1.5 whitespace-pre-line rounded-lg bg-sage-50 px-3 py-2 text-sm leading-relaxed text-sage-700" lang="mn">{mn}</p>}
+          {showMn && <p id={translationId} className="mt-1.5 whitespace-pre-line rounded-lg bg-sage-50 px-3 py-2 text-sm leading-relaxed text-sage-700" lang="mn">{mn}</p>}
         </div>
       )}
     </div>
@@ -32,6 +33,14 @@ export function BlockView({ b }: { b: ContentBlock }) {
         <summary className="cursor-pointer text-lg font-semibold text-navy-900">{b.heading}</summary>
         <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-800">{b.body_en}</p>
       </details>
+    );
+  }
+  if (b.heading === "Warm-up" && b.block_type === "task_prompt") {
+    return (
+      <section className="rounded-2xl border border-navy-100 bg-white p-5 sm:p-6">
+        <h3 className="mb-3 text-lg font-semibold text-navy-900">{b.heading}</h3>
+        <MnToggle en={b.body_en} mn={b.body_mn} />
+      </section>
     );
   }
   switch (b.block_type) {

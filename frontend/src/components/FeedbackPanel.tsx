@@ -82,7 +82,7 @@ export function FeedbackPanel({ kind, id, initial }: { kind: "writing" | "speaki
           <div className="flex flex-wrap items-center gap-3">
             {ielts ? (
               <div className="rounded-2xl bg-navy-900 px-4 py-3 text-white">
-                <p className="text-[11px] uppercase tracking-wide text-navy-200">{mn ? "Ойролцоо band" : "Estimated band"}</p>
+                <p className="text-[11px] uppercase tracking-wide text-navy-200">{kind === "speaking" ? (mn ? "Бичвэрийн урьдчилсан үнэлгээ" : "Transcript-based estimate") : (mn ? "Ойролцоо band" : "Estimated band")}</p>
                 <p className="text-2xl font-bold">{ai.estimated_band.toFixed(1)}</p>
               </div>
             ) : null}
@@ -93,7 +93,7 @@ export function FeedbackPanel({ kind, id, initial }: { kind: "writing" | "speaki
             <p className="w-full text-slate-700 sm:w-auto sm:min-w-0 sm:flex-1">{mn ? ai.summary_mn : ai.summary_en}</p>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            {ai.criteria.map((c) => (
+            {ai.criteria.filter(c => kind !== "speaking" || c.name !== "pronunciation").map((c) => (
               <div key={c.name} className="rounded-xl bg-white p-3 ring-1 ring-slate-100">
                 <div className="flex justify-between gap-2 font-medium text-slate-800">
                   <span>{CRIT[c.name] ? (mn ? CRIT[c.name][1] : CRIT[c.name][0]) : c.name}</span>
@@ -115,7 +115,7 @@ export function FeedbackPanel({ kind, id, initial }: { kind: "writing" | "speaki
               <ul className="space-y-2">
                 {ai.corrections.map((c, i) => (
                   <li key={i} className="rounded-xl bg-slate-50 p-3">
-                    <p><span className="text-red-700 line-through decoration-red-300">{c.original}</span> <span className="text-slate-400">→</span> <strong className="text-sage-700">{c.corrected}</strong></p>
+                    <p><span className={c.kind && c.kind !== "error" ? "text-slate-700" : "text-red-700 line-through decoration-red-300"}>{c.original}</span> <span className="text-slate-400">→</span> <strong className="text-sage-700">{c.corrected}</strong></p>
                     <p className="mt-1 text-slate-600">{mn ? c.explanation_mn : c.explanation_en}</p>
                     {c.kind && c.kind !== "error" && (
                       <p className="mt-1 text-xs font-semibold text-slate-500">{c.kind === "improvement" ? (mn ? "Алдаа биш, сайжруулах санал" : "Not an error: a stylistic improvement") : (mn ? "Эргэлзээтэй: багшаас асуугаарай" : "Uncertain: ask a teacher")}</p>
@@ -148,7 +148,7 @@ export function FeedbackPanel({ kind, id, initial }: { kind: "writing" | "speaki
             <h4 className="mb-1 font-semibold text-navy-900">{mn ? "Дараагийн алхам" : "Next steps"}</h4>
             <ul className="list-disc space-y-0.5 pl-5 text-slate-700">{(mn ? ai.next_steps_mn : ai.next_steps_en).map((x, i) => <li key={i}>{x}</li>)}</ul>
           </div>
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{mn ? ai.disclaimer_mn : ai.disclaimer_en}</p>
+          <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{kind === "speaking" ? (mn ? "Зөвхөн бичвэрт тулгуурласан урьдчилсан үнэлгээ. Дуудлага, ярианы бодит хэмнэлийг үнэлэхгүй. Албан ёсны IELTS оноо биш." : "Provisional transcript-based estimate. Pronunciation and acoustic fluency are not assessed. Not an official IELTS score.") : (mn ? ai.disclaimer_mn : ai.disclaimer_en)}</p>
         </>
       ) : rubric ? (
         <>

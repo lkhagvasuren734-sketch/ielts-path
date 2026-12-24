@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { BoroCoach } from "@/components/lesson/BoroCoach";
 import { BlockView } from "@/components/lesson/Blocks";
 import { ExerciseView } from "@/components/lesson/ExerciseView";
 import { ErrorNote, SKILL_STYLE, Spinner } from "@/components/ui";
@@ -21,11 +22,19 @@ export default function LessonPage() {
   const [last, setLast] = useState<ExerciseResult | null>(null);
   const [prevExam, setPrevExam] = useState<ExamResultSummary | null>(null);
 
-  const load = useCallback(() => {
+  useEffect(() => {
+    let active = true;
     setError(null);
-    api.get<LessonDetail>(`/lessons/${id}`).then(setLesson).catch((e) => setError(e));
+    setLesson(null);
+    setLast(null);
+    setPrevExam(null);
+    api.get<LessonDetail>(`/lessons/${id}`).then((value) => {
+      if (active) setLesson(value);
+    }).catch((e) => {
+      if (active) setError(e);
+    });
+    return () => { active = false; };
   }, [id]);
-  useEffect(load, [load]);
   const isExam = lesson?.slug === "level-exam";
   useEffect(() => {
     if (!isExam || !lesson) return;
@@ -44,7 +53,7 @@ export default function LessonPage() {
       </div>
     );
   }
-  if (!lesson) return <Spinner />;
+  if (!lesson || lesson.id !== id) return <Spinner />;
   const style = SKILL_STYLE[lesson.skill];
   const completed = lesson.status === "completed" || last?.lesson_status === "completed";
 
@@ -78,6 +87,9 @@ export default function LessonPage() {
         </div>
       )}
 
+      {!isExam && !ielts && lesson.skill !== "listening" && (
+        <BoroCoach key={lesson.id} skill={lesson.skill} result={last} lang={lang} />
+      )}
       <div className="space-y-4">
         {lesson.content_blocks.filter((b) => !b.data?.collapsed).map((b) => <BlockView key={b.id} b={b} />)}
         {lesson.exercises.map((ex) => <ExerciseView key={ex.id} ex={ex} onResult={setLast} bilingual={lesson.course_slug === "general-a0" || lesson.course_slug === "general-a1"} cd={ielts} />)}
