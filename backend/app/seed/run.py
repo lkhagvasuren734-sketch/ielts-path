@@ -74,7 +74,7 @@ PLAN_ROWS = [
     ("b2", "B2 level", "B2 түвшин", 29900), ("c1", "C1 level", "C1 түвшин", 39900), ("c2", "C2 level", "C2 түвшин", 39900),
     ("ielts", "IELTS (Practice + Tests)", "IELTS (дасгал + тест)", 49900), ("b2plus", "B1+ bundle (B1, B2, C1, C2, IELTS)", "B1+ багц (B1, B2, C1, C2, IELTS)", 69900),
     ("a1a2_6m", "A0 to A2 · 6 months", "A0-A2 · 6 сар", six_month_price("a1a2_6m")),
-    ("b2c2_6m", "B2-C2 · 6 months", "B2-C2 · 6 сар", six_month_price("b2c2_6m")),
+    ("b2c2_6m", "B1-C2 · 6 months", "B1-C2 · 6 сар", six_month_price("b2c2_6m")),
 ]
 
 
@@ -85,8 +85,8 @@ def seed_plans_and_settings(db: Session) -> None:
                                 price_mnt=s.membership_price_mnt, duration_days=s.membership_days, is_active=True))
     old = db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == "b1c2_6m"))
     if old is not None and not db.scalar(select(SubscriptionPlan).where(SubscriptionPlan.code == "b2c2_6m")):
-        # The second 6-month plan covers B2-C2 (it was first called B1-C2).
-        old.code, old.name_en, old.name_mn = "b2c2_6m", "B2-C2 · 6 months", "B2-C2 · 6 сар"
+        # The B1-C2 6-month plan once had the code b1c2_6m. Its code is now b2c2_6m; PLAN_ROWS below sets the name.
+        old.code = "b2c2_6m"
         old.price_mnt = six_month_price("b2c2_6m")
         db.flush()  # sessions here don't autoflush: make the new code visible to the lookups below
     for code, en, mn, price in PLAN_ROWS:

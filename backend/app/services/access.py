@@ -15,7 +15,7 @@ PLAN_SCOPES: dict[str, tuple[str, ...]] = {
     # The B1+ bundle. It keeps its first code (it was sold as B2+) so that existing subscriptions and payments stay linked.
     "b2plus": ("B1", "B2", "C1", "C2", "IELTS"), "monthly": ("*",),
     # 6-month plans: pay for six months at a discount. They open nothing early: higher levels still open only by passing the exams.
-    "a1a2_6m": ("A0", "A1", "A2"), "b2c2_6m": ("B2", "C1", "C2"),
+    "a1a2_6m": ("A0", "A1", "A2"), "b2c2_6m": ("B1", "B2", "C1", "C2"),  # sold as B1-C2; it keeps its first code
     # No longer sold (see RETIRED_PLANS). Students who bought it keep B1 until it ends.
     "a1b1_6m": ("A0", "A1", "A2", "B1"),
 }
@@ -44,8 +44,8 @@ PLAN_INFO: dict[str, tuple[str, str]] = {
                "B1, B2, C1, C2 түвшний бүх хичээл, IELTS дасгал, IELTS тест. Төлмөгц бүх хичээл шууд нээгдэнэ: дараалал, дундын шалгалт шаардахгүй."),
     "a1a2_6m": ("All A0, A1 and A2 lessons and level exams for 6 months. Best for beginners.",
                 "A0, A1, A2 түвшний бүх хичээл, түвшний шалгалт 6 сар. Анхан шатны сурагчдад тохиромжтой."),
-    "b2c2_6m": ("All B2, C1 and C2 lessons for 6 months. Best from B2; each level opens when you reach it.",
-                "B2, C1, C2 түвшний бүх хичээл 6 сар. B2-оос дээш түвшинд тохиромжтой; түвшин бүр тухайн түвшинд хүрэхэд нээгдэнэ."),
+    "b2c2_6m": ("All B1, B2, C1 and C2 lessons for 6 months. Best from B1; each level opens when you reach it.",
+                "B1, B2, C1, C2 түвшний бүх хичээл 6 сар. B1-ээс дээш түвшинд тохиромжтой; түвшин бүр тухайн түвшинд хүрэхэд нээгдэнэ."),
 }
 # The level ladder for upgrades inside a running 30-day plan (pay only the price difference, keep the days left).
 LEVEL_LADDER = ["a1a2", "b1", "b2", "c1", "c2"]

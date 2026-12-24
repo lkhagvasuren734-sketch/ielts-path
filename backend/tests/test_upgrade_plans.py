@@ -33,7 +33,7 @@ def test_six_month_plans_show_list_price_and_discount(client, seeded):
     plans = {p["code"]: p for p in client.get(f"{BILL}/plans").json()}
     a, b = plans["a1a2_6m"], plans["b2c2_6m"]
     assert a["scopes"] == ["A0", "A1", "A2"] and a["price_mnt"] == 91200 and a["list_price_mnt"] == 114000 and a["discount_percent"] == 20 and a["duration_days"] == 180
-    assert b["price_mnt"] == 191520 and b["list_price_mnt"] == 239400 and b["scopes"] == ["B2", "C1", "C2"]
+    assert b["price_mnt"] == 191520 and b["list_price_mnt"] == 239400 and b["scopes"] == ["B1", "B2", "C1", "C2"] and b["name_en"] == "B1-C2 · 6 months"
     assert plans["b1"]["months"] == 1 and plans["b1"]["list_price_mnt"] is None
 
 
@@ -61,9 +61,9 @@ def test_six_month_plan_does_not_open_levels_early(client, seeded, db):
     user = db.scalar(select(User).where(User.email == "student@example.com"))
     _grant(db, user, "b2c2_6m", 170, paid=191520)
     a = get_access_state(db, user)
-    assert a.covers("B2") and not a.covers("B1")
-    # Paid for B2, but the student is still level A1: B2 stays locked until the B1 exam is passed.
-    assert client.get("/api/v1/courses/general-b2", headers=h).json()["level_locked"] is True
+    assert a.covers("B1") and a.covers("B2") and not a.covers("IELTS")
+    # Paid for B1, but the student is still level A1: B1 stays locked until the A2 exam is passed.
+    assert client.get("/api/v1/courses/general-b1", headers=h).json()["level_locked"] is True
 
 
 def test_upgrade_b1_to_c1_pays_difference_and_keeps_days(client, seeded, db):
