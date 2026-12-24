@@ -548,5 +548,875 @@
     "old_mn": "be нь англи хэлний хамгийн чухал үйл үг. Бид хэн болох, ямар байх, хаана байхаа хэлэхэд хэрэглэнэ. Монголоор «Би Бен» гэхэд үйл үг шаардлагагүй, харин англиар өгүүлбэр бүрд үйл үг заавал байх ёстой тул am, is, are хэрэглэнэ.",
     "en": "Use be to say who someone is, how they are or where they are.\nI am Ben. She is a doctor. We are students. It is cold.\nUse am, is or are in present-tense descriptions with be. Other verbs can form sentences without be: I work. She likes tea.",
     "mn": "Хэн болох, ямар байдалтай, хаана байгааг хэлэхдээ be үйл үг хэрэглэнэ.\nI am Ben. She is a doctor. We are students. It is cold.\nОдоо цагт be-ээр илэрхийлэх өгүүлбэрт am, is, are-г хэрэглэнэ. Харин өөр үндсэн үйл үгтэй бол be хэрэггүй: I work. She likes tea."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-possessives",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I → my, you → your, he → his, she → her\n   • we → our, they → their\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Possessive adjectives: my, your, his, her ...”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: I → my, you → your, he → his, she → her / we → our, they → their",
+    "en": "You and a friend find two bags. Say: This is my bag. Is this your bag? That's his bag. Point to two real things and say whose they are.",
+    "mn": "Найзтайгаа хоёр цүнх олжээ. Жишээг уншаад ойр байгаа хоёр зүйлийг хэнийх болохыг my, your, his, her-ээр хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-present-simple-i-you-we",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I like tea.\n   • We don't eat meat.\n   • Do you drink milk?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is the Present Simple?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би цайнд дуртай. / Бид мах иддэггүй. / Чи сүү уудаг уу?",
+    "en": "A: I live in Ulaanbaatar. I work in a shop. B: I study English. We study on Monday. Say two true sentences about your day.",
+    "mn": "Хоёр хүн өдөр тутмынхаа тухай ярьж байна. Өөрийнхөө өдрийн талаар I-тэй хоёр үнэн өгүүлбэр хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-present-simple-he-she",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • He works in an office.\n   • She doesn't drive.\n   • Does he get up early?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “He, she, it: add -s”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Тэр оффист ажилладаг. / Тэр машин барьдаггүй. / Тэр эрт босдог уу?",
+    "en": "Mia works in a café. She starts at nine. Her brother drives a bus. What does someone you know do? Say one sentence with he or she.",
+    "mn": "Миа кафед ажилладаг, ах нь автобус барьдаг. Танил хүнийхээ ажлын тухай he эсвэл she-тэй нэг өгүүлбэр хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-can-like-ing",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I can play the guitar.\n   • He can't swim.\n   • Do you like cooking?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “can: what you are able to do”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би гитар тоглож чадна. / Тэр сэлж чадахгүй. / Чи хоол хийх дуртай юу?",
+    "en": "A friend asks: Can you swim? I can swim, but I can't ski. I like walking. Say one thing you can do and one thing you like doing.",
+    "mn": "Найз тань сэлж чадах эсэхийг асуулаа. Чаддаг нэг зүйл, хийх дуртай нэг зүйлээ жишээний дагуу хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-present-continuous",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I am (I'm) waiting.\n   • She is (She's) wearing a coat.\n   • They are (They're) playing.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is it?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би хүлээж байна. / Тэр пальто өмссөн байна. / Тэд тоглож байна.",
+    "en": "Look around you. I'm reading. You're studying. Is someone walking or talking? Say one thing happening now.",
+    "mn": "Эргэн тойрноо ажигла. Яг одоо болж буй нэг үйлдлийг am/is/are + -ing хэлбэрээр хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-was-were",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I was tired.\n   • They were at the park.\n   • Were you at school? No, I wasn't.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “was and were: the past of be”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би ядарсан байсан. / Тэд цэцэрлэгт хүрээлэнд байсан. / Чи сургуульд байсан уу? Үгүй.",
+    "en": "Yesterday I was at home. My friends were at school. Where were you yesterday? Finish: I was ___.",
+    "mn": "Өчигдөр хаана байснаа I was ___ гэж гүйцээ. Найзуудын тухай were ашиглан хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-past-simple-regular",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I watched a film.\n   • She didn't clean her room.\n   • Did they visit you?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “When do we use the Past Simple?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би кино үзсэн. / Тэр өрөөгөө цэвэрлээгүй. / Тэд чамд зочилсон уу?",
+    "en": "Yesterday: I cleaned my room. I watched TV. I walked to the shop. Say one thing you did yesterday using -ed.",
+    "mn": "Өчигдөр хийсэн нэг үйлдлээ -ed залгавартай үйл үгээр хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-past-simple-irregular",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I went to the market.\n   • She bought a new coat.\n   • What did you eat?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “When do we use the Past Simple?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би зах руу явсан. / Тэр шинэ пальто худалдаж авсан. / Чи юу идсэн бэ?",
+    "en": "I went to the shop. I bought bread. I ate lunch. Match each past verb to go, buy or eat. What did you do yesterday?",
+    "mn": "went, bought, ate-г go, buy, eat-тэй тохируул. Өчигдөр юу хийснээ нэг өгүүлбэрээр хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "a0-going-to",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I'm going to visit my friend.\n   • We aren't going to stay at home.\n   • Are you going to fly?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “going to: plans”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би найз дээрээ очих гэж байна. / Бид гэртээ үлдэхгүй. / Чи нисэх үү?",
+    "en": "Tomorrow is Saturday. I'm going to visit my friend. She's going to cook dinner. What are you going to do tomorrow? Finish: I'm going to ___.",
+    "mn": "Маргаашийнхаа нэг төлөвлөгөөг I'm going to ___ гэж гүйцээ."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-greetings",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “greetings and polite words”. Stop after 60 seconds.\n2. Now look at these words from the unit: evening, goodbye, hello, meet, morning, name. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You meet a teacher in the morning. Say Good morning. You get help: thank you. You leave: goodbye. Try the three moments aloud.",
+    "mn": "Өглөө багштай мэндлэх, тусалсан хүнд талархах, явахдаа салах ёс хийх гурван хэллэгийг хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-numbers_countries",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “numbers and countries”. Stop after 60 seconds.\n2. Now look at these words from the unit: American, Chinese, country, fifty, from, hundred. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A classmate asks: Where are you from? How old are you? Say your country and age. Try counting from one to ten.",
+    "mn": "Ангийн найз хаанаас ирсэн, хэдэн настайг асуулаа. Улс, насаа хэлээд нэгээс арав хүртэл тоол."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-things_prices",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “things and prices”. Stop after 60 seconds.\n2. Now look at these words from the unit: buy, cheap, expensive, key, money, notebook. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A pen costs £2. A bag costs £10. Ask: How much is this? Say the two prices aloud.",
+    "mn": "Үзэг £2, цүнх £10. Үнэ асуух хэллэгийг хэлээд хоёр үнийг англиар унш."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-people_family",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “people and family”. Stop after 60 seconds.\n2. Now look at these words from the unit: baby, boy, daughter, girl, man, neighbour. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Look at a family photo or imagine one. Point and say: mother, father, sister, brother. Introduce one person: This is my ___.",
+    "mn": "Гэр бүлийн зураг харах эсвэл төсөөл. Хүмүүсийг нэрлээд нэгийг This is my ___ гэж танилцуул."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-food_drink_basic",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “food and drink”. Stop after 60 seconds.\n2. Now look at these words from the unit: bread, breakfast, coffee, dinner, egg, fruit. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You're thirsty at a café. Choose water, tea or juice. Say: I'd like water, please. Choose one food too.",
+    "mn": "Кафед цангасан үедээ ус, цай, жүүснээс сонгож хүсэлт хэл. Нэг хоол мөн сонго."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-jobs_routine",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “jobs and daily routine”. Stop after 60 seconds.\n2. Now look at these words from the unit: always, finish, get up, go to bed, job, never. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A nurse works in a hospital. A teacher works in a school. What do you do? Name your job or say student. Say one daily action.",
+    "mn": "Сувилагч эмнэлэгт, багш сургуульд ажилладаг. Ажил мэргэжил эсвэл student гэж хэлээд өдөр бүр хийдэг нэг үйлдлээ нэрлэ."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-hobbies_abilities",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “hobbies and abilities”. Stop after 60 seconds.\n2. Now look at these words from the unit: cook, dance, draw, football, hobby, like. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A friend wants to do something on Saturday. Choose: swim, run, sing or dance. Say I can ___ or I like ___.",
+    "mn": "Бямба гаригт хийх зүйлээс сэлэх, гүйх, дуулах, бүжиглэхийг сонгож чаддаг эсвэл дуртайгаа хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-clothes_now",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “clothes and what people do now”. Stop after 60 seconds.\n2. Now look at these words from the unit: coat, dress, hat, listen, now, shirt. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Look at your clothes: shirt, shoes, trousers or coat. Say: I'm wearing ___. What is someone near you wearing?",
+    "mn": "Өмсөж буй хувцсаа нэрлээд I'm wearing ___ гэж хэл. Ойр байгаа хүн юу өмссөнийг хэл."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-time_yesterday",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “time words and yesterday”. Stop after 60 seconds.\n2. Now look at these words from the unit: ago, birthday, early, last, late, month. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Today is Friday. Yesterday was Thursday. Say today's day and yesterday's day. What time did you get up?",
+    "mn": "Өнөөдөр, өчигдөр ямар гараг болохыг хэл. Хэдэн цагт боссоноо хэлэхийг оролд."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-daily_verbs_past",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “everyday verbs (past)”. Stop after 60 seconds.\n2. Now look at these words from the unit: ate, bought, call, came, clean, had. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Imagine three photos from yesterday: eating breakfast, going to class, sleeping. Choose ate, went and slept for the photos.",
+    "mn": "Өчигдрийн гурван дүр зургийг төсөөл: өглөөний цай, хичээл, унтах. ate, went, slept-г тохируул."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-places_travel_basic",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “places and travel”. Stop after 60 seconds.\n2. Now look at these words from the unit: airport, beach, far, holiday, hotel, left. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You're on a trip. You need a bus, a hotel and a shop. Point to each one on an imaginary map and say its name.",
+    "mn": "Аяллаар явж байна. Автобус, зочид буудал, дэлгүүр хэрэгтэй. Төсөөллийн газрын зургаас зааж нэрлэ."
+  },
+  {
+    "course": "general-a0",
+    "unit": "vocab-plans_holidays",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “plans and holidays”. Stop after 60 seconds.\n2. Now look at these words from the unit: fly, friend, next, pack, photo, plan. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Choose a weekend plan: stay home, visit family or go camping. Say I'm going to ___. Choose one thing to take with you.",
+    "mn": "Амралтын төлөвлөгөөнөөс нэгийг сонгож I'm going to ___ гэж хэл. Авах нэг зүйлээ нэрлэ."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-imperatives",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • Open your book.\n   • Don't open the window.\n   • Let's start the lesson.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Imperatives: giving orders and instructions”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Номоо нээ. / Цонхоо бүү нээ. / Хичээлээ эхэлцгээе.",
+    "en": "Your phone is nearly out of power. A friend says: Plug it in. Don't turn it off. Let's wait here. Give one instruction and one suggestion.",
+    "mn": "Утасны цэнэг дуусах шахлаа. Нэг заавар, Let's-тэй нэг санал хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-possessives",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I → my, you → your, he → his, she → her\n   • it → its, we → our, they → their\n   • Jake's car, the students' books\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Possessive adjectives: my, your, his, her ...”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: би → миний, чи → чиний, тэр → түүний / энэ → үүний, бид → бидний, тэд → тэдний / Жэйкийн машин, оюутнуудын ном",
+    "en": "There are three jackets after class. Ask: Is this your jacket? That's Anna's jacket. This is mine. Label two things with their owners.",
+    "mn": "Хичээлийн дараа гурван хүрэм үлджээ. Хэнийх болохыг асуугаад хоёр зүйлд эзэмшигчийг тэмдэглэ."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-object-pronouns",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I like her.\n   • She helps us.\n   • Can you call me?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Subject and object pronouns”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би түүнд дуртай. / Тэр бидэнд тусалдаг. / Надад залгаж чадах уу?",
+    "en": "Mia has a birthday today. I called her. My friends bought a card and gave it to her. Replace Mia or the card with a pronoun in a sentence of your own.",
+    "mn": "Миагийн төрсөн өдөр. her, it зэрэг төлөөний үг ямар нэр үгийг орлож байгааг олж, өөр нэг өгүүлбэр зохио."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-there-is-are",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • There is a + singular noun\n   • There are + plural noun\n   • Is there a…? / Are there any…?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “There is / there are”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: There is a + ганц тоо / There are + олон тоо / …байна уу?",
+    "en": "You're looking at a small apartment. There is a kitchen. There are two bedrooms. There isn't a lift. Describe two things in your home.",
+    "mn": "Жижиг байр үзэж байна. Өөрийн гэрт байгаа хоёр зүйл болон байхгүй нэг зүйлийг there is/are-аар хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-have-got",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I/you/we/they have (got)\n   • he/she/it has (got)\n   • Do you have…? / Have you got…?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “have got and have”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: I/you/we/they have (got) / he/she/it has (got) / Чамд … байгаа юу?",
+    "en": "A friend asks about your family. I've got one brother. Have you got any sisters? Say two things you have or haven't got.",
+    "mn": "Найз тань гэр бүлийн тухай асуулаа. Өөртөө байгаа болон байхгүй зүйлийн тухай хоёр өгүүлбэр хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "present-simple",
+    "lesson": "grammar-explanation",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I get up at seven o'clock.\n   • My father works in a bank.\n   • Do you speak English?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is the Present Simple?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би долоон цагт босдог. / Аав маань банкинд ажилладаг. / Та англиар ярьдаг уу?",
+    "en": "A café opens at eight. The owner makes coffee every morning. Do you work or study in the morning? Write two everyday habits.",
+    "mn": "Кафе найман цагт нээгддэг. Өглөө ажилладаг эсвэл сурдаг эсэхээ хэлээд хоёр дадлаа бич."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-question-words",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • What is your name?\n   • Where does he work?\n   • How old are you?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “The question words”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Таны нэр хэн бэ? / Тэр хаана ажилладаг вэ? / Та хэдэн настай вэ?",
+    "en": "You're meeting someone new. Ask where they live, what they do and when they start work or class. Try one more question with why or how.",
+    "mn": "Шинэ хүнтэй танилцаж байна. Хаана амьдардаг, юу хийдэг, хэдийд эхэлдгийг асуу. why эсвэл how-той нэг нэмэлт асуулт тавь."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-adverbs-frequency",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I always get up at 7.\n   • He is never late.\n   • How often do you exercise? — Three times a week.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “How often?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би үргэлж 7-д босдог. / Тэр хэзээ ч хоцордоггүй. / Хэр олон дасгал хийдэг вэ? — Долоо хоногт 3 удаа.",
+    "en": "A: Do you exercise? B: I usually walk to work, but I never run in winter. Tell a friend two things you always, usually or never do.",
+    "mn": "Дасгалын тухай яриаг уншаад always, usually, never-ээс сонгон хоёр дадлаа хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-prepositions",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • The keys are on the table.\n   • The lesson is at 9 o'clock on Monday.\n   • I walk from home to school.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Prepositions of place: in, on, at”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Түлхүүр ширээн дээр байна. / Хичээл даваа гарагт 9 цагт. / Би гэрээсээ сургууль руу алхдаг.",
+    "en": "You're finding a book: it's on the desk, next to the lamp, at home. Describe where your phone is. Then say when your lesson starts.",
+    "mn": "Ном хаана байгааг жишээнээс ол. Утасныхаа байршлыг, дараа нь хичээл эхлэх цагийг хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-can",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I/you/he/she/we/they can + verb\n   • can't = cannot\n   • Can you…? Can I…?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “can: what you are able to do”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: бүх биед can + үйл үг / чадахгүй / Чи … чадах уу? Би … болох уу?",
+    "en": "A hotel guest asks, 'Can I leave my bag here?' The receptionist answers, 'Yes, you can.' Ask permission for one thing and describe one ability.",
+    "mn": "Зочид буудалд цүнхээ үлдээх зөвшөөрөл асуулаа. Нэг зөвшөөрөл асууж, нэг чадвараа хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-like-want-would-like",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I like playing basketball.\n   • They want to learn English.\n   • Would you like a glass of water?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “like + -ing”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би сагсан бөмбөг тоглох дуртай. / Тэд англи хэл сурахыг хүсч байна. / Нэг аяга ус авах уу?",
+    "en": "At a café: I like tea. I want to try this cake. I'd like a cup of tea, please. Which sentence is a polite order? Make your own order.",
+    "mn": "Кафед буй гурван өгүүлбэрээс эелдэг захиалгыг ол. Өөрийн захиалгыг хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "present-continuous",
+    "lesson": "grammar-explanation",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I'm reading a book right now.\n   • Are you listening?\n   • They aren't working today.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is it?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би яг одоо ном уншиж байна. / Чи сонсож байна уу? / Тэд өнөөдөр ажиллахгүй байна.",
+    "en": "A friend calls: 'Can you talk?' 'Not now. I'm cooking.' Look around and write two things happening now, including one negative.",
+    "mn": "Найз утасдаж байна. Яг одоо болж буй хоёр үйлдлийг бич, нэг нь үгүйсгэсэн хэлбэртэй байг."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-simple-vs-continuous",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I/you/we/they work; he works\n   • I'm / you're / she's working\n   • Do you work…? / Are you working…?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Two tenses, two meanings”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Одоо энгийн / Одоо үргэлжилж буй / Асуулт",
+    "en": "I usually walk to work, but today I'm taking the bus. Which is the habit and which is happening today? Make a sentence about your own day.",
+    "mn": "Дадал ба өнөөдрийн онцгой үйлдлийг ялга. Өөрийн өдрийн тухай ижил жишээ зохио."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-countable-some-any",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • some apples / some bread (+)\n   • any apples / any bread (– ?)\n   • How many books? How much time?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Countable and uncountable”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: хэдэн алим / жаахан талх / алим / талх (үгүйсгэл, асуулт) / Хэдэн ном? Хэр их цаг?",
+    "en": "You're making breakfast: some bread, two eggs, a little milk. Ask: Have we got any eggs? Name two foods and ask about one missing item.",
+    "mn": "Өглөөний хоол бэлдэхдээ дээрх жишээг унш. Хоёр хүнс нэрлээд дутуу нэг зүйлийг асуу."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-was-were",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I was at home.\n   • They weren't happy.\n   • Were you tired? — Yes, I was.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “was and were: the past of be”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би гэртээ байсан. / Тэд баяртай байгаагүй. / Чи ядарсан уу? — Тийм.",
+    "en": "Your friend texts: 'Were you at the library yesterday?' 'No, I was at work.' Ask a friend where they were and answer where you were.",
+    "mn": "Найзаасаа өчигдөр хаана байсныг асууж, өөрөө хаана байснаа хариул."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-past-simple",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • We visited my aunt on Sunday.\n   • She went to the market.\n   • I didn't see the film.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “When do we use the Past Simple?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Бид ням гарагт нагац эгч дээрээ очсон. / Тэр захад явсан. / Би киног үзээгүй.",
+    "en": "Yesterday I missed the bus, walked to class and arrived late. Which past verbs are regular? Tell a friend what happened yesterday in two sentences.",
+    "mn": "Өчигдрийн үйл явдлын дүрэмтэй үйл үгийг ол. Өөрийн өчигдрийн тухай хоёр өгүүлбэрээр ярь."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-comparatives-superlatives",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • My brother is taller than me.\n   • This bag is more expensive than that one.\n   • It is the best restaurant in town.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Comparing two things: -er / more”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Миний ах надаас өндөр. / Энэ цүнх тэр цүнхээс үнэтэй. / Энэ бол хотын хамгийн сайн ресторан.",
+    "en": "Three tickets cost £3, £5 and £8. The first is cheaper than the second. Which is the cheapest? Compare two places or objects you know.",
+    "mn": "Гурван тасалбарын үнээс хамгийн хямдыг хэл. Танил хоёр газар эсвэл зүйлийг харьцуул."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-going-to",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I'm going to visit my cousin.\n   • She isn't going to buy a car.\n   • Are you going to watch the match?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “going to: plans”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би үеэл дээрээ очно. / Тэр машин авахгүй. / Чи тэр тоглолтыг үзэх үү?",
+    "en": "You have a free Sunday. I'm going to clean my room in the morning and meet a friend later. Write two plans and ask a friend about theirs.",
+    "mn": "Ням гарагийн хоёр төлөвлөгөөгөө бичээд найзынхаа төлөвлөгөөг асуу."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-ee-social",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • Hi! How are you? I'm fine, thanks.\n   • Nice to meet you. This is my sister.\n   • Sorry I'm late. That's OK.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Meeting people”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Сайн уу! Сайн байна уу? Сайн, баярлалаа. / Танилцсандаа баяртай байна. Энэ миний эгч. / Оройтсонд уучлаарай. Зүгээр ээ.",
+    "en": "A friend says, 'I got a new job!' Reply 'Congratulations!' Someone drops your book: 'Sorry!' Reply 'That's OK.' Practise both responses.",
+    "mn": "Шинэ ажилд орсон хүнд баяр хүргэж, уучлалт гуйсан хүнд тохирох хариу хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-ee-time",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • It's quarter past eight.\n   • The bus leaves at half past six.\n   • What time does the shop open?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Asking”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Найман цаг арван таван минут. / Автобус зургаан цаг гучин минутад явна. / Дэлгүүр хэдэн цагт нээгддэг вэ?",
+    "en": "A train leaves at 9:15. A class starts at 2:30. Say both times. Ask: What time does the class start?",
+    "mn": "Галт тэрэг 9:15, хичээл 2:30-д эхэлнэ. Хоёр цагийг англиар уншаад хичээлийн цаг асуу."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-ee-dates",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • My birthday is on the tenth of June.\n   • We have an exam in March.\n   • What's the date today? It's the third of October.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Days and months”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Миний төрсөн өдөр зургадугаар сарын арав. / Бидэнд гуравдугаар сард шалгалт байна. / Өнөөдөр хэдэн бэ? Аравдугаар сарын гурав.",
+    "en": "Your appointment is on 12 May. Your friend's birthday is on 3 June. Say the dates aloud. Tell someone your birthday or another important date.",
+    "mn": "Уулзалтын өдөр тавдугаар сарын 12, төрсөн өдөр зургаадугаар сарын 3. Англиар уншаад чухал нэг огноогоо хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-ee-prices",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • How much is this shirt? It's thirty dollars.\n   • These shoes are too expensive.\n   • Can I pay by card?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Big numbers”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Энэ цамц хэд вэ? Гучин доллар. / Эдгээр гутал хэтэрхий үнэтэй. / Картаар төлж болох уу?",
+    "en": "In a shop, apples are £1.50 and a sandwich is £3.20. Ask the price of each item. How much are they together?",
+    "mn": "Дэлгүүрт алим £1.50, сэндвич £3.20. Тус бүрийн үнийг асууж нийт үнийг хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "a1-ee-requests",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • Can I have a coffee, please?\n   • Could you help me with this bag?\n   • May I come in?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Asking for something”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Кофе авч болох уу? / Энэ цүнхтэй надад тусалж чадах уу? / Орж болох уу?",
+    "en": "You cannot reach a shelf. Say: Could you help me, please? At a café: Can I have some water, please? Make one polite request of your own.",
+    "mn": "Тавиурт хүрэхгүй байгаа болон кафед ус хүсэх эелдэг хэллэгийг уншаад өөрийн нэг хүсэлт хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-animals",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “animals”. Stop after 60 seconds.\n2. Now look at these words from the unit: animal, bear, bee, bird, cat, cow. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Imagine a park with a dog, a duck and birds. Describe one: The dog is small. Which animal do you like?",
+    "mn": "Цэцэрлэгт хүрээлэнд нохой, нугас, шувууд байна. Нэгийг нь дүрслээд дуртай амьтнаа хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-body_health",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “the body and health”. Stop after 60 seconds.\n2. Now look at these words from the unit: arm, back, dentist, ear, earache, hair. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A friend says, 'My head hurts.' Point to or name three body parts. Practise asking 'Are you OK?' and saying how you feel.",
+    "mn": "Найзын толгой өвдөж байна. Биеийн гурван хэсгийг нэрлээд Are you OK? гэж асууж, биеийн байдлаа энгийнээр хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-family_people",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “family and people”. Stop after 60 seconds.\n2. Now look at these words from the unit: aunt, baby, boy, brother, classmate, cousin. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Introduce a family member or a fictional person: This is my uncle. He is friendly. Say their relation and one description.",
+    "mn": "Гэр бүлийн хүн эсвэл зохиомол хүнийг хамаарал, нэг шинжээр танилцуул."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-food_drink",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “food and drink”. Stop after 60 seconds.\n2. Now look at these words from the unit: apple, banana, bread, burger, cake, carrot. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You are buying lunch. Choose a main food, a drink and a snack from words you know. Say your order politely.",
+    "mn": "Өдрийн хоол авахаар үндсэн хоол, ундаа, хөнгөн зууш сонгоод эелдгээр захиал."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-home_things",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “things at home”. Stop after 60 seconds.\n2. Now look at these words from the unit: bath, bathroom, bed, bedroom, chair, clock. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A guest asks where to put their coat. Name three objects in the room and say where one is.",
+    "mn": "Зочин хүрмээ хаана тавихыг асуулаа. Өрөөний гурван зүйлийг нэрлээд нэгийнх нь байршлыг хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-clothes_colours",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “clothes and colours”. Stop after 60 seconds.\n2. Now look at these words from the unit: black, blue, boots, brown, coat, deel. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You need clothes for a cold day. Name two items and their colours. Ask a shop assistant for a different colour.",
+    "mn": "Хүйтэн өдөр өмсөх хоёр хувцас, өнгийг нэрлэ. Худалдагчаас өөр өнгө асуу."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-school_classroom",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “school and the classroom”. Stop after 60 seconds.\n2. Now look at these words from the unit: alphabet, answer, ask, board, book, classroom. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You forgot something for class. Ask 'Have you got a pen?' or 'Can I borrow a pencil?' Name three classroom objects.",
+    "mn": "Хичээлд хэрэгтэй зүйлээ мартжээ. Зээлэх хүсэлт тавьж, ангийн гурван зүйл нэрлэ."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-sport_play",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “sports, music and play”. Stop after 60 seconds.\n2. Now look at these words from the unit: badminton, ball, basketball, cooking, dance, dancing. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Two friends plan a free afternoon. Choose between football, music or a game. Say what you like and ask your friend what they prefer.",
+    "mn": "Чөлөөт үдээс хойш хөлбөмбөг, хөгжим, тоглоомоос сонго. Дуртайгаа хэлж найзаасаа асуу."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-places_directions",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “places and directions”. Stop after 60 seconds.\n2. Now look at these words from the unit: above, bank, behind, between, bookshop, bus stop. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A visitor asks where the station is. Say 'Go straight. Turn left.' Name two places in your neighbourhood.",
+    "mn": "Зочин буудал хаана байгааг асуулаа. Чиглэл заагаад ойр орчмын хоёр газрыг нэрлэ."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-transport_weather",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “transport and weather”. Stop after 60 seconds.\n2. Now look at these words from the unit: airport, bike, boat, bus, car, cloud. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "It's snowing and the bus is late. Name one other way to travel, and describe today's weather.",
+    "mn": "Цас орж, автобус хоцорч байна. Өөр нэг унааг нэрлээд өнөөдрийн цаг агаарыг хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-time_routine",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “time and daily life”. Stop after 60 seconds.\n2. Now look at these words from the unit: afternoon, always, autumn, birthday, brush your teeth, come home. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A friend wants to meet after work. Tell them when you finish and what you usually do in the evening.",
+    "mn": "Найз ажил тараад уулзахыг хүсэв. Хэдийд тардаг, орой юу хийдгээ хэл."
+  },
+  {
+    "course": "general-a1",
+    "unit": "vocab-jobs_describing",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “jobs and describing words”. Stop after 60 seconds.\n2. Now look at these words from the unit: angry, beautiful, big, busy, careful, clean. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A person fixes cars; another teaches children. Name both jobs. Describe one with a simple adjective such as busy or helpful.",
+    "mn": "Машин засдаг, хүүхдэд заадаг хоёр хүний мэргэжлийг нэрлээд нэгийг энгийн тэмдэг нэрээр тодорхойл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-past-continuous",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I/he/she/it was working\n   • you/we/they were working\n   • Were you sleeping? — Yes, I was.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is it?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: ажиллаж байсан / ажиллаж байсан / Унтаж байсан уу?",
+    "en": "At 7 pm yesterday, I was making dinner and my brother was studying. Describe what two people were doing at a particular time yesterday.",
+    "mn": "Өчигдөр тодорхой нэг цагт хоёр хүн юу хийж байсныг past continuous-аар дүрсэл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-past-simple-vs-continuous",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I was reading when the lights went out.\n   • While we were eating, somebody knocked.\n   • He opened the door and went in.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Past Simple: finished actions”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Намайг уншиж байхад гэрэл унтарсан. / Биднийг хоол идэж байхад хэн нэгэн тогшсон. / Тэр хаалга онгойлгоод орсон.",
+    "en": "I was waiting for the bus when it started to snow. Which action was in progress? Which event interrupted it? Write a similar sentence.",
+    "mn": "Автобус хүлээж байтал цас орж эхэлжээ. Үргэлжилж байсан ба гэнэт болсон үйлдлийг ялга. Ижил өгүүлбэр бич."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-going-to",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I'm going to buy a car.\n   • She isn't going to come.\n   • Are you going to apply?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “going to: plans”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би машин авах гэж байна. / Тэр ирэхгүй. / Чи өргөдөл гаргах уу?",
+    "en": "The sky is dark and you have no umbrella. It is going to rain. You're also going to meet a friend later. Which is a prediction based on evidence? Which is a plan?",
+    "mn": "Тэнгэр бүрхэг бөгөөд шүхэргүй байна. Нотолгоонд үндэслэсэн таамаг ба төлөвлөгөөг ялга."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-will-future",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I'll / you'll / she'll / they'll + verb\n   • I won't forget.\n   • Will it be expensive?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “will: decisions at the moment of speaking”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: …нэ, …на / Би мартахгүй. / Үнэтэй байх болов уу?",
+    "en": "A colleague says the printer has stopped working. Respond: 'I'll have a look.' Then predict what the office will be like next year. Separate a spontaneous decision from a prediction.",
+    "mn": "Принтер ажиллахаа больжээ. Шууд гаргасан шийдвэр хэлээд ирэх жилийн оффисын тухай таамаг дэвшүүл. Хоёрыг ялга."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-present-continuous-future",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I'm seeing the dentist on Monday.\n   • What are you doing tonight?\n   • The bus leaves at 6.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Fixed arrangements”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Даваа гаригт шүдний эмчид үзүүлнэ. / Өнөө орой юу хийх вэ? / Автобус 6-д хөдөлнө.",
+    "en": "Your calendar says: Tuesday, dentist at 10; Friday, dinner with friends at 7. Tell someone your two fixed arrangements using the present continuous.",
+    "mn": "Хуанлид мягмар 10 цагт шүдний эмч, баасан 7 цагт найзуудтай хооллох товтой. Хоёр тохирсон уулзалтаа present continuous-аар хэл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "comparatives-superlatives",
+    "lesson": "grammar-explanation",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • London is colder than Seoul.\n   • This is the most beautiful lake in Mongolia.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Comparing two things: -er / more”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Лондон Сөүлээс хүйтэн. / Энэ бол Монголын хамгийн үзэсгэлэнтэй нуур.",
+    "en": "Choose between two apartments: one is cheaper but farther from work; the other is smaller but closer. Compare them, then explain which matters most to you.",
+    "mn": "Нэг байр хямд ч ажлаас хол, нөгөө нь жижиг ч ойр. Харьцуулаад танд аль шинж нь илүү чухлыг тайлбарла."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-as-as-too-enough",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • My phone is as new as yours.\n   • It's too hot to sleep.\n   • He isn't tall enough.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “as ... as: the same”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Миний утас чинийхтэй адил шинэ. / Унтахад хэт халуун байна. / Тэр хангалттай өндөр биш.",
+    "en": "You need a bag for a laptop. This bag is too small. That one is big enough. A third is as cheap as the first. Describe an item you would choose and why.",
+    "mn": "Зөөврийн компьютерт цүнх хэрэгтэй. too, enough, as ... as-тай жишээг уншаад ямар цүнх сонгохоо тайлбарла."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-quantifiers",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • How many…? / How much…?\n   • a lot of + any noun\n   • a few chairs / a little time\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Countable and uncountable”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Хэд вэ? / Хэр их вэ? / их / хэдэн сандал / бага зэрэг цаг",
+    "en": "Four friends are coming for dinner. You have a little rice, a few eggs and lots of vegetables. Ask two shopping questions with much or many and decide what to buy.",
+    "mn": "Дөрвөн найз хоолонд ирнэ. Хүнсний хэмжээг харгалзан much, many-тай хоёр асуулт тавьж, юу авахыг шийд."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-must-have-to",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I must / I have to / she has to + verb\n   • You mustn't + verb\n   • You don't have to + verb\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “must and have to: obligation”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: заавал … / …ж болохгүй / …х шаардлагагүй",
+    "en": "At a library: You mustn't make loud calls. You have to show a card to borrow books. You don't have to pay to enter. Which is prohibited, required or optional?",
+    "mn": "Номын сангийн дүрмийг хориотой, заавал биелүүлэх, шаардлагагүй гэсэн гурван төрөлд ялга."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-should",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • You should see a doctor.\n   • You shouldn't eat so much sugar.\n   • What should I do?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “should: advice”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Эмчид үзүүлэх хэрэгтэй. / Тийм их чихэр идэх хэрэггүй. / Би яах ёстой вэ?",
+    "en": "Your friend has an English test next week and feels unprepared. Suggest two realistic study actions with should and one thing they shouldn't do.",
+    "mn": "Англи хэлний шалгалт дөхсөн найздаа should-тай хоёр бодит зөвлөгөө, shouldn't-тэй нэг зөвлөгөө өг."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-indefinite-possessive-pronouns",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I want to tell you something.\n   • There isn't anything to eat.\n   • This book is mine, not yours.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “something, anything, nothing, everything”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би чамд нэг юм хэлэхийг хүсэж байна. / Идэх юм юу ч алга. / Энэ ном минийх, чинийх биш.",
+    "en": "There is a phone on the table. 'Is this yours?' 'No, someone left it here.' 'Does anyone know whose it is?' Practise a short lost-and-found conversation.",
+    "mn": "Ширээн дээр утас үлджээ. yours, someone, anyone ашиглан эзнийг нь хайх богино яриа зохио."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-defining-relative-clauses",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • She is the girl who won the prize.\n   • This is the shop where I bought my coat.\n   • The phone that I bought is very good.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Why relative clauses?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Тэр бол шагнал авсан охин. / Энэ бол миний хүрмээ авсан дэлгүүр. / Миний авсан утас маш сайн.",
+    "en": "Describe a place without saying its name: 'It's a place where people borrow books.' Can your friend guess library? Describe a person who helps you and an object that you use.",
+    "mn": "Нэрийг хэлэлгүй газар дүрслэхэд найз тань номын сан гэж таах уу? who, which/that ашиглан тусалдаг хүн, хэрэглэдэг зүйлээ дүрсэл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-first-conditional",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • If it rains, we will stay at home.\n   • I'll call you if I have time.\n   • If you don't study, you won't pass.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “The idea”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Бороо орвол бид гэртээ байна. / Цаг байвал чамд залгана. / Хичээлээ хийхгүй бол тэнцэхгүй.",
+    "en": "You have a picnic planned. If it rains, we'll eat indoors. When everyone arrives, we'll start. Write a backup plan using if and a definite next step using when.",
+    "mn": "Зугаалгын төлөвлөгөөнд бороо орвол хэрэгжүүлэх хувилбарыг if-ээр, хүн бүр ирэхэд хийх зүйлийг when-ээр хэл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-present-perfect-experience",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I've been to Korea.\n   • She has never flown.\n   • Have you ever met a celebrity?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Life experiences”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би Солонгост очиж байсан. / Тэр хэзээ ч онгоцоор нисч байгаагүй. / Чи алдартай хүнтэй уулзаж байсан уу?",
+    "en": "A new friend asks: 'Have you ever travelled by train?' 'Yes, I have. I went last year.' Ask two experience questions and follow up in the past simple.",
+    "mn": "Туршлагын талаар Have you ever ...? гэж хоёр асуулт тавиад өнгөрсөн цагийн тодруулга асуу."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-present-perfect-for-since",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I have lived here for five years.\n   • She has worked here since 2022.\n   • Have you finished yet?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “for and since”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би энд таван жил амьдарсан (одоо ч амьдарч байна). / Тэр 2022 оноос хойш энд ажиллаж байна. / Чи дуусгасан уу?",
+    "en": "Your colleague says, 'I've worked here for two years. I've known my manager since 2024. I haven't finished today's task yet.' Identify duration, starting point and unfinished task. Write your own example.",
+    "mn": "Хугацаа, эхлэх цэг, хараахан дуусаагүй ажлыг ялга. Өөрийн нэг жишээг for, since эсвэл yet ашиглан бич."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-passives",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • English is spoken all over the world.\n   • The window was broken yesterday.\n   • These shoes aren't made in China.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Active and passive”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Англи хэлээр дэлхий даяар ярьдаг. / Цонх өчигдөр хагарсан. / Эдгээр гутал Хятадад хийгдээгүй.",
+    "en": "A shop displays local products: 'The bread is made here. The bags were produced in Mongolia.' Describe one product without naming the maker.",
+    "mn": "Дэлгүүрийн бүтээгдэхүүнээс нэгийг үйлдвэрлэгчийг нэрлэхгүйгээр passive хэлбэрээр тодорхойл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-past-perfect",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I had already eaten when he called.\n   • She hadn't seen the film before.\n   • Had they left when you arrived?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “What is it?”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Тэр залгахад би аль хэдийн идчихсэн байсан. / Тэр энэ киног өмнө нь үзээгүй байсан. / Та очоход тэд явчихсан байсан уу?",
+    "en": "I arrived at the station, but the train had already left. Which event happened first? Write a two-event story about another missed appointment.",
+    "mn": "Буудалд ирэхээс өмнө галт тэрэг хөдөлжээ. Аль үйл явдал эхэлж болсныг ялга. Өөр хоцролтын хоёр үйл явдлыг бич."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-verb-patterns",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • I enjoy reading in bed.\n   • We decided to take a taxi.\n   • She wants to be a doctor.\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “Verb + to + verb”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Би орон дээрээ ном унших дуртай. / Бид таксиар явахаар шийдсэн. / Тэр эмч болохыг хүсдэг.",
+    "en": "A friend says, 'I enjoy cooking, but I want to learn to bake.' Complete: I enjoy ___; I hope to ___; I don't mind ___. Use your real interests.",
+    "mn": "Жишээг уншаад enjoy ___, hope to ___, don't mind ___-г бодит сонирхлоороо гүйцээ."
+  },
+  {
+    "course": "general-a2",
+    "unit": "a2-second-conditional",
+    "lesson": "rule",
+    "heading": "Warm-up",
+    "old_en": "Two minutes, before you read the explanation.\n\n1. Read these sentences from the unit:\n   • If I had more time, I would learn Korean.\n   • She would be happier if she lived near the sea.\n   • What would you do if you lost your phone?\n2. What do they have in common? Underline the words or endings you think carry the rule.\n3. Write one guess in your own words: “The idea”. Then read the explanation and check your guess.\n4. Change one of the sentences so that it is true for you.",
+    "old_mn": "Тайлбарыг уншихаасаа өмнө 2 минут: өгүүлбэрүүдийг уншаад ижил зүйлийг ол, дүрмийг өөрийнхөөрөө таамагла, дараа нь нэг өгүүлбэрийг өөртөө тохируулан өөрчил.\nОрчуулга: Надад илүү цаг байсан бол би солонгос хэл сурна. / Тэр далайн ойр амьдарсан бол илүү аз жаргалтай байх байсан. / Утсаа гээчихвэл юу хийх вэ?",
+    "en": "If you had a free month, what would you do? I'd travel around Mongolia if I had enough money. Give a reason for your imagined choice.",
+    "mn": "Хэрэв бүтэн сар чөлөөтэй бол юу хийхээ would ашиглан хэлж, сонголтынхоо шалтгааныг тайлбарла."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-animals_nature",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “animals and nature”. Stop after 60 seconds.\n2. Now look at these words from the unit: beetle, butterfly, camel, cave, creature, desert. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You're planning a walk outside the city. Name three things you might see in nature and describe one animal's habitat.",
+    "mn": "Хотоос гадуур алхах төлөвлөгөөтэй. Байгальд харах гурван зүйлийг нэрлээд нэг амьтны амьдрах орчныг дүрсэл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-body_health",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “the body and health”. Stop after 60 seconds.\n2. Now look at these words from the unit: appointment, chemist, cough, cut, elbow, exercise. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A friend calls in sick: 'I've got a sore throat and I feel tired.' Practise describing a symptom clearly and asking how they are feeling.",
+    "mn": "Найз өвдсөн гэж утсаар мэдэгдэв. Зовиурыг тодорхой хэлэх, биеийн байдлыг асуух яриа давт."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-food_kitchen",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “food and the kitchen”. Stop after 60 seconds.\n2. Now look at these words from the unit: bill, biscuit, butter, cereal, chopsticks, cookie. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A guest is coming for dinner. Choose a dish and name three ingredients, then describe two preparation steps in English.",
+    "mn": "Зочин оройн хоолонд ирнэ. Нэг хоол сонгож гурван орц нэрлээд бэлтгэх хоёр алхмыг хэл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-home_objects",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “things at home”. Stop after 60 seconds.\n2. Now look at these words from the unit: apartment, brush, comb, convenient, cushion, diary. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A neighbour wants to borrow something to fix a shelf. Name three useful household objects and explain what one is used for.",
+    "mn": "Хөрш тавиур засах зүйл зээлэхийг хүсэв. Гэр ахуйн гурван зүйл, нэгийнх нь зориулалтыг хэл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-school_study",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “school and study”. Stop after 60 seconds.\n2. Now look at these words from the unit: backpack, bin, club, flag, geography, glue. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You're preparing for an exam. Name three study activities and explain which one helps you remember new words.",
+    "mn": "Шалгалтад бэлдэхдээ гурван суралцах үйлдлийг нэрлээд аль нь шинэ үг цээжлэхэд тустайг тайлбарла."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-sport_leisure",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “sport, music and leisure”. Stop after 60 seconds.\n2. Now look at these words from the unit: amazing, board game, camping, cartoon, championship, chess. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Two friends want a weekend activity. Suggest one indoor and one outdoor activity, and explain what equipment you need.",
+    "mn": "Амралтын өдрөөр дотор, гадаа хийх нэг нэг үйл ажиллагаа санал болгож хэрэгтэй хэрэгслийг хэл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-clothes_materials",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “clothes and materials”. Stop after 60 seconds.\n2. Now look at these words from the unit: belt, bracelet, costume, crown, glove, metal. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You're choosing a jacket for a rainy day. Compare two materials or styles and explain which would suit the weather.",
+    "mn": "Бороотой өдөр өмсөх хүрэм сонгохдоо хоёр материал эсвэл загварыг харьцуулж сонголтоо тайлбарла."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-places_travel",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “places and travel”. Stop after 60 seconds.\n2. Now look at these words from the unit: abroad, arrive, bicycle, book, cancel, corner. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "You're booking a short trip. Ask about a ticket, accommodation and transport. Describe two places you would like to visit.",
+    "mn": "Богино аялал захиалахдаа тасалбар, байр, унааны талаар асуугаад очихыг хүссэн хоёр газраа дүрсэл."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-work_jobs",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “work and jobs”. Stop after 60 seconds.\n2. Now look at these words from the unit: actor, apply, artist, astronaut, boss, business. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A friend starts a part-time job. Ask about their shift and duties, then describe one skill that would help them.",
+    "mn": "Найз цагийн ажилд оржээ. Ээлж, үүргийг асууж хэрэгтэй нэг чадварыг тайлбарла."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-time_dates",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “time and dates”. Stop after 60 seconds.\n2. Now look at these words from the unit: ago, calendar, century, future, hour, later. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "Your next appointment is on Tuesday at 3:15. You need to move it to Thursday. Write a short message asking to change the date and time.",
+    "mn": "Мягмар 3:15-ын уулзалтыг пүрэв рүү шилжүүлэх шаардлагатай. Огноо, цаг солих богино мессеж бич."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-shopping_tech_misc",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “shopping, technology and useful words”. Stop after 60 seconds.\n2. Now look at these words from the unit: app, bargain, battery, change, charge, cheap. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A new phone charger doesn't fit your device. Explain the problem to a shop assistant and ask for a replacement or refund.",
+    "mn": "Шинэ цэнэглэгч төхөөрөмжид тохирохгүй байна. Асуудлаа тайлбарлаад солих эсвэл буцаан олголт хүс."
+  },
+  {
+    "course": "general-a2",
+    "unit": "vocab-people_describing",
+    "lesson": "words",
+    "heading": "Warm-up",
+    "old_en": "One minute, before you open the word list.\n\n1. Write every English word you already know about “describing people and feelings”. Stop after 60 seconds.\n2. Now look at these words from the unit: alone, bored, confident, curly, excited, friendly. Mark each one ✓ (I know it) or ? (not sure).\n3. Choose the two words you most want to be able to use this week.",
+    "old_mn": "Үгсийн жагсаалтыг нээхээсээ өмнө 1 минут: сэдвээр мэдэх үгээ бич, дараа нь жагсаалтын үгсийг ✓ эсвэл ? гэж тэмдэглэ.",
+    "en": "A friend asks you to describe a person they haven't met. Give one physical detail, two personality traits and one example of a trait.",
+    "mn": "Уулзаж байгаагүй хүнийг танилцуулахдаа гадаад төрх, хоёр зан чанар, нэг бодит жишээг хэл."
   }
 ]
