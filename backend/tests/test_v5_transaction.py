@@ -3,8 +3,6 @@ import copy
 import json
 from pathlib import Path
 
-from sqlalchemy import select
-
 from app.models import Course, Module, Lesson, LessonContent, Exercise, Question, IeltsTest, IeltsAudio, ExerciseAudio, SpeechClip
 from app.models.enums import Track, CEFRLevel, Skill, LessonType, ContentBlockType, ExerciseType, QuestionType
 from app.seed import v5_apply
@@ -64,8 +62,8 @@ def test_v5_content_upgrade_is_atomic_and_preserves_audio(db):
         tests.append(t)
     db.commit()
     before=v5_apply.fingerprints(db)
-    ids={k:[q.id for q in v.questions] for k,v in exercises.items()}
-    keys={k:[copy.deepcopy(q.correct_answer) for q in v.questions] for k,v in exercises.items()}
+    ids={k:{q.order_index:q.id for q in v.questions} for k,v in exercises.items()}
+    keys={k:{q.id:copy.deepcopy(q.correct_answer) for q in v.questions} for k,v in exercises.items()}
     db.commit()
 
     v5_apply.run(apply=False)
@@ -80,8 +78,8 @@ def test_v5_content_upgrade_is_atomic_and_preserves_audio(db):
     assert all(b.body_en==s["en"] for b,s in blocks)
     assert all(b.data["v5_review_en"]==s["note_en"] and b.data["collapsed"] for b,s in blocks if "note_en" in s)
     for k,v in exercises.items():
-        assert [q.id for q in v.questions]==ids[k]
-        assert [q.correct_answer for q in v.questions]==keys[k]
+        assert {q.order_index:q.id for q in v.questions}==ids[k]
+        assert {q.id:q.correct_answer for q in v.questions}==keys[k]
     assert all(t.content["parts"][0]["questions"][0]["prompt"]=="Name: Daniel ______" for t in tests)
     db.commit()
     v5_apply.run(apply=True)  # repeat must be a no-op
