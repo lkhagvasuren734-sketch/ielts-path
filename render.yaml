@@ -24,12 +24,14 @@ services:
       - key: ENVIRONMENT
         value: staging
       # Payments: set PAYMENT_PROVIDER to "qpay" and fill the QPAY_* values from your QPay merchant account
+      # in the Render dashboard. They are "sync: false" so that a Blueprint sync never switches live payments off.
+      # Unset, the API defaults to: disabled, sandbox, https://merchant-sandbox.qpay.mn
       - key: PAYMENT_PROVIDER
-        value: disabled
+        sync: false
       - key: PAYMENT_SANDBOX
-        value: "true"
+        sync: false
       - key: QPAY_BASE_URL
-        value: https://merchant-sandbox.qpay.mn
+        sync: false
       - key: QPAY_USERNAME
         sync: false
       - key: QPAY_PASSWORD
