@@ -28,7 +28,7 @@ def check():
         except ValueError: pass
         else: raise AssertionError("audio-bearing exercise was accepted")
         total+=len(questions)
-    assert total==58
+    assert total==62
     specs=json.loads((ROOT/"backend/app/seed/v5_pilot_blocks.json").read_text())
     keys=[(s["course"],s["unit"],s["lesson"],s["heading"]) for s in specs]
     assert len(keys)==len(set(keys))

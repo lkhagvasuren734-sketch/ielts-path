@@ -76,6 +76,20 @@
         "new": "Owen has been recording his running times in a diary.",
         "key": "a",
         "explanation": "True: The last sentence says he keeps a diary to record his times."
+      },
+      {
+        "order": 9,
+        "old": "John has run a marathon before.",
+        "new": "Owen's wife has run a marathon herself.",
+        "key": "c",
+        "explanation": "Not Given: She cooks healthy meals for Owen, but her own running is not mentioned."
+      },
+      {
+        "order": 10,
+        "old": "John's sister has been cycling beside him.",
+        "new": "Owen has found it hard to stay motivated on rainy mornings.",
+        "key": "a",
+        "explanation": "True: He says the hardest part has been staying motivated on rainy mornings."
       }
     ]
   },
@@ -141,6 +155,13 @@
         "new": "They are planning to stay in a hotel.",
         "key": "c",
         "explanation": "Not Given: Accommodation is not discussed."
+      },
+      {
+        "order": 10,
+        "old": "Ben and his wife have asked the same questions every year.",
+        "new": "Jake agrees to pack the maps.",
+        "key": "a",
+        "explanation": "True: His wife says 'You'll pack the maps, won't you?' and he answers 'Of course.'"
       }
     ]
   },
@@ -451,6 +472,13 @@
         "new": "The speakers judge the wallet by its usefulness to the recipient, not only its appearance.",
         "key": "a",
         "explanation": "True: Although Ruby likes its appearance, she asks whether the recipient would use it."
+      },
+      {
+        "order": 9,
+        "old": "The gift was for Ben's birthday.",
+        "new": "The notebook cost less than the leather wallet.",
+        "key": "c",
+        "explanation": "Not Given: The wallet is rejected because it might not be used; no prices are mentioned."
       },
       {
         "order": 10,
