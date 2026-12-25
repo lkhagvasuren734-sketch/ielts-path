@@ -36,7 +36,13 @@ def _check(entry: dict) -> None:
 
 
 def matches(row, entry: dict) -> bool:
-    """True when every field still has its reviewed old wording or already has the new one."""
+    """True when every field still has its reviewed old wording or already has the new one.
+
+    A unit's objectives were generated from its headings, so their later lines differ between databases. Such an entry
+    names the first generated line, and that line is enough to know nobody has edited the block by hand.
+    """
+    if "generated" in entry and (row.body_en or "").split("\n")[0] == entry["generated"]:
+        return True
     return all(getattr(row, name) in (change["old"], change["new"]) for name, change in entry["changes"].items())
 
 
