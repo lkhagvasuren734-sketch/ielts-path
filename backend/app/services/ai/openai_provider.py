@@ -84,8 +84,7 @@ Speaking part: {task.part}
 Speaking time: {task.duration_seconds or 'unknown'} seconds.
 
 The answer was captured by the browser's speech recognition, so you only see a transcript. Missing
-punctuation and odd words may be recognition errors rather than the learner's. For pronunciation, judge
-only what the transcript suggests, keep that band conservative, and say in its comment that it is based on a transcript.
+punctuation and odd words may be recognition errors rather than the learner's. Do not judge pronunciation from the transcript alone: omit the pronunciation criterion and explain in the summary that acoustic pronunciation and fluency cannot be assessed. The estimate is provisional and text-based; do not penalise recogniser errors.
 
 <question>
 {task.prompt}

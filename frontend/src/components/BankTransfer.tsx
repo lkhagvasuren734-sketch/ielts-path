@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "@/lib/api";
+import { formatDate } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 
 export type BankPayment = {
@@ -113,7 +114,7 @@ export function BankTransfer({ planCode, upgrade = false, resumeId, onPaid }: { 
       ) : (
         <div className="flex flex-wrap items-center gap-3">
           <button className="btn-accent" onClick={sent} disabled={busy}>{mn ? "Би шилжүүлсэн" : "I've sent the money"}</button>
-          {p.expires_at && <span className="text-xs text-slate-500">{mn ? "Хүчинтэй хугацаа" : "Valid until"} {new Date(p.expires_at).toLocaleString(mn ? "mn-MN" : "en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>}
+          {p.expires_at && <span className="text-xs text-slate-500">{mn ? "Хүчинтэй хугацаа" : "Valid until"} {formatDate(p.expires_at, lang, { time: true })}</span>}
         </div>
       )}
     </div>

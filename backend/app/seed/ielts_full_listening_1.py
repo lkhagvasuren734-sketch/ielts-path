@@ -121,7 +121,7 @@ PARTS = [
      "instructions": "Questions 1-10: Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer.",
      "instructions_mn": "1-10: Бүртгэлийн маягтыг бөглөнө үү. Хариулт бүрт НЭГ ҮГ ба/эсвэл ТОО бичнэ.",
      "questions": [
-         gap(0, "Surname: Hargreaves — Name: Daniel ______", ["hargreaves"], "Spelled out letter by letter."),
+         gap(0, "Name: Daniel ______", ["hargreaves"], "Spelled out letter by letter."),
          gap(0, "Mobile number: 07700 ______", ["912 463", "912463", "912-463"], "Digits read back by the receptionist."),
          gap(0, "Course chosen: ______ cooking", ["thai"], "He first mentions Indian but chooses Thai."),
          gap(0, "Day of the class: ______", ["sunday"], "Saturday is rejected because he works."),

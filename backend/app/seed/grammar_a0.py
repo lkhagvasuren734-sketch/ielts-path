@@ -3,10 +3,11 @@
 DATA = {
     "a0-hello-be": [
         ("What is 'be'?",
-         "Be is the most important verb in English. We use it to say who we are, what we are like and where we are.\n"
-         "I am Ben. She is a doctor. We are students. It is cold.\nEnglish needs a verb in every sentence, so we always say am, is or are.",
-         "be нь англи хэлний хамгийн чухал үйл үг. Бид хэн болох, ямар байх, хаана байхаа хэлэхэд хэрэглэнэ. Монголоор «Би Бен» гэхэд үйл үг шаардлагагүй, харин англиар өгүүлбэр бүрд "
-         "үйл үг заавал байх ёстой тул am, is, are хэрэглэнэ."),
+         "We use be to say who we are, what we are like and where we are.\n"
+         "I am Ben. She is a doctor. We are students. It is cold.\n"
+         "In sentences like these, use am, is or are. Other verbs can make a sentence too: I work. I study.",
+         "Be үйл үгийг хэн болох, ямар шинжтэй байх, хаана байгаагаа хэлэхэд хэрэглэнэ. Монголоор «Би Бен» гэдэг бол англиар «I am Ben» гэж am-ыг хэрэглэнэ. "
+         "Харин I work, I study зэрэг өөр үйл үгтэй одоо цагийн энгийн өгүүлбэрт am, is, are нэмэхгүй."),
         ("am, is, are: which one?",
          "I → am\nhe / she / it → is\nyou / we / they → are\nExamples: I am happy. He is tall. They are friends.\n"
          "One person or thing (he, she, it): is. More than one (we, they): are. You always takes are.",

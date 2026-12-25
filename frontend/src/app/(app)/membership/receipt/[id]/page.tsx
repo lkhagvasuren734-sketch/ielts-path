@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import { formatDate } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 
 type R = { receipt_number: string; amount_mnt: number; description: string; period_start: string | null; period_end: string | null;
@@ -16,7 +17,7 @@ export default function ReceiptPage() {
   const [r, setR] = useState<R | null>(null);
   useEffect(() => { api.get<R>(`/billing/receipts/${id}`).then(setR); }, [id]);
   if (!r) return <Spinner />;
-  const d = (x: string | null) => (x ? new Date(x).toLocaleDateString(mn ? "mn-MN" : "en-GB", { dateStyle: "long" }) : "—");
+  const d = (x: string | null) => (x ? formatDate(x, lang) : "—");
   const rows: [string, string][] = [
     [mn ? "Баримтын дугаар" : "Receipt number", r.receipt_number],
     [mn ? "Огноо" : "Date", d(r.issued_at)],

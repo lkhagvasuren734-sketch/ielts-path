@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatDate } from "@/lib/dates";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { FeedbackPanel, type Submission } from "./FeedbackPanel";
@@ -23,7 +24,7 @@ export function SubmissionHistory({ kind }: { kind: "writing" | "speaking" }) {
           <li key={s.id} className="card p-4">
             <button className="flex w-full items-start justify-between gap-3 text-left" onClick={() => setOpen(open === s.id ? null : s.id)}>
               <span className="min-w-0">
-                <span className="block text-xs text-slate-500">{new Date(s.created_at).toLocaleString(mn ? "mn-MN" : "en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
+                <span className="block text-xs text-slate-500">{formatDate(s.created_at, lang, { time: true })}</span>
                 <span className="line-clamp-1 block font-medium text-slate-800">{s.prompt}</span>
               </span>
               <span className="shrink-0 text-right">

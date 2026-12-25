@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session, defer
 
 from app.core.errors import AppError, not_found
 from app.models import IeltsAudio, IeltsTest, IeltsTestAttempt, User
-from app.services import grading
+from app.services import answer_diagnosis, grading, text_notes
 from app.services.activity import record_activity
 from app.services.writing_benchmark import data_report, structure_report
 from app.services.writing_rubric import score_writing
@@ -18,6 +18,16 @@ TYPE_LABEL = {
     "mcq": ("Multiple choice", "Олон сонголттой"), "tfng": ("True / False / Not Given", "Үнэн / Худал / Дурдаагүй"),
     "ynng": ("Yes / No / Not Given", "Тийм / Үгүй / Дурдаагүй"), "matching": ("Matching", "Тааруулах"),
     "multi": ("Choose two answers", "Хоёр хариулт сонгох"),
+}
+# One thing to do next time for each question type. IELTS pages are in English for everyone.
+TYPE_ADVICE = {
+    "gap_fill": "Before you read or listen, decide what each gap needs: a name, a number, a noun, a verb. Afterwards check the spelling and the plural -s.",
+    "short": "Underline the question word (who, when, how many) and answer only that. Keep to the word limit.",
+    "mcq": "For each option you reject, name the word that makes it wrong. If you can't, look again before you move on.",
+    "tfng": "Find the sentence that proves your answer. Same meaning is True, opposite meaning is False, no such sentence is Not Given.",
+    "ynng": "Look for what the writer thinks, not for the facts. If the writer gives no opinion on it, the answer is Not Given.",
+    "matching": "Read for the idea of the whole paragraph or speaker. A word that appears in both places is often there to mislead you.",
+    "multi": "Test every option against the text or recording, then choose two. Don't stop when the first one fits.",
 }
 # Approximate raw-score -> band conversion for a 40-question test (Academic Reading / Listening). Estimates only.
 _LISTENING = [(39, 9), (37, 8.5), (35, 8), (32, 7.5), (30, 7), (26, 6.5), (23, 6), (18, 5.5), (16, 5), (13, 4.5), (10, 4), (7, 3.5), (5, 3), (3, 2.5)]
@@ -136,8 +146,18 @@ def _shown(q: dict, value: str | None) -> str | None:
     return value
 
 
+def _diagnose(q: dict, given: str, correct: str, recording: bool) -> dict | None:
+    if q["type"] in ("tfng", "ynng"):
+        return (answer_diagnosis.diagnose_not_given(_shown(q, given), _shown(q, correct), recording) if given.strip()
+                else answer_diagnosis.diagnose("", [correct]))
+    if q["type"] in KEYED or q["type"] == "multi":
+        return None if given.strip() else answer_diagnosis.diagnose("", [correct])
+    return answer_diagnosis.diagnose(given, (q.get("answer") or {}).get("accepted", []), q.get("prompt", ""))
+
+
 def _grade_objective(test: IeltsTest, answers: dict[str, str]) -> dict:
     questions, per_part, per_type, multi_seen = [], [], {}, {}
+    kinds: list[str | None] = []
     correct_total = total = 0
     for pi, p in enumerate(test.content["parts"]):
         pc = pt = 0
@@ -156,15 +176,18 @@ def _grade_objective(test: IeltsTest, answers: dict[str, str]) -> dict:
             ans = q.get("answer") or {}
             correct = (ans.get("key") if q["type"] in KEYED
                        else ", ".join(ans.get("keys", [])) if q["type"] == "multi" else (ans.get("accepted") or [""])[0])
-            questions.append({"n": q["n"], "part": pi, "type": q["type"], "prompt": q["prompt"], "your_answer": _shown(q, given) if given else None,
+            diagnosis = None if ok else _diagnose(q, given, str(correct), bool(p.get("transcript")))
+            kinds += [] if ok else [(diagnosis or {}).get("kind")]
+            questions.append({"diagnosis": diagnosis, "n": q["n"], "part": pi, "type": q["type"], "prompt": q["prompt"], "your_answer": _shown(q, given) if given else None,
                               "correct_answer": _shown(q, str(correct)), "is_correct": ok, "explanation": q.get("explanation"),
                               "explanation_mn": q.get("explanation_mn")})
         per_part.append({"title": p.get("title"), "correct": pc, "total": pt})
         correct_total += pc
         total += pt
-    types = [{"type": k, "label": TYPE_LABEL.get(k, (k, k))[0], "label_mn": TYPE_LABEL.get(k, (k, k))[1], "correct": v[0], "total": v[1]}
+    types = [{"type": k, "label": TYPE_LABEL.get(k, (k, k))[0], "label_mn": TYPE_LABEL.get(k, (k, k))[1], "correct": v[0], "total": v[1],
+              "advice": TYPE_ADVICE.get(k)}
              for k, v in per_type.items()]
-    return {"raw": correct_total, "total": total, "parts": per_part, "types": types, "questions": questions,
+    return {"raw": correct_total, "total": total, "parts": per_part, "types": types, "questions": questions, "focus": answer_diagnosis.focus(kinds),
             "percent": round(100 * correct_total / total) if total else 0}
 
 
@@ -205,7 +228,8 @@ def _assess_text(text: str, prompt: str, min_words: int, speaking: bool) -> dict
     weak = sorted(((c.get(k, 0), k) for k in ("task", "cohesion", "vocabulary", "grammar")))[:2]
     tips = [{"en": TIPS[k][0], "mn": TIPS[k][1]} for v, k in weak if v < 70]
     tips += [{"en": FLAG_TXT[f][0], "mn": FLAG_TXT[f][1]} for f in flags if f in FLAG_TXT]
-    return {"band": overall, "bands": bands, "words": r["word_count"], "flags": flags, "tips": tips, "linkers": r.get("linkers_used", [])}
+    own = text_notes.notes(text, prompt=prompt, min_words=min_words, speaking=speaking)
+    return {"band": overall, "bands": bands, "words": r["word_count"], "flags": flags, "tips": tips, "notes": own, "linkers": r.get("linkers_used", [])}
 
 
 def _benchmark(a: dict, text: str, part: dict) -> None:

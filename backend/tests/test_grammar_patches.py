@@ -35,3 +35,12 @@ def test_every_a0_to_b1_grammar_unit_has_a_full_explanation(seeded, db):
                     and m.slug not in PATCHES:
                 missing.append(m.slug)
     assert not missing, missing
+
+
+def test_be_explanation_does_not_require_be_with_every_verb():
+    for slug in ("a0-hello-be", "be-and-basic-sentences"):
+        heading, english, mongolian = PATCHES[slug]()[0]
+        assert heading == "What is 'be'?"
+        assert "I work. I study." in english
+        assert "we always say am, is or are" not in english
+        assert "am, is, are нэмэхгүй" in mongolian

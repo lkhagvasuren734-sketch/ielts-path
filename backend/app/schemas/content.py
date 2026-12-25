@@ -116,6 +116,7 @@ class LessonDetail(ORMModel):
     pass_score: int
     module_id: uuid.UUID
     module_title: str
+    module_title_mn: str | None = None
     course_slug: str
     content_blocks: list[ContentBlockOut]
     exercises: list[ExercisePublic]

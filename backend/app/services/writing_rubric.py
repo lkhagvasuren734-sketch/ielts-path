@@ -67,10 +67,10 @@ def _ngrams(words: list[str], n: int) -> list[tuple]:
     return [tuple(words[i:i + n]) for i in range(len(words) - n + 1)]
 
 
-def check_relevance(text: str, prompt: str | None) -> dict | None:
+def check_relevance(text: str, prompt: str | None, min_topic_words: int = 3) -> dict | None:
     """Share of the prompt's topic words that the answer uses. None when the prompt has too few topic words to judge."""
     kw = _keywords(prompt or "")
-    if len(kw) < 3:
+    if len(kw) < min_topic_words:
         return None
     used = {_stem(w) for w in re.findall(r"[A-Za-z][A-Za-z'-]+", text)}
     hits = sorted(k for k in kw if k in used or any(u.startswith(k) or k.startswith(u) for u in used if len(u) >= 5))
@@ -108,7 +108,9 @@ def check_repetition(text: str, prompt: str | None) -> dict:
             "effective_words": effective}
 
 
-def score_writing(text: str, min_words: int | None = None, required: str | None = None, prompt: str | None = None) -> dict:
+def score_writing(text: str, min_words: int | None = None, required: str | None = None, prompt: str | None = None,
+                  min_topic_words: int = 3) -> dict:
+    """`min_topic_words`: a prompt with fewer topic words than this is not used to judge whether the answer is on topic."""
     words = re.findall(r"[A-Za-z']+", text)
     n = len(words)
     lower = [w.lower() for w in words]
@@ -117,7 +119,7 @@ def score_writing(text: str, min_words: int | None = None, required: str | None 
     text_l = " " + text.lower() + " "
 
     rep = check_repetition(text, prompt)
-    rel = check_relevance(text, prompt)
+    rel = check_relevance(text, prompt, min_topic_words)
     # Task completion: proportion of the required length (capped), plus required item. Repeated sentences and text
     # copied from the task don't count towards the length.
     task = min(1.0, rep["effective_words"] / target)

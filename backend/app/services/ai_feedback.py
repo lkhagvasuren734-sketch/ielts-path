@@ -92,7 +92,14 @@ def _payload(data, kind: str) -> dict:
     out["estimated_band"] = round_band(out["estimated_band"])
     for c in out["criteria"]:
         c["band"] = round_band(c["band"])
-    out.update(method="ai", kind=kind, disclaimer_en=DISCLAIMER_EN, disclaimer_mn=DISCLAIMER_MN)
+    if kind == "speaking":
+        # The provider receives a transcript, not a recording; no acoustic pronunciation rating.
+        out["criteria"] = [c for c in out["criteria"] if c.get("name") != "pronunciation"]
+        en = "Provisional transcript-based estimate for practice only. Pronunciation and acoustic fluency cannot be assessed from text. Not an official IELTS score."
+        mn = "Зөвхөн бичвэрт тулгуурласан дадлагын урьдчилсан үнэлгээ. Дуудлага, ярианы бодит хэмнэлийг бичвэрээс үнэлэх боломжгүй. Албан ёсны IELTS оноо биш."
+    else:
+        en, mn = DISCLAIMER_EN, DISCLAIMER_MN
+    out.update(method="ai", kind=kind, disclaimer_en=en, disclaimer_mn=mn)
     return out
 
 

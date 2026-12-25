@@ -80,7 +80,7 @@ export interface ExercisePublic {
 export interface LessonDetail {
   id: string; slug: string; title: string; title_mn: string | null; summary: string | null; summary_mn: string | null;
   lesson_type: string; skill: Skill; estimated_minutes: number; pass_score: number; module_id: string;
-  module_title: string; course_slug: string; content_blocks: ContentBlock[]; exercises: ExercisePublic[];
+  module_title: string; module_title_mn?: string | null; course_slug: string; content_blocks: ContentBlock[]; exercises: ExercisePublic[];
   status: ProgressStatus; best_score: string | null; previous_lesson_id: string | null; next_lesson_id: string | null;
 }
 
@@ -89,8 +89,12 @@ export interface QuestionResult {
   explanation_en: string | null; explanation_mn: string | null; submission_id: string | null; feedback_status: string | null;
   feedback?: AnswerFeedback | null;
 }
+export interface Bilingual { kind?: string; en: string; mn: string | null }
+/** A note on the student's own text (backend: services/text_notes.py). */
+export interface TextNote extends Bilingual { kind: string; tone: "fix" | "good" | "tip"; quote: string | null; better: string | null; count: number; again?: boolean }
+export interface RepeatedMistake { tag: string; count: number; title: string; title_mn: string | null; lesson_id: string | null }
 export interface AnswerFeedback {
-  mistake_en: string; mistake_mn: string | null; explanation_en: string | null; explanation_mn: string | null; rule_heading: string | null;
+  mistake_en: string; mistake_mn: string | null; diagnosis?: Bilingual | null; explanation_en: string | null; explanation_mn: string | null; rule_heading: string | null;
   example: { en: string; mn: string | null } | null;
   practice: { question_id: string; prompt: string; question_type: string; options: { key: string; text: string }[] | null } | null;
 }
@@ -98,7 +102,7 @@ export interface AnswerFeedback {
 export interface ExerciseResult {
   exercise_id: string; correct: number; total_objective: number; score: string | null; results: QuestionResult[];
   lesson_status: ProgressStatus; lesson_score: string | null; lesson_completed_now: boolean; level_up?: string | null; exam_result_id?: string | null;
-  needs_extra_practice: boolean; next_lesson_id: string | null;
+  needs_extra_practice: boolean; next_lesson_id: string | null; focus?: Bilingual | null; improvement?: Bilingual | null;
 }
 
 export interface ExamSection { score: number; correct?: number; total?: number; words?: number; min_words?: number | null; flags?: string[]; weight?: number; passed: boolean; strong: boolean }

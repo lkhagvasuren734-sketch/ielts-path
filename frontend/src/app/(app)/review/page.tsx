@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ErrorNote, PageHeader, Spinner } from "@/components/ui";
+import { LoadError, MemberGate, PageHeader, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import type { Bilingual, RepeatedMistake } from "@/lib/types";
 
 type Item = { answer_id: string; question_id: string; question_type: string; prompt: string; prompt_mn: string | null;
   options: { key: string; text: string }[] | null; grammar_tag: string | null; your_answer: string | null };
-type Res = { is_correct: boolean; correct_answer: string | null; explanation_en: string | null; explanation_mn: string | null };
+type Res = { is_correct: boolean; correct_answer: string | null; explanation_en: string | null; explanation_mn: string | null; diagnosis?: Bilingual | null };
 
 function MistakeCard({ item, onDone }: { item: Item; onDone: () => void }) {
   const { lang } = useI18n();
@@ -39,6 +40,7 @@ function MistakeCard({ item, onDone }: { item: Item; onDone: () => void }) {
       {res ? (
         <div className={`mt-3 rounded-xl px-4 py-3 text-sm ${res.is_correct ? "bg-sage-50 text-sage-700" : "bg-red-50 text-red-800"}`}>
           <p className="font-semibold">{res.is_correct ? (mn ? "✓ Зөв! Энэ алдаа засагдлаа." : "✓ Correct! Mistake cleared.") : `✗ ${mn ? "Зөв хариулт" : "Correct answer"}: ${res.correct_answer}`}</p>
+          {res.diagnosis && <p className="mt-1 font-medium text-navy-900">{(mn && res.diagnosis.mn) || res.diagnosis.en}</p>}
           {res.explanation_en && <p className="mt-1 text-slate-700">{res.explanation_en}</p>}
           {res.explanation_mn && <p className="text-slate-500" lang="mn">{res.explanation_mn}</p>}
           <button className="btn-outline mt-2" onClick={onDone}>{mn ? "Дараах" : "Next"}</button>
@@ -51,25 +53,34 @@ function MistakeCard({ item, onDone }: { item: Item; onDone: () => void }) {
 }
 
 export default function ReviewPage() {
-  const { lang, t } = useI18n();
+  const { lang } = useI18n();
   const mn = lang === "mn";
-  const [data, setData] = useState<{ items: Item[]; repeated: { tag: string; count: number }[] } | null>(null);
+  const [data, setData] = useState<{ items: Item[]; repeated: RepeatedMistake[] } | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const load = () => { api.get<typeof data>("/review/mistakes").then(setData).catch(setError); };
   useEffect(load, []);
-  if (error) return (
-    <div className="mx-auto max-w-lg space-y-4 text-center">
-      <ErrorNote message={(mn && error.messageMn) || error.message} />
-      {error.code === "subscription_required" && <Link href="/membership" className="btn-accent">{t("trial.subscribe")}</Link>}
-    </div>
-  );
+  if (error?.code === "subscription_required") {
+    return (
+      <div>
+        <PageHeader title={mn ? "Алдаагаа засах" : "Mistake review"} />
+        <MemberGate text={mn ? "Алдсан асуултуудаа цуглуулж, бүрэн ойлготлоо дахин хариулна. Гишүүн болмогц нээгдэнэ." : "The questions you got wrong are collected here so you can answer them again until they stick. It opens with a membership."} />
+      </div>
+    );
+  }
+  if (error) return <LoadError onRetry={() => { setError(null); load(); }} />;
   if (!data) return <Spinner />;
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader title={mn ? "Алдаагаа засах" : "Mistake review"} subtitle={mn ? "Өмнө нь алдсан асуултуудаа дахин хариулж бэхжүүлээрэй." : "Answer the questions you got wrong before, until they stick."} />
       {data.repeated.length > 0 && (
         <div className="mb-4 rounded-xl bg-amber-soft px-4 py-3 text-sm text-amber-900">
-          {mn ? "Давтагдсан алдаа" : "Repeated mistakes"}: {data.repeated.map((r) => `${r.tag.replace(/_/g, " ")} (${r.count})`).join(", ")}
+          <p className="font-semibold">{mn ? "Сүүлийн 30 хоногт хамгийн их алдсан сэдвүүд" : "Where most of your mistakes were in the last 30 days"}</p>
+          <ul className="mt-1 space-y-1">
+            {data.repeated.map((r) => (
+              <li key={r.tag}>{(mn && r.title_mn) || r.title}: {r.count}
+                {r.lesson_id && <> · <Link href={`/lesson/${r.lesson_id}`} className="font-semibold underline">{mn ? "Хичээлийг нь дахин үзэх" : "Go back to the lesson"}</Link></>}</li>
+            ))}
+          </ul>
         </div>
       )}
       {data.items.length ? (
