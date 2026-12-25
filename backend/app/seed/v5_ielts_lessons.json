@@ -1,0 +1,1063 @@
+{
+ "texts": [
+  {
+   "kind": "block",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-form-completion",
+   "type": "tip",
+   "heading": "Strategy",
+   "changes": {
+    "body_en": {
+     "old": "Read the form before you listen and predict the type of answer (a number, a name, a date). Check the word limit: 'NO MORE THAN TWO WORDS AND/OR A NUMBER'. Spelling counts.",
+     "new": "You're going to hear a student book a room by phone. Look at the form first and guess what kind of answer each gap needs: a name, a date, a price. Then you'll know what to listen for.\n\nPeople usually spell surnames, so be ready to write letter by letter. You'll also hear more than one price. Read the words beside the gap to see which one it wants.\n\nBefore you finish, check your spelling and the word limit. 'NO MORE THAN TWO WORDS AND/OR A NUMBER' means that a three-word answer is wrong, even if every word was in the recording."
+    },
+    "body_mn": {
+     "old": "Сонсохоос өмнө маягтыг уншиж, ямар төрлийн хариулт (тоо, нэр, огноо) орохыг таамагла. Үгийн хязгаарыг шалга. Үгийг зөв бичих нь чухал.",
+     "new": "Оюутан утсаар өрөө захиалахыг сонсоно. Эхлээд маягтыг хараад хоосон зай бүрд ямар хариулт орохыг таамагла: нэр, огноо, үнэ. Тэгвэл юу сонсохоо мэднэ.\n\nОвгийг ихэвчлэн үсэглэж хэлдэг тул үсэг үсгээр бичихэд бэлэн бай. Нэгээс олон үнэ сонсогдоно. Аль нь хэрэгтэйг хоосон зайны хажуугийн үгээс хар.\n\nТөгсгөлд нь зөв бичсэн эсэх, үгийн хязгаарыг шалга."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-form-completion",
+   "exercise": "Accommodation enquiry",
+   "prompt": "Surname: ___",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Novak. The student spells it: 'N-O-V-A-K'. Daria is the first name, and the form asks for the surname."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-form-completion",
+   "exercise": "Accommodation enquiry",
+   "prompt": "Room type: single room with a private ___",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Bathroom. The student asks for 'a single room with a private bathroom'. The form uses the same words here, so the word straight after private is your answer."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-form-completion",
+   "exercise": "Accommodation enquiry",
+   "prompt": "Cost per week: £___",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "185. The receptionist says '185 pounds per week'. You also hear 300 pounds, but that's the deposit."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-form-completion",
+   "exercise": "Accommodation enquiry",
+   "prompt": "Move-in date: ___ September",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "14th. The question 'When would you like to move in?' tells you that the date is coming. The month is already on the form, so you only need the number."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-form-completion",
+   "exercise": "Accommodation enquiry",
+   "prompt": "Deposit: £___",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "300. The receptionist asks for 'a deposit of 300 pounds'. The other price, 185, is the weekly rent."
+    }
+   }
+  },
+  {
+   "kind": "block",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-map-labelling",
+   "type": "tip",
+   "heading": "Strategy",
+   "changes": {
+    "body_en": {
+     "old": "Find the starting point on the map and follow directions: opposite, next to, at the end of, on your left, in the north-east corner.",
+     "new": "Before the recording starts, find the main entrance on the map. The guide is standing there. On this map the entrance is at the bottom, so the guide's left is your left too.\n\nThen follow the guide with your finger. These words move you around the building: on your left, straight ahead, in the corner, opposite, as you come in.\n\nThere are five letters but only four places, so one letter isn't used. If you miss a place, let it go and listen for the next one. You can come back and see which letters are left."
+    },
+    "body_mn": {
+     "old": "Газрын зураг дээр эхлэх цэгээ олоод чиглэлийг дага: opposite (эсрэг талд), next to (хажууд), at the end of (төгсгөлд).",
+     "new": "Бичлэг эхлэхээс өмнө газрын зургаас гол үүдийг ол. Хөтөч тэнд зогсож байгаа. Үүд нь доод талд байгаа тул хөтчийн зүүн тал чиний зүүн тал мөн.\n\nДараа нь хөтчийг хуруугаараа дага. Чиглэл заах үгс: on your left, straight ahead, in the corner, opposite, as you come in.\n\nТаван үсэг, дөрвөн газар байгаа тул нэг үсэг илүүднэ. Нэгийг алдвал орхиод дараагийнхыг сонс."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-map-labelling",
+   "exercise": "Museum tour",
+   "prompt": "Gift shop",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "A. The guide says 'On your left, just inside the door'. From the entrance at the bottom of the map, the room on the left is A."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-map-labelling",
+   "exercise": "Museum tour",
+   "prompt": "Dinosaur hall",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "B. You 'walk straight ahead to the centre of the building'. B is the only letter in the middle."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-map-labelling",
+   "exercise": "Museum tour",
+   "prompt": "Café",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "D. It's 'in the top right-hand corner'. If you chose C, check left and right again."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-map-labelling",
+   "exercise": "Museum tour",
+   "prompt": "Children's area",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "C. The guide gives two clues: it's 'opposite the café', and it's 'in the top left-hand corner'. If you had already found the café, the first clue was enough."
+    }
+   }
+  },
+  {
+   "kind": "block",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-academic-discussion",
+   "type": "tip",
+   "heading": "Strategy",
+   "changes": {
+    "body_en": {
+     "old": "Section 3 is a conversation between students and/or a tutor. Speakers often change their minds, so wait for the final decision before you choose. Underline the key words in each question and listen for synonyms.",
+     "new": "Two students are telling their tutor about a project. People change their minds while they plan, and these questions check whether you noticed.\n\nListen to this: 'We were going to interview teachers, but they're too busy, so we've decided to talk to parents.' You hear teachers first, but the answer is parents.\n\nThese words warn you that a plan has changed: at first, we were going to, but, so we've decided. Wait until the speaker has finished before you choose. A wrong option is often something you really did hear."
+    },
+    "body_mn": {
+     "old": "3-р хэсэг бол оюутнууд эсвэл багшийн яриа. Ярьж буй хүмүүс санаагаа өөрчлөх нь элбэг тул эцсийн шийдвэрийг сонсоод сонго. Асуулт бүрийн түлхүүр үгийг тэмдэглээд ижил утгатай үгсийг анхаар.",
+     "new": "Хоёр оюутан багшдаа төслийнхөө тухай ярьж байна. Төлөвлөж байхдаа хүн бодлоо өөрчилдөг. Асуултууд үүнийг анзаарсан эсэхийг шалгана.\n\n'We were going to interview teachers, but they're too busy, so we've decided to talk to parents.' Эхлээд teachers гэж сонсогдох ч хариулт нь parents.\n\nat first, we were going to, but, so we've decided гэсэн үгс төлөвлөгөө өөрчлөгдсөнийг хэлдэг. Ярьж дуустал нь хүлээгээд сонго."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-academic-discussion",
+   "exercise": "Planning a research project",
+   "prompt": "The students' project topic is",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Library use. Plastic waste comes first, but 'We were going to' tells you that plan was dropped. The real decision follows 'So we've decided to'."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-academic-discussion",
+   "exercise": "Planning a research project",
+   "prompt": "They will collect data mainly by",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Direct observation. The questionnaire was only the plan 'At first'. Then Tom says 'So we're going to observe students directly'."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-academic-discussion",
+   "exercise": "Planning a research project",
+   "prompt": "Their main concern is",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "The amount of time needed. The tutor asks about their 'main concern' and Anna answers 'Honestly, it's time'. Nobody mentions money or permission."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-academic-discussion",
+   "exercise": "Planning a research project",
+   "prompt": "The report is now due on the ___ of May.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "10th. You hear two dates. The deadline 'was the 3rd of May, but it's been moved to the 10th'. The word now in the question asks for the new one."
+    }
+   }
+  },
+  {
+   "kind": "block",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-notes",
+   "type": "tip",
+   "heading": "Strategy",
+   "changes": {
+    "body_en": {
+     "old": "Section 4 is a lecture with no break in the middle. The notes follow the order of the talk, and signposts like 'firstly', 'another factor' and 'to sum up' tell you where you are.",
+     "new": "A lecture is long, but it's organised, and the speaker tells you when a new point begins: firstly, another factor, however, to sum up. When you hear one of these, move your eyes to the next note.\n\nRead the notes before you listen and guess the kind of word. 'Schools keep hives to teach children about ___' needs something you can learn about, so it's a noun.\n\nThe notes put the lecture into slightly different words. Listen for the idea, then write the word you actually hear. ONE WORD ONLY means that two words are marked wrong."
+    },
+    "body_mn": {
+     "old": "4-р хэсэг нь завсарлагагүй лекц. Тэмдэглэл лекцийн дарааллаар явна. 'firstly', 'another factor', 'to sum up' зэрэг холбоос үгс аль хэсэгт явж байгааг заана.",
+     "new": "Лекц урт ч эмх цэгцтэй. Шинэ санаа эхлэхийг багш өөрөө хэлдэг: firstly, another factor, however, to sum up. Үүнийг сонсмогц дараагийн тэмдэглэл рүү шилж.\n\nСонсохоосоо өмнө тэмдэглэлийг уншаад ямар үг орохыг таамагла. 'teach children about ___' гэвэл нэр үг орно.\n\nТэмдэглэл лекцийг арай өөр үгээр бичсэн байдаг. Санааг нь сонсоод, яг сонссон үгээ бич. ONE WORD ONLY гэвэл хоёр үг буруу."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-notes",
+   "exercise": "Urban beekeeping",
+   "prompt": "City gardens offer a wide ___ of flowers.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Variety. The lecturer says 'a surprising variety of flowers'. The notes change surprising to wide, but the noun stays the same."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-notes",
+   "exercise": "Urban beekeeping",
+   "prompt": "Farms in the countryside often grow a single ___.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Crop. Listen for the contrast with the city: 'the countryside, where farms grow a single crop'. After 'a single' you need a singular noun, so crops doesn't fit."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-notes",
+   "exercise": "Urban beekeeping",
+   "prompt": "Schools keep hives to teach children about ___.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Pollination. The signal is 'Another factor is education'. Schools keep hives 'so that children can learn about pollination'."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-notes",
+   "exercise": "Urban beekeeping",
+   "prompt": "Too many hives means there is not enough ___.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Food. 'However, there are problems' introduces this part. With too many hives in one area, 'there isn't enough food'."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-notes",
+   "exercise": "Urban beekeeping",
+   "prompt": "Paris limits the number of hives on public ___.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Roofs. The lecturer says 'on public roofs'. Listen for the s at the end: the singular, roof, would be wrong here."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-booking-form",
+   "exercise": "booking a course",
+   "prompt": "Surname: ___",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Grey. The caller spells it: 'G-R-E-Y'. There is another common spelling, Gray, so write the letters you hear, not the name you know."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-booking-form",
+   "exercise": "booking a course",
+   "prompt": "Phone number: 07700 ___ 218",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "543. The full number is '07700 543 218'. The form already has the beginning and the end, so listen for the three figures in the middle."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-booking-form",
+   "exercise": "booking a course",
+   "prompt": "Course day: ___",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Wednesday. The receptionist says 'The course runs on Wednesdays'. The first d is silent in speech, so check that you wrote it."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-booking-form",
+   "exercise": "booking a course",
+   "prompt": "Start date: ___ October",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "14th. The receptionist says 'It starts on the fourteenth of October'. Listen to the end of the word: fourteenth, not fortieth."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-booking-form",
+   "exercise": "booking a course",
+   "prompt": "Length of course: ___ weeks",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "8. The clue is the verb lasts: 'it lasts for eight weeks'. The times six thirty and eight thirty are in the same sentence, but they tell you when each class starts and ends."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-1-booking-form",
+   "exercise": "booking a course",
+   "prompt": "Room number: ___",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "12. It comes near the end: 'The classes are in Room 12, on the second floor'. The floor is there to distract you."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-museum-tour",
+   "exercise": "a museum tour",
+   "prompt": "The space gallery is",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "The most popular exhibition. The guide calls it 'our most popular exhibition'. It 'was opened last year', so it can't be the oldest, and the part closed for repairs is on another floor."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-museum-tour",
+   "exercise": "a museum tour",
+   "prompt": "The flight simulator is free for",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Visitors under sixteen. The guide says it's 'free for visitors under sixteen'. Many of them may be students, but the rule is about age."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-museum-tour",
+   "exercise": "a museum tour",
+   "prompt": "Which part of the dinosaur hall is closed?",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "The fossil room. 'One section is closed for repairs' doesn't name it. You have to wait for the end of the sentence: 'so we'll skip the fossil room'."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-museum-tour",
+   "exercise": "a museum tour",
+   "prompt": "Where is the café?",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "On the top floor. The guide says 'The café is on the top floor'. The place next to the entrance is the shop, which comes in the following sentence."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-2-museum-tour",
+   "exercise": "a museum tour",
+   "prompt": "Photographs are NOT allowed in",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "The dinosaur hall. Photographs are allowed 'everywhere except the dinosaur hall'. The word except does the same job as NOT in the question."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-seminar-preparation",
+   "exercise": "preparing a presentation",
+   "prompt": "Why did they narrow their topic?",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Fifteen minutes was too short. Priya says two kinds of energy were 'too much for fifteen minutes'. The option turns the same idea round: too much to say, too little time."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-seminar-preparation",
+   "exercise": "preparing a presentation",
+   "prompt": "Why did they choose offshore wind?",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "It is growing fastest. James says it's 'growing faster than any other source', which means the same as fastest. He doesn't compare prices."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-seminar-preparation",
+   "exercise": "preparing a presentation",
+   "prompt": "What is James worried about?",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "The statistics. He says so directly: 'I'm a bit worried about the statistics'. The interview is good news. Priya calls it excellent."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-seminar-preparation",
+   "exercise": "preparing a presentation",
+   "prompt": "The tutor advises them to",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Check the dates of the figures. The advice is 'Then check the dates', because old figures may be out of date. On slides, the tutor gives the opposite advice: 'don't put too much text on them'."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-3-seminar-preparation",
+   "exercise": "preparing a presentation",
+   "prompt": "They must send the draft by ___.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Thursday. It's in the tutor's last sentence: 'please send me the draft by Thursday'. Days of the week begin with a capital letter in English."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-sleep",
+   "exercise": "a lecture on sleep",
+   "prompt": "During deep sleep the brain sorts information. This is called ___.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Consolidation. The lecturer announces the term: 'this process is called consolidation'. If you only caught the sound, build the spelling from the ending -ation."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-sleep",
+   "exercise": "a lecture on sleep",
+   "prompt": "Students who slept remembered about ___ per cent more words.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "40. They remembered 'about forty per cent more'. There is no u in forty, so writing 40 is safer."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-sleep",
+   "exercise": "a lecture on sleep",
+   "prompt": "Dreams may help to solve ___.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Problems. The lecturer says dreams 'play a role in solving problems'. The maze is only the example that follows."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-sleep",
+   "exercise": "a lecture on sleep",
+   "prompt": "Teenagers need about ___ hours of sleep.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "9. Teenagers 'need around nine hours'. About and around mean the same here."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-sleep",
+   "exercise": "a lecture on sleep",
+   "prompt": "A nap of ___ minutes can improve concentration.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "20. It's 'a short nap of twenty minutes'. The next words, about longer naps, describe the opposite effect."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-sleep",
+   "exercise": "a lecture on sleep",
+   "prompt": "Sleep is an active process that protects our ___.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Memory. The signal is 'To sum up'. Sleep is 'an active process that protects our memory', and that was the subject of the lecture from the first sentence."
+    }
+   }
+  },
+  {
+   "kind": "exercise",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "matching-headings",
+   "exercise": "Urban heat islands",
+   "changes": {
+    "instructions_en": {
+     "old": "Choose the correct heading for each paragraph.",
+     "new": "Choose the correct heading for each paragraph. There are more headings than paragraphs, so two won't be used."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "matching-headings",
+   "exercise": "Urban heat islands",
+   "prompt": "Paragraph A",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Defining a phenomenon. The paragraph tells you what the urban heat island effect is and gives its name. The nineteenth century appears only as the date when it was first documented, so a heading about cities growing doesn't fit."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "matching-headings",
+   "exercise": "Urban heat islands",
+   "prompt": "Paragraph B",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Reasons for extra heat. The first sentence says it: 'The main causes are well understood'. Causes and reasons mean the same, and dark surfaces, buildings and vehicles are the examples."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "matching-headings",
+   "exercise": "Urban heat islands",
+   "prompt": "Paragraph C",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Ways to cool cities. The key word is solutions. Cool roofs, trees and parks are three of them, and the heading covers all three."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "multiple-choice-and-sentence-completion",
+   "exercise": "The return of the night train",
+   "prompt": "Why did many night trains close before 2015?",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "They cost too much for the number of passengers. Sleeper services were 'expensive to run', because each carriage 'carries far fewer passengers than a daytime train'. The passage doesn't say that passengers were uncomfortable or that governments banned anything."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "multiple-choice-and-sentence-completion",
+   "exercise": "The return of the night train",
+   "prompt": "What is the main reason for the recent growth in demand?",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Environmental concerns. Demand 'has been driven largely by concern about the environment'. Largely means mainly. Lower prices can't be right, because in the last paragraph tickets are 'often more expensive than flights'."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "multiple-choice-and-sentence-completion",
+   "exercise": "The return of the night train",
+   "prompt": "What does the writer say about ÖBB?",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "It took over routes that another company had given up. ÖBB 'took over several routes that German rail had abandoned'. Abandoned means given up. Paris and Amsterdam are on its map, so it doesn't stay inside Austria."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "multiple-choice-and-sentence-completion",
+   "exercise": "The return of the night train",
+   "prompt": "Night train passengers save the cost of a ___.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Hotel night. The passage says 'saving the cost of a hotel night'. The sentence copies the phrase as far as the gap, so the next two words are your answer."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "multiple-choice-and-sentence-completion",
+   "exercise": "The return of the night train",
+   "prompt": "Travellers also avoid long ___ at airports.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Security checks. The passage has 'the long security checks at airports'. Keep the s: without 'a' before long, you need a plural."
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "course": "ielts-academic",
+   "unit": "ielts-reading",
+   "lesson": "multiple-choice-and-sentence-completion",
+   "exercise": "The return of the night train",
+   "prompt": "New sleeper carriages are scarce because few ___ have built them.",
+   "changes": {
+    "explanation_en": {
+     "old": "",
+     "new": "Manufacturers. Scarce matches 'in short supply', and the reason follows: 'few manufacturers have built sleeper carriages'. After few you need a plural noun, and check that you copied the spelling."
+    }
+   }
+  },
+  {
+   "kind": "block",
+   "course": "ielts-academic",
+   "unit": "ielts-writing",
+   "lesson": "task-1-process",
+   "type": "example",
+   "heading": "Example",
+   "changes": {
+    "body_en": {
+     "old": "Once the wool has been washed, it is dried and then spun into thread.",
+     "new": "Once the wool has been washed, it is dried and then spun into thread.\n\nWashed, dried and spun are all things that people do to the wool, so all three verbs are passive. 'Once' and 'has been' show that the washing is finished before the drying begins."
+    }
+   }
+  }
+ ],
+ "extra_options": [
+  {
+   "unit": "ielts-reading",
+   "lesson": "matching-headings",
+   "exercise": "Urban heat islands",
+   "prompt": "Paragraph A",
+   "old": [
+    {
+     "key": "a",
+     "text": "Ways to cool cities"
+    },
+    {
+     "key": "b",
+     "text": "Defining a phenomenon"
+    },
+    {
+     "key": "c",
+     "text": "Reasons for extra heat"
+    }
+   ],
+   "extra": [
+    {
+     "key": "d",
+     "text": "Who suffers most from city heat"
+    },
+    {
+     "key": "e",
+     "text": "How cities grew in the nineteenth century"
+    }
+   ]
+  },
+  {
+   "unit": "ielts-reading",
+   "lesson": "matching-headings",
+   "exercise": "Urban heat islands",
+   "prompt": "Paragraph B",
+   "old": [
+    {
+     "key": "a",
+     "text": "Ways to cool cities"
+    },
+    {
+     "key": "b",
+     "text": "Defining a phenomenon"
+    },
+    {
+     "key": "c",
+     "text": "Reasons for extra heat"
+    }
+   ],
+   "extra": [
+    {
+     "key": "d",
+     "text": "Who suffers most from city heat"
+    },
+    {
+     "key": "e",
+     "text": "How cities grew in the nineteenth century"
+    }
+   ]
+  },
+  {
+   "unit": "ielts-reading",
+   "lesson": "matching-headings",
+   "exercise": "Urban heat islands",
+   "prompt": "Paragraph C",
+   "old": [
+    {
+     "key": "a",
+     "text": "Ways to cool cities"
+    },
+    {
+     "key": "b",
+     "text": "Defining a phenomenon"
+    },
+    {
+     "key": "c",
+     "text": "Reasons for extra heat"
+    }
+   ],
+   "extra": [
+    {
+     "key": "d",
+     "text": "Who suffers most from city heat"
+    },
+    {
+     "key": "e",
+     "text": "How cities grew in the nineteenth century"
+    }
+   ]
+  }
+ ],
+ "new_blocks": [
+  {
+   "unit": "ielts-listening",
+   "lesson": "section-1-booking-form",
+   "type": "tip",
+   "heading": "Which number do you need?",
+   "body_en": "In a booking call the numbers come quickly: phone numbers, times, dates, prices. Only some of them belong on your form.\n\nListen to this: 'Mondays from nine until ten, for six weeks.' That's a day, two times and a length, all in one breath. If your gap says 'Length of course', only one of them is right.\n\nSo read the label beside every gap before you listen. When you hear the answer, write it down and move on. Use figures for numbers, because they're quicker to write and you can't misspell them.",
+   "data": null
+  },
+  {
+   "unit": "ielts-listening",
+   "lesson": "section-2-museum-tour",
+   "type": "tip",
+   "heading": "Follow the tour",
+   "body_en": "You're on a guided tour. The guide mentions a lot of places, so a wrong option will often be a place you really heard.\n\nBefore you listen, find the word that decides each question: free, closed, where, NOT. Be careful with the last question. NOT turns it round, so you need the one place where photographs are a problem.\n\nThen listen to the end of each sentence before you choose. Small words such as but, unfortunately and except tell you that something important is coming.",
+   "data": null
+  },
+  {
+   "unit": "ielts-listening",
+   "lesson": "section-3-seminar-preparation",
+   "type": "tip",
+   "heading": "Listen for reasons",
+   "body_en": "Most of these questions ask about a reason, a worry or a piece of advice. The options won't repeat what the speakers say. If an option says 'It was too expensive', you may hear 'We couldn't afford it'.\n\nSo before you listen, say each option to yourself in other words.\n\nNotice who is speaking, too. Priya, James and the tutor don't all say the same thing, and one question asks only about James.",
+   "data": null
+  },
+  {
+   "unit": "ielts-listening",
+   "lesson": "section-4-lecture-sleep",
+   "type": "tip",
+   "heading": "Read one note ahead",
+   "body_en": "There are six gaps in this lecture and no pause in the middle. While you write one answer, your eyes should already be on the next note.\n\nDecide before you listen which gaps need a number and which need a word. For a number, check what it counts: per cent, hours or minutes.\n\nLecturers usually announce a new term: 'This is known as...' or 'We call this...' When you hear that, get ready to write. If the word is new to you, write it the way it sounds and correct the spelling at the end.",
+   "data": null
+  },
+  {
+   "unit": "ielts-speaking",
+   "lesson": "part-2-cue-card",
+   "type": "tip",
+   "heading": "Let the card help you",
+   "body_en": "The card is already a plan: what, when, what it was about, why. Follow it in order and you won't get lost.\n\nThe third line is the dangerous one. It's easy to start telling the whole story and never reach the end. Give the story four or five sentences, then move on to why you enjoyed it.\n\nIf you don't know what to say there, ask yourself:\nHow did I feel while I was reading?\nDid it remind me of a person or a time in my life?\nWho would I give this book to?\n\nIf you forget a word, describe the thing and keep going. 'The man who catches fish' is fine when fisherman won't come.\n\nYou can speak for up to two minutes, and then the examiner will stop you. That's normal. It doesn't mean you've done badly.",
+   "data": null
+  },
+  {
+   "unit": "ielts-speaking",
+   "lesson": "part-3-technology",
+   "type": "tip",
+   "heading": "After \"it depends\"",
+   "body_en": "Nobody can prove the right answer to these questions, so 'It depends' is a fair way to start. Just don't stop there. Say what it depends on.\n\nExaminer: Should children's use of smartphones be limited?\nStops too early: It depends on the child.\nGoes further: It largely depends on age. A seven-year-old needs clear limits, but a sixteen-year-old has to learn to set their own.\n\nChoose one of the phrases above when it says what you mean. 'There's a strong case for' only works if you then give the case.\n\nThe second question has two parts. Answer 'Who should be responsible?' as well.",
+   "data": null
+  },
+  {
+   "unit": "ielts-writing",
+   "lesson": "task-1-line-graph",
+   "type": "text",
+   "heading": "Model answer: open it after you write yours",
+   "body_en": "The line graph compares the proportion of households that had internet access in Mongolia, Kazakhstan and South Korea from 2005 to 2020.\n\nOverall, internet access became more common in all three countries. South Korea was ahead throughout the period, but the gap became much smaller as the figures for Mongolia and Kazakhstan climbed.\n\nSouth Korea started from a very different position. In 2005, 78% of its households were already online, and by 2010 this had risen to 92%. After that there was little room for growth, and the figure levelled off, reaching 98% in 2015 and 99% in 2020.\n\nThe other two countries began with low rates, at 15% in Kazakhstan and only 10% in Mongolia. Both saw their fastest growth between 2010 and 2015, when the figure for Kazakhstan doubled from 35% to 70% and that for Mongolia went up from 25% to 55%. Growth then slowed, although by 2020 access had reached 85% in Kazakhstan and 72% in Mongolia. As a result, the difference between Mongolia and South Korea fell from 68 percentage points to 27.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "Find the overview. It has no numbers, but you could draw a rough version of the graph from it. Then look at the last sentence. The number 68 isn't on the graph: the writer worked it out (78 minus 10) to prove that the gap closed. Is there a sentence in your report that compares two countries in this way?"
+   }
+  },
+  {
+   "unit": "ielts-writing",
+   "lesson": "task-2-opinion",
+   "type": "text",
+   "heading": "Model answer: open it after you write yours",
+   "body_en": "In many countries, children now have their first foreign language lesson at the age of six or seven. Some people welcome this, while others feel that languages should wait until secondary school. I think that an early start is better, as long as the lessons are suitable for young children.\n\nThose who prefer to wait have two main arguments. The first is that young pupils already have a great deal to learn. A seven-year-old who is still struggling to read in his or her own language may be confused by a second alphabet. The second is that older students often learn faster in the classroom. A teenager can understand a grammar rule in ten minutes, whereas a small child may need weeks of games and songs to pick up the same pattern.\n\nOn the other hand, an early start has benefits that are hard to get later. Young children are usually less embarrassed about making mistakes, so they are willing to repeat strange sounds and speak in front of the class. Time matters too. A pupil who begins at seven has about ten years of practice before leaving school, while one who begins at twelve has only five or six.\n\nIn my opinion, this second view is stronger, because the problems that worry its critics come from the method rather than the age. If small children learn through stories and simple conversation instead of grammar exercises, the lessons will not compete with reading and writing in their own language. The rules can be added later, when they are ready for them.\n\nIn conclusion, although older students may learn rules more quickly, starting at primary school gives children more time and more confidence. Languages should therefore be taught from the early years, but in a way that suits the age of the class.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "The question gave three jobs. Paragraph 2 does the first, paragraph 3 does the second, and paragraph 4 does the third. Notice that the writer doesn't simply repeat one side at the end. The opinion answers the other side's worry: the problem is the method, not the age. Can you point to the sentence in your essay that does this?"
+   }
+  },
+  {
+   "unit": "ielts-writing",
+   "lesson": "task-1-bar-chart",
+   "type": "text",
+   "heading": "Model answer: open it after you write yours",
+   "body_en": "The bar chart compares how undergraduate and postgraduate students at one university travelled to campus in 2024.\n\nOverall, undergraduates relied mainly on the bus, whereas postgraduates were spread more evenly across the four types of transport, with the car slightly ahead. Walking and cycling were used by similar proportions of both groups.\n\nThe clearest differences were in the use of the bus and the car. Among undergraduates, 42% took the bus, compared with a quarter of postgraduates. The pattern for cars was the reverse. Only 12% of undergraduates came by car, which made it their least common choice, while the figure for postgraduates was 30%, two and a half times as high.\n\nThe gap was much smaller for the other two methods. Walking was the second most popular option among undergraduates, at 28%, and it was chosen by 25% of postgraduates, exactly the same share as the bus. Cycling was slightly more common among postgraduates, at 20% compared with 18%. Taken together, walking and cycling accounted for almost half of the students in each group.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "The report uses all eight figures, but it never lists them. Each one sits inside a comparison: compared with, the reverse, two and a half times as high, exactly the same share. The last sentence adds walking and cycling together (46% and 45%), which shows something you can't see at first glance. Try adding two bars together in your own report."
+   }
+  },
+  {
+   "unit": "ielts-writing",
+   "lesson": "task-1-process",
+   "type": "text",
+   "heading": "Model answer: open it after you write yours",
+   "body_en": "The diagram shows how airag, a drink made from fermented mare's milk, is produced.\n\nOverall, there are five stages in the process. It begins with the milking of the mares and ends when the finished drink is served or sold. In between, the milk is mixed with older airag, stirred and left to ferment.\n\nFirst, the mares are milked, which happens several times a day. The fresh milk is then poured into a leather bag known as a khukhuur. The bag is not empty at this point, because it already contains some airag from the previous batch, and the new milk is added to this.\n\nOnce the two have been combined, the mixture is stirred with a wooden paddle. This is the most repetitive part of the process, as it has to be done thousands of times. After that, the milk is left to ferment. This takes between one and three days, and it is the only stage for which the diagram gives a length of time.\n\nWhen the milk has fermented, the airag is ready. It is poured into containers, and it can then be served or sold.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "Look at how the stages are joined: first, then, once, after that, when. No two sentences begin a stage in the same way. Look at the verbs too. People do things to the milk, so it is poured, is stirred, is left. But the milk has fermented, in the active, because that happens by itself. Underline your own verbs and check which kind you needed."
+   }
+  },
+  {
+   "unit": "ielts-writing",
+   "lesson": "task-2-advantages-disadvantages",
+   "type": "text",
+   "heading": "Model answer: open it after you write yours",
+   "body_en": "In many offices, desks that used to be full are now empty for most of the week, because staff prefer to work at home. This trend has obvious attractions. However, I believe that in the long term its disadvantages are more serious.\n\nThe main advantage is the time and money that workers save. A person who no longer travels across a city twice a day may gain an hour or two for sleep, exercise or family, and spends nothing on bus fares or petrol. Working at home can also help people to concentrate. A programmer or a translator, for example, may finish a difficult task more quickly in a quiet room than in a noisy office.\n\nThese benefits are real, but they are mostly immediate and personal, whereas the disadvantages grow slowly and affect the whole organisation. The first problem is learning. New employees pick up a great deal by hearing how a colleague deals with an angry customer or by asking a quick question across the desk. At home they have to arrange a call, so many small questions are never asked. After a year or two, a company may have staff who know their own tasks but little else.\n\nThe second problem is that work and private life become difficult to separate. Not everyone has a spare room. Someone who answers emails at the kitchen table while children are playing nearby is neither working well nor resting. Over time this can lead to exhaustion, and there are no colleagues around to notice it.\n\nIn conclusion, working from home saves time and makes some tasks easier, but it weakens the way people learn from each other and makes it harder to stop working. Because these effects last longer than the pleasure of avoiding the morning traffic, I think that the disadvantages outweigh the advantages.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "Find the sentence that begins 'These benefits are real, but'. It does the weighing: the benefits are quick and personal, the problems are slow and affect everyone. Without it, this would only be two lists. The model answer in Full Practice Test 1 looks at the same topic and reaches the opposite view. Read both, and decide which one persuades you and why."
+   }
+  },
+  {
+   "unit": "ielts-writing",
+   "lesson": "task-2-problem-solution",
+   "type": "text",
+   "heading": "Model answer: open it after you write yours",
+   "body_en": "On a still winter morning, the air in many large cities is so dirty that people can smell it. The two main causes are heating and traffic, and each of them needs its own solution.\n\nThe most important cause is the way that homes are heated. When the temperature falls, large numbers of people burn fuel at the same time. In some cities this is coal or wood, which produces a great deal of smoke. The weather then makes matters worse, because cold air often stays close to the ground when there is no wind, and the smoke is trapped over the streets. The second cause is traffic. People who might walk or cycle in summer are more likely to drive when it is dark and cold, and cars that stand in traffic jams with their engines running add to the pollution.\n\nSince heating is the main cause, it should be dealt with first. Governments could help families to replace old stoves and could pay for better insulation, so that homes need less energy in the first place. This help should go to poorer households before others, because they are the least able to afford new equipment. Simply banning coal without offering an alternative would leave people cold, and many would ignore the rule.\n\nAs for traffic, city councils should make public transport a better choice in winter. If buses ran often enough to avoid long waits in the cold, some drivers would leave their cars at home. Councils could also charge the most polluting vehicles to enter the city, as London already does, and spend the money on the bus service.\n\nIn conclusion, winter pollution is mainly the result of burning fuel for heat and of heavier traffic, and still, cold air makes both worse. The weather cannot be changed, but cleaner heating and more frequent buses would reduce the problem at its source.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "Match the paragraphs: heating in paragraph 2 is answered in paragraph 3, and traffic is answered in paragraph 4. Nothing is left without a solution, and no solution appears from nowhere. The sentence about banning coal shows what could go wrong with a simpler idea. Draw lines between the causes and solutions in your own plan. Is anything left over?"
+   }
+  },
+  {
+   "unit": "ielts-speaking",
+   "lesson": "part-1",
+   "type": "text",
+   "heading": "Sample answers: listen to yourself first, then compare",
+   "body_en": "Do you work or are you a student?\nI'm a student. I'm in my third year of civil engineering, so at the moment I spend most of my time on a bridge project.\n\nWhat do you like about your hometown?\nMainly the river. It's only ten minutes from our flat, and on summer evenings half the town seems to be down there.\n\nHow often do you use public transport?\nNearly every day. I take the bus to university because it's impossible to park there. At weekends I usually walk, though.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "Each answer starts with the thing the examiner asked for: a student, the river, nearly every day. The detail comes after that. Record yourself answering the same questions, then check your first three words. Did you answer straight away?"
+   }
+  },
+  {
+   "unit": "ielts-speaking",
+   "lesson": "part-1-daily-life",
+   "type": "text",
+   "heading": "Sample answers: listen to yourself first, then compare",
+   "body_en": "What do you usually do in your free time?\nI cook, mostly. During the week I just make something quick, but on Sundays I try a new recipe, and my flatmates have to eat the results.\n\nDo you prefer mornings or evenings? Why?\nEvenings, definitely. I'm slow in the morning, and I can only really concentrate once the house is quiet.\n\nDid you use to play any sports when you were a child?\nYes, I used to play basketball after school. I wasn't very tall, so I was never the star, but I loved being in the team.\n\nHow do you usually celebrate Tsagaan Sar?\nWe go to my grandparents' home first, because they're the oldest in the family. Then we visit other relatives and eat far too many buuz. Those are steamed dumplings with meat inside.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "No two answers are extended in the same way. The first gives a contrast between weekdays and Sundays, the second a reason, the third a past habit, and the last explains a word the examiner may not know. Which of these do you use most? Try a different one next time."
+   }
+  },
+  {
+   "unit": "ielts-speaking",
+   "lesson": "part-2-cue-card",
+   "type": "text",
+   "heading": "Sample answer: open it after you speak",
+   "body_en": "I'd like to talk about The Old Man and the Sea by Ernest Hemingway. It's a very short novel, which was honestly the reason I chose it.\n\nI read it two winters ago. I was on a long train journey to visit my sister, and my phone battery had died, so I had nothing else to do.\n\nIt's about an old fisherman who hasn't caught anything for eighty-four days, and people think he's unlucky. Then one day he goes out alone, much further than usual, and he hooks an enormous fish. It's so strong that it pulls his boat along for two days. He does catch it in the end, but I won't tell you what happens on the way home, because that's the best part.\n\nWhat I enjoyed most was how simple it is. For most of the book there's just one man, one boat and one fish, and yet I couldn't stop reading. I also kept thinking about my grandfather. He's a very stubborn person, and he'd never admit that he was tired either. As soon as I got to my sister's, I rang him, just to talk.\n\nIt isn't a cheerful book, but it made me feel that it's worth trying hard even when the result isn't what you wanted. I've read longer books since then, but that's the one I remember.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "The story of the book takes four sentences. The reasons for enjoying it take longer, and they include the speaker's grandfather, which nobody could have memorised from a website. Choose your own book and find one personal link like that before you practise."
+   }
+  },
+  {
+   "unit": "ielts-speaking",
+   "lesson": "part-2-describe-a-place",
+   "type": "text",
+   "heading": "Sample answer: open it after you speak",
+   "body_en": "I'm going to describe a lake called Khuvsgul. It's in the north of Mongolia, near the Russian border.\n\nI went there last August with two friends from school. It took us almost two days to drive there, because the car got stuck in the mud twice, and by the time we arrived we were covered in it too.\n\nWe stayed for three nights in a small ger camp by the water. During the day we walked in the forest, and one morning we hired horses. We tried swimming as well, but the water was so cold that I lasted about ten seconds.\n\nThe part I remember best is the last evening. The wind had dropped and the lake was completely flat. We just sat on the stones and watched it get dark, and then there were more stars than I'd ever seen. Nobody said anything for a long time.\n\nI think I enjoyed it for two reasons. First, there was hardly any phone signal, so for once the three of us really talked. We'd known each other for ten years, but I heard stories that they'd never told me before. And second, I'd been working too much that summer, and after three days there I felt like myself again.\n\nI'd love to go back in winter, when the lake freezes. People say you can hear the ice cracking at night.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "Compare this with the five notes in the card above: lake, last August, two friends, horses and cold water, last evening. Everything else came from memory. The adjectives are ordinary (cold, flat, small), but each one belongs to something the speaker did or saw. Which detail in your own answer could only come from you?"
+   }
+  },
+  {
+   "unit": "ielts-speaking",
+   "lesson": "part-3-discussion",
+   "type": "text",
+   "heading": "Sample answers: listen to yourself first, then compare",
+   "body_en": "Do you think people read less now than in the past? Why?\nI'm not sure we read less. I think we read differently. People of my parents' age used to read a newspaper every day, and hardly any of my friends do that. On the other hand, we're looking at messages and articles from morning to night. What we've probably lost is the habit of reading one long thing without stopping. I notice it myself: after ten pages of a novel, I reach for my phone.\n\nWill e-books completely replace printed books in the future?\nNot completely, I'd say. They're ideal for students, because you can carry fifty textbooks in your bag, so I expect universities will buy fewer printed ones. But books for small children are different. A child wants to turn the pages and point at the pictures. People also like giving books as presents, and that doesn't really work with a file. So printed books may become less common, but I can't imagine them disappearing.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "Listen for the word completely in the second question. The speaker picks it up at once ('Not completely, I'd say') and then shows one place where e-books will win and two where they won't. When a question contains a strong word such as completely, always or only, answer that word."
+   }
+  },
+  {
+   "unit": "ielts-speaking",
+   "lesson": "part-3-technology",
+   "type": "text",
+   "heading": "Sample answers: listen to yourself first, then compare",
+   "body_en": "How has technology changed the way people communicate with their families?\nThe biggest change is that distance matters less. When my aunt moved abroad in the nineties, we heard from her perhaps once a month, because calls were so expensive. Now a grandmother can watch her grandchild learn to walk on a video call. The bad side is that we can sit in the same room and not talk at all. So I'd argue that it has helped families who live apart more than families who live together.\n\nShould children's use of smartphones be limited? Who should be responsible?\nYes, I think there's a strong case for some limits, at least at primary school age, because small children can't really stop by themselves. The main responsibility has to be with the parents, since they see how the child behaves at home. Schools can help with clear rules during lessons. But it's hard to tell a child to put the phone away if you're looking at yours.\n\nDo you think artificial intelligence will create more jobs than it replaces?\nNobody really knows, but I'd be careful about promising that. New technology has destroyed some jobs and created others before, so it's likely that the same will happen again. What worries me is the speed. An office clerk can't become a software engineer in six months. In the long run there may be enough jobs, but perhaps not for the people who lost theirs, unless somebody pays for their training.",
+   "data": {
+    "collapsed": true,
+    "v5_review_en": "The phrases from the list appear four times in three answers: I'd argue that, there's a strong case for, it's likely that, in the long run. Each one has a job. 'There's a strong case for' is followed by because, and 'it's likely that' marks a guess. Say your answer again and take out any phrase that isn't doing a job."
+   }
+  }
+ ]
+}
