@@ -257,7 +257,10 @@
   "changes": {
    "explanation_en": {
     "old": "",
-    "new": "It asks for help with the meaning instead of demanding it. The second one has lost its do, and the third is an order."
+    "new": "It asks for help with the meaning instead of demanding it. \"What you mean?\" has lost its do, and \"Clarify now.\" is an order.",
+    "also": [
+     "It asks for help with the meaning instead of demanding it. The second one has lost its do, and the third is an order."
+    ]
    }
   }
  },
@@ -18225,7 +18228,10 @@
   "changes": {
    "explanation_en": {
     "old": "The understood subject of having reviewed must be the team.",
-    "new": "Who reviewed the data? The team, so the team must come straight after the comma. In the second one, the conclusion does the reviewing. After having, the third form is reviewed."
+    "new": "Who reviewed the data? The team, so the team must come straight after the comma. In \"the conclusion revised the team\", the conclusion does the reviewing. After having, the third form is reviewed.",
+    "also": [
+     "Who reviewed the data? The team, so the team must come straight after the comma. In the second one, the conclusion does the reviewing. After having, the third form is reviewed."
+    ]
    }
   }
  },

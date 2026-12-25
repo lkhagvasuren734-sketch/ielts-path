@@ -1,4 +1,5 @@
 """Mixing the answer order moves options only: keys, texts, right answers, recordings and level exams stay."""
+import re
 from collections import Counter
 from types import SimpleNamespace
 
@@ -9,6 +10,9 @@ from app.models.enums import QuestionType
 from app.seed.v5_level_lessons import apply_level_lessons
 from app.seed.v5_option_order import COURSES, mix_answer_order, mix_exercise, movable
 from app.seed.v5_pilot_lessons import apply_pilot_lessons
+
+BY_PLACE = re.compile(r"\b(in )?the (first|second|third|last|middle) (option|answer|choice)\b|\bin the (first|second|third|last|middle) one\b"
+                      r"|\bthe (first|second|third|last|middle) one (is|has|says|means|needs)\b|\boption [a-d1-4]\b", re.I)
 
 
 def question(i, *texts, answer="a", kind=QuestionType.mcq):
@@ -56,11 +60,14 @@ def test_right_answers_are_spread_and_a_second_run_changes_nothing(db):
         *text_after, options_after = after[i]
         assert text == text_after and sorted(options, key=str) == sorted(options_after, key=str)
 
-    places = Counter()
+    places, by_place = Counter(), []
     for ex in db.scalars(select(Exercise).join(Lesson).join(Module).join(Course).where(Course.slug.in_(COURSES))):
         for q in movable(ex.questions) if ex.questions and ex.questions[0].id in free else []:
+            if BY_PLACE.search(q.explanation_en or ""):  # the options have moved, so an explanation must quote them
+                by_place.append((q.prompt, q.explanation_en))
             if len(q.options) == 3:
                 places[[o["key"] for o in q.options].index(q.correct_answer["key"])] += 1
+    assert by_place == []
     assert all(0.28 < places[p] / places.total() < 0.39 for p in range(3)), places
 
     assert mix_answer_order(db) == (0, [])
