@@ -51,7 +51,7 @@ jobs:
       - name: Focused backend regression suite
         working-directory: backend
         run: |
-          python -m pytest -q tests/test_v5_reading_repair.py tests/test_v5_pilot.py tests/test_v5_feedback.py tests/test_v5_transaction.py tests/test_answer_feedback.py tests/test_readings.py tests/test_grammar_patches.py tests/test_full_listening.py
+          python -m pytest -q tests/test_v5_reading_repair.py tests/test_v5_pilot.py tests/test_v5_feedback.py tests/test_v5_transaction.py tests/test_v5_corrections.py tests/test_answer_feedback.py tests/test_readings.py tests/test_grammar_patches.py tests/test_full_listening.py
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 15

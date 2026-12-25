@@ -150,6 +150,7 @@ def apply_ielts_question(db):
 def run(apply=False):
     from sqlalchemy import text
     from app.db.session import SessionLocal
+    from app.seed.v5_corrections import apply_corrections
     with SessionLocal() as db:
         # Stable protected snapshot for pre/post check. Never lock production until approved.
         db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
@@ -163,13 +164,18 @@ def run(apply=False):
             print("Pilot text not matched:", name)
         ielts = apply_ielts_question(db)
         db.flush()
+        fixed = apply_corrections(db)
+        db.flush()
         if fingerprints(db) != before:
             raise RuntimeError("Protected audio fingerprint changed; rolling back")
         if apply:
             db.commit()
         else:
             db.rollback()
-        print(f"{'Applied' if apply else 'Dry-run (rolled back)'}: {counts[0]} reading passages, {counts[1]} reading questions, {blocks} lesson blocks, {ielts} IELTS question copies; audio fingerprints unchanged")
+        print(f"{'Applied' if apply else 'Dry-run (rolled back)'}: {counts[0]} reading passages, {counts[1]} reading questions, {blocks} lesson blocks, {ielts} IELTS question copies, {fixed.changed} text corrections; audio fingerprints unchanged")
+        # Not an error: this wording is simply not in the database, so nothing was changed for it. Review before release.
+        for missing in fixed.unmatched:
+            print("Correction not matched:", missing)
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
