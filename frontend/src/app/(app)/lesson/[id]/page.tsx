@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { BoroCoach } from "@/components/lesson/BoroCoach";
 import { BlockView } from "@/components/lesson/Blocks";
 import { ExerciseView } from "@/components/lesson/ExerciseView";
+import { useBoroPlace } from "@/components/boro/BoroChat";
 import { ErrorNote, LoadError, MemberGate, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { ENGLISH_ONLY_COURSES, EnglishOnly, englishView, useI18n, type DictKey } from "@/lib/i18n";
@@ -40,6 +41,7 @@ export default function LessonPage() {
     return () => { active = false; };
   }, [id, tries]);
   const isExam = lesson?.slug === "level-exam";
+  useBoroPlace(lesson && lesson.id === id ? (isExam ? "exam" : { lessonId: lesson.id, title: lesson.title, raised: !!last }) : null);
   useEffect(() => {
     if (!isExam || !lesson) return;
     api.get<ExamResultSummary[]>("/level-exams/results").then((rs) => setPrevExam(rs.find((r) => r.lesson_id === lesson.id) || null)).catch(() => {});

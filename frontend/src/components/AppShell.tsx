@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { BoroChat } from "./boro/BoroChat";
 import { Icon } from "./icons";
 import { LanguageToggle, Logo } from "./ui";
 import { TrialBanner } from "./TrialBanner";
@@ -164,6 +165,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           {t("nav.more")}
         </button>
       </nav>
+
+      <BoroChat />
 
       {moreOpen && (
         <div className="fixed inset-0 z-50 bg-navy-950/40 lg:hidden" onClick={() => setMoreOpen(false)}>
