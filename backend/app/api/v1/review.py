@@ -9,7 +9,7 @@ from app.api.deps import DB, CurrentUser, PremiumUser
 from app.core.errors import AppError, not_found
 from app.models import AIFeedback, Answer, Question, SpeakingAttempt, WritingSubmission
 from app.models.enums import AIFeedbackTarget
-from app.services import ai_feedback, grading, learning_engine
+from app.services import ai_feedback, answer_diagnosis, grading, learning_engine
 from app.services.activity import record_activity
 from app.api.english_only import EnglishOnlyRoute
 
@@ -45,10 +45,13 @@ def retry_mistake(answer_id: uuid.UUID, data: RetryIn, user: PremiumUser, db: DB
         for old in db.scalars(select(Answer).where(Answer.user_id == user.id, Answer.question_id == q.id,
                                                    Answer.is_correct.is_(False))):
             old.reviewed = True
+    diagnosis = None
+    if not ok and q.question_type in grading.OBJECTIVE_TEXT:
+        diagnosis = answer_diagnosis.diagnose(data.text, (q.correct_answer or {}).get("accepted", []), q.prompt)
     record_activity(db, user, questions_answered=1)
     db.commit()
     return {"is_correct": ok, "correct_answer": grading.display_answer(q), "explanation_en": q.explanation_en,
-            "explanation_mn": q.explanation_mn}
+            "explanation_mn": q.explanation_mn, "diagnosis": diagnosis}
 
 
 def _feedback(db, target_type, ids):

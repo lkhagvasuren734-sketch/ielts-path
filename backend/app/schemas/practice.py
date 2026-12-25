@@ -49,5 +49,7 @@ class ExerciseResult(BaseModel):
     lesson_completed_now: bool
     level_up: str | None = None
     exam_result_id: uuid.UUID | None = None
+    focus: dict | None = None        # the cause several wrong answers share (see services.answer_diagnosis)
+    improvement: dict | None = None  # what the student got right this time after missing it before
     needs_extra_practice: bool
     next_lesson_id: uuid.UUID | None

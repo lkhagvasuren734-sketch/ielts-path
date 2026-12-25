@@ -11,7 +11,7 @@ import { api } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import { levelName } from "@/lib/levels";
 import { useMe } from "@/lib/me";
-import type { LessonSummary } from "@/lib/types";
+import type { LessonSummary, RepeatedMistake } from "@/lib/types";
 
 type Dashboard = {
   current_level: string | null; target_band: string | null; target_exam_date: string | null; placement_required: boolean;
@@ -23,7 +23,7 @@ type Dashboard = {
   vocabulary: { learning: number; mastered: number };
   gamification: Gamification;
   also_recommended: (LessonSummary & { reason: string })[];
-  repeated_mistakes: { tag: string; count: number }[];
+  repeated_mistakes: RepeatedMistake[];
   reassessment_due: boolean;
   access: { state: string; subscription_expires_at: string | null; trial_ends_at: string | null };
 };
@@ -92,7 +92,7 @@ export default function DashboardPage() {
           {d.repeated_mistakes.length > 0 && (
             <Link href="/review" className="card flex items-center justify-between gap-3 border-amber-200 bg-amber-soft p-4">
               <span><span className="block font-semibold text-amber-900">{mn ? "Давтагдсан алдаагаа засах" : "Fix your repeated mistakes"}</span>
-                <span className="text-sm text-amber-800">{d.repeated_mistakes.map((m) => m.tag.replace(/_/g, " ")).join(", ")}</span></span>
+                <span className="text-sm text-amber-800">{d.repeated_mistakes.map((m) => pick(m.title, m.title_mn)).join(", ")}</span></span>
               <span className="text-amber-900">→</span>
             </Link>
           )}

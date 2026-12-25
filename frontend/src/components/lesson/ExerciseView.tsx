@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import type { ExercisePublic, ExerciseResult, QuestionPublic, QuestionResult } from "@/lib/types";
 import { ErrorNote } from "../ui";
 import { WrongAnswerFeedback } from "./WrongAnswerFeedback";
+import { ExerciseSummary } from "./ExerciseSummary";
 import { AudioPlayer } from "./AudioPlayer";
 import { SpeakingInput } from "./SpeakingInput";
 import { FeedbackPanel } from "../FeedbackPanel";
@@ -137,6 +138,7 @@ export function ExerciseView({ ex, onResult, bilingual = false, cd = false }: { 
       );
     };
     return (
+      <>
       <CdExercise ex={ex} answers={answers} setAnswer={(id, a) => setAnswers((prev) => ({ ...prev, [id]: a }))} result={result} busy={busy}
         ready={ready} error={error} onSubmit={submit} onRetry={retry} feedback={feedback} labels={{ check: busy ? t("common.loading") : t("lesson.check"), retry: t("lesson.tryAgain") }}
         audio={(ex.audio_url || ex.has_audio_transcript) ? (
@@ -145,6 +147,8 @@ export function ExerciseView({ ex, onResult, bilingual = false, cd = false }: { 
         ) : null}
         speaking={(q, a, set, disabled) => <SpeakingInput value={a.transcript ?? ""} disabled={disabled} onChange={(v) => set({ ...a, transcript: v })}
           onDuration={(s) => set({ ...a, duration_seconds: (a.duration_seconds ?? 0) + s })} />} />
+      <ExerciseSummary focus={result?.focus} improvement={result?.improvement} />
+      </>
     );
   }
 
@@ -211,6 +215,7 @@ export function ExerciseView({ ex, onResult, bilingual = false, cd = false }: { 
           );
         })}
       </ol>
+      <ExerciseSummary focus={result?.focus} improvement={result?.improvement} />
       {error && <div className="mt-4"><ErrorNote message={error} /></div>}
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {!result ? (
