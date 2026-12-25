@@ -31,7 +31,10 @@
    },
    "body_mn": {
     "old": "Англи үйл үг бүр гурван хэлбэртэй: 1-р хэлбэр (үндсэн): work, go. 2-р хэлбэр (Past Simple): worked, went. 3-р хэлбэр (past participle): worked, gone. Past Simple-д зөвхөн 2-р хэлбэрийг хэрэглэнэ. 3-р хэлбэрийг дараа нь Present Perfect болон passive дээр үзнэ. Дүрмийн дагуу хувирдаг үйл үгийн 2, 3-р хэлбэр хоёулаа -ed залгасан адилхан хэлбэр. Дүрмийн бус үйл үгийн хэлбэр ихэнхдээ өөрчлөгддөг: go – went – gone.",
-    "new": "Толь бичигт go, went, gone гэж гурвууланг нь зэрэг бичдэг. Яагаад гурав вэ?\n\ngo: үндсэн хэлбэр, did, can, will-ийн ард орно.\nwent: өнгөрсөн хэлбэр, түүх ярихад хэрэгтэй.\ngone: гуравдугаар хэлбэр, have-тэй хамт орно. Энэ курсийн сүүлээр үзнэ.\n\nГурвууланг нь хамт цээжил, гэхдээ одоохондоо went-ийг л хэрэглэ. 'I gone home' гэж болохгүй."
+    "new": "Толь бичигт go, went, gone гэж гурвууланг нь зэрэг бичдэг. Яагаад гурав вэ?\n\ngo: үндсэн хэлбэр, did, can, will-ийн ард орно.\nwent: өнгөрсөн хэлбэр, түүх ярихад хэрэгтэй.\ngone: гуравдугаар хэлбэр, have-тэй хамт орно. Энэ курсийн сүүлээр үзнэ.\n\nГурвууланг нь хамт цээжил, гэхдээ одоохондоо went-ийг л хэрэглэ. 'I gone home' гэж болохгүй.",
+    "also": [
+     "Англи үйл үг бүр гурван хэлбэртэй: 1-р хэлбэр (үндсэн): work, go. 2-р хэлбэр (Past Simple): worked, went. 3-р хэлбэр (past participle): worked, gone. Past Simple-д зөвхөн 2-р хэлбэрийг хэрэглэнэ. 3-р хэлбэрийг дараа нь Present Perfect болон passive дээр үзнэ. Дүрмийн үйл үгийн 2, 3-р хэлбэр хоёулаа -ed залгасан адилхан хэлбэр. Дүрмийн бус үйл үгийн хэлбэр ихэнхдээ өөрчлөгддөг: go – went – gone."
+    ]
    }
   }
  },
@@ -49,7 +52,10 @@
    },
    "body_mn": {
     "old": "Ихэнх дүрмийн дагуу хувирдаг үйл үгэнд зүгээр л -ed залгана. Үйл үгийн утга өөрчлөгдөхгүй, зөвхөн өнгөрсөн цаг болно. Ямар ч хүнд (I, you, he, she, we, they) адилхан хэлбэр хэрэглэнэ: I worked, she worked, they worked.",
-    "new": "Ихэнх үйл үг амархан, шинэ үгс бүр үргэлж амархан: I googled it. She texted me.\n\nwork → worked, watch → watched, listen → listened, clean → cleaned\n\nБүх хүнд ижил хэлбэр. Энэ удаа he, she, it-ийн тухай бодох хэрэггүй."
+    "new": "Ихэнх үйл үг амархан, шинэ үгс бүр үргэлж амархан: I googled it. She texted me.\n\nwork → worked, watch → watched, listen → listened, clean → cleaned\n\nБүх хүнд ижил хэлбэр. Энэ удаа he, she, it-ийн тухай бодох хэрэггүй.",
+    "also": [
+     "Ихэнх дүрмийн үйл үгэнд зүгээр л -ed залгана. Үйл үгийн утга өөрчлөгдөхгүй, зөвхөн өнгөрсөн цаг болно. Ямар ч хүнд (I, you, he, she, we, they) адилхан хэлбэр хэрэглэнэ: I worked, she worked, they worked."
+    ]
    }
   }
  },
@@ -265,7 +271,10 @@
    },
    "body_mn": {
     "old": "Хурдан арга: 1) Үйлдэл дууссан уу, өнгөрсөн цагийн үг (yesterday, last week, ago) байна уу? Тийм бол Past Simple. 2) Эерэг өгүүлбэр: дүрмийн дагуу хувирдаг үйл үг бол -ed (бичих дүрмээ шалга), дүрмийн бус бол жагсаалтаас 2-р хэлбэрийг ав. 3) Үгүйсгэл, асуулт: did / didn't + 1-р хэлбэр. Жишээ: I went → I didn't go → Did you go?",
-    "new": "Эргэлзвэл did-ийг хай.\n\ndid байхгүй бол үндсэн үйл үг өнгөрсөн хэлбэрт: We went by train.\ndid, didn't байвал үндсэн хэлбэрт: We didn't go by train.\n\nӨнгөрсөн цагийг нэг л удаа харуулна, хоёр удаа хэзээ ч биш. Бичээд дуусахдаа үүнийг л шалгахад ихэнх алдаа олдоно."
+    "new": "Эргэлзвэл did-ийг хай.\n\ndid байхгүй бол үндсэн үйл үг өнгөрсөн хэлбэрт: We went by train.\ndid, didn't байвал үндсэн хэлбэрт: We didn't go by train.\n\nӨнгөрсөн цагийг нэг л удаа харуулна, хоёр удаа хэзээ ч биш. Бичээд дуусахдаа үүнийг л шалгахад ихэнх алдаа олдоно.",
+    "also": [
+     "Хурдан арга: 1) Үйлдэл дууссан уу, өнгөрсөн цагийн үг (yesterday, last week, ago) байна уу? Тийм бол Past Simple. 2) Эерэг өгүүлбэр: дүрмийн үйл үг бол -ed (бичих дүрмээ шалга), дүрмийн бус бол жагсаалтаас 2-р хэлбэрийг ав. 3) Үгүйсгэл, асуулт: did / didn't + 1-р хэлбэр. Жишээ: I went → I didn't go → Did you go?"
+    ]
    }
   }
  },
@@ -1089,7 +1098,10 @@
    },
    "body_mn": {
     "old": "Хурдан арга: 1) Үйлдэл дууссан уу, өнгөрсөн цагийн үг (yesterday, last week, ago) байна уу? Тийм бол Past Simple. 2) Эерэг өгүүлбэр: дүрмийн дагуу хувирдаг үйл үг бол -ed (бичих дүрмээ шалга), дүрмийн бус бол жагсаалтаас 2-р хэлбэрийг ав. 3) Үгүйсгэл, асуулт: did / didn't + 1-р хэлбэр. Жишээ: I went → I didn't go → Did you go?",
-    "new": "Нэг өгүүлбэрийг гурван янзаар эргүүл.\n\nThey won the match. Хожсон.\nThey didn't win the match. Хожоогүй.\nDid they win the match? Хожсон уу?\n\nwon зөвхөн эхнийхэд бий. did ирмэгц won буцаад win болно. Ингээд үз: she came, he forgot, we took a taxi."
+    "new": "Нэг өгүүлбэрийг гурван янзаар эргүүл.\n\nThey won the match. Хожсон.\nThey didn't win the match. Хожоогүй.\nDid they win the match? Хожсон уу?\n\nwon зөвхөн эхнийхэд бий. did ирмэгц won буцаад win болно. Ингээд үз: she came, he forgot, we took a taxi.",
+    "also": [
+     "Хурдан арга: 1) Үйлдэл дууссан уу, өнгөрсөн цагийн үг (yesterday, last week, ago) байна уу? Тийм бол Past Simple. 2) Эерэг өгүүлбэр: дүрмийн үйл үг бол -ed (бичих дүрмээ шалга), дүрмийн бус бол жагсаалтаас 2-р хэлбэрийг ав. 3) Үгүйсгэл, асуулт: did / didn't + 1-р хэлбэр. Жишээ: I went → I didn't go → Did you go?"
+    ]
    }
   }
  },
@@ -2015,7 +2027,10 @@
    },
    "body_mn": {
     "old": "Ихэнх үйлдлийн байдлын дайвар үгийг тэмдэг нэр дээр -ly залгаж үүсгэнэ. -y-ээр төгссөн бол -ily (easy → easily). -le → -ly (gentle → gently).",
-    "new": "Ихэнхэд -ly нэмнэ: slowly, quickly, carefully, badly.\n\nЖаахан өөрчлөгддөг гурван бүлэг:\neasy, easily. happy, happily. angry, angrily.\ngentle, gently. terrible, terribly.\nbasic, basically.\n\nГэхдээ -ly-ээр төгссөн бүхэн adverb биш. friendly, lovely, lonely нь тэмдэг нэр: a friendly dog."
+    "new": "Ихэнхэд -ly нэмнэ: slowly, quickly, carefully, badly.\n\nЖаахан өөрчлөгддөг гурван бүлэг:\neasy, easily. happy, happily. angry, angrily.\ngentle, gently. terrible, terribly.\nbasic, basically.\n\nГэхдээ -ly-ээр төгссөн бүхэн adverb биш. friendly, lovely, lonely нь тэмдэг нэр: a friendly dog.",
+    "also": [
+     "Ихэнх adverb = тэмдэг нэр + -ly. -y-ээр төгссөн бол -ily (easy → easily). -le → -ly (gentle → gently)."
+    ]
    }
   }
  },

@@ -23,7 +23,8 @@ function Onboarding() {
   const [step, setStep] = useState(0);
   const [level, setLevel] = useState<CEFR | null>(me?.profile?.self_reported_level ?? null);
   const [band, setBand] = useState("6.5");
-  const [name, setName] = useState(me?.user.full_name ?? "");
+  const [typedName, setName] = useState<string | null>(null);
+  const name = typedName ?? me?.user.full_name ?? ""; // the account loads after the first render
   const [age, setAge] = useState("");
   const [source, setSource] = useState("");
   const [goal, setGoal] = useState<"ielts" | "general">("ielts");

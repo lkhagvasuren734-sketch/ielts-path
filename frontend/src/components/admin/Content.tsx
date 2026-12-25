@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import ContentUpdate from "./ContentUpdate";
 import { Badge, errText, Notice, Section, useMn } from "./common";
 
 type LessonRow = { id: string; title: string; title_mn: string | null; lesson_type: string; skill: string; order_index: number;
@@ -74,6 +75,7 @@ export default function Content() {
       <p className="text-sm text-slate-600">{t("Ноорог хичээл сурагчдад харагдахгүй. Сурагч ашигласан хичээл, асуултыг устгах боломжгүй, харин нийтлэлээс хасаж болно.",
         "Drafts are hidden from students. Anything students have already used can't be deleted, only unpublished.")}</p>
       <LessonCopy />
+      <ContentUpdate />
       {err && <Notice kind="error">{err}</Notice>}
       {tree.map((c) => (
         <section key={c.id} className="card">

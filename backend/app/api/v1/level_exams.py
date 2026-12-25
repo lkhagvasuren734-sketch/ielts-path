@@ -11,7 +11,7 @@ router = APIRouter(route_class=EnglishOnlyRoute, tags=["level-exams"])
 
 
 @router.get("/level-exams/results")
-def results(user: CurrentUser, db: DB, level: str | None = Query(None, pattern="^[ABCabc][12]$")) -> list[dict]:
+def results(user: CurrentUser, db: DB, level: str | None = Query(None, pattern="^([ABCabc][12]|[Aa]0)$")) -> list[dict]:
     """The student's level exam attempts, newest first."""
     return level_exam.list_results(db, user, level)
 

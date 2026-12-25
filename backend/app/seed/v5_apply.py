@@ -158,6 +158,9 @@ def run(apply=False):
         before = fingerprints(db)
         counts = apply_reading_repairs(db)
         blocks = apply_pilot_blocks(db)
+        from app.seed.v5_names import align_names
+        print(f"Names: {align_names(db)} texts given the reviewed names")
+        db.flush()
         from app.seed.v5_pilot_lessons import apply_pilot_lessons
         lessons, not_found = apply_pilot_lessons(db)
         print(f"Pilot lessons: {lessons} texts rewritten, {len(not_found)} not found")

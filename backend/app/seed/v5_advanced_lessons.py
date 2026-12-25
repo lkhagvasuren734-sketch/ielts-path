@@ -14,6 +14,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from app.seed.v5_names import aligned
 from app.seed.v5_pilot_lessons import ALLOWED, _candidates, label
 from app.services.mn_policy import scrub
 
@@ -58,7 +59,7 @@ def _state(row, entry: dict) -> str | None:
         return "new"
     if "generated" in entry and (row.body_en or "").split("\n")[0] == entry["generated"]:
         return "old"  # objectives generated from the unit's headings: their later lines differ between databases
-    if all(current[f] in (_english(c["old"]), _english(c["new"])) for f, c in entry["changes"].items()):
+    if all(current[f] in (_english(c["old"]), _english(c["new"])) or aligned(current[f]) == _english(c["old"]) for f, c in entry["changes"].items()):
         return "old"
     return None
 
