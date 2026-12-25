@@ -54,7 +54,19 @@ Four units are rewritten from the first card to the last check, except their lis
 - C1 `c1-hedging`
 - IELTS Reading `tfng` (one lesson; its passage is unchanged)
 
-The changes are in `v5_pilot_lessons.json` (147 entries), with the objectives and first cards in `v5_pilot_blocks.json` and the B1 and C1 reading passages in `v5_reading_repairs.json`. `python -m app.seed.v5_apply` applies them with the other V5 updates and prints any text it could not match. IDs, question order, answer keys, accepted answers, audio and transcripts stay the same. The owner approves the pilots before other lessons follow this standard.
+The changes are in `v5_pilot_lessons.json` (147 entries), with the objectives and first cards in `v5_pilot_blocks.json` and the B1 and C1 reading passages in `v5_reading_repairs.json`. `python -m app.seed.v5_apply` applies them with the other V5 updates and prints any text it could not match. IDs, question order, answer keys, accepted answers, audio and transcripts stay the same. The owner approved the pilots on 25 December 2026.
+
+## A0, A1 and A2 lessons
+After the owner approved the pilots, all 59 A0 to A2 grammar units follow the same voice: 12 A0, 25 A1 (including the pilot) and 22 A2. That covers objectives, rule cards, examples, the reasons under common mistakes, tips, task instructions, open tasks and the explanation of every answer. Some unclear questions were given a cue so that only one answer fits. The speaking labs and the independent checks at these levels are rewritten too.
+
+The 36 word units have new objectives, study advice and review cards. Their word lists, definitions, example sentences and word-meaning answers are unchanged.
+
+Left alone: listening lessons and every exercise with a recording, level exams, warm-ups (already reviewed), exercise titles, answer keys and accepted answers.
+
+- The reviewed old and new wording is in `v5_lessons_a0.json`, `v5_lessons_a1.json`, `v5_lessons_a2.json` and `v5_lessons_words.json` (3,176 entries). `v5_level_lessons.py` applies them inside `v5_apply`, after the corrections, with the same guards as the pilots.
+- The old wording comes from a full local seed, not from production. Read every "Lesson text not matched" line in the staging dry run: that text differs there, was not changed, and needs its own entry. Expect some where production uses another first name (Jake for Ben) or an earlier Mongolian wording.
+- Objectives were generated, and their later lines differ between databases, so they are matched by their first line.
+- On a second run some corrections print "Correction not matched" because the rewrite replaced the sentence they corrected. Nothing is changed by that run.
 
 ## Expanded A0–C2 warm-ups
 All 238 existing general-English warm-ups have been individually rewritten: A0 24, A1 38, A2 34, B1 35, B2 45, C1 34, C2 28. This includes 217 additions beyond the original 21 pilots. Advanced levels now use more demanding tasks, including ambiguity, evidential strength, register, argumentation, inference and pragmatic nuance. Each warm-up is bilingual.

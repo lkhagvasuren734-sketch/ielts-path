@@ -1079,8 +1079,8 @@
     "new": {
      "items": [
       {
-       "en": "This is my friend Saraa.",
-       "mn": "Энэ миний найз Сараа."
+       "en": "This is my friend Nomin.",
+       "mn": "Энэ миний найз Номин."
       },
       {
        "en": "Those mountains are beautiful. Can we walk there?",
@@ -20342,8 +20342,8 @@
        "why_mn": "Англиар товчхон: And you?"
       },
       {
-       "right": "Thank you. — You're welcome.",
-       "wrong": "Thank you. — Please.",
+       "right": "A: Thank you. B: You're welcome.",
+       "wrong": "A: Thank you. B: Please.",
        "why_en": "In Russian one word works for both. In English, please is only for asking.",
        "why_mn": "Орос хэлэнд «пожалуйста» гэж хариулдаг ч англиар please-ийг зөвхөн гуйхдаа хэлнэ."
       }

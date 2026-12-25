@@ -1,0 +1,2888 @@
+[
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-greetings",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for greetings and polite words, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for greetings and polite words, with their meanings and examples.\n• Meet words such as: evening, goodbye, hello, meet, morning, name.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say hello and goodbye, and say please, thanks and sorry like a kind person."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Мэндчилгээ ба эелдэг үгс.\nМэндчилгээ ба эелдэг үгс: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Мэндлэх, салах ёс хийх, please, thanks, sorry гэж эелдэг хэлж сурна."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-greetings",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Say each word aloud with a smile. Really! Your voice changes. Then say hello in the morning, and good night in the evening, to someone at home."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Үг бүрийг инээмсэглэн чанга хэл. Хоолой чинь үнэхээр өөр болно! Дараа нь өглөө hello, орой нь good night гэж гэрийнхэндээ хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-greetings",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. Do you know the word? Good. You don't? Say it three times. Then use it today with a real person."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Мэдэхгүй үгээ гурван удаа хэл. Дараа нь өнөөдөр жинхэнэ хүнтэй ярихдаа хэрэглэ."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-numbers_countries",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for numbers and countries, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for numbers and countries, with their meanings and examples.\n• Meet words such as: American, Chinese, Japanese, Korean, Mongolian, country.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say where you are from, and say numbers: I'm Mongolian. My number is ..."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Тоо ба улс орнууд.\nТоо ба улс орнууд: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Хаанаас ирснээ, тоогоо хэлнэ: I'm Mongolian. My number is ..."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-numbers_countries",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Say the word and look at the example. Then find numbers around you: on a door, on a bus, on your phone. Say them in English."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Үгээ хэлээд жишээг нь хар. Дараа нь эргэн тойрноосоо тоо ол: хаалга, автобус, утас. Англиар хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-numbers_countries",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. Is a number difficult? Write it on paper, with the word next to it. Look at it again tonight."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Тоо хэцүү байвал цаасан дээр бичээд хажууд нь үгийг нь бич. Орой дахин хар."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-things_prices",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for things and prices, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for things and prices, with their meanings and examples.\n• Meet words such as: buy, cheap, expensive, key, money, notebook.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Go to a small shop, ask for a thing and ask the price: How much is this pen?"
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Эд зүйлс ба үнэ.\nЭд зүйлс ба үнэ: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Жижиг дэлгүүрт юм асууж, үнийг нь мэднэ: How much is this pen?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-things_prices",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Look in your bag. What is there: a key, a wallet, a pen? Touch each thing and say its English word."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Цүнхээ хар. Юу байна: a key, a wallet, a pen? Юм бүртээ гар хүрээд англи нэрийг нь хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-things_prices",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. For every word you miss, find the thing at home. Put a small paper with the English word on it."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Алдсан үг бүрийнхээ юмыг гэрээсээ ол. Англи нэрийг нь бичсэн жижиг цаас наа."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-people_family",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for people and family, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for people and family, with their meanings and examples.\n• Meet words such as: baby, boy, daughter, girl, man, neighbour.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say who is in a photo: This is my son. He is young and tall."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Хүмүүс ба гэр бүл.\nХүмүүс ба гэр бүл: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Зурган дээр хэн байгааг хэлнэ: This is my son. He is young and tall."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-people_family",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Open a family photo on your phone. Read a word, find a person, and say it: a girl, an old man, a baby."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Утсан дээрээ гэр бүлийн зураг нээ. Үг уншаад тохирох хүнийг олж хэл: a girl, an old man, a baby."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-people_family",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. Did you miss a word? Think of one person for it. My neighbour is ... Say it aloud."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Алдсан үг бүртээ нэг хүн бод: My neighbour is ... Чанга хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-food_drink_basic",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for food and drink, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for food and drink, with their meanings and examples.\n• Meet words such as: bread, breakfast, coffee, dinner, egg, fruit.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say what you eat and drink: I have bread and tea for breakfast. I'm hungry!"
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Хоол ундны үндсэн үгс.\nХоол ундны үндсэн үгс: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Юу идэж, уудгаа хэлнэ: I have bread and tea for breakfast. I'm hungry!"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-food_drink_basic",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Read three words. Then close your eyes. Can you see the food? Say its name. When you eat today, say the word again."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Гурван үг уншаад нүдээ ань. Хоол нь харагдаж байна уу? Нэрийг нь хэл. Өнөөдөр идэхдээ дахиад хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-food_drink_basic",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. A word you missed is now on your plate! Say: I like ... or I don't like ..."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Алдсан үгээрээ хэл: I like ... эсвэл I don't like ..."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-jobs_routine",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for jobs and daily routine, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for jobs and daily routine, with their meanings and examples.\n• Meet words such as: always, finish, get up, go to bed, job, never.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say what you do every day: I wake up at six. I start work at nine. I never go to bed early!"
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Ажил мэргэжил ба өдөр тутам.\nАжил мэргэжил ба өдөр тутам: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Өдөр бүр юу хийдгээ хэлнэ: I wake up at six. I start work at nine. I never go to bed early!"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-jobs_routine",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Put the words in the order of your day. First wake up, last go to bed. Then say your day aloud."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Үгсийг өдрийнхөө дарааллаар тавь. Эхлээд wake up, эцэст нь go to bed. Дараа нь өдрөө чанга хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-jobs_routine",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. For every word you miss, say one true sentence with I: I usually ... I never ..."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Алдсан үг бүрээрээ I-тэй нэг үнэн өгүүлбэр хэл: I usually ... I never ..."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-hobbies_abilities",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for hobbies and abilities, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for hobbies and abilities, with their meanings and examples.\n• Meet words such as: cook, dance, draw, football, hobby, like.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say what you like and what you can do: I love music. I can't sing, but I can dance!"
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Хобби ба чадвар.\nХобби ба чадвар: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Юунд дуртай, юу чаддагаа хэлнэ: I love music. I can't sing, but I can dance!"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-hobbies_abilities",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Read a word and move your body: swim, draw, ride. It looks funny, but you remember the word."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Үгээ уншаад хөдөлгөөнөөр үзүүл: swim, draw, ride. Инээдтэй ч гэсэн үг тогтдог."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-hobbies_abilities",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. Did you miss a word? Say who in your family can do it, and who can't."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Алдсан үгийнхээ үйлдлийг гэр бүлд чинь хэн чаддаг, хэн чаддаггүйг хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-clothes_now",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for clothes and what people do now, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for clothes and what people do now, with their meanings and examples.\n• Meet words such as: coat, dress, hat, listen, now, shirt.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say what you are wearing and doing now: I'm wearing a warm coat. I'm waiting for a bus."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Хувцас ба одоо хийж буй зүйл.\nХувцас ба одоо хийж буй зүйл: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Одоо юу өмссөн, юу хийж байгаагаа хэлнэ: I'm wearing a warm coat. I'm waiting for a bus."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-clothes_now",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Look at your clothes and shoes. Say the English words. Then look at one person near you. What is he or she wearing?"
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Өмссөн хувцас, гутлаа хар. Англиар нэрлэ. Дараа нь ойрхон байгаа нэг хүнийг хар. Юу өмссөн байна?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-clothes_now",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. Tomorrow morning, when you put on your clothes, say every word you missed."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Маргааш өглөө хувцаслахдаа алдсан үг бүрээ хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-time_yesterday",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for time words and yesterday, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for time words and yesterday, with their meanings and examples.\n• Meet words such as: ago, birthday, early, last, late, month.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say when: yesterday, last week, two years ago, tomorrow at ten o'clock."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Цагийн үгс ба өчигдөр.\nЦагийн үгс ба өчигдөр: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Хэзээ гэдгийг хэлнэ: yesterday, last week, two years ago, tomorrow at ten o'clock."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-time_yesterday",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Look at a calendar. Put your finger on today. Then move it: yesterday, last week, next month. Say the word each time."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Календарь хар. Өнөөдөр дээр хуруугаа тавь. Дараа нь хөдөлгө: yesterday, last week, next month. Тус бүрд үгийг нь хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-time_yesterday",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. For a word you missed, think of a real day in your life. My birthday was two months ago."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Алдсан үгээрээ амьдралынхаа жинхэнэ өдрийг бод: My birthday was two months ago."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-daily_verbs_past",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for everyday verbs (past), with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for everyday verbs (past), with their meanings and examples.\n• Meet words such as: ate, bought, call, came, clean, had.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say what you did yesterday: I went to the market, bought some bread and made dinner."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Өдөр тутмын үйл үг (өнгөрсөн).\nӨдөр тутмын үйл үг (өнгөрсөн): 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Өчигдөр юу хийснээ хэлнэ: I went to the market, bought some bread and made dinner."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-daily_verbs_past",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Learn two words together: eat and ate, go and went. Say them like a song. Then say one thing about yesterday."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Хоёр үгийг хамтад нь сур: eat, ate. go, went. Дуу шиг хэл. Дараа нь өчигдрийн тухай нэг зүйл хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-daily_verbs_past",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. Did you miss a word? Say it with yesterday: Yesterday I saw ... Yesterday I had ..."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Алдсан үгээ yesterday-тэй хэл: Yesterday I saw ... Yesterday I had ..."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-places_travel_basic",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for places and travel, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for places and travel, with their meanings and examples.\n• Meet words such as: airport, beach, far, holiday, hotel, left.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Ask for a place, and understand the answer: Is the station far? No, go straight and turn left."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Газар ба аялал.\nГазар ба аялал: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Газар асууж, хариултыг нь ойлгоно: Is the station far? No, go straight and turn left."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-places_travel_basic",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Stand up. Turn left, turn right, go straight! Say the words when you move. Then think of the way from your home to a shop."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Бос. Зүүн, баруун тийш эргэ, чигээрээ яв! Хөдлөхдөө үгийг нь хэл. Дараа нь гэрээсээ дэлгүүр хүрэх замаа бод."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-places_travel_basic",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. Did you miss a word? Draw a small map and put the word on it."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Алдсан үгээ жижиг газрын зураг зураад дээр нь бич."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-plans_holidays",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 12 key words for plans and holidays, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 12 key words for plans and holidays, with their meanings and examples.\n• Meet words such as: fly, friend, next, pack, photo, plan.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Tell a friend about your next holiday: We are going to fly to the sea and stay for a week."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Төлөвлөгөө ба амралт.\nТөлөвлөгөө ба амралт: 12 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Дараагийн амралтынхаа тухай найздаа хэлнэ: We are going to fly to the sea and stay for a week."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-plans_holidays",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "You are going on holiday! Read the words and choose: sunny or rainy? Who is your friend for this plan? What do you pack?"
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Та амрахаар явах гэж байна! Үгсээ уншаад сонго: sunny юу, rainy юу? Ямар найзтайгаа явах вэ? Юу авч явах вэ (pack)?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "vocab-plans_holidays",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Don't look at the list. Say one sentence about your holiday with every word you missed: I'm going to ..."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа бүү хар. Алдсан үг бүрээрээ амралтынхаа тухай хэл: I'm going to ..."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-animals",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 18 key words for animals, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 18 key words for animals, with their meanings and examples.\n• Meet words such as: animal, bear, bee, bird, cat, cow.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Talk about animals you like, animals you are afraid of, and the ones on a Mongolian farm."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Амьтад.\nАмьтад: 18 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Дуртай амьтан, айдаг амьтан, малынхаа тухай ярина."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-animals",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Make three groups: animals you see every week, animals you see on TV, and animals you don't want to meet! Say each word when you put it in a group."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Гурван бүлэг хий: долоо хоног бүр хардаг, зурагтаар хардаг, тааралдахыг хүсдэггүй амьтад! Бүлэгт оруулахдаа үг бүрийг хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-animals",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. For every animal you miss, say where it lives or what it eats."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан амьтан бүрийнхээ тухай хаана амьдардаг, юу иддэгийг хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-body_health",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 16 key words for the body and health, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 16 key words for the body and health, with their meanings and examples.\n• Meet words such as: arm, back, dentist, ear, earache, hair.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Tell a doctor or a friend what hurts: My back hurts. I've got earache."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Бие, эрүүл мэнд.\nБие, эрүүл мэнд: 16 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Эмч, найздаа хаана нь өвдөж байгааг хэлнэ: My back hurts. I've got earache."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-body_health",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Touch your head, your neck, your shoulder, and say each word. Then do it again with your eyes closed."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Толгой, хүзүү, мөрөндөө гар хүрээд үг бүрийг хэл. Дараа нь нүдээ аниад дахин хий."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-body_health",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. For every word you miss, touch that part of your body and say: My ... hurts."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үг бүрийнхээ хэсэгт гар хүрээд хэл: My ... hurts."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-family_people",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 26 key words for family and people, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 26 key words for family and people, with their meanings and examples.\n• Meet words such as: aunt, baby, boy, brother, classmate, cousin.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Show someone a family photo and say who is who: That's my uncle, and the woman next to him is his wife."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Гэр бүл, хүмүүс.\nГэр бүл, хүмүүс: 26 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Гэр бүлийн зургаа үзүүлээд хэн хэн болохыг хэлнэ: That's my uncle, and the woman next to him is his wife."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-family_people",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Draw your family tree and write an English word next to every person. In Mongolian you say ах or дүү, but English has one word, brother, for both."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Ургийн модоо зураад хүн бүрийн хажууд англи үг бич. Монголоор ах, дүү гэж ялгадаг ч англиар хоёулаа brother."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-family_people",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. For every word you miss, think of a real person: My aunt is ... Do you have one?"
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үг бүртээ жинхэнэ хүн бод: My aunt is ... Танд бий юү?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-food_drink",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 28 key words for food and drink, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 28 key words for food and drink, with their meanings and examples.\n• Meet words such as: apple, banana, bread, burger, cake, carrot.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say what you eat and drink, and order something simple: A cheese sandwich and a coffee, please."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Хоол, ундаа.\nХоол, ундаа: 28 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Юу идэж, уудгаа хэлж, энгийн захиалга өгнө: A cheese sandwich and a coffee, please."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-food_drink",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Plan a dinner for four friends. Go through the words and choose what to buy. Can you count it? Then say a number: six eggs, some rice."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Дөрвөн найздаа оройн хоол төлөвлө. Үгсээ хараад юу авахаа сонго. Тоолж болох уу? Тэгвэл тоогоо хэл: six eggs, some rice."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-food_drink",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. Write the words you miss on your next shopping list, in English."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үгсээ дараагийн дэлгүүрийн жагсаалтдаа англиар бич."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-home_things",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 28 key words for things at home, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 28 key words for things at home, with their meanings and examples.\n• Meet words such as: bath, bathroom, bed, bedroom, chair, clock.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Describe your home so a friend can see it: There's a sofa under the window and a mirror by the door."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Гэрийн эд зүйлс.\nГэрийн эд зүйлс: 28 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Гэрээ найздаа харагдтал дүрсэлнэ: There's a sofa under the window and a mirror by the door."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-home_things",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Walk through your home, or do it in your head. Stop in every room and say three things that you see."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Гэрээ эргэж яв, эсвэл толгойдоо төсөөл. Өрөө бүрт зогсоод харсан гурван зүйлээ хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-home_things",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. Go to the thing you missed, touch it, and say where it is: The towel is in the bathroom."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан юмандаа очиж гар хүрээд хаана байгааг хэл: The towel is in the bathroom."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-clothes_colours",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 28 key words for clothes and colours, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 28 key words for clothes and colours, with their meanings and examples.\n• Meet words such as: T-shirt, black, blue, boots, brown, coat.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Describe what people are wearing: She's wearing a red dress and black boots. He's got a blue scarf."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Хувцас, өнгө.\nХувцас, өнгө: 28 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Хүмүүс юу өмссөнийг тодорхойлно: She's wearing a red dress and black boots. He's got a blue scarf."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-clothes_colours",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Open your wardrobe. Say a colour and a thing: brown boots, a yellow T-shirt. The colour always goes first."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Шүүгээгээ нээ. Өнгө, хувцсыг нь хэл: brown boots, a yellow T-shirt. Өнгө үргэлж урд нь орно."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-clothes_colours",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. For every word you miss, look for someone who is wearing it today."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үг бүрийнхээ хувцсыг өнөөдөр өмссөн хүн хай."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-school_classroom",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 28 key words for school and the classroom, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 28 key words for school and the classroom, with their meanings and examples.\n• Meet words such as: alphabet, answer, ask, board, book, classroom.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Understand your teacher and ask for help in class: How do you spell it? I don't understand this question."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Сургууль, анги.\nСургууль, анги: 28 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Багшаа ойлгож, ангид тусламж хүснэ: How do you spell it? I don't understand this question."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-school_classroom",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Some words are things (a ruler), and some are actions (spell). Make two lists. Then join them: read a page, answer a question."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Зарим нь юм (a ruler), зарим нь үйлдэл (spell). Хоёр жагсаалт гарга. Дараа нь холбо: read a page, answer a question."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-school_classroom",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. Use each word you miss in your next English lesson. Your teacher will be happy!"
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үгээ дараагийн хичээл дээрээ хэрэглэ. Багш чинь баярлана!"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-sport_play",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 28 key words for sports, music and play, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 28 key words for sports, music and play, with their meanings and examples.\n• Meet words such as: badminton, ball, basketball, cooking, dance, dancing.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say what you do for fun, and invite a friend: I play the guitar. Do you want to play tennis on Saturday?"
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Спорт, хөгжим, тоглоом.\nСпорт, хөгжим, тоглоом: 28 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Чөлөөт цагаараа юу хийдгээ хэлж, найзаа урина: I play the guitar. Do you want to play tennis on Saturday?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-sport_play",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Watch the small word: play football, but play the guitar. And we say go swimming. Learn the words together, not one by one."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Жижиг үгийг анзаар: play football, харин play the guitar. Сэлэхийг go swimming гэнэ. Үгсийг хамтад нь цээжил."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-sport_play",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. For every word you miss, say if you do it, did it as a child, or never want to do it."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үг бүрийнхээ тухай: хийдэг үү, хүүхдэд хийдэг байсан уу, хэзээ ч хийхийг хүсэхгүй юү?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-places_directions",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 26 key words for places and directions, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 26 key words for places and directions, with their meanings and examples.\n• Meet words such as: above, bank, behind, between, bookshop, bus stop.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Tell a visitor where things are: The bank is opposite the station, next to a small café."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Газар, чиглэл.\nГазар, чиглэл: 26 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Зочинд юу хаана байгааг хэлнэ: The bank is opposite the station, next to a small café."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-places_directions",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Think of your own street. What is near your home? What is between the shop and the bus stop? Answer aloud."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Өөрийн гудамжаа бод. Гэрийн чинь ойролцоо юу байдаг вэ? Дэлгүүр, буудал хоёрын хооронд юу бий вэ? Чанга хариул."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-places_directions",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. For every word you miss, name a real place in your town."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үг бүртээ хотынхоо жинхэнэ нэг газрыг нэрлэ."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-transport_weather",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 36 key words for transport and weather, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 36 key words for transport and weather, with their meanings and examples.\n• Meet words such as: airport, bike, boat, bus, car, cloud.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say how you travel and what the weather is like: It's cold and windy, so I'm taking a taxi."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Тээвэр, цаг агаар.\nТээвэр, цаг агаар: 36 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Юугаар явж, цаг агаар ямар байгааг хэлнэ: It's cold and windy, so I'm taking a taxi."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-transport_weather",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Learn these in pairs: snow and snowy, sun and sunny, wind and windy. Then look out of the window and say what it's like now."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Хосоор нь сур: snow, snowy. sun, sunny. wind, windy. Дараа нь цонхоор хараад одоо ямар байгааг хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-transport_weather",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. For every word you miss, make a sentence with today's weather or your last journey."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үг бүрээрээ өнөөдрийн цаг агаар, сүүлийн аяллынхаа тухай өгүүлбэр зохио."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-time_routine",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 36 key words for time and daily life, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 36 key words for time and daily life, with their meanings and examples.\n• Meet words such as: December, January, July, June, March, October.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Talk about your day and your year: I have a shower in the evening. My birthday is in June. I love autumn!"
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Цаг хугацаа, өдөр тутам.\nЦаг хугацаа, өдөр тутам: 36 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Өдөр, жилийнхээ тухай ярина: I have a shower in the evening. My birthday is in June. I love autumn!"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-time_routine",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "There are three groups here: your day, the months and the seasons. Learn one group today, one tomorrow and one the day after."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Энд гурван бүлэг байна: өдрийн ажил, сарууд, улирлууд. Өнөөдөр нэг, маргааш нэг, нөгөөдөр нэгийг нь сур."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-time_routine",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. Say each word you miss with when: in July, in the morning, every week."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үгээ хэзээ гэдэгтэй нь хэл: in July, in the morning, every week."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-jobs_describing",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 35 key words for jobs and describing words, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 35 key words for jobs and describing words, with their meanings and examples.\n• Meet words such as: angry, beautiful, big, brave, busy, careful.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Describe people and their work: My sister is a nurse. She's busy, but she's happy."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Ажил, тодорхойлох үг.\nАжил, тодорхойлох үг: 35 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Хүн, ажлыг нь тодорхойлно: My sister is a nurse. She's busy, but she's happy."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-jobs_describing",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Learn the describing words with their opposites: big and small, old and new, easy and difficult. Then choose three for yourself."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Тодорхойлох үгсийг эсрэг утгатай нь сур: big, small. old, new. easy, difficult. Дараа нь өөртөө тохирох гурвыг сонго."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "vocab-jobs_describing",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Try it without the list. For every word you miss, think of a person, and say: He's a ... or She's very ..."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтгүй хий. Алдсан үг бүртээ нэг хүн бодоод хэл: He's a ... эсвэл She's very ..."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-animals_nature",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 27 key words for animals and nature, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 27 key words for animals and nature, with their meanings and examples.\n• Meet words such as: beetle, butterfly, camel, cave, creature, desert.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Describe a trip to the countryside: the lake, the hills, the wild animals, and the storm that surprised you."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Амьтан, байгаль.\nАмьтан, байгаль: 27 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Хөдөө явсан тухайгаа дүрсэлнэ: нуур, толгод, зэрлэг амьтад, гэнэтийн шуурга."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-animals_nature",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Choose a place you know well, such as a lake, a desert or a forest. Which words belong there? Say what you can see and hear."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Сайн мэддэг газраа сонго: нуур, говь, ой. Аль үгс тэнд тохирох вэ? Юу харагдаж, сонсогдохыг хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-animals_nature",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. Put the words you missed into one small story about a trip: We were walking up a hill when ..."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үгсээ аяллын богино түүхэнд оруул: We were walking up a hill when ..."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-body_health",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 21 key words for the body and health, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 21 key words for the body and health, with their meanings and examples.\n• Meet words such as: appointment, chemist, cough, cut, elbow, exercise.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Explain a health problem and make an appointment: I've had a sore knee since Monday. I fell over."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Бие, эрүүл мэнд.\nБие, эрүүл мэнд: 21 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Эрүүл мэндийн асуудлаа тайлбарлаж, цаг авна: I've had a sore knee since Monday. I fell over."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-body_health",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Think of the last time you or someone in your family was ill. What happened first, and what did the doctor say? Use the words to tell it."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Та эсвэл гэр бүлийнхэн чинь сүүлд өвдсөнийг бод. Эхлээд юу болсон, эмч юу гэсэн бэ? Үгсээ ашиглаад ярь."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-body_health",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. For every word you missed, say what you would tell a doctor or a chemist."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үг бүрээрээ эмч, эм зүйчид юу гэж хэлэхээ бод."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-food_kitchen",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 30 key words for food and the kitchen, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 30 key words for food and the kitchen, with their meanings and examples.\n• Meet words such as: bill, biscuit, butter, cereal, chopsticks, cookie.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Read a menu, ask the waiter a question and explain a recipe you know."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Хоол, гал тогоо.\nХоол, гал тогоо: 30 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Цэс уншиж, зөөгчөөс асууж, мэддэг жороо тайлбарлана."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-food_kitchen",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Think of one meal you can cook. Which ingredients do you need, and what do you use to eat it? Explain it to someone who has never tried it."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Хийж чаддаг нэг хоолоо бод. Ямар орц хэрэгтэй, юугаар иддэг вэ? Амсаж үзээгүй хүнд тайлбарла."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-food_kitchen",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. Use the words you missed to order your perfect meal: Could I have ...?"
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үгсээрээ төгс хоолоо захиал: Could I have ...?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-home_objects",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 25 key words for things at home, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 25 key words for things at home, with their meanings and examples.\n• Meet words such as: apartment, brush, comb, convenient, cushion, diary.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Talk about where you live and why: The rent is cheap, but there's a lot of traffic and it isn't quiet."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Гэрийн эд зүйлс.\nГэрийн эд зүйлс: 25 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Хаана, яагаад амьдардаг тухайгаа ярина: The rent is cheap, but there's a lot of traffic and it isn't quiet."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-home_objects",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Some words are things in the home, and others are about the area outside. Sort them into two groups. Then say what is good and bad about your area."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Зарим нь гэрийн юм, зарим нь гаднах орчны тухай. Хоёр бүлэг болго. Дараа нь хорооллынхоо сайн, муу талыг хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-home_objects",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. With each word you missed, say something true about your home or your street."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үг бүрээрээ гэр, гудамжныхаа тухай үнэн зүйл хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-school_study",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 14 key words for school and study, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 14 key words for school and study, with their meanings and examples.\n• Meet words such as: backpack, bin, club, flag, geography, glue.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Talk about your subjects, your timetable and a project you did: I was never good at maths, but I loved history."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Сургууль, суралцахуй.\nСургууль, суралцахуй: 14 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Хичээл, хуваарь, хийсэн төслийнхөө тухай ярина: I was never good at maths, but I loved history."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-school_study",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Remember your school bag and your timetable from when you were twelve. Which of these words were in your life? Tell the story."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Арван хоёр настай үеийн цүнх, хуваарийг сана. Эдгээрээс юу нь амьдралд чинь байсан бэ? Ярь."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-school_study",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. For each word you missed, say if you liked it, used it or never understood it at school."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үг бүрийнхээ тухай: сургуульдаа дуртай байсан уу, хэрэглэдэг байсан уу, огт ойлгодоггүй байсан уу?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-sport_leisure",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 27 key words for sport, music and leisure, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 27 key words for sport, music and leisure, with their meanings and examples.\n• Meet words such as: amazing, board game, camping, cartoon, championship, chess.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Talk about free time and invite someone: There's a concert on Friday. Would you like to join us?"
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Спорт, хөгжим, чөлөөт цаг.\nСпорт, хөгжим, чөлөөт цаг: 27 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Чөлөөт цагийн тухай ярьж, хэн нэгнийг урина: There's a concert on Friday. Would you like to join us?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-sport_leisure",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Choose three activities from the list: one you love, one you have never tried and one you think is boring. Say why."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Жагсаалтаас гурван зүйл сонго: дуртай, хийж үзээгүй, уйтгартай гэж боддог. Яагаад гэдгийг хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-sport_leisure",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. Use the words you missed to plan a perfect weekend with a friend."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үгсээрээ найзтайгаа төгс амралтын өдөр төлөвлө."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-clothes_materials",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 16 key words for clothes and materials, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 16 key words for clothes and materials, with their meanings and examples.\n• Meet words such as: belt, bracelet, costume, crown, glove, metal.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Describe something you lost or want to buy: It's a small bag made of wool, with a gold ring in the pocket."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Хувцас, материал.\nХувцас, материал: 16 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Гээсэн, эсвэл авах юмаа тодорхойлно: It's a small bag made of wool, with a gold ring in the pocket."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-clothes_materials",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Look at five things near you. What are they made of: metal, plastic, wood or wool? Say full sentences: My chair is made of wood."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Ойролцоох таван зүйлээ хар. Юугаар хийсэн бэ: metal, plastic, wood, wool? Бүтэн өгүүлбэрээр хэл: My chair is made of wood."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-clothes_materials",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. You lost the things you missed! Describe each one to the police: what it looks like, and what it's made of."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үгсийнхээ юмыг гээчихжээ! Цагдаад тус бүрийг тодорхойл: ямар харагддаг, юугаар хийсэн бэ?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-places_travel",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 27 key words for places and travel, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 27 key words for places and travel, with their meanings and examples.\n• Meet words such as: abroad, arrive, bicycle, book, cancel, corner.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Handle a journey: book a hotel, find your platform and explain a delay."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Газар, аялал.\nГазар, аялал: 27 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Аяллаа зохицуулна: буудал захиалж, тавцангаа олж, саатлыг тайлбарлана."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-places_travel",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Imagine your next trip from your door to the hotel. Put the words in order: first your passport and luggage, then the platform, the delay ..."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Дараагийн аяллаа гэрээсээ буудал хүртэл төсөөл. Үгсээ дараалуул: эхлээд passport, luggage, дараа нь platform, delay ..."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-places_travel",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. Use the words you missed to tell someone about a journey that went wrong."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үгсээрээ бүтэлгүйтсэн аяллын тухай ярь."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-work_jobs",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 24 key words for work and jobs, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 24 key words for work and jobs, with their meanings and examples.\n• Meet words such as: actor, apply, artist, astronaut, boss, business.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Talk about work and plans: I work part-time now, but I'm going to apply for a job as a designer."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Ажил, мэргэжил.\nАжил, мэргэжил: 24 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Ажил, төлөвлөгөөнийхөө тухай ярина: I work part-time now, but I'm going to apply for a job as a designer."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-work_jobs",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "For each job, ask yourself: could I do this? Would I like it? Then learn the words that go together: apply for a job, have an interview."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Ажил бүрд өөрөөсөө асуу: Би хийж чадах уу? Дуртай байх уу? Дараа нь хамт ордог үгсийг сур: apply for a job, have an interview."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-work_jobs",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. Use the words you missed to describe someone's job, and let a friend guess what it is."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үгсээрээ хэн нэгний ажлыг тодорхойлоод найзаараа таалга."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-time_dates",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 13 key words for time and dates, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 13 key words for time and dates, with their meanings and examples.\n• Meet words such as: ago, calendar, century, future, hour, later.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Say exactly when: at midnight, a quarter past three, two hours later, in the next century."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Цаг хугацаа.\nЦаг хугацаа: 13 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Яг хэзээ гэдгийг хэлнэ: at midnight, a quarter past three, two hours later, in the next century."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-time_dates",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Compare two pairs. Two hours ago looks back from now, and two hours later moves on in a story. Tonight is this evening, tomorrow is the next day."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Хоёр хосыг харьцуул. two hours ago одооноос буцаж хардаг, two hours later түүхэнд урагшилдаг. tonight өнөө орой, tomorrow маргааш."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-time_dates",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. Put each word you missed into a real plan or a real memory."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үг бүрээ жинхэнэ төлөвлөгөө эсвэл дурсамждаа оруул."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-shopping_tech_misc",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 34 key words for shopping, technology and useful words, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 34 key words for shopping, technology and useful words, with their meanings and examples.\n• Meet words such as: app, bargain, battery, change, charge, cheap.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Buy something online and solve a problem: I paid for the laptop last week, but I haven't got a receipt."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Худалдаа, технологи, хэрэгтэй үгс.\nХудалдаа, технологи, хэрэгтэй үгс: 34 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Онлайнаар юм авч, асуудал шийднэ: I paid for the laptop last week, but I haven't got a receipt."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-shopping_tech_misc",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Think of the last thing you bought online. Tell the story from search to pay, and use as many of the words as you can."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Сүүлд онлайнаар авсан юмаа бод. Хайхаас (search) төлөх (pay) хүртэлх түүхээ аль болох олон үгтэй ярь."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-shopping_tech_misc",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. Use the words you missed to write a short message to a shop about a problem."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үгсээрээ дэлгүүрт асуудлынхаа тухай богино мессеж бич."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-people_describing",
+  "lesson": "words",
+  "type": "tip",
+  "heading": "Learning objectives",
+  "generated": "• Learn 26 key words for describing people and feelings, with their meanings and examples.",
+  "changes": {
+   "body_en": {
+    "old": "• Learn 26 key words for describing people and feelings, with their meanings and examples.\n• Meet words such as: alone, bored, confident, curly, excited, friendly.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
+    "new": "Describe someone so well that a friend can see them: She's a bit shy at first, but she's really generous."
+   },
+   "body_mn": {
+    "old": "Энэ нэгжид: Үгсийн сан: Хүн, мэдрэмжийг тодорхойлох.\nХүн, мэдрэмжийг тодорхойлох: 26 гол үг, тайлбар, жишээ, дасгал.",
+    "new": "Хүнийг найздаа харагдтал тодорхойлно: She's a bit shy at first, but she's really generous."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-people_describing",
+  "lesson": "words",
+  "type": "text",
+  "heading": "How to learn these words",
+  "changes": {
+   "body_en": {
+    "old": "Read each word, say it aloud and read the example. Then make your own sentence with three of the words.",
+    "new": "Think of one person you love and one person who is difficult. Which words are true for each? Say why, with an example."
+   },
+   "body_mn": {
+    "old": "Үг бүрийг уншаад, чангаар хэлж, жишээг нь уншина уу. Дараа нь гурван үгээр өөрийн өгүүлбэр зохионо уу.",
+    "new": "Хайртай нэг хүн, хэцүү ааштай нэг хүн бод. Аль үг хэнд нь тохирох вэ? Жишээтэй тайлбарла."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "vocab-people_describing",
+  "lesson": "check",
+  "type": "tip",
+  "heading": "Independent practice and review",
+  "changes": {
+   "body_en": {
+    "old": "Do the check below without looking back at the word list. Then read the feedback: for every word you missed, say its meaning aloud and write one new sentence about your own life that uses it.",
+    "new": "Close the list and try. For each word you missed, name a person, or a character from a film, and give a reason."
+   },
+   "body_mn": {
+    "old": "Доорх шалгалтыг үгсийн жагсаалт харахгүйгээр хий. Андуурсан үг бүрийн утгыг дуу гарган хэл, тэр үгээр өөрийн амьдралын тухай нэг шинэ өгүүлбэр бич.",
+    "new": "Жагсаалтаа хаагаад хий. Алдсан үг бүртээ нэг хүн, эсвэл киноны баатар нэрлээд шалтгаанаа хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "type": "text",
+  "heading": "Goal",
+  "changes": {
+   "body_en": {
+    "old": "Say hello, introduce yourself and ask where your partner is from.",
+    "new": "You sit next to someone new in class. Say hello, say your name and where you are from. Then ask them."
+   },
+   "body_mn": {
+    "old": "Харилцагчтайгаа мэндэлж, өөрийгөө танилцуулаад аль улсаас ирснийг асуу.",
+    "new": "Ангид шинэ хүний хажууд суулаа. Мэндэлж, нэр, хаанаас ирснээ хэл. Дараа нь түүнээс асуу."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "type": "text",
+  "heading": "Pronunciation and delivery",
+  "changes": {
+   "body_en": {
+    "old": "Use am and is; separate short phrases with natural pauses. Listen to the model if a verified recording is available; otherwise practise with a teacher or partner. Do not imitate an accent for its own sake.",
+    "new": "Say it in three small parts, and stop a little after each one: Hi. I'm Sarah. I'm from Mongolia.\n\nDon't forget the little m in I'm. Close your lips for it. Your accent is fine. People only need to understand you."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Гурван жижиг хэсгээр хэлээд тус бүрийн ард жаахан зогс: Hi. I'm Sarah. I'm from Mongolia.\n\nI'm-ийн m-ийг бүү март, уруулаа нийлүүлж хэл. Аялга чинь зүгээр. Хүн ойлгоход л хангалттай."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "type": "text",
+  "heading": "Follow-up and feedback",
+  "changes": {
+   "body_en": {
+    "old": "Partner: ask an unexpected but relevant question. Speaker: answer, clarify if necessary, and confirm the main message. Compare your response with the model, identify one language or clarity improvement, and record again. Give feedback on intelligibility, task completion, appropriate language and responsiveness. A speech difference or accent alone must not be penalised.",
+    "new": "Now ask a friend to listen. Can they ask you one more question, a surprise? Answer it.\n\nYou are alone? Record yourself and listen. Did you say your name slowly? Can you hear I'm? Choose one thing, make it better, and say it again."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Одоо найзаараа сонсгуул. Санаанд оромгүй нэг асуулт нэмж асуулгаад хариул.\n\nГанцаараа бол бичлэг хийгээд сонс. Нэрээ удаан хэлсэн үү? I'm сонсогдож байна уу? Нэг зүйлээ сонгож сайжруулаад дахин хэл."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "exercise": "Spontaneous speaking",
+  "changes": {
+   "instructions_en": {
+    "old": "Record or perform a response with a partner. Do not simply repeat the model.",
+    "new": "Say it to a friend, or record yourself. Use your own name and your own country."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Найздаа хэл, эсвэл бичлэг хий. Өөрийн нэр, улсаа хэрэглэ."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "exercise": "Spontaneous speaking",
+  "prompt": "Say hello, introduce yourself and ask where your partner is from.",
+  "changes": {
+   "prompt": {
+    "old": "Say hello, introduce yourself and ask where your partner is from.",
+    "new": "Someone new sits next to you. Say hello, tell them your name and where you are from. Then ask them one question."
+   },
+   "prompt_mn": {
+    "old": null,
+    "new": "Хажууд чинь шинэ хүн суулаа. Мэндэлж, нэр, хаанаас ирснээ хэл. Дараа нь нэг асуулт асуу."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "type": "text",
+  "heading": "Goal",
+  "changes": {
+   "body_en": {
+    "old": "Choose an item and ask the price. Respond to one question from the seller.",
+    "new": "You are hungry, and there is a small café. Ask for something to eat and ask the price. The seller asks you a question. Answer it!"
+   },
+   "body_mn": {
+    "old": "Хоол сонгон үнэ асуу; худалдагчийн нэг асуултад хариул.",
+    "new": "Та өлсөж байна, жижиг кафе байна. Идэх юм аваад үнийг нь асуу. Худалдагч танаас нэг зүйл асууна. Хариул!"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "type": "text",
+  "heading": "Pronunciation and delivery",
+  "changes": {
+   "body_en": {
+    "old": "Listen for the final sound in the word and say the price clearly. Listen to the model if a verified recording is available; otherwise practise with a teacher or partner. Do not imitate an accent for its own sake.",
+    "new": "Listen to the end of a word: sandwich, please, much. Mongolian speakers sometimes lose it. Say the end, but softly.\n\nWhen you say a price, go slowly: three ... fifty."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Үгийн төгсгөлийг анхаар: sandwich, please, much. Залгичихалгүй зөөлөн хэл.\n\nҮнэ хэлэхдээ удаан: three ... fifty."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "type": "text",
+  "heading": "Follow-up and feedback",
+  "changes": {
+   "body_en": {
+    "old": "Partner: ask an unexpected but relevant question. Speaker: answer, clarify if necessary, and confirm the main message. Compare your response with the model, identify one language or clarity improvement, and record again. Give feedback on intelligibility, task completion, appropriate language and responsiveness. A speech difference or accent alone must not be penalised.",
+    "new": "Your friend is the seller. They can ask: Anything else? Hot or cold? You answer, and you say thank you.\n\nThen change places. Was it easy to understand the price? If not, say it again more slowly."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Найз чинь худалдагч болно. Anything else? Hot or cold? гэж асууж болно. Та хариулаад баярлалаа гэж хэл.\n\nДараа нь солигд. Үнэ ойлгомжтой байсан уу? Үгүй бол арай удаан дахин хэл."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "exercise": "Spontaneous speaking",
+  "changes": {
+   "instructions_en": {
+    "old": "Record or perform a response with a partner. Do not simply repeat the model.",
+    "new": "Play it with a friend, or be both people and record it. Choose food that you really like."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Найзтайгаа тоглож үз, эсвэл хоёр хүн болоод бичлэг хий. Үнэхээр дуртай хоолоо сонго."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a0",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "exercise": "Spontaneous speaking",
+  "prompt": "Choose an item and ask the price. Respond to one question from the seller.",
+  "changes": {
+   "prompt": {
+    "old": "Choose an item and ask the price. Respond to one question from the seller.",
+    "new": "You are in a small café. Ask for something to eat, and ask how much it is. Then answer one question from the seller."
+   },
+   "prompt_mn": {
+    "old": null,
+    "new": "Та жижиг кафед байна. Идэх юм гуйгаад хэд болохыг асуу. Дараа нь худалдагчийн нэг асуултад хариул."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a0",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "changes": {
+   "instructions_en": {
+    "old": null,
+    "new": "No notes and no lesson page now. Read, choose or write, and see what you remember."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Одоо тэмдэглэл, хичээлээ бүү хар. Уншаад сонго, эсвэл бич. Юу санаж байгаагаа шалга."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a0",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Choose the correct sentence.",
+  "changes": {
+   "explanation_en": {
+    "old": "Use am after I in the present simple.",
+    "new": "I has its own word: am."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "I-д өөрийн үг бий: am."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a0",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Complete: She ___ from Mongolia.",
+  "changes": {
+   "explanation_en": {
+    "old": "Use is after a singular third-person subject.",
+    "new": "She is one person, so is."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "she нэг хүн тул is."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a0",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Choose the reply to 'What's your name?'",
+  "changes": {
+   "explanation_en": {
+    "old": "The question asks for a name.",
+    "new": "The question is about your name. How old asks your age, and How are you asks if you are fine."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "Асуулт нэрийн тухай. Насыг How old, сайн уу гэдгийг How are you гэж асууна."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a0",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Write the plural: one book, two ___.",
+  "changes": {
+   "explanation_en": {
+    "old": "Most nouns take -s to form the plural.",
+    "new": "Two books, so add -s: books."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "Хоёр ном тул -s нэмнэ: books."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a0",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "speaking-2",
+  "exercise": "Speak without a memorised script",
+  "changes": {
+   "instructions_en": {
+    "old": null,
+    "new": "Don't write it first. Just speak. Small mistakes are OK!"
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Эхлээд бичих хэрэггүй. Шууд ярь. Жижиг алдаа зүгээр!"
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a0",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "speaking-2",
+  "exercise": "Speak without a memorised script",
+  "prompt": "Introduce yourself and describe two things you do every day.",
+  "changes": {
+   "prompt": {
+    "old": "Introduce yourself and describe two things you do every day.",
+    "new": "A new friend wants to know about you. Say your name, and say two things you do every day."
+   },
+   "prompt_mn": {
+    "old": null,
+    "new": "Шинэ найз чинь таныг мэдмээр байна. Нэрээ хэлээд, өдөр бүр хийдэг хоёр зүйлээ хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "type": "text",
+  "heading": "Goal",
+  "changes": {
+   "body_en": {
+    "old": "Ask for a date and time. Say when you are busy and agree on an alternative.",
+    "new": "You want to meet a friend this week, but you are both busy. Ask about a day and a time. The first time isn't good for you, so find another one."
+   },
+   "body_mn": {
+    "old": "Өдөр, цаг асууж, завгүй үедээ өөр цаг санал болгон тохиролц.",
+    "new": "Энэ долоо хоногт найзтайгаа уулзмаар байна, гэвч хоёулаа завгүй. Өдөр, цаг асуу. Эхний цаг нь танд тохирохгүй тул өөр цаг ол."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "type": "text",
+  "heading": "Pronunciation and delivery",
+  "changes": {
+   "body_en": {
+    "old": "Say the day and time clearly. Confirm the arrangement in a complete sentence. Listen to the model if a verified recording is available; otherwise practise with a teacher or partner. Do not imitate an accent for its own sake.",
+    "new": "The day and the time are the important words, so say them a little louder and slower: on TUESday, at FOUR.\n\nAt the end, say the plan again: So, Tuesday at four? Then nobody waits alone in a café."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Өдөр, цаг хоёр хамгийн чухал үг тул арай чанга, удаан хэл: on TUESday, at FOUR.\n\nТөгсгөлд нь тохирсноо давт: So, Tuesday at four? Тэгвэл хэн ч кафед ганцаараа хүлээхгүй."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "type": "text",
+  "heading": "Follow-up and feedback",
+  "changes": {
+   "body_en": {
+    "old": "Partner: ask an unexpected but relevant question. Speaker: answer, clarify if necessary, and confirm the main message. Compare your response with the model, identify one language or clarity improvement, and record again. Give feedback on intelligibility, task completion, appropriate language and responsiveness. A speech difference or accent alone must not be penalised.",
+    "new": "Your friend can make it difficult: Sorry, I'm busy at four too! Find a new time together.\n\nThen listen to your recording, or ask your friend: was the day clear? Was the time clear? Change one thing and do it again."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Найз чинь хэцүү болгож болно: Sorry, I'm busy at four too! Хамтдаа шинэ цаг ол.\n\nДараа нь бичлэгээ сонс, эсвэл найзаасаа асуу: өдөр, цаг нь тодорхой байсан уу? Нэг зүйлээ засаад дахин хий."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "exercise": "Spontaneous speaking",
+  "changes": {
+   "instructions_en": {
+    "old": "Record or perform a response with a partner. Do not simply repeat the model.",
+    "new": "Speak with a friend, or record both sides of the call. Use your real week."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Найзтайгаа ярь, эсвэл хоёр талыг нь өөрөө бичлэг хий. Жинхэнэ долоо хоногоо ашигла."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "exercise": "Spontaneous speaking",
+  "prompt": "Ask for a date and time. Say when you are busy and agree on an alternative.",
+  "changes": {
+   "prompt": {
+    "old": "Ask for a date and time. Say when you are busy and agree on an alternative.",
+    "new": "Call a friend and ask to meet this week. You are busy at the first time, so say it and agree on another one."
+   },
+   "prompt_mn": {
+    "old": null,
+    "new": "Найз руугаа залгаад энэ долоо хоногт уулзахыг санал болго. Эхний цагт завгүй гэдгээ хэлээд өөр цаг тохир."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "type": "text",
+  "heading": "Goal",
+  "changes": {
+   "body_en": {
+    "old": "Tell a friend what your room contains and where two objects are.",
+    "new": "A friend is going to sleep in your room tonight, but you aren't at home. Say what is in the room, and where two important things are."
+   },
+   "body_mn": {
+    "old": "Өрөөгөө тайлбарлаж хоёр эд зүйлийн байршлыг хэл.",
+    "new": "Өнөө орой найз чинь таны өрөөнд хонох гэтэл та гэртээ алга. Өрөөнд юу байгааг, хоёр чухал юм хаана байгааг хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "type": "text",
+  "heading": "Pronunciation and delivery",
+  "changes": {
+   "body_en": {
+    "old": "Use there is/are correctly; pause between descriptions. Listen to the model if a verified recording is available; otherwise practise with a teacher or partner. Do not imitate an accent for its own sake.",
+    "new": "There's one lamp, but there are two chairs. Say there's quickly, like one word.\n\nStop after every sentence. Your friend is looking around the room and needs a second."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "There's one lamp, харин there are two chairs. there's-ийг нэг үг шиг хурдан хэл.\n\nӨгүүлбэр бүрийн ард зогс. Найз чинь өрөөг эргүүлж харж байгаа, секунд хэрэгтэй."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "type": "text",
+  "heading": "Follow-up and feedback",
+  "changes": {
+   "body_en": {
+    "old": "Partner: ask an unexpected but relevant question. Speaker: answer, clarify if necessary, and confirm the main message. Compare your response with the model, identify one language or clarity improvement, and record again. Give feedback on intelligibility, task completion, appropriate language and responsiveness. A speech difference or accent alone must not be penalised.",
+    "new": "Let your friend draw your room while you speak. They can ask: Is the lamp on the desk or next to it?\n\nLook at the picture. Is the bed in the right place? If it isn't, which word was not clear? Say that sentence again."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Таныг ярьж байхад найзаараа өрөөг чинь зуруул. Is the lamp on the desk or next to it? гэж асууж болно.\n\nЗургийг хар. Ор зөв газраа байна уу? Үгүй бол аль үг ойлгомжгүй байсан бэ? Тэр өгүүлбэрээ дахин хэл."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "exercise": "Spontaneous speaking",
+  "changes": {
+   "instructions_en": {
+    "old": "Record or perform a response with a partner. Do not simply repeat the model.",
+    "new": "Speak to a friend, or send a voice message to yourself. Talk about your real room."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Найздаа хэл, эсвэл өөртөө дуут мессеж явуул. Жинхэнэ өрөөнийхөө тухай ярь."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a1",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "exercise": "Spontaneous speaking",
+  "prompt": "Tell a friend what your room contains and where two objects are.",
+  "changes": {
+   "prompt": {
+    "old": "Tell a friend what your room contains and where two objects are.",
+    "new": "Your friend is staying in your room without you. Say what is in it, and where they can find two things they need."
+   },
+   "prompt_mn": {
+    "old": null,
+    "new": "Найз чинь таныг эзгүйд өрөөнд чинь байх гэж байна. Юу байгааг, хэрэгтэй хоёр юм нь хаана байгааг хэл."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a1",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "changes": {
+   "instructions_en": {
+    "old": null,
+    "new": "Close your notes. This is a check for you, so be honest: what do you know without help?"
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Тэмдэглэлээ хаа. Энэ бол өөрийгөө шалгах дасгал: тусламжгүй юу мэдэж байна вэ?"
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a1",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Complete: My brother ___ breakfast at seven every day.",
+  "changes": {
+   "explanation_en": {
+    "old": "A repeated present action with he/she/it uses has, not have.",
+    "new": "My brother is he, and every day is a habit, so have becomes has."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "My brother бол he, every day дадал тул have нь has болно."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a1",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Choose the natural request.",
+  "changes": {
+   "explanation_en": {
+    "old": "Could I have is a polite request.",
+    "new": "Could I have ... please? is a kind question. The first one sounds like an order, and the last one is about yesterday."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "Could I have ... please? бол эелдэг асуулт. Эхнийх нь тушаал шиг, сүүлийнх нь өчигдрийн тухай."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a1",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Complete: There ___ two chairs in the room.",
+  "changes": {
+   "explanation_en": {
+    "old": "The noun phrase two chairs is plural.",
+    "new": "Two chairs, so there are."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "Хоёр сандал тул there are."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a1",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Choose the past form: We ___ home at six yesterday.",
+  "changes": {
+   "explanation_en": {
+    "old": "Yesterday indicates the past; went is the irregular past of go.",
+    "new": "Yesterday is past, and go is irregular: went."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "yesterday өнгөрсөн, go дүрмийн бус: went."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a1",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "speaking-2",
+  "exercise": "Speak without a memorised script",
+  "changes": {
+   "instructions_en": {
+    "old": null,
+    "new": "Don't write it first. Think for ten seconds, and then speak for about thirty."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Эхлээд бүү бич. Арван секунд бодоод гуч орчим секунд ярь."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a1",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "speaking-2",
+  "exercise": "Speak without a memorised script",
+  "prompt": "Introduce yourself and describe two things you do every day.",
+  "changes": {
+   "prompt": {
+    "old": "Introduce yourself and describe two things you do every day.",
+    "new": "You meet someone on a train. Say who you are, and tell them two things you do every day. Which one do you enjoy?"
+   },
+   "prompt_mn": {
+    "old": null,
+    "new": "Галт тэргэнд нэг хүнтэй танилцлаа. Өөрийгөө танилцуулаад өдөр бүр хийдэг хоёр зүйлээ хэл. Алинд нь дуртай вэ?"
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "type": "text",
+  "heading": "Goal",
+  "changes": {
+   "body_en": {
+    "old": "Call a friend to explain why you are late and give a new arrival time.",
+    "new": "Your friend is waiting outside a cinema in the cold, and you are late. Call them, say what happened, and give a new time that is really true."
+   },
+   "body_mn": {
+    "old": "Хоцорсон шалтгаанаа тайлбарлаад шинэ ирэх цагаа хэл.",
+    "new": "Найз чинь хүйтэнд кино театрын гадаа хүлээж байгаа, та хоцорч байна. Залгаад юу болсныг хэлж, үнэхээр хүрч чадах шинэ цагаа хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "type": "text",
+  "heading": "Pronunciation and delivery",
+  "changes": {
+   "body_en": {
+    "old": "Make the sequence of events clear. Stress the corrected time. Listen to the model if a verified recording is available; otherwise practise with a teacher or partner. Do not imitate an accent for its own sake.",
+    "new": "Tell it in order: first what you were doing, then what happened, and then what you will do now.\n\nThe new time is the most important thing in the call. Stop for a moment before you say it, and make it strong: I'll be there at SIX."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Дарааллаар нь ярь: эхлээд юу хийж байсан, дараа нь юу болсон, эцэст нь одоо яах вэ.\n\nШинэ цаг хамгийн чухал. Хэлэхийн өмнө түр зогсоод тод хэл: I'll be there at SIX."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "type": "text",
+  "heading": "Follow-up and feedback",
+  "changes": {
+   "body_en": {
+    "old": "Partner: ask an unexpected but relevant question. Speaker: answer, clarify if necessary, and confirm the main message. Compare your response with the model, identify one language or clarity improvement, and record again. Give feedback on intelligibility, task completion, appropriate language and responsiveness. A speech difference or accent alone must not be penalised.",
+    "new": "Your friend is cold, and has questions: Where are you now? Why didn't you call me earlier? Shall I buy the tickets? Answer without reading.\n\nThen listen to yourself, or ask your friend: could they repeat your story and your new time? If not, find the unclear part and say only that part again."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Найз чинь даарч байна, асуулт ихтэй: Where are you now? Why didn't you call me earlier? Shall I buy the tickets? Уншихгүйгээр хариул.\n\nДараа нь бичлэгээ сонс, эсвэл найзаасаа асуу: түүх, шинэ цагийг чинь давтаж хэлж чадах уу? Үгүй бол ойлгомжгүй хэсгээ л дахин хэл."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "exercise": "Spontaneous speaking",
+  "changes": {
+   "instructions_en": {
+    "old": "Record or perform a response with a partner. Do not simply repeat the model.",
+    "new": "Call a friend for real, or record your side. Use your own reason, not the one in the example."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Найз руугаа үнэхээр залга, эсвэл өөрийн талыг бичлэг хий. Жишээнийхийг биш, өөрийн шалтгааныг хэл."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-1",
+  "exercise": "Spontaneous speaking",
+  "prompt": "Call a friend to explain why you are late and give a new arrival time.",
+  "changes": {
+   "prompt": {
+    "old": "Call a friend to explain why you are late and give a new arrival time.",
+    "new": "Your friend is waiting for you, and you are late. Call and explain what happened, say sorry and give a new time."
+   },
+   "prompt_mn": {
+    "old": null,
+    "new": "Найз чинь таныг хүлээж байна, та хоцорч байна. Залгаад юу болсныг тайлбарлаж, уучлал гуйгаад шинэ цагаа хэл."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "type": "text",
+  "heading": "Goal",
+  "changes": {
+   "body_en": {
+    "old": "Ask about two past experiences, then ask when and where one occurred.",
+    "new": "You want to know a new friend better. Ask about two things they have done in their life. When one answer sounds interesting, find out when and where it happened."
+   },
+   "body_mn": {
+    "old": "Хоёр туршлагын тухай асуугаад нэг үйл явдал хэзээ, хаана болсныг тодруул.",
+    "new": "Шинэ найзаа илүү мэдмээр байна. Амьдралдаа хийж үзсэн хоёр зүйлийг нь асуу. Сонирхолтой хариулт гарвал хэзээ, хаана болсныг мэдэж ав."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "type": "text",
+  "heading": "Pronunciation and delivery",
+  "changes": {
+   "body_en": {
+    "old": "Separate experience from finished-time details. Use natural question intonation. Listen to the model if a verified recording is available; otherwise practise with a teacher or partner. Do not imitate an accent for its own sake.",
+    "new": "The first question opens a door: Have you ever visited ...? Your voice goes up at the end.\n\nThe next ones go inside: When did you go? Who did you go with? Here the voice goes down. And notice the change from have to did."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Эхний асуулт хаалга нээнэ: Have you ever visited ...? Төгсгөлд нь аялга өгснө.\n\nДараагийнх нь дотогш орно: When did you go? Who did you go with? Энд аялга буурна. have-ээс did рүү шилжихийг анзаар."
+   }
+  }
+ },
+ {
+  "kind": "block",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "type": "text",
+  "heading": "Follow-up and feedback",
+  "changes": {
+   "body_en": {
+    "old": "Partner: ask an unexpected but relevant question. Speaker: answer, clarify if necessary, and confirm the main message. Compare your response with the model, identify one language or clarity improvement, and record again. Give feedback on intelligibility, task completion, appropriate language and responsiveness. A speech difference or accent alone must not be penalised.",
+    "new": "Listen to the answer before you think of your next question. If your friend says they were afraid, ask about that!\n\nAt the end, tell your friend's story back in two sentences. Did you get it right? Then change places."
+   },
+   "body_mn": {
+    "old": null,
+    "new": "Дараагийн асуултаа бодохоосоо өмнө хариултыг нь сонс. Найз чинь айсан гэвэл яг тэрийг нь асуу!\n\nТөгсгөлд нь найзынхаа түүхийг хоёр өгүүлбэрээр буцааж ярь. Зөв ойлгосон уу? Дараа нь солигд."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "exercise": "Spontaneous speaking",
+  "changes": {
+   "instructions_en": {
+    "old": "Record or perform a response with a partner. Do not simply repeat the model.",
+    "new": "Do it with a friend. If you are alone, ask the questions aloud and answer them about yourself."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Найзтайгаа хий. Ганцаараа бол чанга асуугаад өөрийнхөө тухай хариул."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a2",
+  "unit": "speaking-and-pronunciation-lab",
+  "lesson": "speaking-2",
+  "exercise": "Spontaneous speaking",
+  "prompt": "Ask about two past experiences, then ask when and where one occurred.",
+  "changes": {
+   "prompt": {
+    "old": "Ask about two past experiences, then ask when and where one occurred.",
+    "new": "Ask a friend about two things they have done in their life. Then choose one and find out when and where it happened."
+   },
+   "prompt_mn": {
+    "old": null,
+    "new": "Найзаасаа амьдралдаа хийж үзсэн хоёр зүйлийг асуу. Дараа нь нэгийг нь сонгож хэзээ, хаана болсныг мэдэж ав."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a2",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "changes": {
+   "instructions_en": {
+    "old": null,
+    "new": "Close your notes and do this alone. A mistake here is useful, because it shows you what to look at again."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Тэмдэглэлээ хаагаад ганцаараа хий. Энд гаргасан алдаа хэрэгтэй, юугаа давтахыг чинь харуулна."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a2",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Complete: I have lived here ___ 2021.",
+  "changes": {
+   "explanation_en": {
+    "old": "Since introduces the starting point; for introduces a duration.",
+    "new": "2021 is the start, so since. For counts the time: for five years."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "2021 бол эхлэл тул since. for хугацаа тоолно: for five years."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a2",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Choose: I was cooking when the phone ___.",
+  "changes": {
+   "explanation_en": {
+    "old": "The short completed action interrupted the ongoing past action.",
+    "new": "The cooking was going on, and the phone came in the middle: rang."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "Хоол хийж байх дундуур утас дуугарсан: rang."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a2",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Complete: This bag is ___ expensive than that one.",
+  "changes": {
+   "explanation_en": {
+    "old": "Long adjectives normally use more in comparatives.",
+    "new": "Expensive is a long word, and than follows: more expensive."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "expensive урт үг, ард нь than: more expensive."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a2",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "practice-1",
+  "exercise": "Answer independently",
+  "prompt": "Choose the appropriate advice.",
+  "changes": {
+   "explanation_en": {
+    "old": "A modal verb is followed by the base form.",
+    "new": "After should there is only the base form: study, with no to and no be."
+   },
+   "explanation_mn": {
+    "old": null,
+    "new": "should-ийн ард зөвхөн үндсэн хэлбэр: to-гүй, be-гүй study."
+   }
+  }
+ },
+ {
+  "kind": "exercise",
+  "course": "general-a2",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "speaking-2",
+  "exercise": "Speak without a memorised script",
+  "changes": {
+   "instructions_en": {
+    "old": null,
+    "new": "Don't write a text and learn it. Think of two or three ideas, and then speak for about a minute."
+   },
+   "instructions_mn": {
+    "old": null,
+    "new": "Бичвэр бэлдэж бүү цээжил. Хоёр, гурван санаа бодоод нэг минут орчим ярь."
+   }
+  }
+ },
+ {
+  "kind": "question",
+  "course": "general-a2",
+  "unit": "independent-transfer-check-form-b",
+  "lesson": "speaking-2",
+  "exercise": "Speak without a memorised script",
+  "prompt": "Introduce yourself and describe two things you do every day.",
+  "changes": {
+   "prompt": {
+    "old": "Introduce yourself and describe two things you do every day.",
+    "new": "You are at the first meeting of an English club. Introduce yourself, and tell the group about two things you do every day and why they matter to you."
+   },
+   "prompt_mn": {
+    "old": null,
+    "new": "Англи хэлний клубийн анхны уулзалт дээр байна. Өөрийгөө танилцуулаад өдөр бүр хийдэг хоёр зүйл, яагаад танд чухал болохыг ярь."
+   }
+  }
+ }
+]

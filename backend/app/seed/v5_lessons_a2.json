@@ -10918,8 +10918,8 @@
        "why_mn": "must дангаараа, to-гүй: I must go."
       },
       {
-       "right": "You don't have to pay — it's free.",
-       "wrong": "You mustn't pay — it's free.",
+       "right": "You don't have to pay. It's free.",
+       "wrong": "You mustn't pay. It's free.",
        "why_en": "It's free, so paying isn't necessary. It isn't forbidden.",
        "why_mn": "Үнэгүй тул төлөх шаардлагагүй. Хориглоогүй."
       }

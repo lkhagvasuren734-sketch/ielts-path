@@ -935,25 +935,6 @@
   "course": "general-a0",
   "unit": "a0-be-questions",
   "lesson": "rule",
-  "type": "tip",
-  "heading": "Learning objectives",
-  "generated": "• Goal: Ask and answer: What's your name? Where are you from? Are you a student?",
-  "changes": {
-   "body_en": {
-    "old": "• Goal: Ask and answer: What's your name? Where are you from? Are you a student?\n• Learn how it works: Questions with be: swap the places; Short answers; Negatives: add not.\n• Avoid a typical mistake: “You are a student?” → “Are you a student?”\n• Use it yourself in: Use it: Questions and negatives with be.",
-    "new": "Meet someone new and ask three things: What's your name? How old are you? Where are you from? You can also say no: I'm not tired."
-   },
-   "body_mn": {
-    "old": "Энэ нэгжид: Be үйл үгтэй асуулт ба үгүйсгэл.\nАсууж, хариулах: What's your name? Where are you from?\nТүгээмэл алдаа: You are a student? → Are you a student?. Асуултад are-ийг you-ийн өмнө тавина.",
-    "new": "Шинэ хүнтэй танилцаад гурван зүйл асууна: нэр, нас, хаанаас ирсэн. Мөн «үгүй» гэж хэлж сурна: I'm not tired."
-   }
-  }
- },
- {
-  "kind": "block",
-  "course": "general-a0",
-  "unit": "a0-be-questions",
-  "lesson": "rule",
   "type": "rule",
   "heading": "Questions with be: swap the places",
   "changes": {
@@ -1864,25 +1845,6 @@
    "instructions_mn": {
     "old": null,
     "new": "Өгүүлбэр бүрд жижиг алдаа бий. Зөв болгож дахин бичээрэй."
-   }
-  }
- },
- {
-  "kind": "block",
-  "course": "general-a0",
-  "unit": "a0-this-that-prices",
-  "lesson": "rule",
-  "type": "tip",
-  "heading": "Learning objectives",
-  "generated": "• Goal: Point to things and ask the price: How much is this? How much are these?",
-  "changes": {
-   "body_en": {
-    "old": "• Goal: Point to things and ask the price: How much is this? How much are these?\n• Learn how it works: this and that; these and those; Singular and plural nouns.\n• Avoid a typical mistake: “This are my keys.” → “These are my keys.”\n• Use it yourself in: Use it: this, that, these, those and prices.",
-    "new": "You are at a market. Point to things, ask the price and answer: How much is this? How much are these?"
-   },
-   "body_mn": {
-    "old": "Энэ нэгжид: this, that, these, those ба үнэ.\nЭд зүйлийг заан үнийг асуух: How much is this?\nТүгээмэл алдаа: This are my keys. → These are my keys.. Олон тоо: these.",
-    "new": "Та зах дээр байна. Юмыг зааж, үнийг нь асууж, хариулна: How much is this? How much are these?"
    }
   }
  },
