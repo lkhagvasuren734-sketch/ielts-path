@@ -1,0 +1,2773 @@
+[
+ {
+  "course": "general-c1",
+  "unit": "c1-have-get",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "transformation",
+    "prompt": "Rewrite using 'had' to show that this happened to her: Someone hacked her account while she was abroad. → She ___ while she was abroad.",
+    "answer": {
+     "accepted": [
+      "had her account hacked",
+      "She had her account hacked while she was abroad."
+     ]
+    },
+    "explanation": "She didn't arrange it. Have + object + past participle presents her as the person affected."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'got': In the end we persuaded the bank to refund the charge. → In the end we ___ the charge.",
+    "answer": {
+     "accepted": [
+      "got the bank to refund",
+      "In the end we got the bank to refund the charge."
+     ]
+    },
+    "explanation": "Get + person + to do carries the idea of persuasion that is lost with had."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'round': She intended to thank them but never found the time. → She never ___ them.",
+    "answer": {
+     "accepted": [
+      "got round to thanking",
+      "She never got round to thanking them."
+     ]
+    },
+    "explanation": "Get round to is followed by -ing, because to is a preposition here."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The director had the finance team to recalculate every figure before the meeting. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The director had the finance team recalculate every figure before the meeting."
+     ]
+    },
+    "explanation": "Have + person takes the base verb. The to belongs with get: got the team to recalculate."
+   },
+   {
+    "type": "mcq",
+    "prompt": "A reporter writes: 'The minister got away with a brief apology.' What does the choice of verb tell you?",
+    "options": [
+     {
+      "key": "a",
+      "text": "The minister managed to avoid apologising."
+     },
+     {
+      "key": "b",
+      "text": "The reporter thinks the minister deserved worse."
+     },
+     {
+      "key": "c",
+      "text": "The reporter admires how the minister handled it."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Get away with is never neutral. It says the consequence was lighter than it should have been."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-discourse-markers",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'The mayor visited the factory in May. Subsequently, it closed.' What has the writer claimed?",
+    "options": [
+     {
+      "key": "a",
+      "text": "that the visit caused the closure"
+     },
+     {
+      "key": "b",
+      "text": "that the closure was surprising"
+     },
+     {
+      "key": "c",
+      "text": "only that the closure came later"
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Subsequently is about time. A careless reader may still imagine a cause, so a careful writer might add that there was no connection."
+   },
+   {
+    "type": "gap_fill",
+    "prompt": "The report is long and badly organised. All the ___, it is the only one we have.",
+    "answer": {
+     "accepted": [
+      "same"
+     ]
+    },
+    "explanation": "All the same means in spite of that. It sounds a little more conversational than nevertheless."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'account': The match was abandoned because of the fog. → The match was abandoned ___ the fog.",
+    "answer": {
+     "accepted": [
+      "on account of",
+      "The match was abandoned on account of the fog."
+     ]
+    },
+    "explanation": "On account of takes a noun phrase, like because of, and is slightly more formal."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Prices fell sharply, therefore nobody seemed to notice. (The writer means that this was surprising.) (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Prices fell sharply, but nobody seemed to notice.",
+      "Prices fell sharply; nevertheless, nobody seemed to notice.",
+      "Prices fell sharply; however, nobody seemed to notice.",
+      "Prices fell sharply; even so, nobody seemed to notice.",
+      "Prices fell sharply, yet nobody seemed to notice.",
+      "Prices fell sharply. Nevertheless, nobody seemed to notice.",
+      "Prices fell sharply. However, nobody seemed to notice.",
+      "Prices fell sharply. Even so, nobody seemed to notice."
+     ]
+    },
+    "explanation": "Therefore announces a logical result. A surprising outcome needs a contrast, such as but or nevertheless."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which sentence uses 'besides' well?",
+    "options": [
+     {
+      "key": "a",
+      "text": "I can't take the job. Besides, I've already accepted another one."
+     },
+     {
+      "key": "b",
+      "text": "The drug is effective. Besides, it is safe for children."
+     },
+     {
+      "key": "c",
+      "text": "The river floods every spring. Besides, houses are damaged."
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "Besides adds an extra reason after the speaker has decided. In the second sentence safety is a main point, so moreover fits. In the third, the damage is a result."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-habits-would-will",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'He'll apologise beautifully and then do exactly the same thing again.' What is the speaker doing?",
+    "options": [
+     {
+      "key": "a",
+      "text": "describing what he typically does"
+     },
+     {
+      "key": "b",
+      "text": "predicting one particular apology"
+     },
+     {
+      "key": "c",
+      "text": "asking him to apologise"
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "Will describes typical behaviour here. The word again shows that the speaker has seen it before."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "We would own a small farm near the border, and every spring the river would flood it. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "We used to own a small farm near the border, and every spring the river would flood it.",
+      "We owned a small farm near the border, and every spring the river would flood it."
+     ]
+    },
+    "explanation": "Owning is a state, so the first would is wrong. The second is fine, because flooding is a repeated event."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Make this neutral, without the complaint: He's always asking about money. → He often ___ money.",
+    "answer": {
+     "accepted": [
+      "asks about",
+      "He often asks about money."
+     ]
+    },
+    "explanation": "The simple present reports how often it happens. The continuous adds the judgement."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'will': It is typical of her to spend an hour choosing a pen. → She ___ choosing a pen.",
+    "answer": {
+     "accepted": [
+      "will spend an hour",
+      "'ll spend an hour",
+      "She will spend an hour choosing a pen.",
+      "She 'll spend an hour choosing a pen."
+     ]
+    },
+    "explanation": "Will shows that you know her well enough to predict it."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which opening leaves the reader waiting for an 'if'?",
+    "options": [
+     {
+      "key": "a",
+      "text": "I used to walk to school past the bakery."
+     },
+     {
+      "key": "b",
+      "text": "I would walk to school past the bakery."
+     },
+     {
+      "key": "c",
+      "text": "As a boy, I would walk to school past the bakery."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "With no time given, would sounds conditional. As a boy fixes the past setting, so the third sentence is clear."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-pronouns-conjunctions",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'Take the medicine in case you feel worse.' What is the patient being told?",
+    "options": [
+     {
+      "key": "a",
+      "text": "to take it now, as a precaution"
+     },
+     {
+      "key": "b",
+      "text": "to take it only after feeling worse"
+     },
+     {
+      "key": "c",
+      "text": "to stop taking it on feeling worse"
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "In case describes a precaution, taken before the problem. If the doctor means wait, the word must be if. The difference matters."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The salaries of nurses are far lower than engineers. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The salaries of nurses are far lower than those of engineers.",
+      "The salaries of nurses are far lower than engineers'."
+     ]
+    },
+    "explanation": "The sentence compares salaries with people. Those of supplies the missing plural noun."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'however': It doesn't matter how often you explain it; he will not listen. → ___ it, he will not listen.",
+    "answer": {
+     "accepted": [
+      "However often you explain",
+      "However often you explain it, he will not listen."
+     ]
+    },
+    "explanation": "However goes directly before the adverb, followed by normal word order."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'condition': We will publish the letter only if you remove the names. → We will publish the letter ___ remove the names.",
+    "answer": {
+     "accepted": [
+      "on condition that you",
+      "We will publish the letter on condition that you remove the names."
+     ]
+    },
+    "explanation": "On condition that is the most formal of these. It suits contracts and official letters."
+   },
+   {
+    "type": "gap_fill",
+    "prompt": "The minister was beside ___ with anger when the photographs appeared.",
+    "answer": {
+     "accepted": [
+      "himself",
+      "herself",
+      "themselves"
+     ]
+    },
+    "explanation": "Beside yourself is an idiom for losing control. This is why it takes a reflexive, although beside is usually a preposition of place."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-cleft-sentences",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "transformation",
+    "prompt": "Rewrite beginning with 'It was': They only discovered the error when a customer complained. → It was only when a customer complained ___.",
+    "answer": {
+     "accepted": [
+      "that they discovered the error",
+      "that the error was discovered",
+      "It was only when a customer complained that they discovered the error.",
+      "It was only when a customer complained that the error was discovered."
+     ]
+    },
+    "explanation": "The whole time clause is in focus, and that introduces the rest."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite beginning with 'What': The lawyers objected to the date, not to the signature. → What the lawyers objected to ___, not the signature.",
+    "answer": {
+     "accepted": [
+      "was the date",
+      "What the lawyers objected to was the date, not the signature."
+     ]
+    },
+    "explanation": "Keep the preposition to inside the what-clause, then name the thing after was."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'What annoys voters is the minister's arrogance.' What has the speaker assumed without saying so?",
+    "options": [
+     {
+      "key": "a",
+      "text": "that voters are annoyed"
+     },
+     {
+      "key": "b",
+      "text": "that the minister will resign"
+     },
+     {
+      "key": "c",
+      "text": "that all ministers are arrogant"
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "A what-cleft presents its first half as known. If you disagree, you have to challenge that part first: Are they annoyed?"
+   },
+   {
+    "type": "error_correction",
+    "prompt": "It was because of the noise why we moved to the edge of the city. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "It was because of the noise that we moved to the edge of the city."
+     ]
+    },
+    "explanation": "A cleft is completed with that, even when the focus is a reason. Use why only after the reason."
+   },
+   {
+    "type": "mcq",
+    "prompt": "A friend says: 'You ruined the evening!' Which reply makes your part sound as small as possible?",
+    "options": [
+     {
+      "key": "a",
+      "text": "It was me who mentioned the bill."
+     },
+     {
+      "key": "b",
+      "text": "All I did was mention the bill."
+     },
+     {
+      "key": "c",
+      "text": "What I did was mention the bill."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "All means only this and nothing more. The second reply accepts responsibility, and the third simply reports what happened."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-advanced-relative-clauses",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "transformation",
+    "prompt": "Join, formally: The theory rests on an assumption. Nobody has tested it. → The assumption ___ has never been tested.",
+    "answer": {
+     "accepted": [
+      "on which the theory rests",
+      "The assumption on which the theory rests has never been tested."
+     ]
+    },
+    "explanation": "The theory rests on the assumption, so on moves in front of which."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Join: They published the names of 200 donors. The majority of the donors had asked to remain anonymous. → They published the names of 200 donors, the ___ to remain anonymous.",
+    "answer": {
+     "accepted": [
+      "majority of whom had asked",
+      "They published the names of 200 donors, the majority of whom had asked to remain anonymous."
+     ]
+    },
+    "explanation": "Whom refers back to the donors and joins the two facts."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "He resigned the next morning, that surprised nobody who had read the letters. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "He resigned the next morning, which surprised nobody who had read the letters."
+     ]
+    },
+    "explanation": "Which can comment on the whole clause before it. That can't do this after a comma."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which version tells you that all the houses were destroyed?",
+    "options": [
+     {
+      "key": "a",
+      "text": "The houses, which stood near the river, were destroyed."
+     },
+     {
+      "key": "b",
+      "text": "The houses which stood near the river were destroyed."
+     },
+     {
+      "key": "c",
+      "text": "The houses standing near the river were destroyed."
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "With commas, the clause adds a fact about all the houses. Without them, it picks out the ones near the river."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'This is exactly the kind of remark up with which I will not put.' Why does this sound comic?",
+    "options": [
+     {
+      "key": "a",
+      "text": "It uses 'which' where English needs 'whom'."
+     },
+     {
+      "key": "b",
+      "text": "It separates a phrasal verb that should stay together."
+     },
+     {
+      "key": "c",
+      "text": "It leaves out a necessary comma."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Put up with is one unit. Moving part of it to the front follows a rule further than any speaker would."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "inversion-and-nominalisation",
+  "lesson": "grammar-exercises",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "transformation",
+    "prompt": "Rewrite beginning with 'At no': The company never admitted that the data had been lost. → At no ___ that the data had been lost.",
+    "answer": {
+     "accepted": [
+      "point did the company admit",
+      "time did the company admit",
+      "stage did the company admit",
+      "At no point did the company admit that the data had been lost.",
+      "At no time did the company admit that the data had been lost.",
+      "At no stage did the company admit that the data had been lost."
+     ]
+    },
+    "explanation": "At no point is negative, so the main clause needs did and the base verb."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Use a noun instead of the verb: They withdrew the offer suddenly, and this ended the talks. → ___ of the offer ended the talks.",
+    "answer": {
+     "accepted": [
+      "The sudden withdrawal",
+      "Their sudden withdrawal",
+      "The sudden withdrawal of the offer ended the talks.",
+      "Their sudden withdrawal of the offer ended the talks."
+     ]
+    },
+    "explanation": "Withdrew becomes withdrawal, and the adverb suddenly becomes the adjective sudden."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Only when the last guest had left she opened the envelope. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Only when the last guest had left did she open the envelope."
+     ]
+    },
+    "explanation": "Only when starts the sentence, so the main clause is inverted. The clause after when keeps its normal order."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'Mistakes were made, and a review of procedures is under way.' What does this sentence avoid saying?",
+    "options": [
+     {
+      "key": "a",
+      "text": "that anything went wrong"
+     },
+     {
+      "key": "b",
+      "text": "who made the mistakes"
+     },
+     {
+      "key": "c",
+      "text": "that something is being done"
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "The passive and the noun review both remove people. The sentence admits a problem and protects whoever caused it."
+   },
+   {
+    "type": "gap_fill",
+    "prompt": "No ___ had the vote been counted than the losing side demanded another.",
+    "answer": {
+     "accepted": [
+      "sooner"
+     ]
+    },
+    "explanation": "No sooner is completed with than. With hardly or scarcely, the partner is when."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-concession-contrast",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "transformation",
+    "prompt": "Rewrite beginning with 'Unlikely': Although it may sound unlikely, both stories are true. → Unlikely ___, both stories are true.",
+    "answer": {
+     "accepted": [
+      "as it may sound",
+      "though it may sound",
+      "as this may sound",
+      "Unlikely as it may sound, both stories are true.",
+      "Unlikely though it may sound, both stories are true.",
+      "Unlikely as this may sound, both stories are true."
+     ]
+    },
+    "explanation": "The adjective comes first, followed by as or though. Don't add although."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'despite': Although nobody had invited him, he gave a speech. → Despite ___, he gave a speech.",
+    "answer": {
+     "accepted": [
+      "not having been invited",
+      "not being invited",
+      "having not been invited",
+      "Despite not having been invited, he gave a speech.",
+      "Despite not being invited, he gave a speech.",
+      "Despite having not been invited, he gave a speech."
+     ]
+    },
+    "explanation": "The subject of both parts is he, so the idea becomes passive: he had not been invited."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Much as I would like to help you, but the decision isn't mine. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Much as I would like to help you, the decision isn't mine."
+     ]
+    },
+    "explanation": "Much as already introduces the contrast, so but has to go."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'Granted, she is young. So was everyone who built this company.' What does the speaker do?",
+    "options": [
+     {
+      "key": "a",
+      "text": "accept a fact and remove its force"
+     },
+     {
+      "key": "b",
+      "text": "change their mind about her"
+     },
+     {
+      "key": "c",
+      "text": "attack people who are young"
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "Granted accepts the point. The next sentence then shows that it isn't a real objection."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which sentence can be read in two ways?",
+    "options": [
+     {
+      "key": "a",
+      "text": "Whereas she studied, her brother worked."
+     },
+     {
+      "key": "b",
+      "text": "Although she was studying, her brother was working."
+     },
+     {
+      "key": "c",
+      "text": "While she was studying, her brother was working."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "While can mean at the same time or in contrast. In careful writing, choose a word that allows one reading."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-participle-clauses",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "transformation",
+    "prompt": "Use a participle clause: Because he had never been asked for his opinion, he was slow to give it. → Never ___ for his opinion, he was slow to give it.",
+    "answer": {
+     "accepted": [
+      "having been asked",
+      "Never having been asked for his opinion, he was slow to give it."
+     ]
+    },
+    "explanation": "The action is earlier and passive, so having been + past participle. Never stands in front of it."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Arriving late at the theatre, the doors had already been closed. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Arriving late at the theatre, we found that the doors had already been closed.",
+      "Arriving late at the theatre, we found the doors had already been closed.",
+      "Arriving late at the theatre, we found the doors already closed.",
+      "When we arrived late at the theatre, the doors had already been closed.",
+      "When we arrived late at the theatre, the doors had already closed.",
+      "Arriving late at the theatre, I found that the doors had already been closed.",
+      "Arriving late at the theatre, they found that the doors had already been closed.",
+      "Because we arrived late at the theatre, the doors had already been closed."
+     ]
+    },
+    "explanation": "The doors didn't arrive late. Bring in the people: we found that…, or use a clause with when."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'Having spoken to the manager, the complaint was withdrawn.' What is wrong?",
+    "options": [
+     {
+      "key": "a",
+      "text": "The complaint should be plural."
+     },
+     {
+      "key": "b",
+      "text": "We can't tell who spoke to the manager."
+     },
+     {
+      "key": "c",
+      "text": "'Having spoken' should be 'speaking'."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Grammatically, the complaint did the speaking. A careful reader wants to know who did, and it may matter."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Shorten the relative clause: The families who were affected by the closure have received nothing. → The families ___ have received nothing.",
+    "answer": {
+     "accepted": [
+      "affected by the closure",
+      "The families affected by the closure have received nothing."
+     ]
+    },
+    "explanation": "Who were disappears and the past participle remains, because the families received the effect."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which sentence says that he asked the questions?",
+    "options": [
+     {
+      "key": "a",
+      "text": "Questioning the witness, he lost his temper."
+     },
+     {
+      "key": "b",
+      "text": "Questioned by the witness, he lost his temper."
+     },
+     {
+      "key": "c",
+      "text": "Having been questioned, he lost his temper."
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "Only the -ing form is active. In the other two, somebody questions him."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-reporting-verbs",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "A witness says: 'I think it was about nine.' Which report is the fairest?",
+    "options": [
+     {
+      "key": "a",
+      "text": "She insisted that it had been nine."
+     },
+     {
+      "key": "b",
+      "text": "She thought that it had been about nine."
+     },
+     {
+      "key": "c",
+      "text": "She admitted that it had been nine."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "The report has to keep her uncertainty. Insisted adds force, and admitted suggests that she had been hiding something."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Report with 'accuse': 'You read my messages!' she told her brother. → She accused ___ her messages.",
+    "answer": {
+     "accepted": [
+      "her brother of reading",
+      "him of reading",
+      "her brother of having read",
+      "him of having read",
+      "She accused her brother of reading her messages.",
+      "She accused him of reading her messages.",
+      "She accused her brother of having read her messages.",
+      "She accused him of having read her messages."
+     ]
+    },
+    "explanation": "Accuse + person + of + -ing. Her words become a charge, not a fact."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Report with 'discourage': 'I wouldn't apply if I were you,' the director told me. → The director discouraged ___.",
+    "answer": {
+     "accepted": [
+      "me from applying",
+      "The director discouraged me from applying."
+     ]
+    },
+    "explanation": "Discourage + person + from + -ing. It is the opposite of encourage somebody to do."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The union urged that its members to reject the offer before the end of the month. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The union urged its members to reject the offer before the end of the month.",
+      "The union urged that its members reject the offer before the end of the month."
+     ]
+    },
+    "explanation": "Two patterns have been mixed. Use urge + person + to, or urge that + clause."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'The minister was forced to concede that the plan had cost more than expected.' Which words show the writer's opinion most clearly?",
+    "options": [
+     {
+      "key": "a",
+      "text": "had cost more"
+     },
+     {
+      "key": "b",
+      "text": "than expected"
+     },
+     {
+      "key": "c",
+      "text": "was forced to concede"
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Said would report the same fact. Forced to concede presents the minister as having lost a struggle."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-future-in-the-past",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'point': She was just going to resign when the letter arrived. → She was ___ when the letter arrived.",
+    "answer": {
+     "accepted": [
+      "on the point of resigning",
+      "She was on the point of resigning when the letter arrived."
+     ]
+    },
+    "explanation": "On the point of is followed by -ing. It means exactly the same as about to resign."
+   },
+   {
+    "type": "transformation",
+    "prompt": "The plan failed. Rewrite with 'was to have': The bridge didn't open in May as planned. → The bridge ___ in May.",
+    "answer": {
+     "accepted": [
+      "was to have opened",
+      "The bridge was to have opened in May."
+     ]
+    },
+    "explanation": "Was to have + past participle tells the reader that it didn't happen, so you don't need another sentence."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'He was to regret that sentence.' What do we learn?",
+    "options": [
+     {
+      "key": "a",
+      "text": "He did regret it later."
+     },
+     {
+      "key": "b",
+      "text": "He planned to regret it."
+     },
+     {
+      "key": "c",
+      "text": "He ought to regret it."
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "Was to looks ahead to something that really happened. It is common in biography."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which sentence leaves open whether she came?",
+    "options": [
+     {
+      "key": "a",
+      "text": "She was going to come, but it snowed."
+     },
+     {
+      "key": "b",
+      "text": "She said she would come."
+     },
+     {
+      "key": "c",
+      "text": "She was to have come."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Would only reports the promise. The other two show that she didn't come."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Little did we know that the café will close before the end of the month. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Little did we know that the café would close before the end of the month."
+     ]
+    },
+    "explanation": "Little did we know puts us in the past, so will has to become would."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-noun-clauses",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'The minister's belief that costs would fall was shared by few.' Why 'belief' and not 'knowledge'?",
+    "options": [
+     {
+      "key": "a",
+      "text": "The writer agrees with the minister."
+     },
+     {
+      "key": "b",
+      "text": "The writer does not present the fall as certain."
+     },
+     {
+      "key": "c",
+      "text": "The writer knows that costs fell."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Knowledge would make it a fact. The noun before that carries the writer's judgement."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite beginning with 'Whether': We don't yet know if the treatment is safe for children. → ___ is not yet known.",
+    "answer": {
+     "accepted": [
+      "Whether the treatment is safe for children",
+      "Whether the treatment is safe for children is not yet known."
+     ]
+    },
+    "explanation": "A clause at the start of the sentence can't begin with if."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite using a noun: He assumed that everyone could read, and this made the leaflet useless. → His ___ everyone could read made the leaflet useless.",
+    "answer": {
+     "accepted": [
+      "assumption that",
+      "His assumption that everyone could read made the leaflet useless."
+     ]
+    },
+    "explanation": "Assume becomes assumption, and the that-clause stays. The noun shows that he was wrong to take it for granted."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The question of if the vote was legal has never been settled. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The question of whether the vote was legal has never been settled.",
+      "The question whether the vote was legal has never been settled."
+     ]
+    },
+    "explanation": "Of is a preposition, so it must be followed by whether."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which sentence accepts that the company knew?",
+    "options": [
+     {
+      "key": "a",
+      "text": "Whether the company knew was never made public."
+     },
+     {
+      "key": "b",
+      "text": "The claim that the company knew was never made public."
+     },
+     {
+      "key": "c",
+      "text": "What the company knew was never made public."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "What the company knew takes it for granted that there was knowledge. The other two leave the question open."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-subjunctive",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'The doctor insisted that the boy was asleep.' What is the doctor doing?",
+    "options": [
+     {
+      "key": "a",
+      "text": "stating what she believes to be true"
+     },
+     {
+      "key": "b",
+      "text": "demanding that the boy should sleep"
+     },
+     {
+      "key": "c",
+      "text": "asking whether the boy was asleep"
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "Was makes this a statement of fact. The demand would be: insisted that the boy sleep."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'request': 'Please don't take photographs,' the museum tells visitors. → The museum requests that visitors ___ photographs.",
+    "answer": {
+     "accepted": [
+      "not take",
+      "The museum requests that visitors not take photographs."
+     ]
+    },
+    "explanation": "The negative subjunctive is not + base verb. Don't has no place here."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "It is a condition of the loan that the painting is not moved without permission. (formal: state the rule) (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "It is a condition of the loan that the painting not be moved without permission.",
+      "It is a condition of the loan that the painting should not be moved without permission."
+     ]
+    },
+    "explanation": "A condition says what must happen, so use not be moved."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'be': They proposed postponing the vote. → They proposed that the vote ___.",
+    "answer": {
+     "accepted": [
+      "be postponed",
+      "They proposed that the vote be postponed."
+     ]
+    },
+    "explanation": "With a new subject, the vote, you need a that-clause and the passive."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which is the best way to say it to a close friend?",
+    "options": [
+     {
+      "key": "a",
+      "text": "It is essential that you ask her."
+     },
+     {
+      "key": "b",
+      "text": "I propose that she be asked."
+     },
+     {
+      "key": "c",
+      "text": "Why don't you ask her?"
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "All three are correct English. With a friend, the formal ones sound either cold or like a joke."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-verb-object-patterns",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'They urged her to accept.' Did she accept?",
+    "options": [
+     {
+      "key": "a",
+      "text": "Yes, she did."
+     },
+     {
+      "key": "b",
+      "text": "We don't know."
+     },
+     {
+      "key": "c",
+      "text": "No, she didn't."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Urge reports pressure, not a result. Persuaded would tell you that she accepted."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite in the passive: They saw him enter the building at nine. → He ___ the building at nine.",
+    "answer": {
+     "accepted": [
+      "was seen to enter",
+      "He was seen to enter the building at nine."
+     ]
+    },
+    "explanation": "See + object + base verb becomes be seen to + verb in the passive."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'let': We weren't allowed to see the original. → They ___ the original.",
+    "answer": {
+     "accepted": [
+      "wouldn't let us see",
+      "didn't let us see",
+      "would not let us see",
+      "did not let us see",
+      "They wouldn't let us see the original.",
+      "They didn't let us see the original.",
+      "They would not let us see the original.",
+      "They did not let us see the original."
+     ]
+    },
+    "explanation": "Let has no passive with a verb after it. The active form needs a subject and the base verb."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The heavy fines were supposed to discourage companies to pollute the river. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The heavy fines were supposed to discourage companies from polluting the river."
+     ]
+    },
+    "explanation": "Encourage takes to, but discourage takes from + -ing, like prevent."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'She was caught copying the file.' What does 'caught' add to 'seen'?",
+    "options": [
+     {
+      "key": "a",
+      "text": "She was doing something wrong."
+     },
+     {
+      "key": "b",
+      "text": "She had already finished."
+     },
+     {
+      "key": "c",
+      "text": "She wanted to be noticed."
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "Catch + object + -ing suggests guilt. Seen would only report the fact."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-permission-obligation",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "A sign says: 'Staff may not use this entrance.' Why might a lawyer rewrite it?",
+    "options": [
+     {
+      "key": "a",
+      "text": "It is too polite to be a rule."
+     },
+     {
+      "key": "b",
+      "text": "It could mean that staff will possibly not use it."
+     },
+     {
+      "key": "c",
+      "text": "It does not say which staff."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "May not can forbid something or express a possibility. Must not allows only one reading."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which sentence tells you that she waited?",
+    "options": [
+     {
+      "key": "a",
+      "text": "She didn't need to wait."
+     },
+     {
+      "key": "b",
+      "text": "She doesn't have to wait."
+     },
+     {
+      "key": "c",
+      "text": "She needn't have waited."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Needn't have + past participle is only used when the action took place. Didn't need to leaves it open."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'entitled': The law gives every passenger the right to compensation. → Every passenger ___ compensation.",
+    "answer": {
+     "accepted": [
+      "is entitled to",
+      "is entitled to receive",
+      "Every passenger is entitled to compensation.",
+      "Every passenger is entitled to receive compensation."
+     ]
+    },
+    "explanation": "Be entitled to expresses a right. Allowed would make it sound like a favour."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'obligation': You don't have to accept the first offer. → You are under ___ the first offer.",
+    "answer": {
+     "accepted": [
+      "no obligation to accept",
+      "You are under no obligation to accept the first offer."
+     ]
+    },
+    "explanation": "Be under no obligation to is formal and a little warmer than need not."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Last year every applicant must submit three references. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Last year every applicant had to submit three references.",
+      "Last year every applicant was required to submit three references."
+     ]
+    },
+    "explanation": "Must can't express a past obligation. Use had to or was required to."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-past-modals-criticism",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'You might have told me she was his sister!' What is the speaker expressing?",
+    "options": [
+     {
+      "key": "a",
+      "text": "uncertainty"
+     },
+     {
+      "key": "b",
+      "text": "annoyance"
+     },
+     {
+      "key": "c",
+      "text": "permission"
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Might have can criticise, just like could have. The exclamation mark helps, and so does the voice."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite without naming anyone: Someone should have checked the figures. → The figures ___.",
+    "answer": {
+     "accepted": [
+      "should have been checked",
+      "The figures should have been checked."
+     ]
+    },
+    "explanation": "The passive criticises the mistake without pointing at a person."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which reply is the kindest?",
+    "options": [
+     {
+      "key": "a",
+      "text": "You should have known."
+     },
+     {
+      "key": "b",
+      "text": "You must have known."
+     },
+     {
+      "key": "c",
+      "text": "You couldn't have known."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Couldn't have known removes the blame. The second accuses, and the third is worse: it says that the person did know."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "We needn't have booked a table, so we just walked in and sat down. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "We didn't need to book a table, so we just walked in and sat down.",
+      "We didn't have to book a table, so we just walked in and sat down."
+     ]
+    },
+    "explanation": "They walked in without a booking, so they didn't book. Needn't have booked would mean that they did."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'could': It is lucky that nobody was hurt. → Somebody ___.",
+    "answer": {
+     "accepted": [
+      "could have been hurt",
+      "Somebody could have been hurt."
+     ]
+    },
+    "explanation": "Could have been + past participle for a danger that passed."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-formal-future",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "Which headline promises the most?",
+    "options": [
+     {
+      "key": "a",
+      "text": "Factory could close in June"
+     },
+     {
+      "key": "b",
+      "text": "Factory to close in June"
+     },
+     {
+      "key": "c",
+      "text": "Factory set to close, say experts"
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "To close means is to close: the decision has been made. Could and set to leave some doubt."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'if' and 'are to': In order to win, we must change our plan. → If ___, we must change our plan.",
+    "answer": {
+     "accepted": [
+      "we are to win",
+      "we're to win",
+      "If we are to win, we must change our plan.",
+      "If we're to win, we must change our plan."
+     ]
+    },
+    "explanation": "If we are to win means that winning is the goal and the main clause is the condition for it."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'verge': They were about to reach an agreement. → They were ___ an agreement.",
+    "answer": {
+     "accepted": [
+      "on the verge of reaching",
+      "They were on the verge of reaching an agreement."
+     ]
+    },
+    "explanation": "On the verge of is like on the point of, but it is often used for large or serious events."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "You are not leaving the building until the police arrive. (Make this a formal order.) (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "You are not to leave the building until the police arrive."
+     ]
+    },
+    "explanation": "Be not to + base verb is an official prohibition."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'She is bound to be at home by now.' What does the speaker mean?",
+    "options": [
+     {
+      "key": "a",
+      "text": "She has to stay at home."
+     },
+     {
+      "key": "b",
+      "text": "She will be home in a minute."
+     },
+     {
+      "key": "c",
+      "text": "I am sure that she is at home."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Bound to expresses certainty here. By now shows that it is about the present."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-compound-possessive-nouns",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'a painting of Rembrandt's' and 'a painting of Rembrandt'. Which is a picture of the artist himself?",
+    "options": [
+     {
+      "key": "a",
+      "text": "the first"
+     },
+     {
+      "key": "b",
+      "text": "the second"
+     },
+     {
+      "key": "c",
+      "text": "both"
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Of Rembrandt tells you who is shown. Of Rembrandt's means that he made or owned it."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with an apostrophe: You must give a notice period of four weeks. → You must give ___ notice.",
+    "answer": {
+     "accepted": [
+      "four weeks'",
+      "You must give four weeks' notice."
+     ]
+    },
+    "explanation": "With notice, the plural possessive is used. As an adjective, it would be a four-week notice period."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'The minister's criticism surprised the press.' Why might an editor change this?",
+    "options": [
+     {
+      "key": "a",
+      "text": "'Minister' needs a capital letter."
+     },
+     {
+      "key": "b",
+      "text": "'Criticism' cannot follow a possessive."
+     },
+     {
+      "key": "c",
+      "text": "It isn't clear who criticised whom."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "The minister may have criticised somebody or been criticised. Criticism of the minister has only one meaning."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rebuild around the main noun: the hospital patient record system failure → the failure of the ___",
+    "answer": {
+     "accepted": [
+      "hospital's patient record system",
+      "hospital patient record system",
+      "the failure of the hospital's patient record system",
+      "the failure of the hospital patient record system"
+     ]
+    },
+    "explanation": "The main noun is failure, so it comes first. The rest becomes one readable group."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The two brother's farms were destroyed on the same night. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The two brothers' farms were destroyed on the same night."
+     ]
+    },
+    "explanation": "There are two brothers, so the apostrophe follows the plural -s."
+   }
+  ]
+ },
+ {
+  "course": "general-c1",
+  "unit": "c1-ellipsis-substitution",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "transformation",
+    "prompt": "Shorten without losing anything: She says that she has apologised, but she hasn't apologised. → She says that she has apologised, but ___.",
+    "answer": {
+     "accepted": [
+      "she hasn't",
+      "she has not",
+      "She says that she has apologised, but she hasn't.",
+      "She says that she has apologised, but she has not."
+     ]
+    },
+    "explanation": "The auxiliary carries the tense, and the verb is understood."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'I didn't go because I wanted to.' Why is this sentence dangerous?",
+    "options": [
+     {
+      "key": "a",
+      "text": "It leaves out the subject."
+     },
+     {
+      "key": "b",
+      "text": "'Wanted to' needs another verb."
+     },
+     {
+      "key": "c",
+      "text": "It may mean that I went or that I didn't."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Reading one: I stayed away because I wanted to. Reading two: I went, but for a different reason. Rewrite it."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Make it formal with 'do so': You can object, but you have to object in writing. → You may object, but you must ___ in writing.",
+    "answer": {
+     "accepted": [
+      "do so",
+      "You may object, but you must do so in writing."
+     ]
+    },
+    "explanation": "Do so replaces the verb object. It is common in rules and letters."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "I asked him to be honest, and I think he did so. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "I asked him to be honest, and I think he was."
+     ]
+    },
+    "explanation": "Being honest is a state, and do so replaces actions. Repeat the verb be instead."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'Are you coming tonight?' Which answer suggests that the speaker would prefer not to?",
+    "options": [
+     {
+      "key": "a",
+      "text": "I suppose so."
+     },
+     {
+      "key": "b",
+      "text": "I hope so."
+     },
+     {
+      "key": "c",
+      "text": "I think so."
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "Suppose so agrees without enthusiasm. A small word tells your friend how you feel."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-tense-for-distance",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'It's time to go.' 'It's time we went.' Which one can sound like a complaint?",
+    "options": [
+     {
+      "key": "a",
+      "text": "the first"
+     },
+     {
+      "key": "b",
+      "text": "neither"
+     },
+     {
+      "key": "c",
+      "text": "the second"
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "We went marks a distance from reality: we are still here, and we shouldn't be."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'I did think the second chapter was a little long.' What is the speaker most probably saying?",
+    "options": [
+     {
+      "key": "a",
+      "text": "I have changed my mind."
+     },
+     {
+      "key": "b",
+      "text": "Please shorten it."
+     },
+     {
+      "key": "c",
+      "text": "I have not read it."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "The past form and a little make the criticism soft, but it is still criticism. Learn to hear it."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'rather': Please don't record this conversation. → I'd ___ this conversation.",
+    "answer": {
+     "accepted": [
+      "rather you didn't record",
+      "rather you did not record",
+      "I'd rather you didn't record this conversation.",
+      "I'd rather you did not record this conversation."
+     ]
+    },
+    "explanation": "I'd rather you didn't is softer than please don't, and harder to argue with."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Make it less direct with 'hoping': Can we meet before Friday? → I was ___ before Friday.",
+    "answer": {
+     "accepted": [
+      "hoping we could meet",
+      "hoping we might meet",
+      "hoping that we could meet",
+      "hoping that we might meet",
+      "I was hoping we could meet before Friday.",
+      "I was hoping we might meet before Friday.",
+      "I was hoping that we could meet before Friday.",
+      "I was hoping that we might meet before Friday."
+     ]
+    },
+    "explanation": "Was hoping + could or might. You offer the idea and leave the decision to the reader."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "I'd rather she wouldn't know that we've been discussing her. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "I'd rather she didn't know that we've been discussing her."
+     ]
+    },
+    "explanation": "After would rather + another subject, use a simple past form, not would."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-unreal-past",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'She speaks as if she knows him.' 'She speaks as if she knew him.' Which one tells you that she doesn't?",
+    "options": [
+     {
+      "key": "a",
+      "text": "the second"
+     },
+     {
+      "key": "b",
+      "text": "the first"
+     },
+     {
+      "key": "c",
+      "text": "both"
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "The past form marks the comparison as unreal. With knows, the speaker thinks that it may be true."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'rather': I'm sorry that you told my parents. → I'd ___ my parents.",
+    "answer": {
+     "accepted": [
+      "rather you hadn't told",
+      "rather you had not told",
+      "I'd rather you hadn't told my parents.",
+      "I'd rather you had not told my parents."
+     ]
+    },
+    "explanation": "It has already happened, so use would rather + you + past perfect."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'though': He isn't the owner, but he behaves like one. → He behaves ___ the owner.",
+    "answer": {
+     "accepted": [
+      "as though he were",
+      "as though he was",
+      "He behaves as though he were the owner.",
+      "He behaves as though he was the owner."
+     ]
+    },
+    "explanation": "The unreal past replaces the whole explanation that he isn't the owner."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "It's high time that this law is abolished. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "It's high time that this law was abolished.",
+      "It's high time that this law were abolished."
+     ]
+    },
+    "explanation": "High time takes a past form in the passive too."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which sentence blames somebody the most?",
+    "options": [
+     {
+      "key": "a",
+      "text": "It's time to apologise."
+     },
+     {
+      "key": "b",
+      "text": "Perhaps it's time for an apology."
+     },
+     {
+      "key": "c",
+      "text": "It's high time you apologised."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "High time + you says that the apology is late and names the person who owes it."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-advanced-conditionals",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "transformation",
+    "prompt": "Invert: If it weren't for the rent, I would love this flat. → ___ the rent, I would love this flat.",
+    "answer": {
+     "accepted": [
+      "Were it not for",
+      "Were it not for the rent, I would love this flat."
+     ]
+    },
+    "explanation": "Were it not for keeps not separate, just like had it not been for."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'but for': The bridge didn't collapse, because one engineer refused to sign. → ___ one engineer's refusal to sign, the bridge would have collapsed.",
+    "answer": {
+     "accepted": [
+      "But for",
+      "But for one engineer's refusal to sign, the bridge would have collapsed."
+     ]
+    },
+    "explanation": "But for + noun phrase. The refusal is the only thing that stood in the way."
+   },
+   {
+    "type": "mcq",
+    "prompt": "A lawyer writes: 'Should my client be found guilty…' Why not 'When my client is found guilty'?",
+    "options": [
+     {
+      "key": "a",
+      "text": "'Should' says that it would be right."
+     },
+     {
+      "key": "b",
+      "text": "'Should' does not admit that it will happen."
+     },
+     {
+      "key": "c",
+      "text": "'When' cannot be used in a letter."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Should presents it as a possibility only. When would accept the result in advance."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Hadn't it been for the interpreter, the talks would have ended in an hour. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Had it not been for the interpreter, the talks would have ended in an hour."
+     ]
+    },
+    "explanation": "In inversion, not can't join the auxiliary. It stays after the subject."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'We will publish the names unless they apologise.' What is promised if they apologise?",
+    "options": [
+     {
+      "key": "a",
+      "text": "The names will certainly be published."
+     },
+     {
+      "key": "b",
+      "text": "The names will certainly be kept secret."
+     },
+     {
+      "key": "c",
+      "text": "Nothing is clearly promised."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Strictly, unless speaks only about the case without an apology. Most listeners hear a promise, so a careful negotiator would ask."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-modal-nuance",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'The minister may well be embarrassed.' What are the two possible meanings?",
+    "options": [
+     {
+      "key": "a",
+      "text": "It is likely, or it is allowed."
+     },
+     {
+      "key": "b",
+      "text": "It is likely, or it is quite understandable."
+     },
+     {
+      "key": "c",
+      "text": "It is certain, or it is unfair."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "May well can predict something or accept that it is natural. If the context doesn't decide, rewrite it."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'You might have been killed.' 'You might as well have been killed.' Which one should you never say?",
+    "options": [
+     {
+      "key": "a",
+      "text": "the second"
+     },
+     {
+      "key": "b",
+      "text": "the first"
+     },
+     {
+      "key": "c",
+      "text": "neither"
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "The first is relief. The second says that it would have made no difference."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'as well': There is no point in keeping it, so let's sell it. → We ___ it.",
+    "answer": {
+     "accepted": [
+      "might as well sell",
+      "may as well sell",
+      "We might as well sell it.",
+      "We may as well sell it."
+     ]
+    },
+    "explanation": "May or might as well + base verb: nothing better can be done with it."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'hardly': It would be almost impossible to imagine a kinder teacher. → One ___ a kinder teacher.",
+    "answer": {
+     "accepted": [
+      "could hardly imagine",
+      "One could hardly imagine a kinder teacher."
+     ]
+    },
+    "explanation": "Could hardly + base verb replaces almost impossible."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "I can't help but noticing how tired you look. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "I can't help but notice how tired you look.",
+      "I can't help noticing how tired you look."
+     ]
+    },
+    "explanation": "Two patterns are mixed here: can't help + -ing, and can't help but + base verb."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-advanced-passives",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'It is widely believed that the minister lied.' What should a careful reader ask first?",
+    "options": [
+     {
+      "key": "a",
+      "text": "Is 'widely' an adverb?"
+     },
+     {
+      "key": "b",
+      "text": "Believed by whom?"
+     },
+     {
+      "key": "c",
+      "text": "Did he lie well?"
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "The passive hides the source, and widely makes it sound larger. Neither is evidence."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'himself': His jokes were the reason why he was thrown out. → He ___ thrown out by telling jokes.",
+    "answer": {
+     "accepted": [
+      "got himself",
+      "He got himself thrown out by telling jokes."
+     ]
+    },
+    "explanation": "Get yourself + past participle suggests that it was your own fault."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite the ending: Somebody may have told her already. → She may ___ already.",
+    "answer": {
+     "accepted": [
+      "have been told",
+      "She may have been told already."
+     ]
+    },
+    "explanation": "Modal + have been + past participle. You don't know who told her, or whether."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The statue is believed to be stolen during the war and never returned. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The statue is believed to have been stolen during the war and never returned."
+     ]
+    },
+    "explanation": "The war is over, so the theft came before the belief: to have been stolen."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite: They didn't give the families any explanation. → The families ___ any explanation.",
+    "answer": {
+     "accepted": [
+      "were not given",
+      "weren't given",
+      "The families were not given any explanation.",
+      "The families weren't given any explanation."
+     ]
+    },
+    "explanation": "The people come first. The passive also keeps silent about who should have explained."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-verb-patterns",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'I had him leave by the back door.' 'I made him leave by the back door.' Which suggests that he objected?",
+    "options": [
+     {
+      "key": "a",
+      "text": "the second"
+     },
+     {
+      "key": "b",
+      "text": "the first"
+     },
+     {
+      "key": "c",
+      "text": "both"
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "Make implies power over somebody unwilling. Have sounds like a normal arrangement."
+   },
+   {
+    "type": "mcq",
+    "prompt": "A witness says, 'I saw him climbing the wall.' What can't she claim?",
+    "options": [
+     {
+      "key": "a",
+      "text": "that he was on the wall"
+     },
+     {
+      "key": "b",
+      "text": "that she was watching"
+     },
+     {
+      "key": "c",
+      "text": "that he reached the top"
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Climbing shows only a part of the action. Saw him climb the wall would mean that he got over it."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'have': I refuse to accept that my family is discussed in the press. → I won't ___ in the press.",
+    "answer": {
+     "accepted": [
+      "have my family discussed",
+      "I won't have my family discussed in the press."
+     ]
+    },
+    "explanation": "Won't have + object + past participle = I refuse to allow it."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'got': In the end, they persuaded the owner to lower the price. → In the end, they ___ the price.",
+    "answer": {
+     "accepted": [
+      "got the owner to lower",
+      "In the end, they got the owner to lower the price."
+     ]
+    },
+    "explanation": "Get + person + to do. It often follows in the end, because persuasion takes time."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The new law will not let people to be sacked without a reason. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The new law will not let people be sacked without a reason.",
+      "The new law will not allow people to be sacked without a reason."
+     ]
+    },
+    "explanation": "Let takes the base verb in the passive as well: let them be sacked."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-fronting-emphasis",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "error_correction",
+    "prompt": "Only when did she read the letter she understood what he had meant. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Only when she read the letter did she understand what he had meant."
+     ]
+    },
+    "explanation": "The clause after only when keeps normal order. Invert in the main clause."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Begin with 'So': The noise was so great that we couldn't hear the bell. → So ___ that we couldn't hear the bell.",
+    "answer": {
+     "accepted": [
+      "great was the noise",
+      "So great was the noise that we couldn't hear the bell."
+     ]
+    },
+    "explanation": "So + adjective at the front is followed by the verb and then the subject."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Begin with 'At no time': The passengers were never in danger. → At no time ___ in danger.",
+    "answer": {
+     "accepted": [
+      "were the passengers",
+      "At no time were the passengers in danger."
+     ]
+    },
+    "explanation": "At no time is negative, so it needs inversion. It is typical of official statements."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Which sentence keeps the surprise for the end?",
+    "options": [
+     {
+      "key": "a",
+      "text": "My first wife stood on the doorstep."
+     },
+     {
+      "key": "b",
+      "text": "On the doorstep stood my first wife."
+     },
+     {
+      "key": "c",
+      "text": "My first wife was on the doorstep."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "With the place first, the reader waits for the person. The order does the work that an exclamation mark can't."
+   },
+   {
+    "type": "mcq",
+    "prompt": "Your essay has four inversions in one paragraph. What is the problem?",
+    "options": [
+     {
+      "key": "a",
+      "text": "Inversion is wrong in an essay."
+     },
+     {
+      "key": "b",
+      "text": "Inversion makes sentences too short."
+     },
+     {
+      "key": "c",
+      "text": "When everything is emphasised, nothing is."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Emphasis works by contrast. Keep the inversion for the point you want remembered."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-focusing-adverbs",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'She even thanked the driver.' 'Even she thanked the driver.' Which sentence suggests that she is usually rude?",
+    "options": [
+     {
+      "key": "a",
+      "text": "the first"
+     },
+     {
+      "key": "b",
+      "text": "neither"
+     },
+     {
+      "key": "c",
+      "text": "the second"
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "Even she marks her as the least likely person. In the first, thanking the driver is the surprising action."
+   },
+   {
+    "type": "mcq",
+    "prompt": "An essay says: 'Clearly, prison doesn't work.' What is the best correction?",
+    "options": [
+     {
+      "key": "a",
+      "text": "Write 'very clearly' instead."
+     },
+     {
+      "key": "b",
+      "text": "Give the evidence and state the claim more exactly."
+     },
+     {
+      "key": "c",
+      "text": "Move 'clearly' to the end."
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Clearly asks for agreement and offers no reason. Say who returns to prison, how often and compared with what."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Remove the doubt: 'We only lent him the car.' You mean that he borrowed nothing else. → We lent him ___.",
+    "answer": {
+     "accepted": [
+      "only the car",
+      "the car only",
+      "the car alone",
+      "We lent him only the car.",
+      "We lent him the car only.",
+      "We lent him the car alone."
+     ]
+    },
+    "explanation": "Only directly before the car limits the car. Before the verb, it could also mean that we didn't give it to him."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'alone': Without counting anything else, the paperwork takes a week. → The ___ a week.",
+    "answer": {
+     "accepted": [
+      "paperwork alone takes",
+      "The paperwork alone takes a week."
+     ]
+    },
+    "explanation": "Alone follows the noun, and the verb agrees with paperwork."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Even he had been warned, he left the window open. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Even though he had been warned, he left the window open.",
+      "Although he had been warned, he left the window open."
+     ]
+    },
+    "explanation": "As it stands, the sentence begins with even he, and the two clauses aren't joined."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-advanced-comparison",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "A report says that accidents on one road are 'twice as high' as on another. What do you need to know first?",
+    "options": [
+     {
+      "key": "a",
+      "text": "how long the report is"
+     },
+     {
+      "key": "b",
+      "text": "how many cars use each road"
+     },
+     {
+      "key": "c",
+      "text": "whether 'high' is a formal word"
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "If one road carries three times as many cars, it may in fact be the safer one."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'the less': When he explains it, I understand less and less. → The more he explains it, ___.",
+    "answer": {
+     "accepted": [
+      "the less I understand",
+      "the less I understand it",
+      "The more he explains it, the less I understand.",
+      "The more he explains it, the less I understand it."
+     ]
+    },
+    "explanation": "The + comparative, then subject + verb in normal order."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'He is no more a doctor than I am.' What does this say?",
+    "options": [
+     {
+      "key": "a",
+      "text": "Neither of us is a doctor."
+     },
+     {
+      "key": "b",
+      "text": "We are both doctors."
+     },
+     {
+      "key": "c",
+      "text": "He is a worse doctor than I am."
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "No more … than compares him with something obviously untrue. It is a strong way to deny a claim."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'so much': It's a habit, not really a decision. → It's not ___ a habit.",
+    "answer": {
+     "accepted": [
+      "so much a decision as",
+      "It's not so much a decision as a habit."
+     ]
+    },
+    "explanation": "Not so much A as B = B describes it better than A."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The new hall has three times more seats as the old one. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The new hall has three times as many seats as the old one.",
+      "The new hall has three times more seats than the old one."
+     ]
+    },
+    "explanation": "As many is completed with as, and more with than. Three times as many is clearer."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-complex-noun-phrases",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'Following a misunderstanding, the patient was given the wrong medicine.' What does 'a misunderstanding' leave out?",
+    "options": [
+     {
+      "key": "a",
+      "text": "when the patient arrived"
+     },
+     {
+      "key": "b",
+      "text": "who misunderstood what"
+     },
+     {
+      "key": "c",
+      "text": "what medicine is for"
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "The noun turns somebody's mistake into something that simply took place."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Nominalise: The two sides distrusted each other, and this delayed the agreement. → The two sides' ___ each other delayed the agreement.",
+    "answer": {
+     "accepted": [
+      "distrust of",
+      "mistrust of",
+      "The two sides' distrust of each other delayed the agreement.",
+      "The two sides' mistrust of each other delayed the agreement."
+     ]
+    },
+    "explanation": "The noun distrust takes of, although the verb takes no preposition."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Turn the noun back into a verb: There was a refusal by the owner to sell. → The owner ___.",
+    "answer": {
+     "accepted": [
+      "refused to sell",
+      "The owner refused to sell."
+     ]
+    },
+    "explanation": "It is shorter, and now there is a person in it. Not every action needs to be a noun."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The committee's fail to respond the letter caused anger. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The committee's failure to respond to the letter caused anger."
+     ]
+    },
+    "explanation": "The noun is failure, and respond needs to before its object."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rebuild it so that the main noun comes first: a hospital waiting time reduction plan → a plan to ___ waiting times in hospitals",
+    "answer": {
+     "accepted": [
+      "reduce",
+      "cut",
+      "shorten",
+      "bring down",
+      "a plan to reduce waiting times in hospitals",
+      "a plan to cut waiting times in hospitals",
+      "a plan to shorten waiting times in hospitals",
+      "a plan to bring down waiting times in hospitals"
+     ]
+    },
+    "explanation": "The reader meets plan at once and then learns what it is for."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-agreement-determiners",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "error_correction",
+    "prompt": "What worries the doctors are the number of patients who never come back. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "What worries the doctors is the number of patients who never come back."
+     ]
+    },
+    "explanation": "A what-clause takes a singular verb here, and the number is singular too."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'The committee have not finished their coffee.' Why is 'have' a good choice in British English?",
+    "options": [
+     {
+      "key": "a",
+      "text": "'Coffee' is uncountable."
+     },
+     {
+      "key": "b",
+      "text": "'Committee' is always plural."
+     },
+     {
+      "key": "c",
+      "text": "The people are drinking, not the institution."
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "A plural verb shows the members as individuals. The committee has published its report sees one body."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite with 'more than one': Several experts have pointed this out. → More than one ___ this out.",
+    "answer": {
+     "accepted": [
+      "expert has pointed",
+      "More than one expert has pointed this out."
+     ]
+    },
+    "explanation": "More than one is plural in meaning but takes a singular noun and a singular verb."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Twenty minutes are not enough to explain a life. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Twenty minutes is not enough to explain a life.",
+      "Twenty minutes isn't enough to explain a life."
+     ]
+    },
+    "explanation": "An amount of time, money or distance is treated as one thing."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'The average family has 1.8 children.' What does the figure not tell you?",
+    "options": [
+     {
+      "key": "a",
+      "text": "whether it is an average"
+     },
+     {
+      "key": "b",
+      "text": "how many families have no children"
+     },
+     {
+      "key": "c",
+      "text": "whether it is above one"
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "An average hides how the numbers are spread. No family has 1.8 children."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "c2-discourse-markers",
+  "lesson": "practice",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'With respect, I disagree.' 'With the greatest respect, I disagree.' Which one is probably ruder?",
+    "options": [
+     {
+      "key": "a",
+      "text": "the first"
+     },
+     {
+      "key": "b",
+      "text": "neither"
+     },
+     {
+      "key": "c",
+      "text": "the second"
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "In British English, extra politeness before a disagreement often signals less respect, not more."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'Poor sleep harms the memory. By the same token, exercise is good for the heart.' What is wrong?",
+    "options": [
+     {
+      "key": "a",
+      "text": "The two statements don't share a reason."
+     },
+     {
+      "key": "b",
+      "text": "The phrase needs 'as' after it."
+     },
+     {
+      "key": "c",
+      "text": "The second statement is false."
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "By the same token means that the first reason also supports the second statement. Here it doesn't."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "Granted that he is young, but he has more experience than all of us. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "Granted, he is young, but he has more experience than all of us.",
+      "Granted that he is young, he has more experience than all of us.",
+      "Granted, he is young; but he has more experience than all of us."
+     ]
+    },
+    "explanation": "Granted that makes a subordinate clause, so but can't follow. Granted with a comma leaves a full sentence."
+   },
+   {
+    "type": "gap_fill",
+    "prompt": "He says that he resigned. ___ is to say, he was asked to.",
+    "answer": {
+     "accepted": [
+      "That"
+     ]
+    },
+    "explanation": "That is to say introduces what was really meant. Here it corrects the official version."
+   },
+   {
+    "type": "mcq",
+    "prompt": "You have three advantages and one serious disadvantage. Where does the disadvantage do your argument the least harm?",
+    "options": [
+     {
+      "key": "a",
+      "text": "at the end, as the last thing they read"
+     },
+     {
+      "key": "b",
+      "text": "in the middle, stated openly and answered"
+     },
+     {
+      "key": "c",
+      "text": "nowhere: you leave it out"
+     }
+    ],
+    "answer": {
+     "key": "b"
+    },
+    "explanation": "Readers remember endings, and they notice what is missing. Concede in the middle, and finish with your own point."
+   }
+  ]
+ },
+ {
+  "course": "general-c2",
+  "unit": "nuance-and-idiom",
+  "lesson": "grammar-exercises",
+  "title": "Challenge",
+  "instructions": "These five are harder. Two answers may look right at first, so decide what each sentence really says.",
+  "questions": [
+   {
+    "type": "mcq",
+    "prompt": "'I'm sure you did your best.' When is this sentence an insult?",
+    "options": [
+     {
+      "key": "a",
+      "text": "when it is said to a child"
+     },
+     {
+      "key": "b",
+      "text": "when the speaker is tired"
+     },
+     {
+      "key": "c",
+      "text": "when the result was clearly poor"
+     }
+    ],
+    "answer": {
+     "key": "c"
+    },
+    "explanation": "It praises the effort and says nothing about the result. The silence carries the message."
+   },
+   {
+    "type": "mcq",
+    "prompt": "'She was economical with the truth.' What did she do?",
+    "options": [
+     {
+      "key": "a",
+      "text": "She avoided telling all of it."
+     },
+     {
+      "key": "b",
+      "text": "She spoke very briefly."
+     },
+     {
+      "key": "c",
+      "text": "She refused to pay."
+     }
+    ],
+    "answer": {
+     "key": "a"
+    },
+    "explanation": "It is a polite and slightly amused way to say that somebody misled people."
+   },
+   {
+    "type": "transformation",
+    "prompt": "Rewrite as a cleft with 'It was': Nobody objected to the plan; they objected to the secrecy. → It was not the plan but ___ people objected to.",
+    "answer": {
+     "accepted": [
+      "the secrecy that",
+      "the secrecy which",
+      "It was not the plan but the secrecy that people objected to.",
+      "It was not the plan but the secrecy which people objected to."
+     ]
+    },
+    "explanation": "It was not A but B that… rejects one thing and puts another in its place."
+   },
+   {
+    "type": "gap_fill",
+    "prompt": "He has shares in the company, so when he praises it, bear in ___ that he has a vested interest.",
+    "answer": {
+     "accepted": [
+      "mind"
+     ]
+    },
+    "explanation": "Bear in mind = remember while you judge. A vested interest is a personal reason to want a particular result."
+   },
+   {
+    "type": "error_correction",
+    "prompt": "The report rises serious questions about how the money was spent. (Correct the mistake.)",
+    "answer": {
+     "accepted": [
+      "The report raises serious questions about how the money was spent."
+     ]
+    },
+    "explanation": "Raise a question takes an object. Rise doesn't: prices rise, and people raise questions."
+   }
+  ]
+ }
+]

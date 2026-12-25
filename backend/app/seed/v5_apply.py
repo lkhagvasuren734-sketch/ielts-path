@@ -13,7 +13,8 @@ def repair_exercise(ex, repair):
     """Preserve all IDs, answer keys, question types, points and exercise metadata."""
     if ex.skill != "reading" or ex.audio_transcript is not None or ex.audio_url is not None:
         raise ValueError("Refusing non-silent reading exercise")
-    if ex.passage not in (repair["original"], repair["passage"]):
+    # "previous_…" is wording that an earlier V5 release may already have applied.
+    if ex.passage not in (repair["original"], repair["passage"], *repair.get("previous_passages", [])):
         raise ValueError("Passage changed since audit: " + repair["unit"])
     by_order = {q.order_index: q for q in ex.questions}
     if len(by_order) != len(ex.questions):
@@ -21,7 +22,7 @@ def repair_exercise(ex, repair):
     changes = []
     for spec in repair["questions"]:
         q = by_order.get(spec["order"])
-        if q is None or q.prompt not in (spec["old"], spec["new"]) or (q.correct_answer or {}).get("key") != spec["key"]:
+        if q is None or q.prompt not in (spec["old"], spec["new"], *spec.get("previous_prompts", [])) or (q.correct_answer or {}).get("key") != spec["key"]:
             raise ValueError("Question changed since audit: " + repair["unit"] + ":" + str(spec["order"]))
         if q.prompt_mn or q.explanation_mn:
             raise ValueError("A Mongolian translation now exists; review before replacing this question")
@@ -90,7 +91,7 @@ def repair_block(block, spec):
     old = (spec["old_en"], spec["old_mn"])
     new = (spec["en"], spec["mn"])
     current = (block.body_en, block.body_mn)
-    if current not in (old, new):
+    if current not in (old, new, *((text, spec["mn"]) for text in spec.get("previous_en", []))):
         raise ValueError("Lesson text changed since audit: " + spec["unit"] + "/" + spec["heading"])
     changed = current != new
     if "note_en" in spec:
@@ -177,6 +178,12 @@ def run(apply=False):
         print(f"A0 to A2 lessons: {levels} texts rewritten, {len(levels_not_found)} not found")
         for name in levels_not_found:
             print("Lesson text not matched:", name)
+        from app.seed.v5_advanced_lessons import apply_advanced_lessons
+        advanced, challenges, advanced_not_found = apply_advanced_lessons(db)
+        db.flush()
+        print(f"C1 and C2 lessons: {advanced} texts rewritten, {challenges} challenge exercises added, {len(advanced_not_found)} not found")
+        for name in advanced_not_found:
+            print("C1/C2 text not matched:", name)
         if fingerprints(db) != before:
             raise RuntimeError("Protected audio fingerprint changed; rolling back")
         if apply:
