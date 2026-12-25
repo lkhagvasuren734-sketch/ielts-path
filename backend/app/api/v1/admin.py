@@ -15,7 +15,7 @@ from app.core.errors import AppError
 from app.core.rate_limit import rate_limit
 from app.models.enums import CEFRLevel, ContentBlockType, ExerciseType, LessonType, QuestionType, Skill
 from app.services import admin as svc
-from app.services import ai_voice_phrases, audio_vault, eleven, openai_tts, settings_store, tts
+from app.services import ai_voice_phrases, audio_vault, content_copy, eleven, openai_tts, settings_store, tts
 from app.services import admin_content as cms
 from app.services import email as mail
 
@@ -275,6 +275,12 @@ class VocabCreate(VocabIn):
 @router.get("/content/tree")
 def content_tree(admin: AdminUser, db: DB) -> list[dict]:
     return cms.tree(db)
+
+
+@router.get("/content/copy")
+def content_copy_download(admin: AdminUser, db: DB) -> StreamingResponse:
+    return StreamingResponse(content_copy.stream(db), media_type="application/gzip",
+                             headers={"Content-Disposition": 'attachment; filename="ielts-path-lessons.jsonl.gz"', "Cache-Control": "private, no-store"})
 
 
 @router.patch("/content/courses/{course_id}", status_code=204)
