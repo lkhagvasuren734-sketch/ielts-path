@@ -74,6 +74,7 @@ The remaining 21 B1 grammar units (Present Perfect was the pilot) and all 22 B2 
 - The wording is in `v5_lessons_b1.json` and `v5_lessons_b2.json` (2,475 entries) and goes through the same updater, limits and tests.
 - B1 is in English and Mongolian. B2 is in English only, because the app hides Mongolian from B2 upwards. The old Mongolian text stays in the database there and is not shown.
 - Six objectives that were written by hand for the first V5 pilot are unchanged.
+- The right option stood first in about six of ten questions. `v5_option_order.py` runs after the wording and spreads it over the positions. Keys, texts and answer keys stay. The order comes from the question's place in the course, so a second run changes nothing. Numbers, "all of these", Yes / No, word lists that an exercise repeats, listening and level exams keep their order.
 
 ## C1 and C2 lessons
 - `v5_lessons_c1.json` and `v5_lessons_c2.json` (2,660 entries) rewrite the 32 grammar units, the 29 word units, the long readings, the speaking labs and the transfer checks. `v5_advanced_lessons.py` applies them inside `v5_apply`, after the A0 to B2 step.

@@ -37,10 +37,18 @@ def _check(entry: dict) -> None:
         raise ValueError("Option keys must stay the same: " + label(entry))
 
 
+def by_key(value):
+    """Options in the order of their keys, because v5_option_order.py may have moved them. Any other value as it is."""
+    if isinstance(value, list) and value and all(isinstance(o, dict) and "key" in o for o in value):
+        return sorted(value, key=lambda o: o["key"])
+    return value
+
+
 def is_known(value, change: dict) -> bool:
     """The reviewed old wording, the new one, or the old one as the live site stores it: another character name (v5_names.py)
-    or an earlier translation, listed under "also"."""
-    return value in (change["old"], change["new"], *change.get("also", [])) or aligned(value) == change["old"]
+    or an earlier translation, listed under "also". The order of options does not matter."""
+    value, old = by_key(value), by_key(change["old"])
+    return value in (old, by_key(change["new"]), *map(by_key, change.get("also", []))) or aligned(value) == old
 
 
 def matches(row, entry: dict) -> bool:
@@ -57,7 +65,7 @@ def matches(row, entry: dict) -> bool:
 def rewrite(row, entry: dict) -> bool:
     changed = False
     for name, change in entry["changes"].items():
-        if getattr(row, name) != change["new"]:
+        if by_key(getattr(row, name)) != by_key(change["new"]):
             setattr(row, name, change["new"])
             changed = True
     return changed

@@ -50,7 +50,7 @@ jobs:
         run: python -m pytest -q tests/test_v5_pilot_lessons.py tests/test_v5_ielts_lessons.py
       - name: A0 to B2 lessons
         working-directory: backend
-        run: python -m pytest -q tests/test_v5_level_lessons.py
+        run: python -m pytest -q tests/test_v5_level_lessons.py tests/test_v5_option_order.py
       - name: C1 and C2 lessons
         working-directory: backend
         run: python -m pytest -q tests/test_v5_advanced_lessons.py
