@@ -601,6 +601,9 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         fix_question_order(db)
         from app.seed.enrich_units import enrich_units
         enrich_units(db)
+        db.flush()
+        from app.seed.v5_corrections import apply_corrections
+        apply_corrections(db)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):

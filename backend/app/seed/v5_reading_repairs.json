@@ -227,19 +227,19 @@
     "course": "general-b1",
     "unit": "conditionals",
     "original": "'If I had studied harder, I would have gone to a better university,' says Zoe. 'If I won the lottery, I'd buy a house for my parents.' He also says, 'If I lived near the sea, I would swim every day.' Zoe is thirty and works in a bank. He often thinks about his life. 'If I hadn't missed that bus, I wouldn't have met my wife,' he says with a smile. 'She was on the same bus, and we started talking.' He tells his students: 'If you work hard, you will succeed. If you don't try, you won't know what you can do. And if you make a mistake, learn from it.'\n\nZoe wonders what he would do differently. If he had more time, he would learn the guitar. If he were braver, he would change jobs. But he adds that if he moved to another city, he would miss his friends. His wife says he should stop worrying. 'If you keep thinking about the past,' she tells him, 'you'll never enjoy the present.'\n\nZoe wonders what he would do differently. If he had more time, he would learn the guitar. If he were braver, he would change jobs. But he adds that if he moved to another city, he would miss his friends. His wife says he should stop worrying. 'If you keep thinking about the past,' she tells him, 'you'll never enjoy the present.'",
-    "passage": "'If I had studied harder, I would have gone to a better university,' says Zoe. 'If I won the lottery, I'd buy a house for my parents.' He also says, 'If I lived near the sea, I would swim every day.' Zoe is thirty and works in a bank. He often thinks about his life. 'If I hadn't missed that bus, I wouldn't have met my wife,' he says with a smile. 'She was on the same bus, and we started talking.' He has some advice for young people: 'If you work hard, you will succeed. If you don't try, you won't know what you can do. And if you make a mistake, learn from it.'\n\nZoe wonders what he would do differently. If he had more time, he would learn the guitar. If he were braver, he would change jobs. But he adds that if he moved to another city, he would miss his friends. His wife says he should stop worrying. 'If you keep thinking about the past,' she tells him, 'you'll never enjoy the present.'",
+    "passage": "'If I had studied harder, I would have gone to a better university,' says Luke. 'If I won the lottery, I'd buy a house for my parents.' He also says, 'If I lived near the sea, I would swim every day.' Luke is thirty and works in a bank. He often thinks about his life. 'If I hadn't missed that bus, I wouldn't have met my wife,' he says with a smile. 'She was on the same bus, and we started talking.' He has some advice for young people: 'If you work hard, you will succeed. If you don't try, you won't know what you can do. And if you make a mistake, learn from it.'\n\nLuke wonders what he would do differently. If he had more time, he would learn the guitar. If he were braver, he would change jobs. But he adds that if he moved to another city, he would miss his friends. His wife says he should stop worrying. 'If you keep thinking about the past,' she tells him, 'you'll never enjoy the present.'",
     "questions": [
       {
         "order": 7,
         "old": "Zoe's wife works in a hospital.",
-        "new": "Zoe's wife grew up near the sea.",
+        "new": "Luke's wife grew up near the sea.",
         "key": "c",
         "explanation": "Not Given: Her birthplace is not mentioned."
       },
       {
         "order": 8,
         "old": "Zoe would miss his friends if he moved.",
-        "new": "If Zoe had more time, he would learn to play the guitar.",
+        "new": "If Luke had more time, he would learn to play the guitar.",
         "key": "a",
         "explanation": "True: He says he would learn the guitar if he had more time."
       }
