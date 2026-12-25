@@ -12,7 +12,7 @@
 - `python -m app.seed.v5_apply` applies the list after the reading repairs, inside the same transaction and audio fingerprint check. The default is a dry run. A fresh seed applies it too.
 - Each correction matches the exact wording that was reviewed. Wording that is not in the database is printed as `Correction not matched` and nothing is changed for it, so read that list in the dry run.
 - IDs, question order, points, multiple-choice answer keys, recorded transcripts, voices, audio links and IELTS tests are not changed. A repeat run changes nothing.
-- On a fresh seed, five name corrections stay unmatched because they belong to passages that only the reading repairs create.
+- On a fresh seed, five name corrections stay unmatched. The live site renamed those characters in the passage but not in its questions; a fresh seed still has the former name in both, so nothing is wrong there.
 
 ## Coverage
 

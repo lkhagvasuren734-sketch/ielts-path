@@ -59,16 +59,18 @@ def test_a_fresh_seed_is_corrected_and_a_second_run_changes_nothing(db, monkeypa
     monkeypatch.undo()
     before = _snapshot(db)
 
-    # Some entries finish a renaming that the reading repairs start, so their passage only exists after those repairs.
-    waiting = {label(e) for e in corrections() if any(
-        e.get("within", "\0") in r["passage"] and e["within"] not in r["original"] for r in v5_apply.records())}
+    # The live site renamed some characters in the passage but not in its questions. A fresh seed still has the former
+    # name in both, so there is nothing to correct there.
+    passages = [p for p in db.scalars(select(Exercise.passage)) if p]
+    consistent = {label(e) for e in corrections() if "within" in e and any(
+        e["within"].replace(e["replace"], e["find"]) in p for p in passages) and not any(e["within"] in p for p in passages)}
     first = apply_corrections(db)
     db.flush()
-    assert first.changed and set(first.unmatched) == waiting
+    assert first.changed and set(first.unmatched) == consistent
     assert _snapshot(db) == before
 
     second = apply_corrections(db)
-    assert second.changed == 0 and set(second.unmatched) == waiting
+    assert second.changed == 0 and set(second.unmatched) == consistent
     prompts = " ".join(f"{q.prompt} {q.options}" for q in db.scalars(select(Question)))
     assert not re.search(r"\b(Bats|Anus)\b", prompts)
 
