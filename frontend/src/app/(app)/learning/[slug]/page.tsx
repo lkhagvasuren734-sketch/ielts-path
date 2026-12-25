@@ -29,9 +29,20 @@ export default function CoursePage() {
     if (!course?.cefr_level || course.track !== "general_english") return;
     api.get<ExamResultSummary[]>(`/level-exams/results?level=${course.cefr_level}`).then((rs) => setExam(rs[0] || null)).catch(() => {});
   }, [course?.cefr_level, course?.track]);
+  // The unit to open first: the one the student came back from (…#unit), otherwise the one with their next lesson.
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    if (!course) return;
+    const from = window.location.hash.slice(1);
+    const next = course.modules.find((m) => m.id === from) ?? course.modules.find((m) => m.lessons.some((l) => l.status !== "completed" && !l.locked)) ?? course.modules[0];
+    if (!next) return;
+    setOpen({ [next.id]: true });
+    if (next.id === from) requestAnimationFrame(() => document.getElementById(from)?.scrollIntoView({ block: "start" }));
+  }, [course]);
   if (error) return <ErrorNote message={error} />;
   if (!course) return <Spinner />;
   const plansHref = course.track === "ielts_academic" ? "/membership?plan=ielts" : "/membership";
+  const allOpen = course.modules.every((m) => open[m.id]);
   const pct = course.lesson_count ? (course.completed_lessons / course.lesson_count) * 100 : 0;
 
   const body = (
@@ -69,17 +80,30 @@ export default function CoursePage() {
         </div>
       )}
 
-      <div className="mt-6 space-y-5">
+      <div className="mt-6 flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-slate-600">{course.modules.length} {lang === "mn" ? "хэсэг" : "units"}</p>
+        <button type="button" className="btn-ghost -mr-2 px-2" onClick={() => setOpen(allOpen ? {} : Object.fromEntries(course.modules.map((m) => [m.id, true])))}>
+          {allOpen ? (lang === "mn" ? "Бүгдийг хураах" : "Close all") : (lang === "mn" ? "Бүгдийг дэлгэх" : "Open all")}
+        </button>
+      </div>
+      <div className="mt-2 space-y-3">
         {course.modules.map((m, mi) => (
-          <section key={m.id} className={`card p-5 ${m.slug === "level-exam" ? "ring-2 ring-sage-400" : ""}`}>
-            <div className="mb-4 flex items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-sky-600">{m.slug === "level-exam" ? (lang === "mn" ? "Түвшин ахих шалгалт" : "Level-up exam") : `Unit ${mi + 1}`}</p>
-                <h2 className="text-lg font-semibold text-navy-900">{pick(m.title, m.title_mn)}</h2>
-                <p className="mt-0.5 text-sm text-slate-600">{pick(m.description, m.description_mn)}</p>
-              </div>
-              <span className="chip shrink-0 bg-slate-100 text-slate-600">{m.completed_lessons}/{m.lessons.length}</span>
-            </div>
+          <section key={m.id} id={m.id} className={`card scroll-mt-20 ${m.slug === "level-exam" ? "ring-2 ring-sage-400" : ""}`}>
+            <h2>
+            <button type="button" aria-expanded={!!open[m.id]} aria-controls={`${m.id}-lessons`} onClick={() => setOpen({ ...open, [m.id]: !open[m.id] })}
+              className="flex w-full items-center justify-between gap-3 p-4 text-left hover:bg-slate-50 sm:px-5">
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold uppercase tracking-wide text-sky-700">{m.slug === "level-exam" ? (lang === "mn" ? "Түвшин ахих шалгалт" : "Level-up exam") : `Unit ${mi + 1}`}</span>
+                <span className="block font-semibold text-navy-900 sm:text-lg">{pick(m.title, m.title_mn)}</span>
+              </span>
+              <span className="flex shrink-0 items-center gap-2">
+                <span className={`chip ${m.lessons.length > 0 && m.completed_lessons === m.lessons.length ? "bg-sage-100 text-sage-700" : "bg-slate-100 text-slate-600"}`}>{m.completed_lessons}/{m.lessons.length}</span>
+                <Icon name="chevron" className={`h-5 w-5 text-slate-500 transition-transform ${open[m.id] ? "rotate-180" : ""}`} />
+              </span>
+            </button>
+            </h2>
+            <div id={`${m.id}-lessons`} hidden={!open[m.id]} className="px-4 pb-4 sm:px-5 sm:pb-5">
+            {(m.description || m.description_mn) && <p className="mb-4 text-sm text-slate-600">{pick(m.description, m.description_mn)}</p>}
             {m.slug === "level-exam" && exam && (
               <Link href={`/exam-results/${exam.id}`} className={`mb-3 flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium ${exam.passed ? "bg-sage-50 text-sage-800" : "bg-amber-50 text-amber-900"}`}>
                 <span>{lang === "mn" ? `Сүүлийн дүн: ${Math.round(exam.overall)}% · ${exam.passed ? "тэнцсэн" : "тэнцээгүй"}` : `Last result: ${Math.round(exam.overall)}% · ${exam.passed ? "passed" : "not passed"}`}</span>
@@ -96,7 +120,7 @@ export default function CoursePage() {
                       {l.status === "completed" ? <Icon name="check" className="h-5 w-5" /> : l.locked ? <Icon name="lock" className="h-4 w-4" /> : li + 1}
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-slate-800">{pick(l.title, l.title_mn)}</span>
+                      <span className="line-clamp-2 text-sm font-semibold text-slate-800">{pick(l.title, l.title_mn)}</span>
                       <span className="block text-xs text-slate-500">
                         {l.locked && l.lock_reason ? t(`lesson.locked.${l.lock_reason}` as DictKey) : `${l.estimated_minutes} ${t("common.minutes")}${l.best_score ? ` · ${Math.round(Number(l.best_score))}%` : ""}`}
                       </span>
@@ -116,6 +140,7 @@ export default function CoursePage() {
                 );
               })}
             </ol>
+            </div>
           </section>
         ))}
       </div>

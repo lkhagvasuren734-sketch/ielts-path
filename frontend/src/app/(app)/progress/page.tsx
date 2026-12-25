@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { PageHeader, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
+import { useCallback, useEffect, useState } from "react";
+import { PageHeader, LoadError, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import { WeeklyReport } from "@/components/WeeklyReport";
@@ -14,15 +14,18 @@ export default function ProgressPage() {
   const { t, lang } = useI18n();
   const mn = lang === "mn";
   const [d, setD] = useState<D | null>(null);
-  useEffect(() => { api.get<D>("/dashboard").then(setD); }, []);
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => { setFailed(false); api.get<D>("/dashboard").then(setD).catch(() => setFailed(true)); }, []);
+  useEffect(load, [load]);
+  if (failed) return <LoadError onRetry={load} />;
   if (!d) return <Spinner />;
   return (
     <div className="space-y-6">
       <PageHeader title={t("nav.progress")} subtitle={mn ? "Чадвар тус бүрийн ахиц" : "Your progress in each skill"} />
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="card p-5"><p className="text-xs text-slate-500">{mn ? "Дууссан хичээл" : "Lessons completed"}</p><p className="text-2xl font-bold text-navy-900">{d.completed_lessons}/{d.total_lessons}</p></div>
-        <div className="card p-5"><p className="text-xs text-slate-500">{mn ? "Дараалсан өдөр" : "Current streak"}</p><p className="text-2xl font-bold text-navy-900">{d.streak}</p></div>
-        <div className="card p-5"><p className="text-xs text-slate-500">{mn ? "Хамгийн урт" : "Longest streak"}</p><p className="text-2xl font-bold text-navy-900">{d.longest_streak}</p></div>
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+        <div className="card flex flex-col justify-between gap-1 p-3 sm:p-5"><p className="text-xs text-slate-500">{mn ? "Дууссан хичээл" : "Lessons completed"}</p><p className="text-xl font-bold text-navy-900 sm:text-2xl">{d.completed_lessons}/{d.total_lessons}</p></div>
+        <div className="card flex flex-col justify-between gap-1 p-3 sm:p-5"><p className="text-xs text-slate-500">{mn ? "Дараалсан өдөр" : "Current streak"}</p><p className="text-xl font-bold text-navy-900 sm:text-2xl">{d.streak}</p></div>
+        <div className="card flex flex-col justify-between gap-1 p-3 sm:p-5"><p className="text-xs text-slate-500">{mn ? "Хамгийн урт" : "Longest streak"}</p><p className="text-xl font-bold text-navy-900 sm:text-2xl">{d.longest_streak}</p></div>
       </div>
       <div className="flex flex-wrap gap-3">
         <Link href="/review" className="btn-outline">{mn ? "Алдаагаа засах" : "Review my mistakes"}</Link>

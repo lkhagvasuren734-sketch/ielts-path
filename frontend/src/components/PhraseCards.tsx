@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useI18n } from "@/lib/i18n";
 import { PhraseScene } from "./PhraseScene";
 
 export type Phrase = { en: string; mn: string; voice: string; audio: string; has_audio: boolean; pic?: number };
@@ -8,6 +9,7 @@ export type Phrase = { en: string; mn: string; voice: string; audio: string; has
 /** One sentence at a time. Tap the middle to hear it again, the right side for the next card, the left side for the
  * previous one (arrow keys and swiping work too). A question and its answer are read by two different voices. */
 export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slug?: string; scene: string; phrases: Phrase[]; pictures?: number; mn?: boolean }) {
+  const { pick } = useI18n();
   const [i, setI] = useState(0);
   const [started, setStarted] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -95,7 +97,7 @@ export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slu
         role="button" tabIndex={0} aria-label="Sentence card">
         <div className="relative aspect-[4/3] w-full">
           <PhraseScene scene={scene} progress={phrases.length > 1 ? i / phrases.length : 0} pic={p.pic} pictures={pictures} className="absolute inset-0 h-full w-full" />
-          {!started && <div className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-black/55 px-5 py-2 text-base font-semibold text-white">▶ Дарж эхлүүлэх</span></div>}
+          {!started && <div className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-black/55 px-5 py-2 text-base font-semibold text-white">▶ {pick("Tap to start", "Дарж эхлүүлэх")}</span></div>}
           <span className="absolute left-3 top-3 rounded-full bg-white/85 px-2 py-0.5 text-xs font-medium text-slate-700">{i + 1} / {phrases.length}</span>
           {i > 0 && <span className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2 text-2xl leading-8 text-slate-600">‹</span>}
           {i < phrases.length - 1 && <span className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2 text-2xl leading-8 text-slate-600">›</span>}
@@ -109,9 +111,9 @@ export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slu
         </div>
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
-        <button className="btn-secondary" disabled={i === 0} onClick={() => go(-1)}>← Өмнөх</button>
-        <button className="btn-primary" onClick={() => { if (started) void speak(p, i); else setStarted(true); }}>🔊 Дахин сонсох</button>
-        <button className="btn-secondary" disabled={i === phrases.length - 1} onClick={() => go(1)}>Дараах →</button>
+        <button className="btn-outline px-3 sm:px-4" disabled={i === 0} onClick={() => go(-1)}>← {pick("Back", "Өмнөх")}</button>
+        <button className="btn-primary" onClick={() => { if (started) void speak(p, i); else setStarted(true); }}>🔊 {started ? pick("Hear again", "Дахин сонсох") : pick("Listen", "Сонсох")}</button>
+        <button className="btn-outline px-3 sm:px-4" disabled={i === phrases.length - 1} onClick={() => go(1)}>{pick("Next", "Дараах")} →</button>
       </div>
     </div>
   );

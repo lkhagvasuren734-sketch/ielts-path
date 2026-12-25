@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ErrorNote, PageHeader, Spinner } from "@/components/ui";
+import { LoadError, MemberGate, PageHeader, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
@@ -51,18 +50,21 @@ function MistakeCard({ item, onDone }: { item: Item; onDone: () => void }) {
 }
 
 export default function ReviewPage() {
-  const { lang, t } = useI18n();
+  const { lang } = useI18n();
   const mn = lang === "mn";
   const [data, setData] = useState<{ items: Item[]; repeated: { tag: string; count: number }[] } | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const load = () => { api.get<typeof data>("/review/mistakes").then(setData).catch(setError); };
   useEffect(load, []);
-  if (error) return (
-    <div className="mx-auto max-w-lg space-y-4 text-center">
-      <ErrorNote message={(mn && error.messageMn) || error.message} />
-      {error.code === "subscription_required" && <Link href="/membership" className="btn-accent">{t("trial.subscribe")}</Link>}
-    </div>
-  );
+  if (error?.code === "subscription_required") {
+    return (
+      <div>
+        <PageHeader title={mn ? "Алдаагаа засах" : "Mistake review"} />
+        <MemberGate text={mn ? "Алдсан асуултуудаа цуглуулж, бүрэн ойлготлоо дахин хариулна. Гишүүн болмогц нээгдэнэ." : "The questions you got wrong are collected here so you can answer them again until they stick. It opens with a membership."} />
+      </div>
+    );
+  }
+  if (error) return <LoadError onRetry={() => { setError(null); load(); }} />;
   if (!data) return <Spinner />;
   return (
     <div className="mx-auto max-w-2xl">

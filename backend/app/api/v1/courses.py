@@ -78,7 +78,7 @@ def lesson_detail(lesson_id: uuid.UUID, user: CurrentUser, db: DB):
         "id": lesson.id, "slug": lesson.slug, "title": lesson.title, "title_mn": lesson.title_mn,
         "summary": lesson.summary, "summary_mn": lesson.summary_mn, "lesson_type": lesson.lesson_type,
         "skill": lesson.skill, "estimated_minutes": lesson.estimated_minutes, "pass_score": lesson.pass_score,
-        "module_id": lesson.module_id, "module_title": lesson.module.title,
+        "module_id": lesson.module_id, "module_title": lesson.module.title, "module_title_mn": lesson.module.title_mn,
         "course_slug": lesson.module.course.slug, "content_blocks": lesson.content_blocks, "exercises": exercises,
         "status": nav["status"], "best_score": nav["best_score"], "previous_lesson_id": nav["prev"],
         "next_lesson_id": nav["next"],

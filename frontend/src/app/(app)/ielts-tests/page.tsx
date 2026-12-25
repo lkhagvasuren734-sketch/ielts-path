@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ErrorNote, PageHeader, Spinner, SKILL_STYLE } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
+import { formatDate } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 import { IeltsLevelAdvice } from "@/components/IeltsLevelAdvice";
 
@@ -110,7 +111,7 @@ export default function IeltsTestsPage() {
             <tbody>
               {hist.map((h) => (
                 <tr key={h.id} className="border-t border-slate-100">
-                  <td className="py-2">{new Date(h.created_at).toLocaleDateString()}</td>
+                  <td className="py-2">{formatDate(h.created_at, lang)}</td>
                   <td><Link href={`/ielts-tests/result/${h.id}`} className="text-navy-700 underline">{(mn && h.title_mn) || h.title}</Link></td>
                   <td>{h.total ? `${h.raw}/${h.total}` : "—"}</td>
                   <td className="text-right font-semibold">{h.band?.toFixed(1) ?? "—"}</td>

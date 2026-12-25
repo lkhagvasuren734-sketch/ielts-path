@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ErrorNote, LanguageToggle, Logo, Spinner } from "@/components/ui";
+import { ErrorNote, LanguageToggle, LoadError, Logo, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import GoalPlanView from "@/components/GoalPlanView";
@@ -16,7 +16,7 @@ const SOURCES = [["facebook", "Facebook", "Facebook"], ["instagram", "Instagram"
 const MINUTES = [20, 30, 45, 60, 90, 120];
 
 function Onboarding() {
-  const { me, loading, logout } = useMe();
+  const { me, loading, failed, reload, logout } = useMe();
   const { lang } = useI18n();
   const mn = lang === "mn";
   const router = useRouter();
@@ -33,6 +33,7 @@ function Onboarding() {
   const [minutes, setMinutes] = useState(60);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  if (!me && failed) return <LoadError onRetry={() => void reload()} />;
   if (loading || !me) return <Spinner />;
   // Set when the student came here on the way to a page, e.g. paying for the plan picked on the home page.
   const nextPage = () => new URLSearchParams(window.location.search).get("next");
@@ -104,7 +105,7 @@ function Onboarding() {
             <div><label className="label" htmlFor="nm">{mn ? "Нэр" : "Name"}</label>
               <input id="nm" className="input" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} /></div>
             <div><label className="label" htmlFor="ag">{mn ? "Нас" : "Age"}</label>
-              <input id="ag" type="number" min={5} max={99} className="input" value={age} onChange={(e) => setAge(e.target.value)} /></div>
+              <input id="ag" type="number" inputMode="numeric" min={5} max={99} className="input" value={age} onChange={(e) => setAge(e.target.value)} /></div>
             <div>
               <span className="label">{mn ? "Манай сайтыг хаанаас олж мэдсэн бэ?" : "How did you find our site?"}</span>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -156,7 +157,7 @@ function Onboarding() {
               <>
                 <div>
                   <label className="label" htmlFor="band">{mn ? "Зорьж буй IELTS оноо (4.0 - 9.0)" : "Target IELTS score (4.0 - 9.0)"}</label>
-                  <input id="band" type="number" min={4} max={9} step={0.5} className="input max-w-40" value={band} onChange={(e) => setBand(e.target.value)} />
+                  <input id="band" type="number" inputMode="decimal" min={4} max={9} step={0.5} className="input max-w-40" value={band} onChange={(e) => setBand(e.target.value)} />
                   {!bandOk && <p className="mt-1 text-xs text-red-700">{mn ? "4.0-9.0 хооронд, 0.5-аар бич." : "Enter a score from 4.0 to 9.0 in steps of 0.5."}</p>}
                 </div>
                 <div>
@@ -199,7 +200,7 @@ function Onboarding() {
       <div className="mt-10 flex justify-between">
         <button className="btn-ghost" onClick={() => (step === 0 ? wrongEmail() : setStep(step - 1))}>{mn ? "Буцах" : "Back"}</button>
         {step < 3 ? (
-          <button className="btn-primary" onClick={() => setStep(step + 1)} disabled={!stepOk[step]}>{mn ? "Үргэлжлүүлэх" : "Continue"}</button>
+          <button className="btn-primary" onClick={() => { setStep(step + 1); window.scrollTo(0, 0); }} disabled={!stepOk[step]}>{mn ? "Үргэлжлүүлэх" : "Continue"}</button>
         ) : (
           <button className="btn-accent" onClick={finish} disabled={busy || !level}>{busy ? "…" : mn ? "Төлөвлөгөө харах" : "See my plan"}</button>
         )}

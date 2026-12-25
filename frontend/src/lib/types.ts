@@ -80,7 +80,7 @@ export interface ExercisePublic {
 export interface LessonDetail {
   id: string; slug: string; title: string; title_mn: string | null; summary: string | null; summary_mn: string | null;
   lesson_type: string; skill: Skill; estimated_minutes: number; pass_score: number; module_id: string;
-  module_title: string; course_slug: string; content_blocks: ContentBlock[]; exercises: ExercisePublic[];
+  module_title: string; module_title_mn?: string | null; course_slug: string; content_blocks: ContentBlock[]; exercises: ExercisePublic[];
   status: ProgressStatus; best_score: string | null; previous_lesson_id: string | null; next_lesson_id: string | null;
 }
 

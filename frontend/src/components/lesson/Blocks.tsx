@@ -14,7 +14,7 @@ function MnToggle({ en, mn }: { en?: string | null; mn?: string | null }) {
       {en && <p className="whitespace-pre-line leading-relaxed text-slate-800">{en}</p>}
       {mn && (
         <div className="mt-2">
-          <button type="button" onClick={() => setShowMn(!showMn)} aria-expanded={showMn} aria-controls={translationId} className="text-xs font-semibold text-sage-700 hover:underline">
+          <button type="button" onClick={() => setShowMn(!showMn)} aria-expanded={showMn} aria-controls={translationId} className="-my-1 py-2 text-xs font-semibold text-sage-700 hover:underline">
             {showMn ? "Монгол тайлбар нуух" : "Монгол тайлбар харах"}
           </button>
           {showMn && <p id={translationId} className="mt-1.5 whitespace-pre-line rounded-lg bg-sage-50 px-3 py-2 text-sm leading-relaxed text-sage-700" lang="mn">{mn}</p>}

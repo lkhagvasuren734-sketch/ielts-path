@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
-import { PageHeader, ProgressBar, Spinner } from "@/components/ui";
+import { LoadError, PageHeader, ProgressBar, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
@@ -14,7 +14,10 @@ export default function LearningPage() {
   const { t, pick, lang } = useI18n();
   const { me } = useMe();
   const [courses, setCourses] = useState<CourseSummary[] | null>(null);
-  useEffect(() => { api.get<CourseSummary[]>("/courses").then(setCourses); }, []);
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => { setFailed(false); api.get<CourseSummary[]>("/courses").then(setCourses).catch(() => setFailed(true)); }, []);
+  useEffect(load, [load]);
+  if (failed) return <LoadError onRetry={load} />;
   if (!courses) return <Spinner />;
   const level = me?.profile?.current_level ?? me?.profile?.self_reported_level;
   const daily = me?.profile?.daily_study_minutes || 30;

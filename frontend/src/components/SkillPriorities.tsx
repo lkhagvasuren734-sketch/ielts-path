@@ -43,14 +43,14 @@ export function SkillPriorities() {
       )}
       <ul className="mt-4 space-y-2.5">
         {p.skills.map((r) => (
-          <li key={r.skill} className="grid grid-cols-[6.5rem_1fr_auto] items-center gap-3 text-sm">
+          <li key={r.skill} className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-2 sm:grid-cols-[6.5rem_1fr_auto] sm:gap-3 text-sm">
             <span className={`font-medium ${SKILL_STYLE[r.skill]?.color ?? ""}`}>{name(r.skill)}</span>
             <div className="h-2.5 overflow-hidden rounded-full bg-slate-100" role="img" aria-label={`${name(r.skill)} ${r.score ?? "?"}%`}>
               <div className={`h-full rounded-full ${BAR[r.status]}`} style={{ width: `${r.score ?? 0}%` }} />
             </div>
             <span className="flex items-center gap-2 text-xs text-slate-600">
               <span className="w-9 text-right font-semibold text-slate-800">{r.score === null ? "–" : `${r.score}%`}</span>
-              <span className="w-24">{r.priority ? `#${r.priority} ${word.priority}` : word[r.status]}</span>
+              <span className="w-[5.25rem] whitespace-nowrap sm:w-24">{r.priority ? `#${r.priority} ${word.priority}` : word[r.status]}</span>
               <span className="hidden w-14 text-right sm:inline">~{r.minutes}′</span>
             </span>
           </li>
