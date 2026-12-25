@@ -174,7 +174,7 @@ def run(apply=False):
         from app.seed.v5_level_lessons import apply_level_lessons
         levels, levels_not_found = apply_level_lessons(db)  # after the corrections: reviewed against the corrected text
         db.flush()
-        print(f"A0 to A2 lessons: {levels} texts rewritten, {len(levels_not_found)} not found")
+        print(f"A0 to B2 lessons: {levels} texts rewritten, {len(levels_not_found)} not found")
         for name in levels_not_found:
             print("Lesson text not matched:", name)
         if fingerprints(db) != before:

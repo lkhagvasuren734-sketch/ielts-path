@@ -68,6 +68,13 @@ Left alone: listening lessons and every exercise with a recording, level exams, 
 - Objectives were generated, and their later lines differ between databases, so they are matched by their first line.
 - On a second run some corrections print "Correction not matched" because the rewrite replaced the sentence they corrected. Nothing is changed by that run.
 
+## B1 and B2 lessons
+The remaining 21 B1 grammar units (Present Perfect was the pilot) and all 22 B2 grammar units follow the same voice, with the same scope as A0 to A2. B1 starts from everyday experience and asks for reasons. B2 starts from a decision and asks for a trade-off or a careful claim. The 36 word units at these levels have new objectives, study advice and review cards. The speaking labs, the independent checks and the three B2 skills modules have new guidance, tasks and feedback.
+
+- The wording is in `v5_lessons_b1.json` and `v5_lessons_b2.json` (2,479 entries) and goes through the same updater, limits and tests.
+- B1 is in English and Mongolian. B2 is in English only, because the app hides Mongolian from B2 upwards. The old Mongolian text stays in the database there and is not shown.
+- Six objectives that were written by hand for the first V5 pilot are unchanged.
+
 ## Expanded A0–C2 warm-ups
 All 238 existing general-English warm-ups have been individually rewritten: A0 24, A1 38, A2 34, B1 35, B2 45, C1 34, C2 28. This includes 217 additions beyond the original 21 pilots. Advanced levels now use more demanding tasks, including ambiguity, evidential strength, register, argumentation, inference and pragmatic nuance. Each warm-up is bilingual.
 
