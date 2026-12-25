@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { formatDate, weekdayShort } from "@/lib/dates";
 import { useI18n, type DictKey } from "@/lib/i18n";
-import { SKILL_STYLE, Spinner } from "./ui";
+import { LoadError, SKILL_STYLE, Spinner } from "./ui";
 
 type Day = { date: string; minutes: number; lessons: number; questions: number; words: number };
 type Report = {
@@ -27,22 +28,26 @@ export function WeeklyReport() {
   const mn = lang === "mn";
   const [weeksAgo, setWeeksAgo] = useState(0);
   const [r, setR] = useState<Report | null>(null);
-  useEffect(() => { setR(null); api.get<Report>(`/reports/weekly?weeks_ago=${weeksAgo}`).then(setR); }, [weeksAgo]);
-  const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + "T00:00:00").toLocaleDateString(mn ? "mn-MN" : "en-GB", o);
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => {
+    setR(null); setFailed(false);
+    api.get<Report>(`/reports/weekly?weeks_ago=${weeksAgo}`).then(setR).catch(() => setFailed(true));
+  }, [weeksAgo]);
+  useEffect(load, [load]);
 
   return (
     <section className="card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-navy-900">{mn ? "Долоо хоногийн тайлан" : "Weekly report"}</h2>
-          {r && <p className="text-sm text-slate-500">{fmt(r.period.start, { month: "short", day: "numeric" })} – {fmt(r.period.end, { month: "short", day: "numeric" })}</p>}
+          {r && <p className="text-sm text-slate-500">{formatDate(r.period.start, lang, { year: false })} – {formatDate(r.period.end, lang, { year: false })}</p>}
         </div>
         <div className="flex gap-2">
           <button className="btn-ghost text-sm" onClick={() => setWeeksAgo(weeksAgo + 1)} disabled={weeksAgo >= 12}>← {mn ? "Өмнөх" : "Earlier"}</button>
           <button className="btn-ghost text-sm" onClick={() => setWeeksAgo(weeksAgo - 1)} disabled={weeksAgo === 0}>{mn ? "Дараах" : "Later"} →</button>
         </div>
       </div>
-      {!r ? <Spinner /> : (
+      {failed ? <LoadError onRetry={load} /> : !r ? <Spinner /> : (
         <>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Stat label={mn ? "Суралцсан минут" : "Minutes studied"} value={`${r.current.minutes}`} extra={<Delta now={r.current.minutes} before={r.previous.minutes} />} />
@@ -60,12 +65,12 @@ export function WeeklyReport() {
                   <span className="text-[11px] text-slate-500">{d.minutes || ""}</span>
                   <div className={`w-full rounded-t-md ${reached ? "bg-sky-500" : d.minutes ? "bg-navy-400" : "bg-slate-100"}`}
                     style={{ height: `${Math.max(4, (d.minutes / max) * 100)}%` }} title={`${d.minutes} min`} />
-                  <span className="text-[11px] text-slate-500">{fmt(d.date, { weekday: "short" })}</span>
+                  <span className="text-[11px] text-slate-500">{weekdayShort(d.date, lang)}</span>
                 </div>
               );
             })}
           </div>
-          <p className="mt-1 text-xs text-slate-500">{mn ? `Ногоон: өдрийн зорилго (${r.daily_goal_minutes} мин) биелсэн` : `Green: daily goal (${r.daily_goal_minutes} min) reached`}</p>
+          <p className="mt-1 text-xs text-slate-500">{mn ? `Цэнхэр: өдрийн зорилго (${r.daily_goal_minutes} мин) биелсэн` : `Blue: daily goal (${r.daily_goal_minutes} min) reached`}</p>
 
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
             <div>

@@ -6,8 +6,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "./icons";
 import { LanguageToggle, Logo } from "./ui";
 import { TrialBanner } from "./TrialBanner";
+import { formatDate } from "@/lib/dates";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
+import { usePageTitle } from "@/lib/title";
 
 const NAV: { href: string; key: DictKey; icon: string }[] = [
   { href: "/dashboard", key: "nav.dashboard", icon: "dashboard" },
@@ -37,7 +39,22 @@ const GROUPS: { en: string; mn: string; hrefs: string[] }[] = [
   { en: "My progress", mn: "Миний ахиц", hrefs: ["/progress", "/goal-plan", "/levels"] },
   { en: "Account", mn: "Бүртгэл", hrefs: ["/feedback", "/membership", "/profile", "/admin"] },
 ];
-const MOBILE_PRIMARY = ["/dashboard", "/learning", "/vocabulary", "/ielts"];
+// Five tabs share a phone's width, so they use short names; the full names stay in the More menu and the sidebar.
+const TABS: { href: string; key: DictKey; icon: string }[] = [
+  { href: "/dashboard", key: "tab.dashboard", icon: "dashboard" },
+  { href: "/learning", key: "tab.learning", icon: "learning" },
+  { href: "/vocabulary", key: "tab.vocabulary", icon: "vocabulary" },
+  { href: "/ielts", key: "tab.ielts", icon: "ielts" },
+];
+const MOBILE_PRIMARY = TABS.map((x) => x.href);
+/** The menu item a page belongs to: a lesson or an exam result is part of My Learning, the IELTS course is IELTS Practice, and so on. */
+function menuPath(pathname: string) {
+  if (pathname === "/learning/ielts-academic") return "/ielts";
+  if (/^\/(lesson|exam-results)\//.test(pathname)) return "/learning";
+  if (pathname.startsWith("/placement")) return "/level-test";
+  if (pathname === "/review") return "/progress";
+  return pathname;
+}
 // The More menu covers the bottom bar, so it lists IELTS Practice again beside IELTS Tests: with only one of the two there, the other looks missing.
 const inMoreMenu = (href: string) => !MOBILE_PRIMARY.includes(href) || href === "/ielts";
 
@@ -61,7 +78,7 @@ function Breadcrumb({ pathname }: { pathname: string }) {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = menuPath(usePathname());
   const { t, lang } = useI18n();
   const { me, logout } = useMe();
   const [moreOpen, setMoreOpen] = useState(false);
@@ -71,6 +88,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [moreOpen]);
+  const current = [...NAV].sort((a, b) => b.href.length - a.href.length).find((n) => pathname === n.href || pathname.startsWith(`${n.href}/`));
+  usePageTitle(current ? t(current.key) : null);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const nav = me?.user.role === "admin" ? [...NAV, { href: "/admin", key: "nav.admin" as DictKey, icon: "admin" }] : NAV;
 
@@ -107,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <p className="truncate text-sm font-semibold text-slate-800">{me.user.full_name}</p>
                 <p className="truncate text-xs text-slate-500">{me.user.email}</p>
               </div>
-              <button onClick={logout} className="text-xs font-semibold text-slate-500 hover:text-navy-800">{t("auth.logout")}</button>
+              <button onClick={logout} className="shrink-0 rounded-lg px-2 py-2 text-xs font-semibold text-slate-500 hover:bg-slate-100 hover:text-navy-800">{t("auth.logout")}</button>
             </div>
           )}
         </div>
@@ -122,9 +141,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-20 hidden items-center gap-4 border-b border-slate-200 bg-white/90 px-10 py-2.5 backdrop-blur lg:flex">
           <Breadcrumb pathname={pathname} />
           <span className="flex-1" />
-          <span className="text-xs text-slate-500">{new Date().toLocaleDateString(lang === "mn" ? "mn-MN" : "en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>
+          <span className="text-xs text-slate-500">{formatDate(new Date(), lang, { year: false, weekday: true })}</span>
           <LanguageToggle compact />
-          <Link href="/profile" aria-label="Profile" className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-50 text-sm font-bold text-navy-800">{(me?.user.full_name || "A").trim().charAt(0).toUpperCase()}</Link>
+          <Link href="/profile" aria-label={t("nav.profile")} className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-50 text-sm font-bold text-navy-800">{(me?.user.full_name || "A").trim().charAt(0).toUpperCase()}</Link>
         </header>
         <TrialBanner />
         <main className="mx-auto w-full max-w-7xl px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">{children}</main>
@@ -132,14 +151,15 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Main">
-        {NAV.filter((n) => MOBILE_PRIMARY.includes(n.href)).map((n) => (
+        {TABS.map((n) => (
           <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
-            className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive(n.href) ? "text-sky-600" : "text-slate-500"}`}>
+            className={`flex flex-col items-center gap-0.5 py-2 text-xs font-medium ${isActive(n.href) ? "text-sky-700" : "text-slate-600"}`}>
             <Icon name={n.icon} className="h-6 w-6" />
             <span className="truncate">{t(n.key)}</span>
           </Link>
         ))}
-        <button onClick={() => setMoreOpen(true)} className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500">
+        <button onClick={() => setMoreOpen(true)} aria-expanded={moreOpen}
+          className={`flex flex-col items-center gap-0.5 py-2 text-xs font-medium ${current && !MOBILE_PRIMARY.includes(current.href) ? "text-sky-700" : "text-slate-600"}`}>
           <Icon name="more" className="h-6 w-6" />
           {t("nav.more")}
         </button>
@@ -148,17 +168,17 @@ export function AppShell({ children }: { children: ReactNode }) {
       {moreOpen && (
         <div className="fixed inset-0 z-50 bg-navy-950/40 lg:hidden" onClick={() => setMoreOpen(false)}>
           <div className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
-            onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("nav.more")}>
+            onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t("nav.more")}>
             <div className="relative mb-4 flex h-8 items-center justify-center">
-              <button onClick={() => setMoreOpen(false)} aria-label="Close" className="absolute inset-x-0 inset-y-0 mx-auto flex w-24 items-center justify-center">
+              <button onClick={() => setMoreOpen(false)} aria-label={lang === "mn" ? "Хаах" : "Close"} className="absolute inset-x-0 inset-y-0 mx-auto flex w-24 items-center justify-center">
                 <span className="h-1.5 w-10 rounded-full bg-slate-300" />
               </button>
-              <button onClick={() => setMoreOpen(false)} aria-label="Close" className="absolute right-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-lg leading-none text-slate-600">×</button>
+              <button onClick={() => setMoreOpen(false)} aria-label={lang === "mn" ? "Хаах" : "Close"} className="absolute -top-1 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-lg leading-none text-slate-600">×</button>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {nav.filter((n) => inMoreMenu(n.href)).map((n) => (
                 <Link key={n.href} href={n.href} onClick={() => setMoreOpen(false)}
-                  className={`flex flex-col items-center gap-1.5 rounded-2xl p-3 text-xs font-medium ${isActive(n.href) ? "bg-sky-50 text-navy-800 ring-1 ring-sky-400" : "bg-slate-50 text-slate-700"}`}>
+                  className={`flex flex-col items-center gap-1.5 rounded-2xl p-3 text-center text-xs font-medium ${isActive(n.href) ? "bg-sky-50 text-navy-800 ring-1 ring-sky-400" : "bg-slate-50 text-slate-700"}`}>
                   <Icon name={n.icon} className="h-6 w-6" />
                   {t(n.key)}
                 </Link>

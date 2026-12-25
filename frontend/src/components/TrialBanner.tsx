@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
@@ -16,6 +17,7 @@ export function TrialBanner() {
   const { me } = useMe();
   const { t, lang } = useI18n();
   const [left, setLeft] = useState(0);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!me?.access.trial_ends_at) return;
@@ -40,11 +42,12 @@ export function TrialBanner() {
     );
   }
   if (!me || me.access.state === "subscribed" || me.access.state === "admin") return null;
+  if (pathname === "/membership") return null; // that page already says the same thing
   const expired = me.access.state === "expired" || left === 0;
   return (
     <div className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-center text-sm ${
       expired ? "bg-amber-soft text-amber-900" : "bg-sage-50 text-sage-700"}`}>
-      <span className="font-medium">{expired ? t("trial.expired") : t("trial.left", { t: formatDuration(left, lang) })}</span>
+      <span className="font-medium">{expired ? <><span className="sm:hidden">{t("trial.expiredShort")}</span><span className="hidden sm:inline">{t("trial.expired")}</span></> : t("trial.left", { t: formatDuration(left, lang) })}</span>
       <Link href="/membership" className="font-semibold underline underline-offset-2">{t("trial.subscribe")}</Link>
     </div>
   );

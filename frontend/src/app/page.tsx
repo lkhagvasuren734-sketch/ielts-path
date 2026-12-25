@@ -47,7 +47,7 @@ export default function Landing() {
   return (
     <div className="bg-white text-navy-900">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-5">
           <Logo />
           <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
             <a href="#courses" className="hover:text-sky-600">{t("Courses", "Хичээлүүд")}</a>
@@ -61,7 +61,7 @@ export default function Landing() {
             ) : (
               <>
                 <Link href="/login" className="hidden px-2 text-sm font-semibold hover:text-sky-600 sm:inline-block">{t("Sign in", "Нэвтрэх")}</Link>
-                <Link href="/register" className="btn-primary">{t("Start free", "Үнэгүй эхлэх")}</Link>
+                <Link href="/register" className="btn-primary whitespace-nowrap px-3 sm:px-4"><span className="sm:hidden">{t("Join", "Эхлэх")}</span><span className="hidden sm:inline">{t("Start free", "Үнэгүй эхлэх")}</span></Link>
               </>
             )}
           </div>
@@ -95,14 +95,14 @@ export default function Landing() {
               <p className="text-xs font-medium text-slate-500">{t("Sample learning plan", "Жишээ суралцах төлөвлөгөө")}</p>
               <h2 className="text-xl font-bold">{t("Your English progress", "Таны англи хэлний ахиц")}</h2>
             </div>
-            <span className="chip bg-sky-50 text-sky-700">B1 {t("Intermediate", "Дунд шат")}</span>
+            <span className="chip shrink-0 whitespace-nowrap bg-sky-50 text-sky-700">B1 {t("Intermediate", "Дунд шат")}</span>
           </div>
           <ol className="relative mt-6 grid grid-cols-6 text-center text-xs font-semibold">
             <div className="absolute left-[8%] right-[8%] top-3 h-0.5 bg-slate-200" />
             <div className="absolute left-[8%] top-3 h-0.5 w-[34%] bg-navy-800" />
             {LEVELS.map((l, i) => (
               <li key={l} className="relative">
-                <span className={`mx-auto flex h-6 w-6 items-center justify-center rounded-full border-2 bg-white text-[11px] ${i < 2 ? "border-navy-800 bg-navy-800 text-white" : i === 2 ? "border-navy-800 text-navy-800 ring-4 ring-navy-100" : "border-slate-300 text-slate-300"}`}>{i < 2 ? "✓" : ""}</span>
+                <span className={`mx-auto flex h-6 w-6 items-center justify-center rounded-full border-2 text-[11px] ${i < 2 ? "border-navy-800 bg-navy-800 text-white" : i === 2 ? "border-navy-800 bg-white text-navy-800 ring-4 ring-navy-100" : "border-slate-300 bg-white text-slate-300"}`}>{i < 2 ? "✓" : ""}</span>
                 <span className={`mt-1.5 block ${i <= 2 ? "text-navy-900" : "text-slate-400"}`}>{l}</span>
               </li>
             ))}
@@ -135,7 +135,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section id="courses" className="mx-auto max-w-6xl px-5 py-20">
+      <section id="courses" className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-3xl font-bold tracking-tight">{t("Learn what you need, at your level.", "Хэрэгтэй зүйлээ өөрийн түвшинд сур.")}</h2>
@@ -165,9 +165,9 @@ export default function Landing() {
         </div>
       </section>
 
-      <section id="system" className="mx-auto max-w-6xl px-5 py-20">
+      <section id="system" className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
         <h2 className="text-3xl font-bold tracking-tight">{t("New learning system", "Шинэ суралцах систем")}</h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {([
             [t("Placement assessment", "Түвшин тогтоох шалгалт"), t("Identify the learner's starting point and weak skills.", "Суралцагчийн эхлэх түвшин, сул чадваруудыг тодорхойлно.")],
             [t("Personalized learning plan", "Хувийн суралцах төлөвлөгөө"), t("Recommend lessons based on individual mistakes.", "Хувь хүний алдаан дээр суурилан хичээл санал болгоно.")],
@@ -176,16 +176,18 @@ export default function Landing() {
             [t("Apply", "Хэрэглэх"), t("Independent speaking and writing.", "Бие даан ярих, бичих.")],
             [t("Feedback and review", "Санал хүсэлт ба давтлага"), t("Correct mistakes and review weak topics.", "Алдаагаа засаж, сул сэдвүүдээ давтана.")],
           ] as const).map(([title, text], i) => (
-            <div key={title} className="card p-6">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sm font-bold text-sky-700">{i + 1}</span>
-              <h3 className="mt-4 text-lg font-bold">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{text}</p>
+            <div key={title} className="card flex gap-4 p-4 sm:block sm:p-6">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sm font-bold text-sky-700">{i + 1}</span>
+              <div>
+                <h3 className="font-bold sm:mt-4 sm:text-lg">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600 sm:mt-1.5">{text}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="journey" className="bg-navy-50/70 py-20">
+      <section id="journey" className="bg-navy-50/70 py-14 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl font-bold tracking-tight">{t("Every module, six steps", "Модуль бүр 6 алхамтай")}</h2>
@@ -195,7 +197,7 @@ export default function Landing() {
           <div className="card p-6">
             <div className="flex items-start justify-between">
               <div><p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{t("Inside a lesson", "Хичээлийн дотор")}</p><h3 className="text-xl font-bold">{t("Your daily learning module", "Өдөр бүрийн хичээлийн модуль")}</h3></div>
-              <span className="chip bg-sky-50 text-sky-700">{t("Sample · B1", "Жишээ · B1")}</span>
+              <span className="chip shrink-0 whitespace-nowrap bg-sky-50 text-sky-700">{t("Sample · B1", "Жишээ · B1")}</span>
             </div>
             <div className="mt-4 rounded-xl bg-slate-50 px-4 py-3"><p className="text-xs text-slate-500">{t("Today's topic", "Өнөөдрийн сэдэв")}</p><p className="font-semibold">{t("Talking about experiences", "Туршлагаа ярих")}</p></div>
             <ul className="mt-2 divide-y divide-slate-100">
@@ -210,7 +212,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section id="pricing" className="mx-auto max-w-6xl px-5 py-20">
+      <section id="pricing" className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
           <div>
             <h2 className="text-3xl font-bold tracking-tight">{t("IELTS PATH membership", "IELTS PATH гишүүнчлэл")}</h2>

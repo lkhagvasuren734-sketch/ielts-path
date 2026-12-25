@@ -62,7 +62,7 @@ type Common = {
   listening: boolean;
 };
 
-const gapCls = "mx-1 inline-block h-[1.9em] w-[9.5em] max-w-full rounded-[3px] border border-[var(--cd-line-strong)] bg-[var(--cd-bg)] px-2 text-center align-middle font-semibold text-[var(--cd-fg)] placeholder:font-bold placeholder:text-[var(--cd-muted)] focus:border-[var(--cd-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--cd-accent-soft)]";
+const gapCls = "max-sm:text-[16px] mx-1 inline-block h-[1.9em] w-[9.5em] max-w-full rounded-[3px] border border-[var(--cd-line-strong)] bg-[var(--cd-bg)] px-2 text-center align-middle font-semibold text-[var(--cd-fg)] placeholder:font-bold placeholder:text-[var(--cd-muted)] focus:border-[var(--cd-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--cd-accent-soft)]";
 
 function GapInput({ q, answers, set, focusQ }: Common & { q: Q }) {
   return (
@@ -88,14 +88,14 @@ function GapRun({ qs, title, ...c }: Common & { qs: Q[]; title?: string | null }
   const form = c.listening && qs.filter((q) => LABEL.test(q.prompt)).length >= Math.ceil(qs.length * 0.6);
   if (form) {
     return (
-      <div className="mx-auto my-3 max-w-[46em] rounded-[10px] border-2 border-[var(--cd-fg)] px-6 py-4">
+      <div className="mx-auto my-3 max-w-[46em] rounded-[10px] border-2 border-[var(--cd-fg)] px-4 py-4 sm:px-6">
         {title && <p className="mb-3 text-center font-bold">{title}</p>}
-        <div className="grid grid-cols-[minmax(8em,auto)_1fr] gap-x-6 gap-y-2.5">
+        <div className="grid gap-x-6 gap-y-0.5 sm:grid-cols-[minmax(8em,auto)_1fr] sm:gap-y-2.5">
           {qs.map((q) => {
             const m = q.prompt.match(LABEL);
             return (
               <div key={q.n} id={`q-${q.n}`} className={`contents ${c.current === q.n ? "[&>*]:bg-[var(--cd-current)]" : ""}`}>
-                <span className="py-0.5">{m ? m[1] + ":" : ""}</span>
+                <span className="pt-2 sm:py-0.5">{m ? m[1] + ":" : ""}</span>
                 <span className="py-0.5"><GapLine q={{ ...q, prompt: m ? m[2] : q.prompt }} {...c} /></span>
               </div>
             );

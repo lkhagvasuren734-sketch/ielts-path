@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { BoroCoach } from "@/components/lesson/BoroCoach";
 import { BlockView } from "@/components/lesson/Blocks";
 import { ExerciseView } from "@/components/lesson/ExerciseView";
-import { ErrorNote, SKILL_STYLE, Spinner } from "@/components/ui";
+import { ErrorNote, LoadError, MemberGate, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
-import { ENGLISH_ONLY_COURSES, EnglishOnly, englishView, useI18n } from "@/lib/i18n";
+import { ENGLISH_ONLY_COURSES, EnglishOnly, englishView, useI18n, type DictKey } from "@/lib/i18n";
+import { usePageTitle } from "@/lib/title";
 import type { ExamResultSummary, ExerciseResult, LessonDetail } from "@/lib/types";
 
 export default function LessonPage() {
@@ -18,14 +20,25 @@ export default function LessonPage() {
   const englishOnly = !!lesson && ENGLISH_ONLY_COURSES.has(lesson.course_slug);
   const { t, pick, lang } = englishOnly ? englishView(base) : base;
   const [error, setError] = useState<ApiError | null>(null);
+  const [tries, setTries] = useState(0);
   const [last, setLast] = useState<ExerciseResult | null>(null);
   const [prevExam, setPrevExam] = useState<ExamResultSummary | null>(null);
 
-  const load = useCallback(() => {
+  usePageTitle(lesson?.title);
+
+  useEffect(() => {
+    let active = true;
     setError(null);
-    api.get<LessonDetail>(`/lessons/${id}`).then(setLesson).catch((e) => setError(e));
-  }, [id]);
-  useEffect(load, [load]);
+    setLesson(null);
+    setLast(null);
+    setPrevExam(null);
+    api.get<LessonDetail>(`/lessons/${id}`).then((value) => {
+      if (active) setLesson(value);
+    }).catch((e) => {
+      if (active) setError(e);
+    });
+    return () => { active = false; };
+  }, [id, tries]);
   const isExam = lesson?.slug === "level-exam";
   useEffect(() => {
     if (!isExam || !lesson) return;
@@ -33,28 +46,29 @@ export default function LessonPage() {
   }, [isExam, lesson, last?.exam_result_id]);
 
   if (error) {
+    if (error.code === "subscription_required") return <div className="py-6"><MemberGate text={(lang === "mn" && error.messageMn) || error.message} /></div>;
+    if (!(error instanceof ApiError) || error.status >= 500) return <LoadError onRetry={() => setTries(tries + 1)} />;
     const msg = (lang === "mn" && error.messageMn) || error.message;
     return (
       <div className="mx-auto max-w-xl space-y-4 py-10 text-center">
         <ErrorNote message={msg} />
-        {error.code === "subscription_required" && <Link href="/membership" className="btn-accent">{t("trial.subscribe")}</Link>}
         {error.code === "level_locked" && <Link href="/learning" className="btn-primary">{lang === "mn" ? "Сургалт руу буцах" : "Back to courses"}</Link>}
         {error.code === "placement_required" && <Link href="/level-test" className="btn-primary">{lang === "mn" ? "Шалгалт эхлүүлэх" : "Start placement test"}</Link>}
         <button className="btn-ghost" onClick={() => router.back()}>{t("common.back")}</button>
       </div>
     );
   }
-  if (!lesson) return <Spinner />;
+  if (!lesson || lesson.id !== id) return <Spinner />;
   const style = SKILL_STYLE[lesson.skill];
   const completed = lesson.status === "completed" || last?.lesson_status === "completed";
 
   const ielts = lesson.course_slug === "ielts-academic";
   const body = (
     <div className={`mx-auto ${ielts ? "max-w-6xl" : "max-w-3xl"}`}>
-      <Link href={`/learning/${lesson.course_slug}`} className="text-sm font-medium text-slate-500 hover:text-navy-800">← {lesson.module_title}</Link>
+      <Link href={`/learning/${lesson.course_slug}#${lesson.module_id}`} className="inline-block py-1 text-sm font-medium text-slate-600 hover:text-navy-800">← {pick(lesson.module_title, lesson.module_title_mn)}</Link>
       <header className="mt-3 mb-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`chip ${style.bg} ${style.color} capitalize`}>{lesson.skill}</span>
+          <span className={`chip ${style.bg} ${style.color}`}>{t(`nav.${lesson.skill}` as DictKey)}</span>
           <span className="text-xs text-slate-500">{lesson.estimated_minutes} {t("common.minutes")}</span>
           {completed && <span className="chip bg-sage-100 text-sage-700">✓ {lang === "mn" ? "Дууссан" : "Completed"}</span>}
         </div>
@@ -78,13 +92,16 @@ export default function LessonPage() {
         </div>
       )}
 
+      {!isExam && !ielts && lesson.skill !== "listening" && (
+        <BoroCoach key={lesson.id} skill={lesson.skill} result={last} lang={lang} />
+      )}
       <div className="space-y-4">
         {lesson.content_blocks.filter((b) => !b.data?.collapsed).map((b) => <BlockView key={b.id} b={b} />)}
         {lesson.exercises.map((ex) => <ExerciseView key={ex.id} ex={ex} onResult={setLast} bilingual={lesson.course_slug === "general-a0" || lesson.course_slug === "general-a1"} cd={ielts} />)}
         {lesson.content_blocks.filter((b) => b.data?.collapsed).map((b) => <BlockView key={b.id} b={b} />)}
       </div>
 
-      {last && (
+      {last && (last.exam_result_id || last.lesson_status === "completed" || isExam || last.needs_extra_practice) && (
         <div className={`sticky bottom-20 mt-6 rounded-2xl p-4 shadow-lg lg:bottom-4 ${last.lesson_status === "completed" ? "bg-sage-600 text-white" : "bg-white border border-amber-200"}`}>
           {last.exam_result_id && (
             <div className={`mb-3 flex flex-wrap items-center justify-between gap-3 ${last.lesson_status === "completed" ? "" : "text-navy-900"}`}>

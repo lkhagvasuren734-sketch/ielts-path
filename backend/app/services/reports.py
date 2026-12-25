@@ -83,9 +83,9 @@ def _advice(user: User, cur: dict, prev: dict, skills: dict, goal: int, mistakes
         tips.append({"en": f"Your weakest skill is {weakest} ({measured[weakest]:.0f}%). Your daily plan gives it extra time.",
                      "mn": f"Таны хамгийн сул чадвар: {SKILL_MN[weakest].lower()} ({measured[weakest]:.0f}%). Өдрийн төлөвлөгөөнд үүнд илүү цаг өгсөн."})
     if mistakes:
-        tags = ", ".join(m["tag"].replace("_", " ") for m in mistakes[:3])
-        tips.append({"en": f"Repeated mistakes: {tags}. Spend 5 minutes in Mistake review.",
-                     "mn": f"Давтагдаж буй алдаа: {tags}. Алдааны давтлагад 5 минут зарцуулаарай."})
+        top = mistakes[0]
+        tips.append({"en": f"{top['title']}: {top['count']} wrong answers in the last 30 days, more than any other topic. Read its first lesson again, then answer those questions in Mistake review.",
+                     "mn": f"{top['title_mn'] or top['title']}: сүүлийн 30 хоногт {top['count']} буруу хариулт, бусад сэдвээс илүү. Эхний хичээлийг нь дахин уншаад, алдсан асуултуудаа «Алдаагаа засах» хэсэгт хариулаарай."})
     if cur["accuracy"] is not None and prev["accuracy"] is not None and cur["accuracy"] > prev["accuracy"] + 3:
         tips.append({"en": f"Accuracy is up from {prev['accuracy']}% to {cur['accuracy']}%. Keep going!",
                      "mn": f"Зөв хариултын хувь {prev['accuracy']}%-иас {cur['accuracy']}% болж өслөө. Ингээд үргэлжлүүлээрэй!"})

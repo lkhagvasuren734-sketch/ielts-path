@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { DailyPlan } from "@/components/DailyPlan";
 import { SkillPriorities } from "@/components/SkillPriorities";
 import { XpCard, type Gamification } from "@/components/XpCard";
 import { Icon } from "@/components/icons";
-import { ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
+import { LoadError, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import { levelName } from "@/lib/levels";
 import { useMe } from "@/lib/me";
-import type { LessonSummary } from "@/lib/types";
+import type { LessonSummary, RepeatedMistake } from "@/lib/types";
 
 type Dashboard = {
   current_level: string | null; target_band: string | null; target_exam_date: string | null; placement_required: boolean;
@@ -23,7 +23,7 @@ type Dashboard = {
   vocabulary: { learning: number; mastered: number };
   gamification: Gamification;
   also_recommended: (LessonSummary & { reason: string })[];
-  repeated_mistakes: { tag: string; count: number }[];
+  repeated_mistakes: RepeatedMistake[];
   reassessment_due: boolean;
   access: { state: string; subscription_expires_at: string | null; trial_ends_at: string | null };
 };
@@ -34,13 +34,16 @@ export default function DashboardPage() {
   const { t, pick, lang } = useI18n();
   const { me } = useMe();
   const [d, setD] = useState<Dashboard | null>(null);
-  useEffect(() => { api.get<Dashboard>("/dashboard").then(setD); }, []);
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => { setFailed(false); api.get<Dashboard>("/dashboard").then(setD).catch(() => setFailed(true)); }, []);
+  useEffect(load, [load]);
+  if (failed) return <LoadError onRetry={load} />;
   if (!d || !me) return <Spinner />;
   const mn = lang === "mn";
   const firstName = me.user.full_name.split(" ")[0];
   const goalPct = (d.today_minutes / d.daily_goal_minutes) * 100;
   const accessLabel = { subscribed: mn ? "Идэвхтэй гишүүн" : "Active member", trial: mn ? "Үнэгүй туршилт" : "Free trial",
-    expired: mn ? "Гишүүнчлэлгүй" : "No membership", admin: "Admin" }[d.access.state];
+    expired: mn ? "Байхгүй" : "None", admin: "Admin" }[d.access.state];
 
   return (
     <div className="space-y-6">
@@ -89,7 +92,7 @@ export default function DashboardPage() {
           {d.repeated_mistakes.length > 0 && (
             <Link href="/review" className="card flex items-center justify-between gap-3 border-amber-200 bg-amber-soft p-4">
               <span><span className="block font-semibold text-amber-900">{mn ? "Давтагдсан алдаагаа засах" : "Fix your repeated mistakes"}</span>
-                <span className="text-sm text-amber-800">{d.repeated_mistakes.map((m) => m.tag.replace(/_/g, " ")).join(", ")}</span></span>
+                <span className="text-sm text-amber-800">{d.repeated_mistakes.map((m) => pick(m.title, m.title_mn)).join(", ")}</span></span>
               <span className="text-amber-900">→</span>
             </Link>
           )}
@@ -103,7 +106,8 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <section className="card p-5">
+      {/* With no scores yet, the priorities card above already says so */}
+      {Object.values(d.skill_scores).some((v) => v !== null) && <section className="card p-5">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="font-semibold text-navy-900">{mn ? "Чадварын түвшин" : "Skill profile"}</h3>
           {d.weakest_skill && <span className="chip bg-coral-100 text-coral-500">{mn ? "Сул тал" : "Focus"}: {t(`nav.${d.weakest_skill}` as DictKey)}</span>}
@@ -122,10 +126,7 @@ export default function DashboardPage() {
             );
           })}
         </div>
-        {Object.values(d.skill_scores).every((v) => v === null) && (
-          <p className="mt-4 text-sm text-slate-500">{mn ? "Хичээл, шалгалт өгөх тусам чадварын оноо тань энд харагдана." : "Your skill scores appear here as you complete lessons and assessments."}</p>
-        )}
-      </section>
+      </section>}
         </div>
         <aside className="space-y-4">
           <section className="card p-5">
@@ -174,7 +175,7 @@ function Stat({ label, value, icon, href }: { label: string; value: string; icon
   const body = (
     <>
       <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="mt-1 flex items-center gap-1.5 text-lg font-bold text-navy-900">
+      <p className="mt-1 flex items-center gap-1.5 break-words text-base font-bold leading-snug text-navy-900 sm:text-lg lg:text-base">
         {icon && <Icon name={icon} className="h-5 w-5 text-orange-500" />}{value}
       </p>
     </>

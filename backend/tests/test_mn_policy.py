@@ -95,3 +95,18 @@ def test_me_reports_english_only_for_b2_plus(client, seeded, db):
     user.profile.current_level = CEFRLevel.C2
     db.commit()
     assert client.get("/api/v1/auth/me", headers=h).json()["english_only"] is True
+
+
+def test_ielts_answer_feedback_shows_the_explanation_not_a_mongolian_hint(client, seeded, db):
+    h, _ = _student(client, db)  # B1 student with the Mongolian interface
+    course = db.scalar(select(Course).where(Course.slug == "ielts-academic"))
+    lesson = next(l for m in course.modules for l in m.lessons if l.slug == "tfng")
+    lesson.is_premium = False
+    exercise = lesson.exercises[0]
+    exercise.questions[1].explanation_en = "Look at the word occasionally."
+    db.commit()
+    answers = [{"question_id": str(q.id), "key": "c"} for q in exercise.questions]
+    r = client.post(f"/api/v1/exercises/{exercise.id}/submit", headers=h, json={"answers": answers})
+    assert r.status_code in (200, 201), r.text
+    feedback = next(x for x in r.json()["results"] if x["question_id"] == str(exercise.questions[1].id))["feedback"]
+    assert feedback["explanation_en"] == "Look at the word occasionally." and not _has_mn(feedback)

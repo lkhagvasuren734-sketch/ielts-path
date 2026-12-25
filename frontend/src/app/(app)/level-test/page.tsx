@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SpeakingInput } from "@/components/lesson/SpeakingInput";
-import { PageHeader, Spinner } from "@/components/ui";
+import { LoadError, PageHeader, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
@@ -148,7 +148,7 @@ function ResultView({ r }: { r: Result }) {
 }
 
 export default function LevelTestPage() {
-  const { pick } = useI18n();
+  const { pick, lang } = useI18n();
   const [status, setStatus] = useState<Status | null>(null);
   const [attempt, setAttempt] = useState<{ id: string; content: Content } | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -161,7 +161,8 @@ export default function LevelTestPage() {
   const [speaking, setSpeaking] = useState<string[]>(["", "", ""]);
   const [busy, setBusy] = useState(false);
 
-  const load = useCallback(() => api.get<Status>("/level-test").then(setStatus), []);
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => { setFailed(false); return api.get<Status>("/level-test").then(setStatus).catch(() => setFailed(true)); }, []);
   useEffect(() => { void load(); }, [load]);
 
   async function begin() {
@@ -169,7 +170,7 @@ export default function LevelTestPage() {
     try {
       const r = await api.post<{ id: string; content: Content }>("/level-test/start");
       setAttempt(r); setSection(0); setReading({}); setListening({}); setPlays({}); setWriting(""); setSpeaking(["", "", ""]);
-    } catch (e) { setError(e instanceof ApiError ? (e.messageMn ?? e.message) : "Error"); void load(); }
+    } catch (e) { setError(e instanceof ApiError ? (lang === "mn" && e.messageMn) || e.message : pick("Something went wrong. Please try again.", "Алдаа гарлаа. Дахин оролдоно уу.")); void load(); }
     setBusy(false);
   }
   async function showLast() {
@@ -182,13 +183,14 @@ export default function LevelTestPage() {
     try {
       const r = await api.post<Result>(`/level-test/attempts/${attempt.id}/submit`, { reading, listening, writing, speaking });
       setResult(r); setAttempt(null); void load();
-    } catch (e) { setError(e instanceof ApiError ? (e.messageMn ?? e.message) : "Error"); }
+    } catch (e) { setError(e instanceof ApiError ? (lang === "mn" && e.messageMn) || e.message : pick("Something went wrong. Please try again.", "Алдаа гарлаа. Дахин оролдоно уу.")); }
     setBusy(false);
-  }, [attempt, busy, reading, listening, writing, speaking, load]);
+  }, [attempt, busy, reading, listening, writing, speaking, load, lang, pick]);
   const advance = useCallback(() => {
-    if (section >= SECTIONS.length - 1) void submit(); else setSection((s) => s + 1);
+    if (section >= SECTIONS.length - 1) void submit(); else { setSection((s) => s + 1); window.scrollTo(0, 0); }
   }, [section, submit]);
 
+  if (!status && failed) return <LoadError onRetry={() => void load()} />;
   if (!status) return <Spinner />;
   if (result) return <div><PageHeader title={pick("Level test result", "Түвшин тогтоох шалгалтын дүн")} /><ResultView r={result} /></div>;
 
@@ -200,7 +202,8 @@ export default function LevelTestPage() {
         <div className="card space-y-3 p-6 text-sm text-slate-700">
           <p className="rounded-xl bg-sage-50 px-4 py-2.5 text-sm text-sage-900">
             {pick("This test covers every level from A1 to C2. If you do not reach A1, you start at Pre-A1 (A0). To enter B1 and above, use the placement test.",
-              "Энэ шалгалт A1-аас C2 хүртэлх бүх түвшинг хамарна. A1-д хүрэхгүй бол Pre-A1 (A0) түвшнээс суралцаж эхэлнэ. B1 болон түүнээс дээш түвшинд нэвтрэхийг түвшин тогтоох (placement) шалгалтаар тогтооно.")}
+              "Энэ шалгалт A1-аас C2 хүртэлх бүх түвшинг хамарна. A1-д хүрэхгүй бол Pre-A1 (A0) түвшнээс суралцаж эхэлнэ. B1 болон түүнээс дээш түвшинд нэвтрэхийг түвшин тогтоох (placement) шалгалтаар тогтооно.")}{" "}
+            <Link href="/placement" className="font-semibold underline">{pick("Open the placement test", "Placement шалгалт нээх")}</Link>
           </p>
           <p>• {pick(`Four parts, up to ${status.section_minutes} minutes each.`, `Дөрвөн хэсэг, хэсэг бүр ${status.section_minutes} минут хүртэл.`)}</p>
           <p>• {pick("Questions get harder from A1 to C2. Do not worry if the last ones are too hard.", "Асуултууд A1-аас C2 хүртэл хүндэрнэ. Сүүлийн асуултууд хэцүү байвал санаа зовох хэрэггүй.")}</p>

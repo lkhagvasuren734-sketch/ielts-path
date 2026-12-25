@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ErrorNote, PageHeader, ProgressBar, Spinner } from "@/components/ui";
+import { LoadError, MemberGate, PageHeader, ProgressBar, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
@@ -43,14 +43,15 @@ export default function VocabularyPage() {
   };
   useEffect(load, []);
 
-  if (error) {
+  if (error?.code === "subscription_required") {
     return (
-      <div className="mx-auto max-w-lg space-y-4 text-center">
-        <ErrorNote message={(mn && error.messageMn) || error.message} />
-        {error.code === "subscription_required" && <Link href="/membership" className="btn-accent">{t("trial.subscribe")}</Link>}
+      <div>
+        <PageHeader title={t("nav.vocabulary")} />
+        <MemberGate text={mn ? "Өдөр бүр шинэ үг сурч, мартсан үгээ зөв цагт нь давтана. Гишүүн болмогц үгсийн карт нээгдэнэ." : "Learn new words every day and review the ones you forget at the right time. The word cards open with a membership."} />
       </div>
     );
   }
+  if (error) return <LoadError onRetry={() => { setError(null); load(); }} />;
   if (!queue) return <Spinner />;
   const card = queue[0];
 
