@@ -51,8 +51,8 @@ function LessonCopy() {
         <span className="font-medium">{t("Хичээлийн хуулбар", "Copy of the lessons")}</span>
         <button className="btn-primary ml-auto" disabled={busy} onClick={download}>{busy ? t("Татаж байна…", "Downloading…") : t("Хуулбар татах", "Download copy")}</button>
       </div>
-      <p className="mt-1 text-xs text-slate-600">{t("Шинэчлэлийг эхлээд туршихад хэрэглэнэ. Сурагчийн мэдээлэл, төлбөр, дуу бичлэг орохгүй. Сайтад юу ч өөрчлөгдөхгүй.",
-        "For trying an update first. It has no student data, payments or recordings, and nothing on the site changes.")}</p>
+      <p className="mt-1 text-xs text-slate-600">{t("Шинэчлэхийн өмнө татаж хадгална: одоогийн текст рүү буцаах боломж үлдэнэ. Сурагчийн мэдээлэл, төлбөр, дуу бичлэг орохгүй. Сайтад юу ч өөрчлөгдөхгүй.",
+        "Download it before an update: it keeps the way back to the current texts. It has no student data, payments or recordings, and nothing on the site changes.")}</p>
       {msg && <div className="mt-2"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
     </div>
   );
