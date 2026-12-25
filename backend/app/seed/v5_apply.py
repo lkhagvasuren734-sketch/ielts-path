@@ -157,6 +157,11 @@ def run(apply=False):
         before = fingerprints(db)
         counts = apply_reading_repairs(db)
         blocks = apply_pilot_blocks(db)
+        from app.seed.v5_pilot_lessons import apply_pilot_lessons
+        lessons, not_found = apply_pilot_lessons(db)
+        print(f"Pilot lessons: {lessons} texts rewritten, {len(not_found)} not found")
+        for name in not_found:  # wording differs from the reviewed text, so nothing was written; review before release
+            print("Pilot text not matched:", name)
         ielts = apply_ielts_question(db)
         db.flush()
         fixed = apply_corrections(db)

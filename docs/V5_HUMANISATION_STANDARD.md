@@ -19,6 +19,43 @@
 - IELTS Set 1 listening Q1: remove answer embedded in the question in both test and standalone part, with no transcript or answer-key changes.
 - 22 separate reading passages and 58 question corrections from the P0 repair.
 
+## Teacher voice
+The level list above says what to teach. This section says how a lesson should sound: like a teacher who knows this student, not like a reference book. The four pilot lessons below are the worked examples.
+
+1. **Start from a situation, then name the grammar.** "Your friend is standing outside her flat. She says: I've lost my keys" comes before "present perfect".
+2. **Talk to one student.** Use "you". Say what to do next, not what "learners should" do.
+3. **Say why the mistake happens.** Mongolian has no word for "am" in «Би оюутан». A student who knows that can catch the mistake alone.
+4. **One idea in each card.** If two cards say the same thing, rewrite one of them to do a different job.
+5. **Use people and details that could be real.** Nomin from Erdenet, a tyre changed in the rain. Avoid lists of unrelated sentences.
+6. **Give every task a reader and a reason.** "Write to your new classmates", not "Write 4–5 sentences about yourself".
+7. **Make feedback answer the mistake.** Point to the word in the question that decides the answer and say what to do with it. "We + are." is not feedback. Every question a student can get wrong needs its own explanation.
+8. **Never ask for an answer the student cannot guess.** If only one rewrite is accepted, the question must show which words to use.
+9. **A model answer must follow its own task** (length, topic, level) and sound like a good student, not a brochure.
+10. **Write the Mongolian as Mongolian.** Give the same help in natural sentences; do not translate line by line. A0 to B1 need it. B2 to C2 and IELTS are shown in English only.
+
+Keep out: stock phrases ("let's dive in", "it is important to note"), praise with no reason, long dashes, exam claims we cannot support, and slang a student could not repeat to an examiner.
+
+Sentence length: A0 and A1 use short sentences and words the student has met, with at most one new word in a card. From B1, vary the length. At C1 and C2 the difficulty comes from the thinking, not from rare words.
+
+### Before and after
+| | Before | After |
+|---|---|---|
+| Rule, A1 | We use be to say who we are, what we are like and where we are. | In Mongolian, 'I student' is a full sentence. English needs one more small word: I am a student. |
+| Feedback, A1 | We + are. | We means two or more people, so use are. |
+| Rule, B1 | The Present Perfect connects the past with the present. | Your friend is standing outside her flat. She calls you and says: I've lost my keys. |
+| Task, C1 | Write an IELTS-style paragraph using at least five hedging devices. | Someone in a parents' group writes: 'Social media is destroying our children.' Write a reply. Claim only what you could defend. |
+| Feedback, IELTS | It began in 1985. | False. Rangers have provided food 'since 1985', so it can't have begun in the 1990s. The other date, the 2010s, belongs to the genetic studies. |
+
+## Pilot lessons
+Four units are rewritten from the first card to the last check, except their listening lessons:
+
+- A1 `be-and-basic-sentences`
+- B1 `present-perfect`
+- C1 `c1-hedging`
+- IELTS Reading `tfng` (one lesson; its passage is unchanged)
+
+The changes are in `v5_pilot_lessons.json` (147 entries), with the objectives and first cards in `v5_pilot_blocks.json` and the B1 and C1 reading passages in `v5_reading_repairs.json`. `python -m app.seed.v5_apply` applies them with the other V5 updates and prints any text it could not match. IDs, question order, answer keys, accepted answers, audio and transcripts stay the same. The owner approves the pilots before other lessons follow this standard.
+
 ## Expanded A0–C2 warm-ups
 All 238 existing general-English warm-ups have been individually rewritten: A0 24, A1 38, A2 34, B1 35, B2 45, C1 34, C2 28. This includes 217 additions beyond the original 21 pilots. Advanced levels now use more demanding tasks, including ambiguity, evidential strength, register, argumentation, inference and pragmatic nuance. Each warm-up is bilingual.
 
