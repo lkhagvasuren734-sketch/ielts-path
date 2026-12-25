@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LoadError, MemberGate, PageHeader, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
