@@ -162,6 +162,11 @@ def run(apply=False):
         print(f"Pilot lessons: {lessons} texts rewritten, {len(not_found)} not found")
         for name in not_found:  # wording differs from the reviewed text, so nothing was written; review before release
             print("Pilot text not matched:", name)
+        from app.seed.v5_ielts_lessons import apply_ielts_lessons
+        ielts_texts, ielts_cards, not_found = apply_ielts_lessons(db)
+        print(f"IELTS lessons: {ielts_texts} texts rewritten, {ielts_cards} study cards added, {len(not_found)} not found")
+        for name in not_found:
+            print("IELTS lesson text not matched:", name)
         ielts = apply_ielts_question(db)
         db.flush()
         fixed = apply_corrections(db)

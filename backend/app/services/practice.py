@@ -55,6 +55,8 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
                 item["your_answer"] = next((o["text"] for o in q.options if o["key"] == a.key), a.key)
             if not is_correct and not is_level_exam(lesson):
                 item["feedback"] = answer_feedback.build(db, q, lesson, item["your_answer"], item["correct_answer"], fb_cache)
+                if mn_policy.hides_mn(lesson.module.course):  # else a general Mongolian hint hides the English explanation of this answer
+                    item["feedback"] = mn_policy.scrub(item["feedback"])
         elif q.question_type == QuestionType.open_writing:
             text = (a.text or "").strip()
             words = len(text.split())
