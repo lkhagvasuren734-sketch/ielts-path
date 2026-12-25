@@ -66,8 +66,8 @@
     "heading": "Learning objectives",
     "old_en": "• Goal: Build your first English sentences with am, is and are: Subject + be + information.\n• Learn how it works: What is 'be'?; am, is, are: which one?; Short forms.\n• Avoid a typical mistake: “I student.” → “I am a student.”\n• Use it yourself in: Writing: Introduce yourself; Speaking: Say hello.",
     "old_mn": "Энэ нэгжид: 'Be' үйл үгтэй энгийн өгүүлбэр.\nam, is, are ашиглан анхны англи өгүүлбэрүүдээ бүтээе: Эзэн + be + мэдээлэл.\nТүгээмэл алдаа: I student. → I am a student.. 'am' үйл үг дутуу байна.",
-    "en": "Introduce yourself in three short sentences. Choose am, is or are, and use a/an before a singular job or role.",
-    "mn": "Өөрийгөө гурван богино өгүүлбэрээр танилцуулна. am, is, are-г зөв сонгож, ганц тооны ажил мэргэжлийн өмнө a/an хэрэглэнэ."
+    "en": "After this lesson you can say hello and tell someone your name, your job or school, and where you are from. It takes three small words: am, is, are.",
+    "mn": "Энэ хичээлийн дараа та мэндлээд нэр, ажил эсвэл сургууль, хаанаас ирснээ англиар хэлж чадна. Үүнд гурван жижиг үг хэрэгтэй: am, is, are."
   },
   {
     "course": "general-a1",
@@ -186,8 +186,8 @@
     "heading": "Learning objectives",
     "old_en": "• Goal: Connect the past to now: I have lived here for ten years. Have you ever been to Japan?\n• Learn how it works: What does the Present Perfect connect?; Form: have / has + past participle; Three main uses.\n• Avoid a typical mistake: “I have seen him yesterday.” → “I saw him yesterday.”\n• Use it yourself in: Writing: Paragraph: experiences; Speaking: Talk about experiences.",
     "old_mn": "Энэ нэгжид: Одоо төгс цаг.\nӨнгөрснийг одоотой холбох: I have lived here for ten years. Have you ever been to Japan?\nТүгээмэл алдаа: I have seen him yesterday. → I saw him yesterday.. 'Yesterday' → Past Simple.",
-    "en": "Connect a past experience or unfinished period to the present. Decide when a finished time requires the past simple instead.",
-    "mn": "Өнгөрсөн туршлага эсвэл одоо үргэлжилж буй хугацааг одоо цагтай холбож сурна. Дууссан хугацаанд past simple сонгохыг ялгана."
+    "en": "By the end you can talk about things you have done in your life, and about things that started in the past and are still true. You will also know when to stop and use the past simple instead.",
+    "mn": "Энэ хичээлийн эцэст та амьдралдаа үзсэн, хийсэн зүйл болон өмнө эхлээд одоо ч үргэлжилж байгаа зүйлийн тухай ярьж чадна. Мөн хэзээ past simple руу шилжихээ мэддэг болно."
   },
   {
     "course": "general-b1",
@@ -426,8 +426,8 @@
     "heading": "The difference",
     "old_en": "TRUE: the text says the same thing. FALSE: the text says the opposite. NOT GIVEN: the text doesn't give this information. Don't use your own knowledge.",
     "old_mn": "TRUE: текстэд яг ийм утгатай. FALSE: текстэд эсрэгээр бичсэн. NOT GIVEN: текстэд энэ мэдээлэл байхгүй. Өөрийн мэдлэгээ бүү ашигла.",
-    "en": "True means the statement agrees with the passage; False means the passage contradicts it; Not Given means the necessary information is absent. Try this: 'The museum opened in 2012 and admission is free.' 'It opened in 2012' = True; 'It opened in 2015' = False; 'It closes on Mondays' = Not Given. Underline the words that prove your decision. A plausible guess is not evidence.",
-    "mn": "True нь эхтэй таарсан, False нь эхийн мэдээлэлтэй зөрсөн, Not Given нь шийдэхэд шаардлагатай мэдээлэл байхгүй гэсэн үг. Жишээгээр гурвыг ялгаад шийдвэрээ нотлох үгийг доогуур зур. Өөрийн мэдлэгээр таамаглахгүй."
+    "en": "The hard part is usually telling False from Not Given.\n\nTrue: the passage says this, perhaps in different words.\nFalse: the passage says something that can't be true at the same time.\nNot Given: the passage doesn't tell you either way.\n\nTry it with one sentence: 'The museum opened in 2012 and admission is free.'\nThe museum opened in 2012. → True\nThe museum opened in 2015. → False. It can't have opened in both years.\nThe museum closes on Mondays. → Not Given. Perhaps it does, but this sentence doesn't say.\n\nWhen you can't decide, look for the words that prove the statement wrong. If you can put your finger on them, choose False. If all you can say is 'it doesn't mention that', choose Not Given.",
+    "mn": "Хамгийн хэцүү нь ихэвчлэн False ба Not Given-ийг ялгах байдаг.\n\nTrue: эхэд ийм утгатай зүйл бий, үг нь өөр байж болно.\nFalse: эхэд үүнтэй зэрэг үнэн байж чадахгүй зүйл бичсэн.\nNot Given: эхээс аль нь ч мэдэгдэхгүй.\n\nШийдэж чадахгүй бол өгүүлбэрийг буруу гэж нотлох үгийг хай. Тэр үгийг зааж чадвал False. «Энэ тухай дурдаагүй байна» гэхээс өөр хэлэх зүйлгүй бол Not Given."
   },
   {
     "course": "ielts-academic",
@@ -536,8 +536,8 @@
     "heading": "What is 'be'?",
     "old_en": "Be is the most important verb in English. We use it to say who we are, what we are like and where we are.\nI am Ben. She is a doctor. We are students. It is cold.\nEnglish needs a verb in every sentence, so we always say am, is or are.",
     "old_mn": "be нь англи хэлний хамгийн чухал үйл үг. Бид хэн болох, ямар байх, хаана байхаа хэлэхэд хэрэглэнэ. Монголоор «Би Бен» гэхэд үйл үг шаардлагагүй, харин англиар өгүүлбэр бүрд үйл үг заавал байх ёстой тул am, is, are хэрэглэнэ.",
-    "en": "Use be to say who someone is, how they are or where they are.\nI am Ben. She is a doctor. We are students. It is cold.\nUse am, is or are in present-tense descriptions with be. Other verbs can form sentences without be: I work. She likes tea.",
-    "mn": "Хэн болох, ямар байдалтай, хаана байгааг хэлэхдээ be үйл үг хэрэглэнэ.\nI am Ben. She is a doctor. We are students. It is cold.\nОдоо цагт be-ээр илэрхийлэх өгүүлбэрт am, is, are-г хэрэглэнэ. Харин өөр үндсэн үйл үгтэй бол be хэрэггүй: I work. She likes tea."
+    "en": "In Mongolian, 'I student' is a full sentence. English needs one more small word: I am a student.\n\nThat small word is be. Use it to say who someone is, how they feel or where they are.\nI am Ben. We are tired. My phone is in my bag.\n\nIs there another verb in the sentence? Then you don't need be: I work. She likes tea.",
+    "mn": "Монголоор «Би оюутан» гэхэд бүтэн өгүүлбэр болно. Англиар нэг жижиг үг нэмж хэлдэг: I am a student.\n\nТэр жижиг үг нь be. Хэн болох, ямар байгаа, хаана байгааг хэлэхэд хэрэглэнэ.\n\nӨгүүлбэрт өөр үйл үг байвал be хэрэггүй: I work. She likes tea."
   },
   {
     "course": "general-a0",

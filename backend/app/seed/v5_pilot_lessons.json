@@ -1,0 +1,2759 @@
+[
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "type": "rule",
+    "heading": "am, is, are: which one?",
+    "changes": {
+      "body_en": {
+        "old": "I → am\nhe / she / it → is\nyou / we / they → are\nExamples: I am happy. He is tall. They are friends.\nOne person or thing (he, she, it): is. More than one (we, they): are. You always takes are.",
+        "new": "Look at the first word.\nI → am\nhe, she, it → is\nyou, we, they → are\n\nWhat about names? Count the people. Bat is one person, so use is. Bat and Saraa are two people, so use are.\n\nYou takes are for one person and for ten people."
+      },
+      "body_mn": {
+        "old": "I → am; he / she / it → is; you / we / they → are. Нэг хүн, нэг юмыг (he, she, it) хэлэхэд is. Олон хүнд (we, they) are. You нь «чи», «та», «та нар» гэсэн утгатай бөгөөд үргэлж are-тэй хэрэглэгдэнэ. Цээжлэхэд: am хэлбэрийг зөвхөн I-тэй хэрэглэнэ.",
+        "new": "Өгүүлбэрийн эхний үгийг хар.\nI → am\nhe, she, it → is\nyou, we, they → are\n\nНэр байвал хэдэн хүн болохыг тоол. Bat нэг хүн тул is. Bat and Saraa хоёр хүн тул are.\n\nYou нь «чи», «та», «та нар» гурвыг бүгдийг илэрхийлдэг бөгөөд үргэлж are-тэй хэрэглэнэ."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "type": "rule",
+    "heading": "Short forms",
+    "changes": {
+      "body_en": {
+        "old": "In speaking and writing to friends we shorten be:\nI am → I'm\nhe is → he's\nshe is → she's\nit is → it's\nyou are → you're\nwe are → we're\nthey are → they're\nI'm from Mongolia. She's a teacher. We're at school.",
+        "new": "When friends talk, I am is usually I'm.\nI'm, you're, he's, she's, it's, we're, they're\nThe small mark (') shows that a letter is missing.\n\nA: Hi, I'm Nomin. Are you new here?\nB: Yes, I am. I think we're in the same class!\n\nIn a school essay or an official letter, write the full form: I am, she is."
+      },
+      "body_mn": {
+        "old": "Ярианд, найзууддаа бичихдээ be-г товчилдог: I'm, he's, she's, it's, you're, we're, they're. Апостроф (') нь хасагдсан үсгийг тэмдэглэнэ. Албан бичигт бүтнээр нь бичих нь элбэг.",
+        "new": "Найзууд хоорондоо ярихдаа I am гэхийн оронд ихэвчлэн I'm гэдэг. (') тэмдэг нь нэг үсэг хасагдсаныг заана.\n\nЯриа: Сайн уу, би Номин. Чи шинээр ирсэн үү? / Тийм. Бид нэг ангийнх юм шиг байна!\n\nСургуулийн эссэ, албан захидалд бүтэн хэлбэрээр нь бич: I am, she is."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "type": "rule",
+    "heading": "Names, jobs, nationalities and feelings",
+    "changes": {
+      "body_en": {
+        "old": "Use be with:\nname: My name is Anna.\njob: He is a driver.\ncountry: I am from Mongolia. / I am Mongolian.\nage: She is twelve.\nfeeling: We are tired.\nSay a / an before a job: a teacher, an engineer. (a before consonant sound, an before vowel sound.)",
+        "new": "These are the first things people ask when they meet you.\n\nName: I'm Temuulen.\nJob: I'm a nurse. My brother is an engineer.\nCountry: I'm from Mongolia. I'm Mongolian.\nAge: I'm nineteen. (Not: I have nineteen.)\nFeeling: I'm a little nervous today!\n\nA job needs a or an. Say the word aloud: a nurse, but an engineer, because engineer starts with a vowel sound."
+      },
+      "body_mn": {
+        "old": "be-г нэр, ажил, улс, нас, мэдрэмжийн тухай ярихад хэрэглэнэ. Ажлын өмнө a / an тавина: a teacher, an engineer (гийгүүлэгчээр эхэлбэл a, эгшгээр эхэлбэл an). Англиар «Би арван хоёр настай» гэхдээ 'I have twelve' биш, 'I am twelve' гэнэ.",
+        "new": "Шинэ хүнтэй танилцахад хамгийн түрүүнд ийм зүйл асуудаг: нэр, ажил, улс, нас, ямар байгаа.\n\nНасаа хэлэхдээ have биш, be хэрэглэнэ: I'm nineteen.\n\nАжил мэргэжлийн өмнө a эсвэл an орно. Үгээ чанга хэлээд үз: nurse гийгүүлэгч авиагаар эхэлдэг тул a nurse, engineer эгшиг авиагаар эхэлдэг тул an engineer."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "type": "rule",
+    "heading": "Common mistakes",
+    "changes": {
+      "heading": {
+        "old": "Common mistakes",
+        "new": "Why we say 'I student'"
+      },
+      "body_en": {
+        "old": "No verb: 'I student' ✗ → I am a student ✓\nWrong form: 'He are tall' ✗ → He is tall ✓\nMissing a / an: 'She is doctor' ✗ → She is a doctor ✓\nAge with have: 'I have 12 years' ✗ → I am 12 ✓",
+        "new": "Many Mongolian beginners say 'I student' or 'She doctor'. That is normal. Mongolian has no word there, so it is easy to forget.\n\nTry this when you write. Find the person in your sentence. Then ask: what is the next word?\n\nI student → I am a student\nShe doctor → She is a doctor\n\nTwo small words are missing each time: am or is, and a."
+      },
+      "body_mn": {
+        "old": "Гол алдаанууд: үйл үгийг орхих ('I student'), буруу хэлбэр ('He are'), a / an орхих ('She is doctor'), насыг have-тэй хэлэх. Англи хэлэнд өгүүлбэр бүрд үйл үг байх ёстойг санаарай.",
+        "new": "«Би оюутан», «Тэр эмч» гэхэд монголоор үйл үг хэлдэггүй. Тиймээс англиар ярихдаа am, is-ийг мартах нь амархан. Зүгээр ээ, олон хүн ингэж эхэлдэг.\n\nБичсэн өгүүлбэрээ ингэж шалгаарай: хүнийг заасан үгийг ол, дараа нь «Дараагийн үг нь юу вэ?» гэж өөрөөсөө асуу.\n\nЭнд хоёр жижиг үг дутуу байна: am эсвэл is, бас a."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "type": "example",
+    "heading": "Examples",
+    "changes": {
+      "data": {
+        "old": {
+          "items": [
+            {
+              "en": "I am from Mongolia.",
+              "mn": "Би Монголоос ирсэн."
+            },
+            {
+              "en": "She is a teacher.",
+              "mn": "Тэр (эмэгтэй) багш."
+            },
+            {
+              "en": "We are not tired.",
+              "mn": "Бид ядраагүй байна."
+            },
+            {
+              "en": "Is London cold in winter?",
+              "mn": "Лондон өвөлдөө хүйтэн үү?"
+            }
+          ]
+        },
+        "new": {
+          "items": [
+            {
+              "en": "I'm Nomin, and I'm from Erdenet.",
+              "mn": "Намайг Номин гэдэг. Би Эрдэнэтээс ирсэн."
+            },
+            {
+              "en": "My father is a driver.",
+              "mn": "Манай аав жолооч."
+            },
+            {
+              "en": "We're not at home now.",
+              "mn": "Бид одоо гэртээ байхгүй."
+            },
+            {
+              "en": "Is your school near here?",
+              "mn": "Танай сургууль энэ хавьд уу?"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "type": "common_mistake",
+    "heading": "Common mistakes",
+    "changes": {
+      "data": {
+        "old": {
+          "items": [
+            {
+              "right": "I am a student.",
+              "wrong": "I student.",
+              "why_en": "The verb 'be' is missing.",
+              "why_mn": "'am' үйл үг дутуу байна."
+            },
+            {
+              "right": "She is my sister.",
+              "wrong": "She are my sister.",
+              "why_en": "Use 'is' with she.",
+              "why_mn": "'she'-тэй 'is' хэрэглэнэ."
+            },
+            {
+              "right": "He is an engineer.",
+              "wrong": "He is engineer.",
+              "why_en": "Use a/an before a singular job.",
+              "why_mn": "Ганц тооны мэргэжлийн өмнө a/an хэрэглэнэ."
+            }
+          ]
+        },
+        "new": {
+          "items": [
+            {
+              "wrong": "I student.",
+              "right": "I am a student.",
+              "why_en": "There is no verb here. Put am after I, and a before student.",
+              "why_mn": "Энд үйл үг алга. I-ийн дараа am, student-ийн өмнө a нэм."
+            },
+            {
+              "wrong": "She are my sister.",
+              "right": "She is my sister.",
+              "why_en": "She is one person, so use is.",
+              "why_mn": "She нэг хүнийг заадаг тул is хэрэглэнэ."
+            },
+            {
+              "wrong": "He is engineer.",
+              "right": "He is an engineer.",
+              "why_en": "The verb is right. One small word is missing: an.",
+              "why_mn": "Үйл үг нь зөв. Нэг жижиг үг дутуу байна: an."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "type": "tip",
+    "heading": null,
+    "changes": {
+      "body_en": {
+        "old": "Contractions are normal in speaking: I'm, you're, he's, it's, we're, they're.",
+        "new": "Now you. Say three sentences aloud: your name, your city, and your job or school. Start each one with I'm. Slow the first time? That's fine. Say them again."
+      },
+      "body_mn": {
+        "old": "Ярианд товчилсон хэлбэр түгээмэл: I'm, you're, he's, it's, we're, they're.",
+        "new": "Одоо таны ээлж. Нэр, хот, ажил эсвэл сургуулиа гурван өгүүлбэрээр чангаар хэл. Бүгдийг I'm-ээр эхлүүл. Эхний удаад удаан байвал зүгээр, дахиад нэг хэлээд үз."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "writing-practice",
+    "type": "example",
+    "heading": "Model answer",
+    "changes": {
+      "body_en": {
+        "old": "My name is Saraa. I am from Paris. I am a student at a high school. My father is a driver and my mother is a nurse.",
+        "new": "Hi everyone! My name is Nomin. I'm eighteen and I'm from Erdenet. I'm a student at a college in Ulaanbaatar. My father is a driver and my mother is a nurse. I'm a little shy, but I'm happy to be here!"
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "writing-practice",
+    "type": "task_prompt",
+    "heading": "Your task",
+    "changes": {
+      "body_en": {
+        "old": "Write 4–5 sentences about yourself: your name, where you are from, your job or school, and your family.",
+        "new": "It is your first day in an online English class. Write a short message to your new classmates. Tell them your name, where you are from, your job or school, and one thing about your family. Write 4–5 sentences."
+      },
+      "body_mn": {
+        "old": "Өөрийнхөө тухай 4–5 өгүүлбэр бичнэ үү: нэр, хаанаас ирсэн, ажил эсвэл сургууль, гэр бүл.",
+        "new": "Онлайн англи хэлний ангийн анхны өдөр. Шинэ ангийнхандаа богино мессеж бич. Нэр, хаанаас ирсэн, ажил эсвэл сургууль, гэр бүлийнхээ тухай нэг зүйлийг 4–5 өгүүлбэрээр хэл."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "speaking-practice",
+    "type": "tip",
+    "heading": "Pronunciation",
+    "changes": {
+      "body_en": {
+        "old": "Practise the short forms: I'm /aɪm/, she's /ʃiːz/, they're /ðeə/.",
+        "new": "Say each short form as one sound, not two words: I'm /aɪm/, she's /ʃiːz/, they're /ðeə/."
+      },
+      "body_mn": {
+        "old": "Товчилсон хэлбэрийг давтаарай: I'm /aɪm/, she's /ʃiːz/, they're /ðeə/.",
+        "new": "Товч хэлбэрийг хоёр үг биш, нэг үг шиг хэл: I'm /aɪm/, she's /ʃiːz/, they're /ðeə/."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "type": "tip",
+    "heading": "Independent practice and review",
+    "changes": {
+      "body_en": {
+        "old": "Do the check below without looking back at the explanation. Then read the feedback: for every wrong answer, say why it is wrong and write the corrected sentence. Finish with “Find and fix” and one new sentence of your own.",
+        "new": "Close your notes and try this alone. Is an answer wrong? Don't only look at the right one. Ask: which small word did I forget? Then write the sentence again."
+      },
+      "body_mn": {
+        "old": "Доорх шалгалтыг тайлбар харахгүйгээр хий. Буруу хариулт бүрийн шалтгааныг тайлбарлаж, зөв өгүүлбэрийг бич. Дараа нь «Find and fix» хэсгийг гүйцэтгэ.",
+        "new": "Тэмдэглэлээ хаагаад өөрөө хийж үз. Буруу гарвал зөв хариултыг хараад өнгөрч болохгүй. Аль жижиг үгийг мартсанаа ол, дараа нь өгүүлбэрээ дахин бич."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Error correction",
+    "changes": {
+      "instructions_en": {
+        "old": "Rewrite the sentence correctly.",
+        "new": "Something is wrong in each sentence. Write it again correctly."
+      },
+      "instructions_mn": {
+        "old": "Алдаатай өгүүлбэрийг зөв болгож бичнэ үү.",
+        "new": "Өгүүлбэр бүрд алдаа бий. Зөв болгож дахин бичээрэй."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Sentence transformation",
+    "changes": {
+      "instructions_en": {
+        "old": "Rewrite the sentence as instructed.",
+        "new": "Change the sentence into a question."
+      },
+      "instructions_mn": {
+        "old": "Зааврын дагуу өгүүлбэрийг хувиргаж бичнэ үү.",
+        "new": "Өгүүлбэрийг асуулт болгоорой."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "writing-practice",
+    "exercise": "Writing task",
+    "changes": {
+      "instructions_en": {
+        "old": "Write 4–5 sentences about yourself: your name, where you are from, your job or school, and your family.",
+        "new": "Before you send it, read each sentence again. Does it need am, is or are?"
+      },
+      "instructions_mn": {
+        "old": "Өөрийнхөө тухай 4–5 өгүүлбэр бичнэ үү: нэр, хаанаас ирсэн, ажил эсвэл сургууль, гэр бүл.",
+        "new": "Илгээхээсээ өмнө өгүүлбэр бүрээ дахин унш. am, is, are хэрэгтэй юу?"
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "read-it",
+    "exercise": "My name is Tomoko",
+    "changes": {
+      "passage": {
+        "old": "Hello! My name is Tomoko. I am fourteen years old. I am from Japan, but I live in London now. My father is a teacher and my mother is a doctor. I have a little brother. His name is Ken. He is six. We are students at an international school. Our school is big and our teachers are very kind. I like my new city.",
+        "new": "Hello! My name is Tomoko. I am fourteen years old. I am from Japan, but I live in London now. My father is a teacher and my mother is a doctor. I have a little brother. His name is Ken and he is six. We are students at an international school. It is very big, so I am sometimes lost! But the teachers are kind, and my new friend Maya is always with me. She is from Brazil. It is cold and rainy here, but I like my new city."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "exercise": "Find and fix",
+    "changes": {
+      "instructions_en": {
+        "old": "Each sentence has one mistake. Rewrite it correctly.",
+        "new": "Something small is wrong in each sentence. Write it again correctly."
+      },
+      "instructions_mn": {
+        "old": null,
+        "new": "Өгүүлбэр бүрд жижиг алдаа бий. Зөв болгож дахин бичээрэй."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "exercise": "Quick check",
+    "prompt": "My brother ___ a doctor.",
+    "changes": {
+      "explanation_en": {
+        "old": "Brother = he, so use 'is'.",
+        "new": "He is one person, so use is. Only I takes am."
+      },
+      "explanation_mn": {
+        "old": "Brother = he тул 'is'.",
+        "new": "He нэг хүн тул is. am-ыг зөвхөн I-тэй хэрэглэнэ."
+      },
+      "prompt": {
+        "old": "My brother ___ a doctor.",
+        "new": "This is Bat. He ___ my classmate."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-explanation",
+    "exercise": "Quick check",
+    "prompt": "We ___ students at the National University.",
+    "changes": {
+      "explanation_en": {
+        "old": "We + are.",
+        "new": "Bat and I = we. We takes are."
+      },
+      "explanation_mn": {
+        "old": "We-тэй 'are'.",
+        "new": "Bat and I гэдэг нь we гэсэн үг. We-тэй are хэрэглэнэ."
+      },
+      "prompt": {
+        "old": "We ___ students at the National University.",
+        "new": "Bat and I ___ in the same class."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "My brother ___ a doctor.",
+    "changes": {
+      "explanation_en": {
+        "old": "Brother = he, so use 'is'.",
+        "new": "My brother is one person, the same as he. He takes is."
+      },
+      "explanation_mn": {
+        "old": "Brother = he тул 'is'.",
+        "new": "My brother нэг хүн, he-тэй адил. Тиймээс is."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "We ___ students at the National University.",
+    "changes": {
+      "explanation_en": {
+        "old": "We + are.",
+        "new": "We means two or more people, so use are."
+      },
+      "explanation_mn": {
+        "old": "We-тэй 'are'.",
+        "new": "We хоёр ба түүнээс олон хүнийг заадаг тул are."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "___ you hungry?",
+    "changes": {
+      "explanation_en": {
+        "old": "Questions with 'you' start with 'Are'.",
+        "new": "You takes are. In a question, are comes first: Are you hungry?"
+      },
+      "explanation_mn": {
+        "old": "'You'-тэй асуулт 'Are'-ээр эхэлнэ.",
+        "new": "You-тэй are хэрэглэнэ. Асуултад are нь урдаа гарна: Are you hungry?"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "I ___ not from China.",
+    "changes": {
+      "explanation_en": {
+        "old": "I + am.",
+        "new": "I takes am. Not comes after it: I am not."
+      },
+      "explanation_mn": {
+        "old": "I-тэй 'am'.",
+        "new": "I-тэй am хэрэглэнэ. not нь ард нь орно: I am not."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "The books ___ on the table.",
+    "changes": {
+      "explanation_en": {
+        "old": "'Books' is plural.",
+        "new": "Look at the -s in books. There are two or more, so use are."
+      },
+      "explanation_mn": {
+        "old": "'Books' олон тоо.",
+        "new": "books-ийн төгсгөлийн -s-ийг хар. Нэгээс олон ном тул are."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "Choose the correct sentence.",
+    "changes": {
+      "explanation_en": {
+        "old": "Subject + be + a/an + job.",
+        "new": "You need two small words before the job: is and an. Engineer starts with a vowel sound, so it is an, not a."
+      },
+      "explanation_mn": {
+        "old": "Эзэн + be + a/an + мэргэжил.",
+        "new": "Мэргэжлийн өмнө хоёр жижиг үг хэрэгтэй: is ба an. engineer эгшиг авиагаар эхэлдэг тул a биш, an."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Sentence completion",
+    "prompt": "My name ___ Ben.",
+    "changes": {
+      "explanation_en": {
+        "old": "Name is singular → is.",
+        "new": "My name is one thing, the same as it. So use is."
+      },
+      "explanation_mn": {
+        "old": "Name ганц тоо → is.",
+        "new": "My name нэг зүйл, it-тэй адил. Тиймээс is."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Sentence completion",
+    "prompt": "They ___ at home now.",
+    "changes": {
+      "explanation_en": {
+        "old": "They + are.",
+        "new": "They means two or more people, so use are."
+      },
+      "explanation_mn": {
+        "old": "They-тэй are.",
+        "new": "They хоёр ба түүнээс олон хүнийг заадаг тул are."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Sentence completion",
+    "prompt": "It ___ (not) cold today.",
+    "changes": {
+      "explanation_en": {
+        "old": "Negative: is not / isn't.",
+        "new": "It takes is. Put not after it: it is not. The short form is it isn't."
+      },
+      "explanation_mn": {
+        "old": "Үгүйсгэл: is not / isn't.",
+        "new": "It-тэй is хэрэглэнэ. Ард нь not тавина: it is not. Товчоор it isn't."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Error correction",
+    "prompt": "He are my friend.",
+    "changes": {
+      "explanation_en": {
+        "old": "He + is.",
+        "new": "He is one person, so use is. Are goes with you, we and they."
+      },
+      "explanation_mn": {
+        "old": "He-тэй is.",
+        "new": "He нэг хүн тул is. are-г you, we, they-тэй хэрэглэнэ."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Error correction",
+    "prompt": "I teacher.",
+    "changes": {
+      "explanation_en": {
+        "old": "Add 'am' and 'a'.",
+        "new": "Two small words are missing: am after I, and a before teacher."
+      },
+      "explanation_mn": {
+        "old": "'am' болон 'a'-г нэмнэ.",
+        "new": "Хоёр жижиг үг дутуу: I-ийн дараа am, teacher-ийн өмнө a."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "grammar-exercises",
+    "exercise": "Sentence transformation",
+    "prompt": "Make a question: She is a nurse.",
+    "changes": {
+      "explanation_en": {
+        "old": "Move 'is' to the front.",
+        "new": "Move is to the front. The other words stay in the same order: Is she a nurse?"
+      },
+      "explanation_mn": {
+        "old": "'is'-г урд нь гаргана.",
+        "new": "is-ийг урд нь гарга. Бусад үгийн дараалал хэвээрээ: Is she a nurse?"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "writing-practice",
+    "exercise": "Writing task",
+    "prompt": "Introduce yourself in 4–5 sentences.",
+    "changes": {
+      "prompt": {
+        "old": "Introduce yourself in 4–5 sentences.",
+        "new": "Introduce yourself to your new classmates in 4–5 sentences."
+      },
+      "prompt_mn": {
+        "old": "Өөрийгөө 4–5 өгүүлбэрээр танилцуулна уу.",
+        "new": "Шинэ ангийнхандаа өөрийгөө 4–5 өгүүлбэрээр танилцуулаарай."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "speaking-practice",
+    "exercise": "Speak",
+    "prompt": "Introduce yourself. Say your name, age and where you are from.",
+    "changes": {
+      "prompt": {
+        "old": "Introduce yourself. Say your name, age and where you are from.",
+        "new": "You sit next to a new student. Say hello. Tell them your name, your age and where you are from."
+      },
+      "prompt_mn": {
+        "old": "Өөрийгөө танилцуулна уу: нэр, нас, хаанаас ирсэн.",
+        "new": "Шинэ сурагчийн хажууд суулаа. Мэндлээд нэр, нас, хаанаас ирснээ хэлээрэй."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "speaking-practice",
+    "exercise": "Speak",
+    "prompt": "Describe a friend: Who is he or she? What is his or her job?",
+    "changes": {
+      "prompt": {
+        "old": "Describe a friend: Who is he or she? What is his or her job?",
+        "new": "You are showing someone a photo of your friend. Who is he or she? What is his or her job?"
+      },
+      "prompt_mn": {
+        "old": "Найзынхаа тухай ярина уу: хэн бэ, юу хийдэг вэ?",
+        "new": "Та нэг хүнд найзынхаа зургийг үзүүлж байна. Найз тань хэн бэ? Ямар ажилтай вэ?"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "read-it",
+    "exercise": "My name is Tomoko",
+    "prompt": "How old is Tomoko?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Look near the start: 'I am fourteen years old.'"
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Эхний хэсгийг хар: 'I am fourteen years old.'"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "read-it",
+    "exercise": "My name is Tomoko",
+    "prompt": "Where does she live now?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "She is from Japan, but 'I live in London now.' The word now helps you."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Тэр Японоос ирсэн ч одоо Лондонд амьдардаг: 'I live in London now.' now гэдэг үг тусална."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "read-it",
+    "exercise": "My name is Tomoko",
+    "prompt": "What is her mother's job?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Her mother is a doctor. The teacher is her father."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Ээж нь эмч. Багш нь аав нь."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "read-it",
+    "exercise": "My name is Tomoko",
+    "prompt": "Ken is her brother.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "True. She says, 'I have a little brother. His name is Ken.'"
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Үнэн. Тэр 'I have a little brother' гээд нэрийг нь Ken гэж хэлсэн."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "read-it",
+    "exercise": "My name is Tomoko",
+    "prompt": "Tomoko and Ken are ___ at an international school.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "The text says, 'We are students at an international school.' Two people, so write students with -s."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Эхэд 'We are students' гэсэн. Хоёр хүн тул students гэж -s-тэй бичнэ."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "They ___ my parents.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "They means two or more people, so use are."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "They хоёр ба түүнээс олон хүнийг заадаг тул are."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "___ it far from here?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "It takes is. In a question, is comes first: Is it far?"
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "It-тэй is хэрэглэнэ. Асуултад is урдаа гарна: Is it far?"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "I ___ (not) a doctor.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "First am, then not: I am not a doctor. The short form is I'm not."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Эхлээд am, дараа нь not: I am not a doctor. Товчоор I'm not."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "She is doctor.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "The verb is right. One small word is missing before the job: a."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Үйл үг нь зөв. Мэргэжлийн өмнө нэг жижиг үг дутуу: a."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "Choose the correct negative: 'We are late.'",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "We takes are. Are + not = aren't. 'We not late' has no verb."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "We-тэй are хэрэглэнэ. are + not = aren't. 'We not late' гэвэл үйл үг байхгүй болно."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "exercise": "Find and fix",
+    "prompt": "I student.",
+    "changes": {
+      "explanation_en": {
+        "old": "The verb 'be' is missing.",
+        "new": "There is no verb here. Put am after I, and a before student."
+      },
+      "explanation_mn": {
+        "old": "'am' үйл үг дутуу байна.",
+        "new": "Энд үйл үг алга. I-ийн дараа am, student-ийн өмнө a нэм."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "exercise": "Find and fix",
+    "prompt": "She are my sister.",
+    "changes": {
+      "explanation_en": {
+        "old": "Use 'is' with she.",
+        "new": "She is one person, so use is."
+      },
+      "explanation_mn": {
+        "old": "'she'-тэй 'is' хэрэглэнэ.",
+        "new": "She нэг хүнийг заадаг тул is хэрэглэнэ."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-a1",
+    "unit": "be-and-basic-sentences",
+    "lesson": "revision",
+    "exercise": "Find and fix",
+    "prompt": "He is engineer.",
+    "changes": {
+      "explanation_en": {
+        "old": "Use a/an before a singular job.",
+        "new": "The verb is right. One small word is missing: an."
+      },
+      "explanation_mn": {
+        "old": "Ганц тооны мэргэжлийн өмнө a/an хэрэглэнэ.",
+        "new": "Үйл үг нь зөв. Нэг жижиг үг дутуу байна: an."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "type": "rule",
+    "heading": "What does the Present Perfect connect?",
+    "changes": {
+      "body_en": {
+        "old": "The Present Perfect connects the past with the present. The action happened in the past, but it matters now.\nI have lost my keys. (I can't get in now.)\nShe has finished her homework. (It is done.)\nWe do not say WHEN: the time is not important or not known.",
+        "new": "Your friend is standing outside her flat. She calls you and says: I've lost my keys.\nShe isn't telling you a story about the past. She has a problem right now: she can't get in.\n\nThis is what the present perfect does. Something happened before now, and it matters now.\n\nI've finished the report. (You can read it.)\nWe've missed the bus. (We need a taxi.)\n\nWhen you say exactly when it happened, change to the past simple: I lost them this morning."
+      },
+      "body_mn": {
+        "old": "Present Perfect нь өнгөрсөн ба одоог холбоно. Үйлдэл өнгөрсөнд болсон ч үр дүн нь одоо чухал: I have lost my keys (одоо орж чадахгүй). Хэзээ гэдгийг хэлэхгүй.",
+        "new": "Найз тань гэрийнхээ гадаа зогсоод утасдаж, I've lost my keys гэлээ. Тэр өнгөрсөн түүх яриагүй. Яг одоо асуудалтай байна: түлхүүргүй, гэртээ орж чадахгүй нь.\n\nPresent perfect-ийг ийм үед хэрэглэнэ. Үйлдэл өмнө нь болсон, харин одоо чухал байна.\n\nЯг хэзээ болсныг хэлбэл past simple руу шилжинэ: I lost them this morning."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "type": "rule",
+    "heading": "Form: have / has + past participle",
+    "changes": {
+      "body_en": {
+        "old": "I / you / we / they have worked; he / she / it has worked.\nRegular participle: -ed (worked, studied). Irregular: gone, seen, done, written, eaten, taken, been, known, made...\nNegative: haven't / hasn't. Question: Have you finished? Has she called?\nShort answers: Yes, I have. / No, she hasn't.",
+        "new": "You need two parts: have or has, and the third form of the verb.\nI / you / we / they have worked. He / she / it has worked.\n\nRegular verbs end in -ed: worked, studied, finished.\nIrregular verbs you have to learn. Start with the ones you will use most: been, gone, done, seen, made, eaten, taken, written, known.\n\nNegative: I haven't finished. She hasn't called.\nQuestion: Have you eaten? Yes, I have. / No, I haven't."
+      },
+      "body_mn": {
+        "old": "have / has + 3-р хэлбэр (past participle). Дүрмийн: -ed; дүрмийн бус: gone, seen, done, written. Үгүйсгэл haven't / hasn't. Асуулт Have you...?",
+        "new": "Хоёр хэсэгтэй: have эсвэл has, ард нь үйл үгийн 3-р хэлбэр.\n\nДүрмийн үйл үг -ed-ээр төгсөнө: worked, studied. Дүрмийн бусыг цээжлэх хэрэгтэй. Хамгийн их хэрэглэдгээс нь эхлээрэй: been, gone, done, seen, made, eaten.\n\nhe, she, it-тэй has хэрэглэхээ бүү март: She has called."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "type": "rule",
+    "heading": "Three main uses",
+    "changes": {
+      "body_en": {
+        "old": "1. Life experience: I have been to Japan twice. Have you ever tried sushi?\n2. Recent news with a result now: The train has left. She has broken her arm.\n3. Unfinished time up to now: I have lived here for ten years. (for / since)\nTime words: ever, never, already, yet, just, so far, recently, this week, today.",
+        "new": "1. Things you have done in your life. The date isn't important.\nHave you ever tried sushi? I've been to Japan twice.\n\n2. News. It happened a short time ago and we can see the result.\nThe train has just left. Bolor has broken her arm.\n\n3. Something that started before and is still true.\nI've lived here for ten years. (I still live here.)\n\nUse for with a length of time: for ten years, for two weeks. Use since with a starting point: since 2015, since Monday.\n\nYou will often see these words nearby: ever, never, just, already, yet, so far."
+      },
+      "body_mn": {
+        "old": "1) Амьдралын туршлага (ever, never). 2) Саяхны үйл явдал, үр дүн нь одоо харагдаж байгаа (just, already, yet). 3) Одоо хүртэл үргэлжилсэн хугацаа (for, since).",
+        "new": "1) Амьдралдаа үзсэн, хийсэн зүйл. Хэзээ гэдэг нь чухал биш: Have you ever tried sushi?\n2) Шинэ мэдээ. Саяхан болсон, үр дүн нь харагдаж байгаа: The train has just left.\n3) Өмнө эхлээд одоо ч хэвээр байгаа зүйл: I've lived here for ten years (одоо ч энд амьдардаг).\n\nfor-ийн ард хугацааны урт орно: for two weeks. since-ийн ард эхэлсэн үе орно: since Monday."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "type": "rule",
+    "heading": "been or gone?",
+    "changes": {
+      "body_en": {
+        "old": "He has been to Paris. = he went and came back.\nHe has gone to Paris. = he is in Paris now.\nHave you ever been to ...? is the normal question for experiences.",
+        "new": "Someone calls the office and asks for Tuya.\n\nShe's gone to Darkhan. = She is there now. Call her later.\nShe's been to Darkhan. = She went and came back. She can tell you about it.\n\nThat is why we use been to ask about experience: Have you ever been to Darkhan?"
+      },
+      "body_mn": {
+        "old": "has been – очоод буцсан; has gone – одоо тэнд байгаа.",
+        "new": "Хэн нэгэн ажил руу залгаад Туяаг асуулаа.\n\nShe's gone to Darkhan: Дархан явсан, одоо тэнд байгаа.\nShe's been to Darkhan: Дарханд очоод буцаад ирсэн.\n\nТиймээс туршлага асуухдаа been хэрэглэнэ: Have you ever been to Darkhan?"
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "type": "rule",
+    "heading": "Common mistakes",
+    "changes": {
+      "heading": {
+        "old": "Common mistakes",
+        "new": "The 'yesterday' problem"
+      },
+      "body_en": {
+        "old": "'I have seen him yesterday' ✗ → I saw him yesterday ✓ (a finished time word needs the Past Simple)\n'I have been here since two years' ✗ → for two years ✓\n'She has went' ✗ → has gone ✓",
+        "new": "Read this sentence again: 'I have seen him yesterday.' The first part says the time isn't important. Then the last word tells us the time. English doesn't let you do both.\n\nI've seen him. (At some time before now.)\nI saw him yesterday. (At a finished time.)\n\nYesterday, last week, in 2019 and two days ago all need the past simple.\n\nToday and this week are different, because they aren't finished yet: I've had three coffees today."
+      },
+      "body_mn": {
+        "old": "Алдаа: yesterday, last week-тэй Present Perfect, since / for, 3-р хэлбэр.",
+        "new": "I have seen him yesterday гэдэг өгүүлбэрийг дахин хар. Эхний хэсэг нь «хэзээ гэдэг нь чухал биш» гэж байхад сүүлийн үг нь яг хэзээ болохыг хэлчихэж байна. Англиар энэ хоёрыг хамт хэлж болохгүй.\n\nyesterday, last week, in 2019, two days ago байвал past simple хэрэглэнэ.\n\nХарин today, this week хараахан дуусаагүй тул present perfect-тэй хэрэглэж болно: I've had three coffees today."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "type": "example",
+    "heading": "Examples",
+    "changes": {
+      "data": {
+        "old": {
+          "items": [
+            {
+              "en": "I have never eaten sushi.",
+              "mn": "Би хэзээ ч суши идэж үзээгүй."
+            },
+            {
+              "en": "Has she finished her essay yet?",
+              "mn": "Тэр эссэгээ бичиж дууссан уу?"
+            },
+            {
+              "en": "We've known each other since school.",
+              "mn": "Бид сургуулиас хойш бие биенээ таньдаг."
+            }
+          ]
+        },
+        "new": {
+          "items": [
+            {
+              "en": "I've never eaten sushi, but I'd like to try it.",
+              "mn": "Би суши идэж үзээгүй ч нэг амсаж үзмээр байна."
+            },
+            {
+              "en": "Has she finished her essay yet? It's due tonight.",
+              "mn": "Тэр эссэгээ бичиж дууссан уу? Өнөө орой өгөх ёстой шүү дээ."
+            },
+            {
+              "en": "We've known each other since school, so she knows all my secrets.",
+              "mn": "Бид сургуульд байхаасаа танил болохоор тэр миний бүх нууцыг мэднэ."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "type": "common_mistake",
+    "heading": "Common mistakes",
+    "changes": {
+      "data": {
+        "old": {
+          "items": [
+            {
+              "right": "I saw him yesterday.",
+              "wrong": "I have seen him yesterday.",
+              "why_en": "'Yesterday' is a finished time → Past Simple.",
+              "why_mn": "'Yesterday' → Past Simple."
+            },
+            {
+              "right": "She has lived here since 2015.",
+              "wrong": "She lives here since 2015.",
+              "why_en": "Since + continuing situation → Present Perfect.",
+              "why_mn": "Since-тэй үргэлжилсэн нөхцөл → Present Perfect."
+            },
+            {
+              "right": "I have gone there.",
+              "wrong": "I have went there.",
+              "why_en": "Use the past participle (gone), not the past form.",
+              "why_mn": "3-р хэлбэр (gone) хэрэглэнэ."
+            }
+          ]
+        },
+        "new": {
+          "items": [
+            {
+              "wrong": "I have seen him yesterday.",
+              "right": "I saw him yesterday.",
+              "why_en": "Yesterday is finished, so the verb goes into the past simple.",
+              "why_mn": "yesterday дууссан хугацаа тул past simple хэрэглэнэ."
+            },
+            {
+              "wrong": "She lives here since 2015.",
+              "right": "She has lived here since 2015.",
+              "why_en": "She came in 2015 and she is still here. The present simple can't cover both, but has lived can.",
+              "why_mn": "2015 онд ирээд одоо ч энд байгаа. lives энэ хоёрыг хамтад нь илэрхийлж чадахгүй, has lived чадна."
+            },
+            {
+              "wrong": "She has went home.",
+              "right": "She has gone home.",
+              "why_en": "After has you need the third form: go, went, gone.",
+              "why_mn": "has-ийн ард 3-р хэлбэр орно: go, went, gone."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "writing-practice",
+    "type": "example",
+    "heading": "Model answer",
+    "changes": {
+      "body_en": {
+        "old": "Living abroad has been the most valuable experience of my life. I have lived in Seoul since 2022, and during this time I have learned to cook, manage money and solve problems on my own. At first, I felt lonely, but I have made many friends from different countries. Overall, this experience has made me more independent and confident.",
+        "new": "Learning to drive has taught me more than I expected. I've had my licence for eight months now, but I failed the test twice before I passed. The first time, I was so nervous that I forgot to switch on the lights. My instructor didn't laugh. He just said, 'Good. Now you'll never forget them,' and he was right. Since then I've driven my grandmother to the countryside three times, and I've even changed a tyre in the rain. I still haven't driven through the city centre at six o'clock, and I'm in no hurry to try. Passing felt good, but failing has made me a calmer driver."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "writing-practice",
+    "type": "task_prompt",
+    "heading": "Your task",
+    "changes": {
+      "body_en": {
+        "old": "Write a paragraph (100–120 words) about an important experience you have had. Use a topic sentence, supporting details and a concluding sentence.",
+        "new": "Think of one experience that has changed you a little: a move, a job, an exam, a trip, even a mistake. Write one paragraph about it (100–120 words) for someone who doesn't know you. What happened? What has been different since then? Why does it still matter to you?"
+      },
+      "body_mn": {
+        "old": "Өөрийн чухал нэгэн туршлагын тухай 100–120 үгтэй догол мөр бичнэ үү. Гол санааны өгүүлбэр, дэмжих дэлгэрэнгүй, дүгнэлтийн өгүүлбэр ашиглаарай.",
+        "new": "Таныг бага ч гэсэн өөрчилсөн нэг зүйлийг бод: нүүсэн, ажилд орсон, шалгалт өгсөн, аялсан, бүр алдаа гаргасан ч байж болно. Таныг танихгүй хүнд зориулж 100–120 үгтэй нэг догол мөр бич. Юу болсон бэ? Түүнээс хойш юу өөрчлөгдсөн бэ? Яагаад одоо ч танд чухал хэвээр байна вэ?"
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "speaking-practice",
+    "type": "tip",
+    "heading": "Pronunciation",
+    "changes": {
+      "body_en": {
+        "old": "Use contractions when speaking: I've /aɪv/, she's /ʃiːz/, haven't /ˈhævnt/.",
+        "new": "In conversation, have almost disappears. Say it short: I've /aɪv/, she's /ʃiːz/, haven't /ˈhævnt/. And listen carefully to she's: in 'she's finished', it means she has."
+      },
+      "body_mn": {
+        "old": "Ярихдаа товчилсон хэлбэр хэрэглээрэй: I've, she's, haven't.",
+        "new": "Ярианд have бараг сонсогдохгүй. Богино хэл: I've /aɪv/, she's /ʃiːz/, haven't /ˈhævnt/. she's-ийг анхаарч сонсоорой: she's finished гэвэл she has гэсэн үг."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "type": "tip",
+    "heading": "Independent practice and review",
+    "changes": {
+      "body_en": {
+        "old": "Do the check below without looking back at the explanation. Then read the feedback: for every wrong answer, say why it is wrong and write the corrected sentence. Finish with “Find and fix” and one new sentence of your own.",
+        "new": "Close the explanation and try this from memory. When you get one wrong, look for the word that could have helped you: a date, for, since, yet, ever. Then write the sentence again correctly."
+      },
+      "body_mn": {
+        "old": "Доорх шалгалтыг тайлбар харахгүйгээр хий. Буруу хариулт бүрийн шалтгааныг тайлбарлаж, зөв өгүүлбэрийг бич. Дараа нь «Find and fix» хэсгийг гүйцэтгэ.",
+        "new": "Тайлбараа хаагаад санаж байгаагаараа хийж үз. Буруу гарвал танд тусалж болох байсан үгийг өгүүлбэрээс ол: он сар, for, since, yet, ever. Дараа нь өгүүлбэрээ зөв болгож дахин бич."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "writing-practice",
+    "exercise": "Writing task",
+    "changes": {
+      "instructions_en": {
+        "old": "Write a paragraph (100–120 words) about an important experience you have had. Use a topic sentence, supporting details and a concluding sentence.",
+        "new": "Check your verbs before you send it. If you say when something happened, use the past simple. For what has changed since then, use the present perfect."
+      },
+      "instructions_mn": {
+        "old": "Өөрийн чухал нэгэн туршлагын тухай 100–120 үгтэй догол мөр бичнэ үү. Гол санааны өгүүлбэр, дэмжих дэлгэрэнгүй, дүгнэлтийн өгүүлбэр ашиглаарай.",
+        "new": "Илгээхээсээ өмнө үйл үгээ шалга. Хэзээ болсныг нь хэлсэн бол past simple, түүнээс хойш өөрчлөгдсөн зүйлд present perfect хэрэглэнэ."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "exercise": "Find and fix",
+    "changes": {
+      "instructions_mn": {
+        "old": null,
+        "new": "Өгүүлбэр бүрд нэг алдаа бий. Зөв болгож дахин бичээрэй."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "exercise": "Quick check",
+    "prompt": "I ___ in this city for five years.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "You moved in the past and you still live there. To connect the two, use have lived. 'I live' doesn't work with since 2021."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "2021 онд нүүж ирээд одоо ч энд амьдарч байна. Энэ хоёрыг холбохдоо have lived хэрэглэнэ. since 2021-тэй 'I live' гэж болохгүй."
+      },
+      "prompt": {
+        "old": "I ___ in this city for five years.",
+        "new": "I moved to Darkhan in 2021 and I'm still here. I ___ in Darkhan since 2021."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-explanation",
+    "exercise": "Quick check",
+    "prompt": "___ you ever ___ a horse?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Ever asks about your whole life up to now, so start with Have. Then you need the third form: ridden, not rode."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "ever нь амьдралдаа нэг удаа ч гэсэн үү гэж асууж байгаа тул Have-ээр эхэлнэ. Ард нь 3-р хэлбэр орно: rode биш, ridden."
+      },
+      "prompt": {
+        "old": "___ you ever ___ a horse?",
+        "new": "___ you ever ___ a camel in the Gobi?"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "I ___ in this city for five years.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "'I still love it' tells you the person is there now. It began before and continues, so use have lived."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "'I still love it' гэснээс одоо ч тэнд байгаа нь мэдэгдэнэ. Өмнө эхлээд үргэлжилж байгаа тул have lived."
+      },
+      "prompt": {
+        "old": "I ___ in this city for five years.",
+        "new": "I ___ in this city for five years, and I still love it."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "___ you ever ___ a horse?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Ride, rode, ridden. After have you need the third one: Have you ever ridden a horse?"
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Ride, rode, ridden. have-тэй хамт гурав дахь нь хэрэгтэй: Have you ever ridden a horse?"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "She ___ to Paris in 2018.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "In 2018 is a finished time, so use went. Without the date, 'She has been to Paris' is fine."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "in 2018 дууссан хугацаа тул went. Он нь байхгүй бол 'She has been to Paris' гэж болно."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "We have been friends ___ 2010.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "2010 is when the friendship started, so use since. For needs a length of time, like for ten years."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "2010 бол нөхөрлөл эхэлсэн үе тул since. for-ийн ард for ten years шиг хугацааны урт орно."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "They haven't finished ___.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Yet goes at the end of a negative sentence: not now, but we expect it soon. Already is for things that are done."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "yet үгүйсгэсэн өгүүлбэрийн төгсгөлд орно: одоохондоо үгүй ч удахгүй болно гэсэн утгатай. already-г хийчихсэн зүйлд хэрэглэнэ."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Multiple choice",
+    "prompt": "He ___ his keys, so he can't get in.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "He can't get in now, so the lost keys matter now. That is why we say has lost."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Одоо орж чадахгүй байгаа тул түлхүүрээ гээсэн нь одоо чухал байна. Тиймээс has lost."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Sentence completion",
+    "prompt": "I ___ (never / be) to Europe.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Never goes between have and the third form: I have never been."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "never нь have ба 3-р хэлбэрийн дунд орно: I have never been."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Sentence completion",
+    "prompt": "How long ___ you ___ (know) Ben? (two words, e.g. 'have known')",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "You still know Ben, so the question connects then and now: How long have you known Ben?"
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Та Ben-ийг одоо ч таньдаг тул асуулт өмнөхийг одоотой холбож байна: How long have you known Ben?"
+      },
+      "prompt": {
+        "old": "How long ___ you ___ (know) Ben? (two words, e.g. 'have known')",
+        "new": "How long ___ you ___ (know) Ben? (Write the two missing words.)"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Sentence completion",
+    "prompt": "She has studied English ___ six years.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Six years is a length of time, so use for. Since needs a starting point: since 2019."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "six years бол хугацааны урт тул for. since-ийн ард эхэлсэн үе орно: since 2019."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Error correction",
+    "prompt": "I have finished my homework last night.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Last night is finished, so take away have: I finished my homework last night."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "last night дууссан хугацаа тул have-ийг хас: I finished my homework last night."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Error correction",
+    "prompt": "He has wrote three books.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Write, wrote, written. After has you need the third one."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Write, wrote, written. has-ийн ард гурав дахь нь орно."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "grammar-exercises",
+    "exercise": "Sentence transformation",
+    "prompt": "Rewrite with 'since': I started working here in 2021 and I still work here.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "One sentence can now do the job of two: I have worked here since 2021. 'I have been working here' is also right."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Хоёр санааг нэг өгүүлбэрт багтааж болно: I have worked here since 2021. 'I have been working here' гэж бас болно."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "writing-practice",
+    "exercise": "Writing task",
+    "prompt": "Write a paragraph about an important experience (100–120 words).",
+    "changes": {
+      "prompt": {
+        "old": "Write a paragraph about an important experience (100–120 words).",
+        "new": "Write a paragraph about an experience that has changed you (100–120 words)."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "speaking-practice",
+    "exercise": "Speak",
+    "prompt": "Describe a place you have visited that you would like to visit again.",
+    "changes": {
+      "prompt": {
+        "old": "Describe a place you have visited that you would like to visit again.",
+        "new": "Tell a friend about a place you have been to and would go back to tomorrow. What did you do there? Why do you want to go again?"
+      },
+      "prompt_mn": {
+        "old": "Дахин очмоор байгаа, очиж үзсэн газраа тайлбарлана уу.",
+        "new": "Өмнө нь очсон, маргааш ч гэсэн дахиад очмоор газрынхаа тухай найздаа яриарай. Тэнд юу хийсэн бэ? Яагаад дахин очмоор байна вэ?"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "speaking-practice",
+    "exercise": "Speak",
+    "prompt": "What is something you have never done but would like to try?",
+    "changes": {
+      "prompt": {
+        "old": "What is something you have never done but would like to try?",
+        "new": "What is something you have never done but would like to try? What has stopped you so far?"
+      },
+      "prompt_mn": {
+        "old": "Хийж үзээгүй ч туршиж үзмээр байгаа зүйлийн тухай ярина уу.",
+        "new": "Хийж үзээгүй ч туршиж үзмээр ямар зүйл байна вэ? Одоог хүртэл юу саад болсон бэ?"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "read-it",
+    "exercise": "A year abroad",
+    "prompt": "How long has Alice lived in Prague?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "The first sentence says it: 'Alice has lived in Prague for a year.'"
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Эхний өгүүлбэрт бий: 'Alice has lived in Prague for a year.'"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "read-it",
+    "exercise": "A year abroad",
+    "prompt": "What has she learned to cook?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "At first she 'could only make toast', but since then she has 'learned to cook Czech food'."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Эхэндээ зөвхөн талх шарж чаддаг байсан ч түүнээс хойш 'learned to cook Czech food'."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "read-it",
+    "exercise": "A year abroad",
+    "prompt": "She has visited every region.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "False. 'She hasn't visited every region yet.' Yet tells you there are still some left."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Худал. 'She hasn't visited every region yet.' yet гэдэг нь очоогүй газар үлдсэнийг хэлж байна."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "read-it",
+    "exercise": "A year abroad",
+    "prompt": "What has she just done?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Look for just near the end: she is going home and 'she has just booked her ticket'."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Төгсгөл хэсгээс just гэдэг үгийг ол: тэр гэртээ харих гэж байгаа, 'she has just booked her ticket'."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "read-it",
+    "exercise": "A year abroad",
+    "prompt": "Her mother has called her every Sunday ___ she left.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "The calls started when Alice left and they haven't stopped. Since marks that starting point."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Алис явснаас хойш эхэлсэн, одоо ч үргэлжилж байна. since тэр эхэлсэн үеийг заана."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "read-it",
+    "exercise": "A year abroad",
+    "prompt": "Alice has a part-time job in a café.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Not Given. The text talks about her friends, her food and her university, but never about a job."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Дурдаагүй. Эхэд найз, хоол, их сургуулийнх нь тухай бий, харин ажлынх нь тухай юу ч хэлээгүй."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "read-it",
+    "exercise": "A year abroad",
+    "prompt": "Alice has accepted a place on a summer course.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "True. Her university offered her the place 'and she has accepted it'."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Үнэн. Их сургууль нь санал болгосон, 'and she has accepted it'."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "I ___ him since we were children.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Since tells you it began then and is still true. So use have known, not know."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "since нь тэр үед эхлээд одоо ч үргэлжилж байгааг хэлнэ. Тиймээс know биш, have known."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "When ___ you arrive?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "When asks about one moment in the past, so use did. For 'up to now' we ask How long have you…?"
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "When өнгөрсний нэг мөчийг асууж байгаа тул did. Одоог хүртэлх хугацааг How long have you…? гэж асууна."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "Has the train left ___? (not yet / yet)",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "In a question, use yet at the end: it means 'before now'. 'Not yet' is a short answer."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Асуултын төгсгөлд yet орно, «одоо болтол» гэсэн утгатай. 'Not yet' бол богино хариулт."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "She has been to London last year.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Last year is finished, so has been becomes went."
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "last year дууссан хугацаа тул has been биш, went."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "exercise": "Module check",
+    "prompt": "Make a question with 'ever': you / climb a mountain",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Put have first, then you, then ever and the third form: Have you ever climbed a mountain?"
+      },
+      "explanation_mn": {
+        "old": "",
+        "new": "Эхлээд have, дараа нь you, ever, 3-р хэлбэр: Have you ever climbed a mountain?"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "exercise": "Find and fix",
+    "prompt": "I have seen him yesterday.",
+    "changes": {
+      "explanation_en": {
+        "old": "'Yesterday' is a finished time → Past Simple.",
+        "new": "Yesterday is finished, so the verb goes into the past simple."
+      },
+      "explanation_mn": {
+        "old": "'Yesterday' → Past Simple.",
+        "new": "yesterday дууссан хугацаа тул past simple хэрэглэнэ."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "exercise": "Find and fix",
+    "prompt": "She lives here since 2015.",
+    "changes": {
+      "explanation_en": {
+        "old": "Since + continuing situation → Present Perfect.",
+        "new": "She came in 2015 and she is still here. The present simple can't cover both, but has lived can."
+      },
+      "explanation_mn": {
+        "old": "Since-тэй үргэлжилсэн нөхцөл → Present Perfect.",
+        "new": "2015 онд ирээд одоо ч энд байгаа. lives энэ хоёрыг хамтад нь илэрхийлж чадахгүй, has lived чадна."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-b1",
+    "unit": "present-perfect",
+    "lesson": "revision",
+    "exercise": "Find and fix",
+    "prompt": "I have went there.",
+    "changes": {
+      "explanation_en": {
+        "old": "Use the past participle (gone), not the past form.",
+        "new": "After have you need the third form: go, went, gone."
+      },
+      "explanation_mn": {
+        "old": "3-р хэлбэр (gone) хэрэглэнэ.",
+        "new": "have-ийн ард 3-р хэлбэр орно: go, went, gone."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "rule",
+    "type": "tip",
+    "heading": "Learning objectives",
+    "changes": {
+      "body_en": {
+        "old": "• Goal: Sound academic and careful: It appears that… This may suggest… To some extent…\n• Learn how it works: Why hedge?; Tools; Don't overdo it.\n• Avoid a typical mistake: “Everyone knows that money brings happiness.” → “It could be argued that money contributes to happiness.”\n• Use it yourself in: Use it: Hedging and softening claims; Speaking: Softening what I say.",
+        "new": "You already know words like may and perhaps. This lesson is about judgement: how strong a claim can your evidence carry, and how do you say exactly that much? You will practise softening a claim without hiding behind it."
+      },
+      "body_mn": {
+        "old": "Энэ нэгжид: Болгоомжтой илэрхийлэл (hedging).\nАкадемик, болгоомжтой сонсогдох: It appears that… This may suggest…\nТүгээмэл алдаа: Everyone knows that money brings happiness. → It could be argued that money contributes to happiness.. Туйлын дүгнэлтээс зайлсхий.",
+        "new": "may, perhaps гэх мэт үгсийг та мэднэ. Энэ хичээлээр нотолгоо тань хэр хүчтэй дүгнэлт даахыг тооцож, яг тэр хэмжээнд нь хэлж сурна. Дүгнэлтээ зөөлрүүлэхдээ байр сууриа нуухгүй байх дадлага хийнэ."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "rule",
+    "type": "rule",
+    "heading": "Why hedge?",
+    "changes": {
+      "body_en": {
+        "old": "Academic writers avoid absolute claims. Compare: 'Social media causes depression' vs 'Social media may contribute to depression'.",
+        "new": "A study finds that teenagers who sleep less get lower marks. Three students write about it:\n\nLack of sleep ruins teenagers' results.\nLack of sleep may affect teenagers' results.\nTeenagers who sleep less tend to get lower marks.\n\nThe first claims a cause that the study hasn't shown. The second says a cause is possible. The third reports only what was measured.\n\nHedging means choosing between these on purpose, so that your reader knows how far the evidence goes."
+      },
+      "body_mn": {
+        "old": "Академик бичвэрт туйлын дүгнэлтээс зайлсхийнэ.",
+        "new": "Бага унтдаг өсвөр насныхан дүн муутай байдгийг судалгаа харуулжээ. Эхний өгүүлбэр судалгаагаар тогтоогоогүй шалтгааныг баталж байна. Хоёр дахь нь ийм шалтгаан байж болохыг хэлж байна. Гурав дахь нь зөвхөн хэмжсэн зүйлээ мэдээлж байна. Hedging гэдэг нь эдгээрээс зориуд сонгож, нотолгоо хаана хүртэл хүрч байгааг уншигчид мэдүүлэх явдал юм."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "rule",
+    "type": "rule",
+    "heading": "Tools",
+    "changes": {
+      "body_en": {
+        "old": "Modal verbs (may, might, could), verbs (seem, appear, tend, suggest), adverbs (possibly, arguably, largely), phrases (to some extent, it is likely that).",
+        "new": "Start with the reason you are being careful, then pick the word.\n\nYou aren't sure it is true: may, might, could, it is possible that\nYou are interpreting a result: suggest, indicate, seem, appear\nIt is usually true, but not always: tend to, often, in many cases\nIt is your judgement, and others may disagree: arguably, it could be argued that\nIt is only part of the answer: to some extent, partly\n\nCompare 'Prices may rise' with 'Prices tend to rise in winter'. Both are careful. The first is about something that might happen; the second describes a pattern."
+      },
+      "body_mn": {
+        "old": "Модаль үйл үг, seem/appear/tend, possibly/arguably, to some extent, it is likely that.",
+        "new": "Эхлээд яагаад болгоомжилж байгаагаа тодруулаад дараа нь үгээ сонго. Үнэн эсэхэд эргэлзэж байвал may, might, could. Үр дүнг тайлбарлаж байвал suggest, indicate, seem, appear. Ихэвчлэн үнэн ч үргэлж биш бол tend to, often. Өөрийн дүгнэлт бол arguably, it could be argued that. Зөвхөн нэг хэсэг нь бол to some extent, partly."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "rule",
+    "type": "rule",
+    "heading": "Don't overdo it",
+    "changes": {
+      "body_en": {
+        "old": "Too much hedging sounds weak. Hedge claims that need it; state facts directly.",
+        "new": "'It could perhaps be argued that this may possibly suggest a link.' By the end, the writer has said nothing. One hedge for each claim is usually enough.\n\nFacts don't need one at all. If your survey had 30 participants, write 'The survey had 30 participants', not 'The survey appears to have had about 30 participants'."
+      },
+      "body_mn": {
+        "old": "Хэт их хэрэглэвэл сул сонсогдоно.",
+        "new": "Нэг өгүүлбэрт олон hedge давхарлавал юу ч хэлээгүйтэй адил болно. Нэг дүгнэлтэд ихэвчлэн нэг нь хангалттай. Баримтад огт хэрэггүй: судалгаанд 30 хүн оролцсон бол шууд тэгж бич."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "rule",
+    "type": "example",
+    "heading": "Examples",
+    "changes": {
+      "data": {
+        "old": {
+          "items": [
+            {
+              "en": "The results suggest that sleep affects memory.",
+              "mn": "Үр дүн нойр санах ойд нөлөөлдөг болохыг харуулж байна."
+            },
+            {
+              "en": "Young people tend to prefer online shopping.",
+              "mn": "Залуучууд онлайн худалдааг илүүд үзэх хандлагатай."
+            },
+            {
+              "en": "This is arguably the most important factor.",
+              "mn": "Энэ бол хамгийн чухал хүчин зүйл гэж үзэж болно."
+            },
+            {
+              "en": "To some extent, I agree with this view.",
+              "mn": "Тодорхой хэмжээгээр энэ үзэлтэй санал нийлж байна."
+            }
+          ]
+        },
+        "new": {
+          "items": [
+            {
+              "en": "The results suggest that sleep affects memory, but the sample was small.",
+              "mn": "Үр дүн нойр санах ойд нөлөөлдөг болохыг харуулж байгаа ч түүвэр нь бага байсан."
+            },
+            {
+              "en": "Young people tend to prefer online shopping, especially for clothes.",
+              "mn": "Залуучууд, ялангуяа хувцасны хувьд, онлайн худалдааг илүүд үзэх хандлагатай."
+            },
+            {
+              "en": "This is arguably the most important chapter in the book.",
+              "mn": "Энэ бол номын хамгийн чухал бүлэг гэж хэлж болох юм."
+            },
+            {
+              "en": "To some extent, I agree with this view, but it ignores people in small towns.",
+              "mn": "Би энэ үзэлтэй тодорхой хэмжээгээр санал нийлж байгаа ч жижиг хотын хүмүүсийг орхигдуулсан байна."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "rule",
+    "type": "common_mistake",
+    "heading": "Common mistakes",
+    "changes": {
+      "data": {
+        "old": {
+          "items": [
+            {
+              "right": "It could be argued that money contributes to happiness.",
+              "wrong": "Everyone knows that money brings happiness.",
+              "why_en": "Avoid absolute claims.",
+              "why_mn": "Туйлын дүгнэлтээс зайлсхий."
+            },
+            {
+              "right": "It seems to be true.",
+              "wrong": "It seems to be possibly maybe true.",
+              "why_en": "Don't stack hedges.",
+              "why_mn": "Олон hedge давхарлахгүй."
+            },
+            {
+              "right": "This suggests that…",
+              "wrong": "This proves that…",
+              "why_en": "Data rarely 'proves'.",
+              "why_mn": "Өгөгдөл ховор 'нотолдог'."
+            }
+          ]
+        },
+        "new": {
+          "items": [
+            {
+              "wrong": "Everyone knows that money brings happiness.",
+              "right": "It could be argued that money contributes to happiness.",
+              "why_en": "One reader who disagrees is enough to prove 'everyone knows' wrong. 'It could be argued' asks the reader to judge your reasons instead.",
+              "why_mn": "Санал нийлэхгүй ганц уншигч байхад л 'everyone knows' буруу болно. 'It could be argued' нь шалтгааныг тань дүгнэхийг уншигчид үлдээдэг."
+            },
+            {
+              "wrong": "It seems to be possibly maybe true.",
+              "right": "It seems to be true.",
+              "why_en": "Seems already shows your doubt. Possibly and maybe only repeat it.",
+              "why_mn": "seems дангаараа эргэлзээг илэрхийлнэ. possibly, maybe нь түүнийг л давтаж байна."
+            },
+            {
+              "wrong": "This proves that…",
+              "right": "This suggests that…",
+              "why_en": "A single study rarely proves anything. Suggests reports the finding without promising more.",
+              "why_mn": "Ганц судалгаа юмыг баталдаг нь ховор. suggests нь үр дүнг хэтрүүлэлгүй мэдээлнэ."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "rule",
+    "type": "tip",
+    "heading": null,
+    "changes": {
+      "body_en": {
+        "old": "In IELTS Writing Task 2, hedging shows a 'range of structures' and a balanced position.",
+        "new": "In IELTS Writing Task 2, hedge a claim when it makes the claim easier to defend. 'Many parents find this difficult' is stronger than 'All parents find this impossible', because one exception won't destroy it. Your own opinion should still be easy to find."
+      },
+      "body_mn": {
+        "old": "IELTS Writing Task 2-т тэнцвэртэй байр суурь харуулна.",
+        "new": "IELTS Writing Task 2-т дүгнэлтээ хамгаалахад амар болгохын тулд hedge хэрэглэ. 'Many parents find this difficult' нь 'All parents find this impossible'-ээс хүчтэй, учир нь ганц үл хамаарах тохиолдол түүнийг унагахгүй. Харин өөрийн байр суурь тодорхой хэвээр байх ёстой."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "use-it",
+    "type": "task_prompt",
+    "heading": "Your task",
+    "changes": {
+      "body_en": {
+        "old": "Write an IELTS-style paragraph on 'Does social media harm young people?' using at least five hedging devices.",
+        "new": "Someone in a parents' group writes: 'Social media is destroying our children.' Write a one-paragraph reply of at least 120 words. You can agree or disagree, but imagine another parent asking after every sentence: 'How do you know?' Claim only what you could defend."
+      },
+      "body_mn": {
+        "old": "'Сошиал медиа залуучуудад хор хөнөөлтэй юу?' сэдвээр 5-аас доошгүй hedging хэрэгсэлтэй IELTS маягийн догол мөр бичнэ үү.",
+        "new": "Эцэг эхчүүдийн бүлэгт нэг хүн 'Social media is destroying our children' гэж бичжээ. Дор хаяж 120 үгтэй нэг догол мөр хариу бич. Санал нийлж ч болно, эсэргүүцэж ч болно. Өгүүлбэр бүрийн дараа өөр нэг эцэг эх 'How do you know?' гэж асууна гэж төсөөлөөд, хамгаалж чадах зүйлээ л хэл."
+      }
+    }
+  },
+  {
+    "kind": "block",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "type": "tip",
+    "heading": "Independent practice and review",
+    "changes": {
+      "body_en": {
+        "old": "Do the check below without looking back at the explanation. Then read the feedback: for every wrong answer, say why it is wrong and write the corrected sentence. Finish with “Find and fix” and one new sentence of your own.",
+        "new": "Try the check from memory. When you miss one, decide what went wrong: was the claim too strong, was there one hedge too many, or was it only the grammar? Then rewrite the sentence. Finish by softening one claim you have heard this week."
+      },
+      "body_mn": {
+        "old": "Доорх шалгалтыг тайлбар харахгүйгээр хий. Буруу хариулт бүрийн шалтгааныг тайлбарлаж, зөв өгүүлбэрийг бич. Дараа нь «Find and fix» хэсгийг гүйцэтгэ.",
+        "new": "Шалгалтыг санаж байгаагаараа хий. Алдвал шалтгааныг нь тодорхойл: дүгнэлт хэт хүчтэй байсан уу, hedge илүүдсэн үү, эсвэл дүрмийн алдаа юу? Дараа нь өгүүлбэрээ дахин бич. Төгсгөлд нь энэ долоо хоногт сонссон нэг дүгнэлтийг зөөлрүүлж үз."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Correct the mistakes",
+    "changes": {
+      "instructions_en": {
+        "old": "Rewrite the sentence correctly.",
+        "new": "Each claim is stronger than the evidence allows. Rewrite it using the words in brackets."
+      },
+      "instructions_mn": {
+        "old": "Алдаатай өгүүлбэрийг зөв болгож бичнэ үү.",
+        "new": "Дүгнэлт бүр нотолгооноосоо хүчтэй байна. Хаалтан доторх үгийг ашиглан дахин бич."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "use-it",
+    "exercise": "Write",
+    "changes": {
+      "instructions_en": {
+        "old": "Write an IELTS-style paragraph on 'Does social media harm young people?' using at least five hedging devices.",
+        "new": "When you finish, underline your hedges. If you can remove one without changing the meaning, remove it."
+      },
+      "instructions_mn": {
+        "old": "'Сошиал медиа залуучуудад хор хөнөөлтэй юу?' сэдвээр 5-аас доошгүй hedging хэрэгсэлтэй IELTS маягийн догол мөр бичнэ үү.",
+        "new": "Бичиж дуусаад hedge бүрийнхээ доогуур зур. Утгыг өөрчлөхгүйгээр хасаж болох нь байвал хас."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "use-it",
+    "exercise": "Speak",
+    "changes": {
+      "instructions_en": {
+        "old": "Answer out loud for 30–60 seconds. Use the new grammar.",
+        "new": "Answer out loud for 30–60 seconds. Be clear about which parts you are sure of and which you are not."
+      },
+      "instructions_mn": {
+        "old": "30–60 секунд чангаар хариулна уу. Шинэ дүрмээ ашиглаарай.",
+        "new": "30–60 секунд чангаар хариул. Алинд нь итгэлтэй, алинд нь эргэлзэж байгаагаа тодорхой хэл."
+      }
+    }
+  },
+  {
+    "kind": "exercise",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Find and fix",
+    "changes": {
+      "instructions_en": {
+        "old": "Each sentence has one mistake. Rewrite it correctly.",
+        "new": "Each sentence claims too much or hedges too much. Rewrite it using the words in brackets."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "rule",
+    "exercise": "Quick check",
+    "prompt": "Which sounds more academic?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "One example of another cause, such as coal smoke, proves the first claim wrong. The second is still a clear claim, but you can defend it."
+      },
+      "prompt": {
+        "old": "Which sounds more academic?",
+        "new": "Which claim could you defend in an essay?"
+      },
+      "options": {
+        "old": [
+          {
+            "key": "a",
+            "text": "Cars cause pollution."
+          },
+          {
+            "key": "b",
+            "text": "Cars are likely to be a major cause of pollution."
+          }
+        ],
+        "new": [
+          {
+            "key": "a",
+            "text": "Cars are the only cause of air pollution."
+          },
+          {
+            "key": "b",
+            "text": "Cars are likely to be a major cause of air pollution."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "rule",
+    "exercise": "Quick check",
+    "prompt": "The data ___ that prices will rise.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Data can point towards the future but can't prove it, so use suggests. People know things; data doesn't."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Multiple choice",
+    "prompt": "Older people ___ to watch more TV.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Tend to describes a pattern that has exceptions. Seem would need to be here, and tend is already a verb, so it can't follow are."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Multiple choice",
+    "prompt": "It ___ that the plan has failed.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "After it, use the third-person verb: it appears that. It is a careful way to report what the evidence looks like."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Multiple choice",
+    "prompt": "___, technology has made life easier.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Arguably tells the reader that this is a judgement and that you are ready to give reasons. Absolute is an adjective, so it can't stand here."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Multiple choice",
+    "prompt": "Which is a hedging phrase?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "To some extent limits the claim. The other two do the opposite: they close the discussion."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Complete the sentences",
+    "prompt": "This ___ (may) be due to cultural differences.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "May doesn't change its form, and the verb after it stays in the base form: may be."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Complete the sentences",
+    "prompt": "It ___ that more research is needed. (seem)",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "The subject is it, so add -s: it seems that."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Complete the sentences",
+    "prompt": "Students ___ to study more before exams. (tend)",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Students is plural, so there is no -s: students tend to. You are describing a habit, not a rule."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Complete the sentences",
+    "prompt": "To ___ extent, the policy was successful.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "The fixed phrase is to some extent. It says the policy worked in part and leaves you space to say where it didn't."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Correct the mistakes",
+    "prompt": "This research proves that coffee is healthy.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Proves becomes suggests, because this is one piece of research. Is becomes may be, because health effects differ from person to person."
+      },
+      "prompt": {
+        "old": "This research proves that coffee is healthy.",
+        "new": "This research proves that coffee is healthy. (suggests / may)"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Correct the mistakes",
+    "prompt": "All young people are addicted to phones.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "All can be disproved by one person, so use many. Tend to be adds that this is a pattern, not a diagnosis."
+      },
+      "prompt": {
+        "old": "All young people are addicted to phones.",
+        "new": "All young people are addicted to phones. (many / tend to be)"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "practice",
+    "exercise": "Rewrite the sentences",
+    "prompt": "Hedge: Video games make children violent. → Video games ___",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "May turns a certain effect into a possible one, and some shows that not every child is affected."
+      },
+      "prompt": {
+        "old": "Hedge: Video games make children violent. → Video games ___",
+        "new": "Soften this claim with 'may' and 'some': Video games make children violent. → Video games ___"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "use-it",
+    "exercise": "Write",
+    "prompt": "Write an IELTS-style paragraph on 'Does social media harm young people?' using at least five hedging devices.",
+    "changes": {
+      "prompt": {
+        "old": "Write an IELTS-style paragraph on 'Does social media harm young people?' using at least five hedging devices.",
+        "new": "Reply in one paragraph: Does social media harm young people? Claim only what you could defend."
+      },
+      "prompt_mn": {
+        "old": "'Сошиал медиа залуучуудад хор хөнөөлтэй юу?' сэдвээр 5-аас доошгүй hedging хэрэгсэлтэй IELTS маягийн догол мөр бичнэ үү.",
+        "new": "Нэг догол мөрөөр хариул: сошиал медиа залуучуудад хор хөнөөлтэй юу? Хамгаалж чадах зүйлээ л хэл."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "use-it",
+    "exercise": "Speak",
+    "prompt": "Do you think artificial intelligence will replace teachers? Give a balanced answer.",
+    "changes": {
+      "prompt": {
+        "old": "Do you think artificial intelligence will replace teachers? Give a balanced answer.",
+        "new": "Will artificial intelligence replace teachers? Say which parts of the job might change, and how sure you are about each one."
+      },
+      "prompt_mn": {
+        "old": "Хиймэл оюун ухаан багш нарыг орлох уу? Тэнцвэртэй хариулна уу.",
+        "new": "Хиймэл оюун ухаан багш нарыг орлох уу? Ажлын аль хэсэг өөрчлөгдөж болох, тус бүрд нь хэр итгэлтэй байгаагаа хэл."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "use-it",
+    "exercise": "Speak",
+    "prompt": "Why might some people prefer living in the countryside?",
+    "changes": {
+      "prompt": {
+        "old": "Why might some people prefer living in the countryside?",
+        "new": "A friend is leaving the city for a village, and the family thinks it is a mistake. Explain why it might make sense for some people."
+      },
+      "prompt_mn": {
+        "old": "Зарим хүмүүс яагаад хөдөө амьдрахыг илүүд үздэг байж болох вэ?",
+        "new": "Найз тань хотоос хөдөө нүүх гэж байгаад гэр бүл нь буруу шийдвэр гэж үзэж байна. Энэ нь зарим хүнд яагаад зөв байж болохыг тайлбарла."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "speaking-practice",
+    "exercise": "Speak",
+    "prompt": "Give a cautious opinion on a controversial topic: 'It seems that..., it could be argued that..., to some extent...'",
+    "changes": {
+      "prompt": {
+        "old": "Give a cautious opinion on a controversial topic: 'It seems that..., it could be argued that..., to some extent...'",
+        "new": "Choose a topic your family or friends argue about. Give your view in a way that keeps the conversation going. You could use 'It seems to me that…', 'It could be argued that…' or 'To some extent…'."
+      },
+      "prompt_mn": {
+        "old": "Маргаантай сэдвээр болгоомжтой үзэл бодол хэл: 'It seems that..., it could be argued that..., to some extent...'",
+        "new": "Гэр бүл, найзуудын чинь маргадаг нэг сэдвийг сонго. Яриаг таслахгүйгээр байр сууриа хэл. 'It seems to me that…', 'It could be argued that…', 'To some extent…' хэрэглэж болно."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "speaking-practice",
+    "exercise": "Speak",
+    "prompt": "Disagree politely with a colleague, softening your words: 'I'm not sure I entirely agree, perhaps we might consider...'",
+    "changes": {
+      "prompt": {
+        "old": "Disagree politely with a colleague, softening your words: 'I'm not sure I entirely agree, perhaps we might consider...'",
+        "new": "A colleague wants to cancel a project you believe in. Disagree without starting a fight. You could begin with 'I'm not sure I entirely agree…' and suggest something with 'Perhaps we might consider…'."
+      },
+      "prompt_mn": {
+        "old": "Хамтран ажиллагчтайгаа эелдгээр үл зөвшөөр, үгээ зөөлрүүлж: 'I'm not sure I entirely agree, perhaps we might consider...'",
+        "new": "Хамтран ажиллагч тань таны итгэдэг төслийг зогсоохыг хүсэж байна. Маргаан үүсгэлгүйгээр эсэргүүцээрэй. 'I'm not sure I entirely agree…' гэж эхлээд 'Perhaps we might consider…' гэж санал дэвшүүлж болно."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "speaking-practice",
+    "exercise": "Speak",
+    "prompt": "Present a research finding without overclaiming: 'The results suggest, tend to, appear to...'",
+    "changes": {
+      "prompt": {
+        "old": "Present a research finding without overclaiming: 'The results suggest, tend to, appear to...'",
+        "new": "You asked 30 classmates about sleep and marks. The ones who slept more did better. Report this in three or four sentences, without claiming more than 30 people can show."
+      },
+      "prompt_mn": {
+        "old": "Судалгааны дүнг хэтрүүлэлгүй танилцуул: 'The results suggest, tend to, appear to...'",
+        "new": "Та 30 ангийнхнаасаа нойр, дүнгийн талаар асуухад илүү унтдаг нь илүү сайн дүнтэй байжээ. 30 хүний хариултаас хэтрүүлэлгүйгээр үүнийг 3–4 өгүүлбэрээр танилцуул."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "read-it",
+    "exercise": "An expert's cautious view",
+    "prompt": "What does Dr Chris say about the climate?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "He says 'it would appear that the climate is changing faster than we thought'. The option keeps his hedge: it appears."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "read-it",
+    "exercise": "An expert's cautious view",
+    "prompt": "Why is he careful with claims?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Look at his answer to the critics: 'honesty about uncertainty builds trust'. Nothing in the text suggests fear or money."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "read-it",
+    "exercise": "An expert's cautious view",
+    "prompt": "He thinks the evidence is complete.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "False. He says 'the evidence is still limited' and wants twenty more years of it."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "read-it",
+    "exercise": "An expert's cautious view",
+    "prompt": "What do critics say?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "'He is too cautious, they say.' Too bold would be the opposite complaint."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "read-it",
+    "exercise": "An expert's cautious view",
+    "prompt": "'This may ___ that coastal cities are at risk,' he says.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "After may, use the base form: suggest. He is reading a result, not announcing a fact."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "read-it",
+    "exercise": "An expert's cautious view",
+    "prompt": "Dr Chris has written a book on climate.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Not Given. We hear about his records and his interviews, but the text never mentions a book."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "read-it",
+    "exercise": "An expert's cautious view",
+    "prompt": "Both scientists agree that more measuring stations are needed.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "True. The last sentence says there are too few stations 'and both of them want more'."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Unit check",
+    "prompt": "Which is the most cautious claim?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Possible leaves the question open. Certain and everyone agrees both close it."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Unit check",
+    "prompt": "Prices ___ to rise in winter.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Prices is plural, so use tend. Tend to is already about habits, so we don't use it in the continuous."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Unit check",
+    "prompt": "The figures ___ a link between diet and health.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Figures can indicate a link, which means they point to it. Proving it would need much stronger evidence."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Unit check",
+    "prompt": "It ___ be argued that cities are safer.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "The phrase is it could be argued that. After could, use be without to."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Unit check",
+    "prompt": "This is ___ the best solution. (arguably)",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Arguably goes before the part you are judging: arguably the best. It tells the reader you have reasons, not proof."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Unit check",
+    "prompt": "The results ___ to support the theory. (appear)",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Results is plural, so use appear: the results appear to support the theory."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Unit check",
+    "prompt": "Science has proved that this diet works for everyone.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Two words claim too much here: proved and everyone. Start with Research suggests, then use may and many people."
+      },
+      "prompt": {
+        "old": "Science has proved that this diet works for everyone.",
+        "new": "Science has proved that this diet works for everyone. (Rewrite: Research suggests that… / may / for many people)"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Unit check",
+    "prompt": "Which is too absolute for academic writing?",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Always is wrong as soon as there is one exception. Often still makes a clear point."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Find and fix",
+    "prompt": "Everyone knows that money brings happiness.",
+    "changes": {
+      "explanation_en": {
+        "old": "Avoid absolute claims.",
+        "new": "One reader who disagrees is enough to prove 'everyone knows' wrong. 'It could be argued' asks the reader to judge your reasons instead."
+      },
+      "prompt": {
+        "old": "Everyone knows that money brings happiness.",
+        "new": "Everyone knows that money brings happiness. (It could be argued that… / contributes to)"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Find and fix",
+    "prompt": "It seems to be possibly maybe true.",
+    "changes": {
+      "explanation_en": {
+        "old": "Don't stack hedges.",
+        "new": "Seems already shows your doubt. Possibly and maybe only repeat it."
+      },
+      "prompt": {
+        "old": "It seems to be possibly maybe true.",
+        "new": "It seems to be possibly maybe true. (keep only 'seems')"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "general-c1",
+    "unit": "c1-hedging",
+    "lesson": "unit-check",
+    "exercise": "Find and fix",
+    "prompt": "This proves that…",
+    "changes": {
+      "explanation_en": {
+        "old": "Data rarely 'proves'.",
+        "new": "A single study rarely proves anything. Suggests reports the finding without promising more."
+      },
+      "prompt": {
+        "old": "This proves that…",
+        "new": "This proves that… (suggest)"
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "ielts-academic",
+    "unit": "ielts-reading",
+    "lesson": "tfng",
+    "exercise": "The Gobi bear",
+    "prompt": "The Gobi bear lives only in desert areas.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "True. The passage says the bear 'lives entirely in desert habitat'. Entirely and only mean the same thing here."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "ielts-academic",
+    "unit": "ielts-reading",
+    "lesson": "tfng",
+    "exercise": "The Gobi bear",
+    "prompt": "The Gobi bear eats mainly meat.",
+    "changes": {
+      "explanation_en": {
+        "old": "It survives on roots and berries, occasionally rodents.",
+        "new": "False. It survives on 'roots, berries and occasionally small rodents'. The word occasionally tells you that meat is the exception, so mainly can't be right."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "ielts-academic",
+    "unit": "ielts-reading",
+    "lesson": "tfng",
+    "exercise": "The Gobi bear",
+    "prompt": "The population is fewer than fifty.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "True. Scientists estimate that 'fewer than fifty individuals remain'. This one is close to the original wording, which does happen, so don't look for a trick."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "ielts-academic",
+    "unit": "ielts-reading",
+    "lesson": "tfng",
+    "exercise": "The Gobi bear",
+    "prompt": "Supplementary feeding began in the 1990s.",
+    "changes": {
+      "explanation_en": {
+        "old": "It began in 1985.",
+        "new": "False. Rangers have provided food 'since 1985', so it can't have begun in the 1990s. The other date in the passage, the 2010s, belongs to the genetic studies."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "ielts-academic",
+    "unit": "ielts-reading",
+    "lesson": "tfng",
+    "exercise": "The Gobi bear",
+    "prompt": "A captive breeding programme has already started.",
+    "changes": {
+      "explanation_en": {
+        "old": "It has been proposed but remains controversial.",
+        "new": "False. The programme has only been 'proposed', and it 'remains controversial'. People are still arguing about whether to start it."
+      }
+    }
+  },
+  {
+    "kind": "question",
+    "course": "ielts-academic",
+    "unit": "ielts-reading",
+    "lesson": "tfng",
+    "exercise": "The Gobi bear",
+    "prompt": "Tourists are not allowed to visit the protected area.",
+    "changes": {
+      "explanation_en": {
+        "old": "",
+        "new": "Not Given. The name 'Strictly Protected Area' may make you think visitors are banned, but the passage never mentions tourists. That idea comes from you, not from the text."
+      }
+    }
+  }
+]
