@@ -3,19 +3,22 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ExerciseSummary } from "@/components/lesson/ExerciseSummary";
+import { TextNotes } from "@/components/TextNotes";
 import { ErrorNote, ProgressBar, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
+import type { Bilingual, TextNote } from "@/lib/types";
 
-type QR = { n: number; part: number; type: string; prompt: string; your_answer: string | null; correct_answer: string | null; is_correct: boolean; explanation: string | null; explanation_mn: string | null };
-type Task = { title: string; prompt: string; part?: number; text: string; words: number; min_words: number; band: number; bands: Record<string, number>; flags: string[]; tips: { en: string; mn: string }[]; model_answer?: string | null;
+type QR = { n: number; part: number; type: string; prompt: string; your_answer: string | null; correct_answer: string | null; is_correct: boolean; explanation: string | null; explanation_mn: string | null; diagnosis?: Bilingual | null };
+type Task = { title: string; prompt: string; part?: number; text: string; words: number; min_words: number; band: number; bands: Record<string, number>; flags: string[]; tips: { en: string; mn: string }[]; notes?: TextNote[]; model_answer?: string | null;
   structure?: { checks: { key: string; ok: boolean; en: string; mn: string }[]; ok: number; total: number; profile_en: string; profile_mn: string };
   data?: { coverage: number; covered: { en: string; mn: string }[]; missed: { en: string; mn: string }[]; wrong_numbers: string[]; overview: boolean } };
 type Attempt = {
   id: string; band: number; seconds_used: number | null; test: { slug: string; skill: string; title: string; title_mn: string | null };
   result: { skill: string; raw?: number; total?: number; percent?: number; parts?: { title: string; correct: number; total: number }[];
-    types?: { type: string; label: string; label_mn: string | null; correct: number; total: number }[]; questions?: QR[]; tasks?: Task[] };
+    types?: { type: string; label: string; label_mn: string | null; correct: number; total: number; advice?: string | null }[]; questions?: QR[]; focus?: Bilingual | null; tasks?: Task[] };
 };
 
 const CRIT: Record<string, { en: string; mn: string }> = {
@@ -71,7 +74,9 @@ export default function ResultPage() {
             </div>
           </section>
           {weakest && <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            {mn ? `Хамгийн их алдсан төрөл: ${weakest.label_mn || weakest.label} (${weakest.correct}/${weakest.total}). Энэ төрлийн дасгалыг давтаарай.` : `Weakest question type: ${weakest.label} (${weakest.correct}/${weakest.total}). Practise this type next.`}</p>}
+            {mn ? `Хамгийн их алдсан төрөл: ${weakest.label_mn || weakest.label} (${weakest.correct}/${weakest.total}). Энэ төрлийн дасгалыг давтаарай.` : `Weakest question type: ${weakest.label} (${weakest.correct}/${weakest.total}). ${weakest.advice ?? "Practise this type next."}`}</p>}
+
+          <ExerciseSummary focus={r.focus} />
 
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -90,6 +95,7 @@ export default function ResultPage() {
                 <p className="font-medium"><span className="mr-2">{q.is_correct ? "✓" : "✗"}</span>{q.n}. {q.prompt}</p>
                 <p className="mt-1 text-sm">{mn ? "Таны хариулт" : "Your answer"}: <b>{q.your_answer ?? (mn ? "(хариулаагүй)" : "(no answer)")}</b></p>
                 {!q.is_correct && <p className="text-sm">{mn ? "Зөв хариулт" : "Correct answer"}: <b className="text-sage-700">{q.correct_answer}</b></p>}
+                {!q.is_correct && q.your_answer && q.diagnosis && <p className="mt-1 text-sm font-medium text-navy-900">{(mn && q.diagnosis.mn) || q.diagnosis.en}</p>}
                 {((mn && q.explanation_mn) || q.explanation) && <p className="mt-1 text-sm text-slate-600">{(mn && q.explanation_mn) || q.explanation}</p>}
               </div>
             ))}
@@ -109,6 +115,7 @@ export default function ResultPage() {
             ))}
           </div>
           {t.tips.length > 0 && <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">{t.tips.map((x, j) => <li key={j}>{mn ? x.mn : x.en}</li>)}</ul>}
+          {t.notes && t.notes.length > 0 && <TextNotes notes={t.notes} />}
           {t.data && (
             <div className="rounded-xl border border-slate-200 p-3 text-sm">
               <p className="font-medium text-navy-900">{mn ? "Зургийн өгөгдлийг зөв дүрсэлсэн эсэх" : "Did you report the figure correctly?"} ({Math.round(t.data.coverage * 100)}%)</p>

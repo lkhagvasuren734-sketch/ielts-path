@@ -3,6 +3,7 @@ import uuid
 from decimal import Decimal
 
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import AppError, not_found
@@ -12,13 +13,15 @@ from app.models import (
 from app.models.enums import AIFeedbackTarget, FeedbackStatus, ProgressStatus, QuestionType, Track
 from app.schemas.practice import ExerciseSubmitIn
 from app.services.levels import is_level_exam, promote_after_exam
-from app.services import ai_feedback, answer_feedback, curriculum, grading, level_exam, mn_policy
+from app.services import ai_feedback, answer_diagnosis, answer_feedback, curriculum, grading, level_exam, mn_policy, text_notes
 from app.services.access import utcnow
 from app.services.activity import record_activity
 from app.services.writing_rubric import score_writing
 
 from app.services.learning_engine import on_exercise_graded
 
+# "Write to a friend about your last holiday. What went wrong?" has too few topic words to call an answer off topic. Exams keep the stricter rule.
+LESSON_TOPIC_WORDS = 6
 HOOKS: list = [on_exercise_graded]  # post-submission hooks (adaptive engine)
 
 
@@ -36,6 +39,8 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
     fb_cache: dict = {}
     ai_jobs: list[ai_feedback.Job] = []
     seen: set[uuid.UUID] = set()
+    exam, english_only = is_level_exam(lesson), mn_policy.hides_mn(lesson.module.course)
+    missed_before = set() if exam else _missed_before(db, user, questions)
     for a in data.answers:
         q = questions.get(a.question_id)
         if q is None or a.question_id in seen:
@@ -50,19 +55,21 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
             objective_total += 1
             correct += int(is_correct)
             item.update(correct_answer=grading.display_answer(q), explanation_en=q.explanation_en,
-                        explanation_mn=None if mn_policy.hides_mn(lesson.module.course) else q.explanation_mn)
+                        explanation_mn=None if english_only else q.explanation_mn)
             if q.options and a.key:
                 item["your_answer"] = next((o["text"] for o in q.options if o["key"] == a.key), a.key)
-            if not is_correct and not is_level_exam(lesson):
+            if not is_correct and not exam:
                 item["feedback"] = answer_feedback.build(db, q, lesson, item["your_answer"], item["correct_answer"], fb_cache)
-                if mn_policy.hides_mn(lesson.module.course):  # else a general Mongolian hint hides the English explanation of this answer
+                if english_only:  # else a general Mongolian hint hides the English explanation of this answer
                     item["feedback"] = mn_policy.scrub(item["feedback"])
         elif q.question_type == QuestionType.open_writing:
             text = (a.text or "").strip()
             words = len(text.split())
             if words == 0:
                 raise AppError("empty_writing", "Please write your answer first", 422, "Эхлээд хариултаа бичнэ үү")
-            rub = score_writing(text, q.min_words, prompt=q.prompt)
+            rub = score_writing(text, q.min_words, prompt=q.prompt, min_topic_words=3 if exam else LESSON_TOPIC_WORDS)
+            rub["notes"] = text_notes.notes(text, prompt=q.prompt, min_words=q.min_words,
+                                            earlier=_earlier_notes(db, user, AIFeedbackTarget.writing_submission))
             ws = WritingSubmission(user_id=user.id, lesson_id=lesson.id, question_id=q.id, task_type=_writing_task_type(lesson, q),
                                    prompt=q.prompt, text=text, word_count=words, feedback_status=FeedbackStatus.ready,
                                    score=Decimal(str(rub["score"])))
@@ -80,6 +87,10 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
                                  feedback_status=FeedbackStatus.pending)
             db.add(sa)
             db.flush()
+            if own := text_notes.notes(sa.transcript, prompt=q.prompt, min_words=q.min_words, speaking=True, duration=sa.duration_seconds,
+                                       earlier=_earlier_notes(db, user, AIFeedbackTarget.speaking_attempt)):
+                db.add(AIFeedback(user_id=user.id, target_type=AIFeedbackTarget.speaking_attempt, target_id=sa.id,
+                                  status=FeedbackStatus.ready, provider="rubric", feedback={"notes": own, "method": "transcript_notes"}))
             if job := ai_feedback.queue_speaking(db, user, sa):
                 ai_jobs.append(job)
             item.update(submission_id=sa.id, feedback_status=sa.feedback_status.value)
@@ -100,6 +111,11 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
     if level_exam.is_form_b(lesson):
         level_exam.record_form_b(db, user, lesson)
     db.commit()
+    wrong = [r for r in results if r["is_correct"] is False]
+    focus = None if exam else answer_diagnosis.focus([((r.get("feedback") or {}).get("diagnosis") or {}).get("kind") for r in wrong])
+    improved = answer_diagnosis.improvement(len(missed_before), sum(1 for r in results if r["is_correct"] and r["question_id"] in missed_before))
+    if english_only:
+        focus, improved = mn_policy.scrub(focus), mn_policy.scrub(improved)
     return {
         "exercise_id": ex.id, "correct": correct, "total_objective": objective_total,
         "score": _pct(correct, objective_total), "results": results, "lesson_status": progress.status,
@@ -107,8 +123,22 @@ def submit_exercise(db: Session, user: User, exercise_id: uuid.UUID, data: Exerc
         "needs_extra_practice": progress.needs_extra_practice, "next_lesson_id": nav["next"],
         "level_up": (user.profile.current_level if completed_now and is_level_exam(lesson) and user.profile else None),
         "exam_result_id": exam_result.id if exam_result else None,
-        "ai_jobs": ai_jobs,
+        "ai_jobs": ai_jobs, "focus": focus, "improvement": improved,
     }
+
+
+def _missed_before(db: Session, user: User, question_ids) -> set[uuid.UUID]:
+    """Questions of this exercise whose latest answer so far was wrong."""
+    latest = db.execute(select(Answer.question_id, Answer.is_correct).where(Answer.user_id == user.id, Answer.question_id.in_(list(question_ids)))
+                        .ext(distinct_on(Answer.question_id)).order_by(Answer.question_id, Answer.created_at.desc()))
+    return {qid for qid, ok in latest if ok is False}
+
+
+def _earlier_notes(db: Session, user: User, kind: AIFeedbackTarget) -> list[dict]:
+    """The notes on the student's previous text, to see which mistakes come back."""
+    fb = db.scalar(select(AIFeedback.feedback).where(AIFeedback.user_id == user.id, AIFeedback.target_type == kind, AIFeedback.provider == "rubric")
+                   .order_by(AIFeedback.created_at.desc()).limit(1))
+    return (fb or {}).get("notes") or []
 
 
 def _is_ielts(lesson: Lesson) -> bool:

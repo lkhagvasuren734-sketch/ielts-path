@@ -1,6 +1,6 @@
 """Specific feedback for a wrong objective answer, built from the unit the question belongs to (no AI call, nothing generic pasted):
 
-  1. the student's mistake       what they answered, and the sentence completed with it
+  1. the student's mistake       what they answered, the sentence completed with it, and the exact difference (see answer_diagnosis)
   2. the correct answer
   3. a specific explanation      the question's own explanation when it has one; otherwise the unit rule that fits the question best
   4. a relevant example          the unit example sentence closest to the correct answer
@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Lesson, Module, Question
 from app.models.enums import ContentBlockType as B, QuestionType as Q
-from app.services import grading
+from app.services import answer_diagnosis, grading
 
 STOP = {"the", "a", "an", "to", "of", "and", "is", "are", "was", "were", "in", "on", "at", "for", "with", "it", "he", "she", "i", "you", "we", "they",
         "my", "your", "his", "her", "do", "does", "did", "be", "this", "that", "as", "or", "but", "not", "no", "yes", "by", "from", "will", "can"}
@@ -49,7 +49,8 @@ def _unit(db: Session, module: Module) -> dict:
 def _completed(q: Question, answer: str | None) -> str | None:
     """The question sentence with the answer put in the gap (gap-fill and multiple choice with a blank)."""
     if answer and re.search(r"_{2,}", q.prompt or ""):
-        return re.sub(r"_{2,}", lambda _: answer, q.prompt, count=1)
+        # "He ___ (study) all night": the cue in brackets is not part of the finished sentence.
+        return re.sub(r"_{2,}(?:\s*\([^)]*\))?", lambda _: answer, q.prompt, count=1)
     return None
 
 
@@ -86,16 +87,26 @@ def _rank_practice(pool, q, tokens):
     same_type = [p for p in eligible if p.question_type == q.question_type]
     return _best(same_type, tokens, lambda p: p.prompt)
 
+def _diagnosis(q: Question, given: str | None, correct: str | None, skill: str) -> dict | None:
+    if q.question_type in (Q.true_false_not_given, Q.yes_no_not_given):
+        return answer_diagnosis.diagnose_not_given(given, correct, skill == "listening")
+    if q.question_type in grading.OBJECTIVE_TEXT:
+        return answer_diagnosis.diagnose(given, (q.correct_answer or {}).get("accepted", []), q.prompt)
+    if q.question_type == Q.mcq and skill == "grammar":
+        return answer_diagnosis.diagnose(given, [correct or ""], q.prompt, typed=False)
+    return None
+
+
 def build(db: Session, q: Question, lesson: Lesson, given: str | None, correct: str | None, cache: dict) -> dict | None:
     if q.question_type not in grading.OBJECTIVE_KEYED | grading.OBJECTIVE_TEXT or lesson.module is None:
         return None
     module = lesson.module
     exercise_skill = getattr(q.exercise, "skill", lesson.skill)
     skill = getattr(exercise_skill, "value", exercise_skill)
+    diagnosis = _diagnosis(q, given, correct, skill)
     if skill in ("reading", "listening"):  # a comprehension question: point back to the text or recording instead of a grammar rule
         hint_en, hint_mn = _comprehension_hint(correct, skill)
-        return {"mistake_en": f"Your answer: “{given or '—'}”. Accepted answer: “{correct or '—'}”.",
-                "mistake_mn": f"Таны хариулт: «{given or '—'}». Зөв хариулт: «{correct or '—'}».",
+        return {"mistake_en": f"Your answer: “{given or '—'}”.", "mistake_mn": f"Таны хариулт: «{given or '—'}».", "diagnosis": diagnosis,
                 "explanation_en": q.explanation_en or hint_en,
                 "explanation_mn": q.explanation_mn or hint_mn,
                 "rule_heading": None, "example": None, "practice": None}
@@ -103,15 +114,13 @@ def build(db: Session, q: Question, lesson: Lesson, given: str | None, correct: 
     key = _tokens(correct or "") | _tokens(q.prompt)
     wrong_full = _completed(q, given)
     right_full = _completed(q, correct)
-    if q.question_type == Q.error_correction:
-        mistake_en = f"Your answer: “{given or '—'}”. The sentence to correct was: “{q.prompt}”."
-        mistake_mn = f"Таны хариулт: «{given or '—'}». Засах ёстой өгүүлбэр: «{q.prompt}»."
-    elif wrong_full:
-        mistake_en = f"You wrote “{given or '—'}”, which gives: “{wrong_full.rstrip('.')}.” This does not match the accepted answer."
-        mistake_mn = f"Та «{given or '—'}» гэж бичсэн: «{wrong_full.rstrip('.')}.» Хүлээн зөвшөөрөгдсөн хариулттай таарахгүй байна."
+    if wrong_full:
+        mistake_en = f"With your answer, the sentence says: “{wrong_full}”"
+        mistake_mn = f"Таны хариултаар өгүүлбэр ингэж гарна: «{wrong_full}»"
+    elif q.question_type in grading.OBJECTIVE_TEXT:
+        mistake_en, mistake_mn = f"You wrote: “{given or '—'}”", f"Таны бичсэн: «{given or '—'}»"
     else:
-        mistake_en = f"You chose “{given or '—'}”; the correct answer is “{correct}”."
-        mistake_mn = f"Та «{given or '—'}» гэж сонгосон; зөв хариулт «{correct}»."
+        mistake_en, mistake_mn = f"You chose “{given or '—'}”.", f"Та «{given or '—'}» гэж сонгосон."
     rule = _best(unit["rules"], key, lambda b: f"{b.heading or ''} {b.body_en}")
     parts = []
     if q.explanation_en:
@@ -121,9 +130,12 @@ def build(db: Session, q: Question, lesson: Lesson, given: str | None, correct: 
     explanation_en = " ".join(parts) or None
     explanation_mn = " ".join(p for p in (q.explanation_mn, _sentences(rule.body_mn) if rule is not None and rule.body_mn and not q.explanation_mn else None) if p) or None
     example = {"en": right_full, "mn": None} if right_full else _best(unit["examples"], key, lambda i: i.get("en", ""))
-    nxt = _rank_practice(unit["pool"], q, key)
+    used = unit.setdefault("used", set())  # a different practice question for each mistake in the exercise
+    nxt = _rank_practice([p for p in unit["pool"] if p.id not in used], q, key)
+    if nxt:
+        used.add(nxt.id)
     return {
-        "mistake_en": mistake_en, "mistake_mn": mistake_mn, "explanation_en": explanation_en, "explanation_mn": explanation_mn,
+        "mistake_en": mistake_en, "mistake_mn": mistake_mn, "diagnosis": diagnosis, "explanation_en": explanation_en, "explanation_mn": explanation_mn,
         "rule_heading": rule.heading if rule is not None and not q.explanation_en else None,
         "example": {"en": example["en"], "mn": example.get("mn")} if example else None,
         "practice": ({"question_id": str(nxt.id), "prompt": nxt.prompt, "question_type": nxt.question_type.value,

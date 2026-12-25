@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import type { TextNote } from "@/lib/types";
+import { TextNotes } from "./TextNotes";
 
 type Criterion = { name: string; band: number; comment_en: string; comment_mn: string };
 type Correction = { original: string; corrected: string; explanation_en: string; explanation_mn: string; kind?: "error" | "improvement" | "uncertain"; why_mn?: string; practice_en?: string };
@@ -11,7 +13,7 @@ export type AIFeedbackData = {
   strengths_en: string[]; strengths_mn: string[]; corrections: Correction[]; next_steps_en: string[]; next_steps_mn: string[];
   improved_version?: string; useful_phrases?: string[]; disclaimer_en: string; disclaimer_mn: string;
 };
-type Rubric = { score: number; criteria: Record<string, number>; linkers_used?: string[]; flags?: string[] };
+type Rubric = { score?: number; criteria?: Record<string, number>; notes?: TextNote[]; linkers_used?: string[]; flags?: string[] };
 
 export const RUBRIC_FLAGS: Record<string, [string, string]> = {
   off_topic: ["Your answer doesn't seem to address the task topic, so the score was lowered.", "Хариулт даалгаврын сэдэвтэй холбоо багатай байгаа тул оноог бууруулсан."],
@@ -152,8 +154,9 @@ export function FeedbackPanel({ kind, id, initial }: { kind: "writing" | "speaki
         </>
       ) : rubric ? (
         <>
+          {rubric.notes && rubric.notes.length > 0 && <TextNotes notes={rubric.notes} />}
           <div className="grid gap-2 sm:grid-cols-2">
-            {Object.entries(rubric.criteria).map(([k, v]) => (
+            {Object.entries(rubric.criteria ?? {}).map(([k, v]) => (
               <div key={k} className="flex justify-between rounded-lg bg-white px-3 py-2 ring-1 ring-slate-100">
                 <span>{CRIT[k] ? (mn ? CRIT[k][1] : CRIT[k][0]) : k}</span><span className="font-semibold">{v}%</span>
               </div>
@@ -162,7 +165,7 @@ export function FeedbackPanel({ kind, id, initial }: { kind: "writing" | "speaki
           {(rubric.flags || []).filter((f) => RUBRIC_FLAGS[f]).map((f) => (
             <p key={f} className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">⚠ {mn ? RUBRIC_FLAGS[f][1] : RUBRIC_FLAGS[f][0]}</p>
           ))}
-          <p className="text-xs text-slate-500">{mn ? "Автомат шалгуураар үнэлсэн ойролцоо дүн." : "Automatic rubric estimate."}</p>
+          <p className="text-xs text-slate-500">{rubric.criteria ? (mn ? "Автомат шалгуураар үнэлсэн ойролцоо дүн." : "Automatic rubric estimate.") : (mn ? "Автомат шалгалт. Дуудлагыг үнэлээгүй." : "Automatic check of the words only. Pronunciation is not assessed.")}</p>
         </>
       ) : null}
       {s.feedback_status === "failed" && (

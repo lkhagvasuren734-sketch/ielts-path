@@ -24,6 +24,7 @@ export function WrongAnswerFeedback({ f }: { f: AnswerFeedback }) {
   return (
     <div className="mt-2 space-y-2 text-slate-700">
       <p>{pick(f.mistake_en, f.mistake_mn)}</p>
+      {f.diagnosis && <p className="font-medium text-navy-900">{pick(f.diagnosis.en, f.diagnosis.mn)}</p>}
       {(f.explanation_en || f.explanation_mn) && (
         <p><span className="font-semibold text-navy-900">{mn ? "Тайлбар" : "Why"}{f.rule_heading ? ` · ${f.rule_heading}` : ""}: </span>{pick(f.explanation_en, f.explanation_mn)}</p>
       )}
