@@ -14,6 +14,7 @@ from app.models import (
     Answer, Course, Exercise, Lesson, LessonContent, LessonProgress, Module, Question, StudentVocabulary, User, Vocabulary,
 )
 from app.models.enums import QuestionType
+from app.services import audio_vault
 from app.services.admin import audit
 from app.services.grading import OBJECTIVE_KEYED
 
@@ -122,6 +123,7 @@ def delete_lesson(db: Session, admin: User, lesson_id: uuid.UUID) -> None:
     l = db.get(Lesson, lesson_id) or _raise("Lesson")
     if _lesson_has_history(db, l.id):
         raise _in_use()
+    audio_vault.require_editable(db, [e.id for e in l.exercises])
     audit(db, admin, "lesson.delete", "lesson", l.id, {"title": l.title})
     db.delete(l)
     db.commit()
@@ -184,6 +186,8 @@ def create_exercise(db: Session, admin: User, lesson_id: uuid.UUID, data: dict) 
 
 def update_exercise(db: Session, admin: User, exercise_id: uuid.UUID, data: dict) -> None:
     e = db.get(Exercise, exercise_id) or _raise("Exercise")
+    if any(data.get(f) is not None and data[f] != getattr(e, f) for f in ("audio_transcript", "audio_url")):
+        audio_vault.require_editable(db, [e.id])
     audit(db, admin, "exercise.update", "exercise", e.id, _apply(e, data, EXERCISE_FIELDS))
     db.commit()
 
@@ -192,6 +196,7 @@ def delete_exercise(db: Session, admin: User, exercise_id: uuid.UUID) -> None:
     e = db.scalar(select(Exercise).where(Exercise.id == exercise_id).options(selectinload(Exercise.questions))) or _raise("Exercise")
     if db.scalar(select(Answer.id).where(Answer.question_id.in_([q.id for q in e.questions])).limit(1)):
         raise _in_use()
+    audio_vault.require_editable(db, [e.id])
     audit(db, admin, "exercise.delete", "exercise", e.id, {"title": e.title})
     db.delete(e)
     db.commit()

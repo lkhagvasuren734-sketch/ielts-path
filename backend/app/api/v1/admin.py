@@ -6,6 +6,7 @@ import uuid
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, Query, Response
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, EmailStr, Field
 
 from app.api.deps import DB, AdminUser
@@ -14,7 +15,7 @@ from app.core.errors import AppError
 from app.core.rate_limit import rate_limit
 from app.models.enums import CEFRLevel, ContentBlockType, ExerciseType, LessonType, QuestionType, Skill
 from app.services import admin as svc
-from app.services import ai_voice_phrases, eleven, openai_tts, settings_store, tts
+from app.services import ai_voice_phrases, audio_vault, eleven, openai_tts, settings_store, tts
 from app.services import admin_content as cms
 from app.services import email as mail
 
@@ -391,6 +392,29 @@ def _tts_name() -> str:
     return "openai" if openai_tts.active() else "elevenlabs" if eleven.active() else "google"
 
 
+@router.get("/audio-vault")
+def audio_vault_status(admin: AdminUser, db: DB) -> dict:
+    return audio_vault.status(db)
+
+
+class AudioLockIn(BaseModel):
+    locked: bool
+
+
+@router.put("/audio-vault/lock")
+def audio_vault_lock(data: AudioLockIn, admin: AdminUser, db: DB) -> dict:
+    audio_vault.set_lock(db, data.locked, admin.id)
+    svc.audit(db, admin, "audio.lock" if data.locked else "audio.unlock")
+    db.commit()
+    return audio_vault.status(db)
+
+
+@router.get("/audio-vault/backup/{group}")
+def audio_vault_backup(group: str, admin: AdminUser, db: DB) -> StreamingResponse:
+    return StreamingResponse(audio_vault.stream_group(db, group), media_type="application/zip",
+                             headers={"Content-Disposition": f'attachment; filename="ielts-path-audio-{group}.zip"', "Cache-Control": "private, no-store"})
+
+
 @router.get("/ielts-audio/voices")
 def eleven_voices(admin: AdminUser, db: DB) -> dict:
     return {"provider": _tts_name(), "key_set": eleven.configured(), "voices": eleven.roster_summary(settings_store.get_setting(db, eleven.ROSTER_KEY) or [])}
@@ -410,6 +434,7 @@ def practical_preview_audio(sample_id: str, admin: AdminUser, db: DB) -> Respons
 
 @router.post("/ielts-audio/generate", status_code=202)
 def ielts_audio_generate(data: AudioGenIn, admin: AdminUser, db: DB) -> dict:
+    audio_vault.require_unlocked(db)  # before any credits are spent
     if data.slug == ai_voice_phrases.SLUG:
         if not ai_voice_phrases.configured():
             raise AppError("tts_not_configured", "No prepared AI recordings", 503, "Бэлтгэсэн дуу алга")

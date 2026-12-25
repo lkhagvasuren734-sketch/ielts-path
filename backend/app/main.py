@@ -73,7 +73,11 @@ def create_app() -> FastAPI:
             from sqlalchemy import delete, func, select
             from app.db.session import SessionLocal
             from app.models import SpeechClip
+            from app.services import audio_vault
             with SessionLocal() as db:
+                if audio_vault.locked(db):
+                    log.warning("Practical English alternate cleanup skipped: the recordings are locked")
+                    return
                 originals = db.scalar(select(func.count()).select_from(SpeechClip).where(SpeechClip.kind == "phrase"))
                 alternates = db.scalar(select(func.count()).select_from(SpeechClip).where(SpeechClip.kind == "phrase-ai-voice"))
                 if originals < 559 or alternates > 560:

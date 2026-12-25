@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import AudioVault from "./AudioVault";
 import { Badge, errText, Notice, Section, useMn } from "./common";
 
 type LessonCounts = { total: number; ready: number; stale: number; none: number; chars: number; kb: number };
@@ -15,6 +16,7 @@ export default function IeltsAudio() {
   const { mn, t } = useMn();
   const [st, setSt] = useState<St | null>(null);
   const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [locked, setLocked] = useState(false);
   const [vo, setVo] = useState<Vo | null>(null);
   const load = useCallback(() => { api.get<St>("/admin/ielts-audio").then(setSt); api.get<Vo>("/admin/ielts-audio/voices").then(setVo).catch(() => {}); }, []);
   async function refreshVoices() {
@@ -27,9 +29,11 @@ export default function IeltsAudio() {
     catch (e) { setMsg({ kind: "error", text: errText(e, mn) }); }
   }
   if (!st) return <Spinner />;
+  const off = st.running || locked; // locked recordings: nothing may be generated
   return (
     <Section title={t(`IELTS Listening аудио (${vo?.provider === "elevenlabs" ? "ElevenLabs" : vo?.provider === "openai" ? "OpenAI" : "Google TTS"})`, `IELTS Listening audio (${vo?.provider === "elevenlabs" ? "ElevenLabs" : vo?.provider === "openai" ? "OpenAI" : "Google TTS"})`)}
-      action={<button className="btn-primary" disabled={!st.configured || st.running} onClick={() => run(null, false)}>{st.running ? t("Үүсгэж байна…", "Generating…") : t("Дутууг үүсгэх", "Generate missing")}</button>}>
+      action={<button className="btn-primary" disabled={!st.configured || off} onClick={() => run(null, false)}>{st.running ? t("Үүсгэж байна…", "Generating…") : t("Дутууг үүсгэх", "Generate missing")}</button>}>
+      <AudioVault onChange={setLocked} />
       {!st.configured && <Notice kind="error">{t("GOOGLE_TTS_API_KEY Render-д тохируулаагүй байна.", "GOOGLE_TTS_API_KEY is not set in Render.")}</Notice>}
       {vo?.key_set && (
         <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
@@ -47,7 +51,7 @@ export default function IeltsAudio() {
       <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium">{t("1-р алхам: жишээ бичлэгээ сонсоод шалга", "Step 1: listen to sample recordings first")}</span>
-          <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("samples", true)}>{t("Жишээ үүсгэх", "Generate samples")}</button>
+          <button className="btn-primary ml-auto" disabled={!st.configured || off} onClick={() => run("samples", true)}>{t("Жишээ үүсгэх", "Generate samples")}</button>
         </div>
         <p className="mt-1 text-xs text-slate-600">{t("Түвшин бүрээс төлөөлөх бичлэгүүд. Нэр, тоо, огноо, холбоотой яриаг чихээрээ шалгаад дараа нь доорх 2-р алхмыг ажиллуул.", "Representative recordings from every level. Check names, numbers, dates and connected speech by ear, then run step 2 below.")}</p>
         <ul className="mt-2 grid gap-1 sm:grid-cols-2">
@@ -67,7 +71,7 @@ export default function IeltsAudio() {
         {st.lessons.none > 0 && <Badge tone="slate">{`none ${st.lessons.none}`}</Badge>}
         <span className="text-xs text-slate-500">{`${st.lessons.chars} ${t("тэмдэгт", "chars")}, ${st.lessons.kb} KB`}</span>
         {st.lessons.error && <span className="text-red-600">{st.lessons.error}</span>}
-        <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("lessons", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
+        <button className="btn-primary ml-auto" disabled={!st.configured || off} onClick={() => run("lessons", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
       </div>
       {st.lessons.by_level && (
         <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
@@ -77,7 +81,7 @@ export default function IeltsAudio() {
               const counts = st.lessons.by_level?.[level];
               return counts ? <Badge key={level} tone={counts.ready === counts.total ? "green" : "amber"}>{`${level}: ${counts.ready}/${counts.total} ready`}</Badge> : null;
             })}
-            <button className="btn-primary ml-auto" disabled={!st.configured || st.running || ["A0", "A1"].every(level => { const c = st.lessons.by_level?.[level]; return c && c.ready === c.total; })} onClick={() => run("lessons-a0-a1", false)}>{t("A0 + A1 дутууг үүсгэх", "Generate A0 + A1")}</button>
+            <button className="btn-primary ml-auto" disabled={!st.configured || off || ["A0", "A1"].every(level => { const c = st.lessons.by_level?.[level]; return c && c.ready === c.total; })} onClick={() => run("lessons-a0-a1", false)}>{t("A0 + A1 дутууг үүсгэх", "Generate A0 + A1")}</button>
           </div>
           <p className="mt-1 text-xs text-slate-600">{t("Зөвхөн A0, A1 хичээлийн дутуу эсвэл хуучирсан аудиог үүсгэнэ. Бусад түвшин ба шалгалтыг өөрчлөхгүй.", "Only fills missing or stale A0 and A1 lesson recordings. Other levels and tests stay unchanged.")}</p>
         </div>
@@ -90,7 +94,7 @@ export default function IeltsAudio() {
               const counts = st.lessons.by_level?.[level];
               return counts ? <Badge key={level} tone={counts.ready === counts.total ? "green" : "amber"}>{`${level}: ${counts.ready}/${counts.total} ready`}</Badge> : null;
             })}
-            <button className="btn-primary ml-auto" disabled={!st.configured || st.running || ["A2", "B1"].every(level => { const c = st.lessons.by_level?.[level]; return c && c.ready === c.total; })} onClick={() => run("lessons-a2-b1", false)}>{t("A2 + B1 дутууг үүсгэх", "Generate A2 + B1")}</button>
+            <button className="btn-primary ml-auto" disabled={!st.configured || off || ["A2", "B1"].every(level => { const c = st.lessons.by_level?.[level]; return c && c.ready === c.total; })} onClick={() => run("lessons-a2-b1", false)}>{t("A2 + B1 дутууг үүсгэх", "Generate A2 + B1")}</button>
           </div>
           <p className="mt-1 text-xs text-slate-600">{t("Зөвхөн A2, B1 хичээлийн дутуу эсвэл хуучирсан аудиог үүсгэнэ. Бусад түвшин ба шалгалтыг өөрчлөхгүй.", "Only fills missing or stale A2 and B1 lesson recordings. Other levels and tests stay unchanged.")}</p>
         </div>
@@ -103,7 +107,7 @@ export default function IeltsAudio() {
               const counts = st.lessons.by_level?.[level];
               return counts ? <Badge key={level} tone={counts.ready === counts.total ? "green" : "amber"}>{`${level}: ${counts.ready}/${counts.total} ready`}</Badge> : null;
             })}
-            <button className="btn-primary ml-auto" disabled={!st.configured || st.running || ["B2", "C1"].every(level => { const c = st.lessons.by_level?.[level]; return c && c.ready === c.total; })} onClick={() => run("lessons-b2-c1", false)}>{t("B2 + C1 дутууг үүсгэх", "Generate B2 + C1")}</button>
+            <button className="btn-primary ml-auto" disabled={!st.configured || off || ["B2", "C1"].every(level => { const c = st.lessons.by_level?.[level]; return c && c.ready === c.total; })} onClick={() => run("lessons-b2-c1", false)}>{t("B2 + C1 дутууг үүсгэх", "Generate B2 + C1")}</button>
           </div>
           <p className="mt-1 text-xs text-slate-600">{t("Зөвхөн B2, C1 хичээлийн дутуу эсвэл хуучирсан аудиог үүсгэнэ. Бусад түвшин ба шалгалтыг өөрчлөхгүй.", "Only fills missing or stale B2 and C1 lesson recordings. Other levels and tests stay unchanged.")}</p>
         </div>
@@ -113,14 +117,14 @@ export default function IeltsAudio() {
         <Badge tone="green">{`ready ${st.phrases.ready}/${st.phrases.total}`}</Badge>
         {st.phrases.none > 0 && <Badge tone="slate">{`none ${st.phrases.none}`}</Badge>}
         {st.phrases.error && <span className="text-red-600">{st.phrases.error}</span>}
-        <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("phrases", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
+        <button className="btn-primary ml-auto" disabled={!st.configured || off} onClick={() => run("phrases", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2 text-sm">
         <span className="font-medium">{t("Түвшин тогтоох шалгалтын аудио", "Level test audio")}</span>
         <Badge tone="green">{`ready ${st.leveltest.ready}/${st.leveltest.total}`}</Badge>
         {st.leveltest.none > 0 && <Badge tone="slate">{`none ${st.leveltest.none}`}</Badge>}
         {st.leveltest.error && <span className="text-red-600">{st.leveltest.error}</span>}
-        <button className="btn-primary ml-auto" disabled={!st.configured || st.running} onClick={() => run("leveltest", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
+        <button className="btn-primary ml-auto" disabled={!st.configured || off} onClick={() => run("leveltest", false)}>{t("Дутууг үүсгэх", "Generate missing")}</button>
       </div>
       {st.ielts_openai && (
         <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
@@ -129,7 +133,7 @@ export default function IeltsAudio() {
             <Badge tone={st.ielts_openai.ready === st.ielts_openai.total ? "green" : "amber"}>{`OpenAI ${st.ielts_openai.ready}/${st.ielts_openai.total}`}</Badge>
             {!st.ielts_openai.configured && <Badge tone="amber">{t("Render-д OPENAI_API_KEY тавина уу", "set OPENAI_API_KEY in Render")}</Badge>}
             {st.ielts_openai.error && <span className="text-red-600">{st.ielts_openai.error}</span>}
-            <button className="btn-primary ml-auto" disabled={!st.ielts_openai.configured || st.running || st.ielts_openai.ready === st.ielts_openai.total} onClick={() => run("ielts-openai", false)}>{t("OpenAI дуугаар бичих", "Record with OpenAI")}</button>
+            <button className="btn-primary ml-auto" disabled={!st.ielts_openai.configured || off || st.ielts_openai.ready === st.ielts_openai.total} onClick={() => run("ielts-openai", false)}>{t("OpenAI дуугаар бичих", "Record with OpenAI")}</button>
           </div>
           <p className="mt-1 text-xs text-slate-600">{t("Хэсэг бүрийг нэг удаа бичээд ганц хэсгийн тестэд хуулна. Кредит дуусвал зогсоно, хуучин бичлэг хэвээр үлдэнэ. Хичээлийн ElevenLabs бичлэгийг өөрчлөхгүй.", "Records each section once and copies it to the single-part test. Stops if credits run out; old recordings stay in place. ElevenLabs lesson recordings are not changed.")}</p>
         </div>
@@ -140,7 +144,7 @@ export default function IeltsAudio() {
             <span className="font-medium">{x.title}</span>
             {x.parts.map((p) => <Badge key={p.part} tone={p.state === "ready" ? "green" : p.state === "stale" ? "amber" : "slate"}>{`${p.part + 1}: ${p.state}${p.google_compatible ? " · Google" : ""}${p.kb ? ` ${p.kb}KB` : ""}`}</Badge>)}
             {x.error && <span className="text-red-600">{x.error}</span>}
-            <button className="ml-auto text-xs underline" disabled={!st.configured || st.running} onClick={() => run(x.slug, true)}>{t("Дахин үүсгэх", "Regenerate")}</button>
+            <button className="ml-auto text-xs underline" disabled={!st.configured || off} onClick={() => run(x.slug, true)}>{t("Дахин үүсгэх", "Regenerate")}</button>
           </li>
         ))}
       </ul>
