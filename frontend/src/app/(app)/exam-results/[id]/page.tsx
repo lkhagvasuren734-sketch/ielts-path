@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ErrorNote, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
+import { formatDate } from "@/lib/dates";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import type { ExamResult, ExamSection } from "@/lib/types";
@@ -55,7 +56,7 @@ export default function ExamResultPage() {
   const mn = lang === "mn";
   const weeks = Array.from(new Set(r.plan.items.map((i) => i.week))).sort((a, b) => a - b);
   const sections = (["grammar", "reading", "listening", "writing", "speaking"] as const).filter((k) => r.sections[k]);
-  const date = new Date(r.created_at).toLocaleDateString(mn ? "mn-MN" : "en-GB", { year: "numeric", month: "short", day: "numeric" });
+  const date = formatDate(r.created_at, lang);
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">

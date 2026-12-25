@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AudioPlayer } from "@/components/lesson/AudioPlayer";
 import { QuestionInput } from "@/components/lesson/ExerciseView";
-import { ErrorNote, PageHeader, Spinner } from "@/components/ui";
+import { ErrorNote, LoadError, PageHeader, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
@@ -35,9 +35,12 @@ export default function PlacementPage() {
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(Date.now());
 
-  useEffect(() => {
-    api.get<Data>("/placement").then((d) => { setData(d); if (d.attempt) setAttempt(d.attempt); });
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => {
+    setFailed(false);
+    api.get<Data>("/placement").then((d) => { setData(d); if (d.attempt) setAttempt(d.attempt); }).catch(() => setFailed(true));
   }, []);
+  useEffect(load, [load]);
   useEffect(() => {
     if (!attempt) return;
     const saved = window.localStorage.getItem(`ip_place_${attempt.id}`);
@@ -49,6 +52,7 @@ export default function PlacementPage() {
     if (attempt) window.localStorage.setItem(`ip_place_${attempt.id}`, JSON.stringify(answers));
   }, [answers, attempt]);
 
+  if (failed) return <LoadError onRetry={load} />;
   if (!data) return <Spinner />;
   const a = data.assessment;
   const err = (e: unknown) => setError(e instanceof ApiError ? (mn && e.messageMn) || e.message : t("common.error"));
@@ -113,7 +117,7 @@ export default function PlacementPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="sticky top-14 z-20 -mx-4 mb-5 flex items-center justify-between border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur lg:top-0">
+      <div className="sticky top-[3.6rem] z-10 -mx-4 mb-5 flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur lg:top-[3.3rem]">
         <div className="flex gap-1.5">
           {a.sections.map((s, i) => (
             <button key={s.id} onClick={() => setStep(i)} className={`chip ${i === step ? "bg-navy-800 text-white" : "bg-white text-slate-600 border border-slate-200"}`}>
@@ -137,7 +141,7 @@ export default function PlacementPage() {
         <ol className="mt-6 space-y-6">
           {section.questions.map((q, i) => (
             <li key={q.id}>
-              <p className="mb-2 font-medium text-slate-900"><span className="mr-2 text-slate-400">{i + 1}.</span>{q.prompt}</p>
+              <p id={`${q.id}-p`} className="mb-2 font-medium text-slate-900"><span className="mr-2 text-slate-400">{i + 1}.</span>{q.prompt}</p>
               {q.prompt_mn && <p className="-mt-1 mb-2 text-sm text-slate-500" lang="mn">{q.prompt_mn}</p>}
               <QuestionInput q={q} a={answers[q.id] ?? {}} set={(v) => setAnswers({ ...answers, [q.id]: v })} disabled={busy} />
             </li>

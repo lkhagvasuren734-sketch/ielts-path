@@ -3,29 +3,20 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PhraseScene } from "@/components/PhraseScene";
-import { PageHeader, Spinner } from "@/components/ui";
+import { LoadError, MemberGate, PageHeader, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
 type Topic = { slug: string; title: string; title_mn: string; scene: string; count: number; locked?: boolean };
 
-
-function NeedMember({ mn }: { mn: boolean }) {
-  return (
-    <div className="card mx-auto max-w-lg p-6 text-center">
-      <p className="text-lg font-semibold text-navy-900">🔒 {mn ? "Гишүүнчлэл шаардлагатай" : "Membership required"}</p>
-      <p className="mt-2 text-sm text-slate-600">{mn ? "Дэлгүүр (mall) болон онгоцны буудлын сэдэв үнэгүй. Бусад сэдэв аль ч түвшний гишүүн бүрт нээлттэй." : "The mall and airport topics are free. The other topics are open to members of every level."}</p>
-      <Link href="/membership" className="btn-accent mt-4 inline-block">{mn ? "Багц сонгох" : "Choose a plan"}</Link>
-    </div>
-  );
-}
-
 export default function PracticalPage() {
   const { pick } = useI18n();
   const [topics, setTopics] = useState<Topic[] | null>(null);
   const [locked, setLocked] = useState(false);
-  useEffect(() => { api.get<{ topics: Topic[] }>("/phrases").then((r) => setTopics(r.topics)).catch((e) => { if (e instanceof ApiError && e.code === "subscription_required") setLocked(true); }); }, []);
-  if (locked) return <NeedMember mn={pick("", "mn") === "mn"} />;
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { api.get<{ topics: Topic[] }>("/phrases").then((r) => setTopics(r.topics)).catch((e) => { if (e instanceof ApiError && e.code === "subscription_required") setLocked(true); else setFailed(true); }); }, []);
+  if (locked) return <MemberGate text={pick("The mall and airport topics are free. The other topics are open to members of every level.", "Дэлгүүр (mall) болон онгоцны буудлын сэдэв үнэгүй. Бусад сэдэв аль ч түвшний гишүүн бүрт нээлттэй.")} />;
+  if (failed) return <LoadError onRetry={() => window.location.reload()} />;
   if (!topics) return <Spinner />;
   return (
     <div>

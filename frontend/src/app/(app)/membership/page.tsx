@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BankTransfer } from "@/components/BankTransfer";
 import { Checkout } from "@/components/Checkout";
-import { PageHeader, Spinner } from "@/components/ui";
+import { LoadError, PageHeader, Spinner } from "@/components/ui";
 import { formatDuration } from "@/components/TrialBanner";
 import { api } from "@/lib/api";
+import { formatDate } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
 
@@ -38,8 +39,9 @@ export default function MembershipPage() {
   const [method, setMethod] = useState<"qpay" | "bank_transfer" | null>(null);
   const [autoPay, setAutoPay] = useState(false); // show the QR code without pressing the pay button
   const invoices = useRef(new Map<string, string>()); // QPay invoices opened on this page, by plan
+  const [failed, setFailed] = useState(false);
   const load = useCallback(() => {
-    api.get<Status>("/billing/status").then(setStatus);
+    api.get<Status>("/billing/status").then(setStatus).catch(() => setFailed(true));
     api.get<Pay[]>("/billing/payments").then(setHistory).catch(() => undefined);
   }, []);
   useEffect(() => {
@@ -56,7 +58,7 @@ export default function MembershipPage() {
       }
       setUpgrades(ups);
       setPlans(ps);
-    });
+    }).catch(() => setFailed(true));
     load();
   }, [load]);
   const onPaid = useCallback(() => {
@@ -64,8 +66,9 @@ export default function MembershipPage() {
     api.get<Upgrade[]>("/billing/upgrades").then(setUpgrades).catch(() => undefined);
     void reload();
   }, [load, reload]);
+  if (failed && (!plans || !status)) return <LoadError onRetry={() => window.location.reload()} />;
   if (!plans || !status) return <Spinner />;
-  const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(mn ? "mn-MN" : "en-GB", { dateStyle: "medium" }) : "—");
+  const fmt = (d: string | null) => (d ? formatDate(d, lang) : "—");
   const a = status.access;
   const available = (["qpay", "bank_transfer"] as const).filter((m) => status.methods[m]);
   const chosen = method && available.includes(method) ? method : (status.pending_payment_method && available.includes(status.pending_payment_method as "qpay")

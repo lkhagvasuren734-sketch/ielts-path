@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ErrorNote, PageHeader, Spinner } from "@/components/ui";
+import { ErrorNote, LoadError, PageHeader, Spinner } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
+import { formatDate } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 
 type Item = { id: string; category: string; message: string; reply: string | null; replied_at: string | null; created_at: string };
@@ -17,7 +18,8 @@ export default function FeedbackPage() {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
-  const load = useCallback(() => { api.get<Item[]>("/feedback").then(setItems); }, []);
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => { setFailed(false); api.get<Item[]>("/feedback").then(setItems).catch(() => setFailed(true)); }, []);
   useEffect(load, [load]);
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -26,6 +28,7 @@ export default function FeedbackPage() {
     catch (err) { setError(err instanceof ApiError ? (mn && err.messageMn) || err.message : "Error"); }
     setBusy(false);
   }
+  if (!items && failed) return <LoadError onRetry={load} />;
   if (!items) return <Spinner />;
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -52,7 +55,7 @@ export default function FeedbackPage() {
         {items.length === 0 && <p className="text-sm text-slate-500">{mn ? "Одоогоор илгээгээгүй байна." : "Nothing sent yet."}</p>}
         {items.map((f) => (
           <article key={f.id} className="card p-4">
-            <p className="text-xs text-slate-500">{new Date(f.created_at).toLocaleString(mn ? "mn-MN" : "en-GB")} · {CATS.find((c) => c[0] === f.category)?.[mn ? 1 : 2]}</p>
+            <p className="text-xs text-slate-500">{formatDate(f.created_at, lang, { time: true })} · {CATS.find((c) => c[0] === f.category)?.[mn ? 1 : 2]}</p>
             <p className="mt-1 whitespace-pre-wrap text-sm text-slate-800">{f.message}</p>
             {f.reply ? (
               <div className="mt-3 rounded-xl bg-sage-50 p-3 text-sm text-sage-800"><b>{mn ? "Хариу:" : "Reply:"}</b> <span className="whitespace-pre-wrap">{f.reply}</span></div>

@@ -45,7 +45,7 @@ export function QuestionInput({ q, a, set, result, disabled }: {
     const wc = wordCount(a.text ?? "");
     return (
       <div>
-        <textarea className="input min-h-44 leading-relaxed" value={a.text ?? ""} disabled={disabled}
+        <textarea aria-labelledby={`${q.id}-p`} className="input min-h-44 leading-relaxed" value={a.text ?? ""} disabled={disabled}
           onChange={(e) => set({ text: e.target.value })} spellCheck={false} />
         <div className="mt-1 flex justify-between text-xs text-slate-500">
           <span>{q.min_words ? t("lesson.minWords", { n: q.min_words }) : ""}</span>
@@ -59,7 +59,7 @@ export function QuestionInput({ q, a, set, result, disabled }: {
       onDuration={(s) => set({ ...a, duration_seconds: (a.duration_seconds ?? 0) + s })} />;
   }
   return (
-    <input className={`input ${result ? (result.is_correct ? "border-sage-500" : "border-red-400") : ""}`} value={a.text ?? ""}
+    <input aria-labelledby={`${q.id}-p`} className={`input ${result ? (result.is_correct ? "border-sage-500" : "border-red-400") : ""}`} value={a.text ?? ""}
       disabled={disabled} onChange={(e) => set({ text: e.target.value })} autoCapitalize="off" autoComplete="off"
       placeholder={lang === "mn" ? "Хариултаа бичнэ үү" : "Type your answer"} />
   );
@@ -75,12 +75,13 @@ export function ExerciseView({ ex, onResult, bilingual = false, cd = false }: { 
   const plays = useRef(0);
 
   const isOpen = (q: QuestionPublic) => q.question_type === "open_writing" || q.question_type === "open_speaking";
-  const ready = ex.questions.every((q) => {
+  const missing = ex.questions.filter((q) => {
     const a = answers[q.id];
-    if (!a) return false;
-    if (q.question_type === "open_speaking") return Boolean(a.transcript?.trim());
-    return Boolean(a.key || a.text?.trim());
-  });
+    if (!a) return true;
+    if (q.question_type === "open_speaking") return !a.transcript?.trim();
+    return !(a.key || a.text?.trim());
+  }).length;
+  const ready = missing === 0;
 
   async function submit() {
     setBusy(true);
@@ -182,7 +183,7 @@ export function ExerciseView({ ex, onResult, bilingual = false, cd = false }: { 
           const r = byId[q.id];
           return (
             <li key={q.id}>
-              <p className="mb-2 font-medium text-slate-900">
+              <p id={`${q.id}-p`} className="mb-2 font-medium text-slate-900">
                 <span className="mr-2 text-slate-400">{i + 1}.</span>{q.prompt}
               </p>
               <QuestionInput q={q} a={answers[q.id] ?? {}} set={(a) => setAnswers({ ...answers, [q.id]: a })} result={r}
@@ -213,7 +214,10 @@ export function ExerciseView({ ex, onResult, bilingual = false, cd = false }: { 
       {error && <div className="mt-4"><ErrorNote message={error} /></div>}
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {!result ? (
-          <button className="btn-primary" onClick={submit} disabled={!ready || busy}>{busy ? t("common.loading") : t("lesson.check")}</button>
+          <>
+            <button className="btn-primary" onClick={submit} disabled={!ready || busy}>{busy ? t("common.loading") : t("lesson.check")}</button>
+            {!ready && <span className="text-sm text-slate-600">{t("lesson.unanswered", { n: missing })}</span>}
+          </>
         ) : (
           <>
             {result.total_objective > 0 && (
