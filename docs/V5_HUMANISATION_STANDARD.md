@@ -68,8 +68,15 @@ Left alone: listening lessons and every exercise with a recording, level exams, 
 - Objectives were generated, and their later lines differ between databases, so they are matched by their first line.
 - On a second run some corrections print "Correction not matched" because the rewrite replaced the sentence they corrected. Nothing is changed by that run.
 
+## B1 and B2 lessons
+The remaining 21 B1 grammar units (Present Perfect was the pilot) and all 22 B2 grammar units follow the same voice, with the same scope as A0 to A2. B1 starts from everyday experience and asks for reasons. B2 starts from a decision and asks for a trade-off or a careful claim. The 36 word units at these levels have new objectives, study advice and review cards. The speaking labs, the independent checks and the three B2 skills modules have new guidance, tasks and feedback.
+
+- The wording is in `v5_lessons_b1.json` and `v5_lessons_b2.json` (2,475 entries) and goes through the same updater, limits and tests.
+- B1 is in English and Mongolian. B2 is in English only, because the app hides Mongolian from B2 upwards. The old Mongolian text stays in the database there and is not shown.
+- Six objectives that were written by hand for the first V5 pilot are unchanged.
+
 ## C1 and C2 lessons
-- `v5_lessons_c1.json` and `v5_lessons_c2.json` (2,660 entries) rewrite the 32 grammar units, the 29 word units, the long readings, the speaking labs and the transfer checks. `v5_advanced_lessons.py` applies them inside `v5_apply`, after the A0 to A2 step.
+- `v5_lessons_c1.json` and `v5_lessons_c2.json` (2,660 entries) rewrite the 32 grammar units, the 29 word units, the long readings, the speaking labs and the transfer checks. `v5_advanced_lessons.py` applies them inside `v5_apply`, after the A0 to B2 step.
 - What makes a question C1 or C2 here: the sentence needs its context, two answers look possible at first, or the student has to say what a form implies. Rare words are not the difficulty. Reading questions ask for inference, tone and the writer's attitude.
 - `v5_challenges.json` adds one exercise of five harder questions, called Challenge, to each grammar unit.
 - Every question keeps its ID, its answer key and its accepted answers. The right option used to stand first in about nine of ten grammar questions, and the app shows options in the stored order, so the options were moved and their keys moved with them.

@@ -118,14 +118,14 @@
         "old": "When did Tim buy her first camera?",
         "new": "When did Tina buy her first camera?",
         "key": "a",
-        "explanation": "Tina bought her first camera in 2015."
+        "explanation": "'She bought her first camera in 2015.' The year 2018 is from a different part of her story."
       },
       {
         "order": 6,
         "old": "Tim lost a lens in a river.",
         "new": "Tina lost a lens in a river.",
         "key": "a",
-        "explanation": "True: she lost a lens in a river."
+        "explanation": "True. It happened on one trip: 'she lost a lens in a river, and she has never found it'."
       }
     ]
   },
@@ -362,7 +362,7 @@
           "old": "They have a house and her mother nearby.",
           "new": "They have a house and Paul's mother lives nearby."
         },
-        "explanation": "Paul's wife says they have this house and his mother is close."
+        "explanation": "They wouldn't 'have this house', and his mother 'wouldn't be so close'. She sees good reasons for staying."
       }
     ]
   },
@@ -391,7 +391,7 @@
         "old": "Who had taken the cake?",
         "new": "Who was sitting on a piece of the missing cake?",
         "key": "a",
-        "explanation": "The cat was sitting on a piece of cake. The rest was in the fridge."
+        "explanation": "'It was the cat, sitting on a piece of the missing cake!'"
       }
     ]
   },

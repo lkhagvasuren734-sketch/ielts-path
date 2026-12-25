@@ -1,4 +1,4 @@
-"""A0, A1 and A2 lessons in the approved teacher voice (docs/V5_HUMANISATION_STANDARD.md).
+"""A0 to B2 lessons in the approved teacher voice (docs/V5_HUMANISATION_STANDARD.md).
 
 Each file lists the reviewed old and new wording in the format of v5_pilot_lessons.json, and the same guarded updater writes
 it. The entries were reviewed against the corrected text, so they run after v5_corrections.
@@ -8,7 +8,8 @@ from pathlib import Path
 
 from app.seed.v5_pilot_lessons import apply_pilot_lessons
 
-FILES = ("v5_lessons_a0.json", "v5_lessons_a1.json", "v5_lessons_a2.json", "v5_lessons_words.json")
+FILES = ("v5_lessons_a0.json", "v5_lessons_a1.json", "v5_lessons_a2.json", "v5_lessons_words.json",
+         "v5_lessons_b1.json", "v5_lessons_b2.json")
 
 
 def entries() -> list[dict]:
