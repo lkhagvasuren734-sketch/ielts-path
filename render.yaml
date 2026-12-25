@@ -1,7 +1,7 @@
 # Render Blueprint: test deployment (sandbox mode, payments and AI disabled until credentials are added).
 databases:
   - name: ielts-path-db
-    plan: free
+    # No plan here on purpose: Render then keeps the plan chosen in the dashboard, so a Blueprint sync never moves a paid database.
     databaseName: ielts_path
     user: ielts
 
