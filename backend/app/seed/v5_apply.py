@@ -181,6 +181,12 @@ def run(apply=False):
         print(f"A0 to B2 lessons: {levels} texts rewritten, {len(levels_not_found)} not found")
         for name in levels_not_found:
             print("Lesson text not matched:", name)
+        from app.seed.v5_option_order import mix_answer_order
+        mixed, unreadable = mix_answer_order(db)  # after the wording, so every question has its final options
+        db.flush()
+        print(f"Answer order: {mixed} B1 and B2 questions mixed")
+        for name in unreadable:
+            print("Answer order not matched:", name)
         from app.seed.v5_advanced_lessons import apply_advanced_lessons
         advanced, challenges, advanced_not_found = apply_advanced_lessons(db)
         db.flush()
