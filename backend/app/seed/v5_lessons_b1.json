@@ -20762,7 +20762,25 @@
        "mn": "Дэлгүүр хаалттай. Цаснаас болоод эрт харьсан байж магадгүй."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "items": [
+       {
+        "en": "Take an umbrella. It might rain later.",
+        "mn": "Шүхэр аваарай. Хожим бороо орж магадгүй."
+       },
+       {
+        "en": "I'm not sure where Ben is. He may be at work.",
+        "mn": "Бат хаана байгааг сайн мэдэхгүй байна. Тэр ажил дээрээ байж магадгүй."
+       },
+       {
+        "en": "The shop is closed. They might have gone home early.",
+        "mn": "Дэлгүүр хаалттай байна. Тэд эрт харьсан байж магадгүй."
+       }
+      ]
+     }
+    ]
    }
   }
  },
@@ -23008,11 +23026,17 @@
   "changes": {
    "body_en": {
     "old": "• Learn 40 key words for feelings and opinions, with their meanings and examples.\n• Meet words such as: acquaintance, amazed, annoyed, anxious, apologise, argue.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
-    "new": "Say exactly how you feel, and why, instead of good, bad and happy."
+    "new": "Say exactly how you feel, and why, instead of good, bad and happy.",
+    "also": [
+     "• Learn 41 key words for feelings and opinions, with their meanings and examples.\n• Meet words such as: acquaintance, amazed, annoyed, anxious, apologise, argue.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life."
+    ]
    },
    "body_mn": {
     "old": "Энэ нэгжид: Үгсийн сан: Мэдрэмж, үзэл бодол.\nМэдрэмж, үзэл бодол: 40 гол үг, тайлбар, жишээ, дасгал.",
-    "new": "good, bad, happy-ийн оронд яг юу мэдэрч байгаагаа, яагаад гэдгийг нь хэлж сурна."
+    "new": "good, bad, happy-ийн оронд яг юу мэдэрч байгаагаа, яагаад гэдгийг нь хэлж сурна.",
+    "also": [
+     "Энэ нэгжид: Үгсийн сан: Мэдрэмж, үзэл бодол.\nМэдрэмж, үзэл бодол: 41 гол үг, тайлбар, жишээ, дасгал."
+    ]
    }
   }
  },

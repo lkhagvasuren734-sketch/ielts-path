@@ -13,7 +13,10 @@
       },
       "body_mn": {
         "old": "I → am; he / she / it → is; you / we / they → are. Нэг хүн, нэг юмыг (he, she, it) хэлэхэд is. Олон хүнд (we, they) are. You нь «чи», «та», «та нар» гэсэн утгатай бөгөөд үргэлж are-тэй хэрэглэгдэнэ. Цээжлэхэд: am хэлбэрийг зөвхөн I-тэй хэрэглэнэ.",
-        "new": "Өгүүлбэрийн эхний үгийг хар.\nI → am\nhe, she, it → is\nyou, we, they → are\n\nНэр байвал хэдэн хүн болохыг тоол. Bat нэг хүн тул is. Bat and Saraa хоёр хүн тул are.\n\nYou нь «чи», «та», «та нар» гурвыг бүгдийг илэрхийлдэг бөгөөд үргэлж are-тэй хэрэглэнэ."
+        "new": "Өгүүлбэрийн эхний үгийг хар.\nI → am\nhe, she, it → is\nyou, we, they → are\n\nНэр байвал хэдэн хүн болохыг тоол. Bat нэг хүн тул is. Bat and Saraa хоёр хүн тул are.\n\nYou нь «чи», «та», «та нар» гурвыг бүгдийг илэрхийлдэг бөгөөд үргэлж are-тэй хэрэглэнэ.",
+        "also": [
+          "I → am; he / she / it → is; you / we / they → are. Нэг хүн, нэг юмыг (he, she, it) хэлэхэд is. Олон хүнд (we, they) are. You нь «чи» болон «та нар» хоёулаа тул үргэлж are. Цээжлэх арга: «I am» – ганцаараа, ганц хэлбэр."
+        ]
       }
     }
   },
@@ -31,7 +34,10 @@
       },
       "body_mn": {
         "old": "Ярианд, найзууддаа бичихдээ be-г товчилдог: I'm, he's, she's, it's, you're, we're, they're. Апостроф (') нь хасагдсан үсгийг тэмдэглэнэ. Албан бичигт бүтнээр нь бичих нь элбэг.",
-        "new": "Найзууд хоорондоо ярихдаа I am гэхийн оронд ихэвчлэн I'm гэдэг. (') тэмдэг нь нэг үсэг хасагдсаныг заана.\n\nЯриа: Сайн уу, би Номин. Чи шинээр ирсэн үү? / Тийм. Бид нэг ангийнх юм шиг байна!\n\nСургуулийн эссэ, албан захидалд бүтэн хэлбэрээр нь бич: I am, she is."
+        "new": "Найзууд хоорондоо ярихдаа I am гэхийн оронд ихэвчлэн I'm гэдэг. (') тэмдэг нь нэг үсэг хасагдсаныг заана.\n\nЯриа: Сайн уу, би Номин. Чи шинээр ирсэн үү? / Тийм. Бид нэг ангийнх юм шиг байна!\n\nСургуулийн эссэ, албан захидалд бүтэн хэлбэрээр нь бич: I am, she is.",
+        "also": [
+          "Ярианд, найзууддаа бичихдээ be-г товчилдог: I'm, he's, she's, it's, you're, we're, they're. Апостроф (') нь алга болсон үсгийг заана. Албан бичигт бүтнээр нь бичих нь элбэг."
+        ]
       }
     }
   },
@@ -1788,7 +1794,10 @@
     "changes": {
       "body_en": {
         "old": "• Goal: Sound academic and careful: It appears that… This may suggest… To some extent…\n• Learn how it works: Why hedge?; Tools; Don't overdo it.\n• Avoid a typical mistake: “Everyone knows that money brings happiness.” → “It could be argued that money contributes to happiness.”\n• Use it yourself in: Use it: Hedging and softening claims; Speaking: Softening what I say.",
-        "new": "You already know words like may and perhaps. This lesson is about judgement: how strong a claim can your evidence carry, and how do you say exactly that much? You will practise softening a claim without hiding behind it."
+        "new": "You already know words like may and perhaps. This lesson is about judgement: how strong a claim can your evidence carry, and how do you say exactly that much? You will practise softening a claim without hiding behind it.",
+        "also": [
+          "• Goal: Sound academic and careful: It appears that… This may suggest… To some extent…\n• Learn how it works: Why hedge?; Tools; Don't overdo it.\n• Avoid a typical mistake: “Everyone knows that money brings happiness.” → “It could be argued that money contributes to happiness.”\n• Use it yourself in: Use it: Hedging and softening claims."
+        ]
       },
       "body_mn": {
         "old": "Энэ нэгжид: Болгоомжтой илэрхийлэл (hedging).\nАкадемик, болгоомжтой сонсогдох: It appears that… This may suggest…\nТүгээмэл алдаа: Everyone knows that money brings happiness. → It could be argued that money contributes to happiness.. Туйлын дүгнэлтээс зайлсхий.",

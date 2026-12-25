@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import ContentUpdate from "./ContentUpdate";
 import { Badge, errText, Notice, Section, useMn } from "./common";
 
 type LessonRow = { id: string; title: string; title_mn: string | null; lesson_type: string; skill: string; order_index: number;
@@ -17,6 +18,44 @@ export const SKILLS = ["grammar", "vocabulary", "reading", "writing", "listening
 function Published({ on }: { on: boolean }) {
   const { t } = useMn();
   return on ? <Badge tone="green">{t("Нийтлэгдсэн", "Published")}</Badge> : <Badge tone="slate">{t("Ноорог", "Draft")}</Badge>;
+}
+
+/** A finished gzip file ends with an "end" line. A download that was cut off has none. */
+async function isComplete(file: Blob) {
+  try { return (await new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).text()).trimEnd().endsWith('{"end": true}'); }
+  catch { return false; }
+}
+
+function LessonCopy() {
+  const { mn, t } = useMn();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  async function download() {
+    setBusy(true); setMsg(null);
+    try {
+      const r = await fetch("/api/backend/admin/content/copy", { cache: "no-store" });
+      const file = await r.blob();
+      if (!r.ok || !(await isComplete(file))) throw new Error();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(file);
+      a.download = `ielts-path-lessons-${new Date().toISOString().slice(0, 10)}.jsonl.gz`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+      setMsg({ kind: "ok", text: t("Хуулбар татагдлаа.", "The copy has been downloaded.") });
+    } catch { setMsg({ kind: "error", text: t("Таталт амжилтгүй боллоо. Дахин оролдоно уу.", "The download did not finish. Try again.") }); }
+    finally { setBusy(false); }
+  }
+  return (
+    <div className="rounded-lg border border-slate-200 p-3 text-sm">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="font-medium">{t("Хичээлийн хуулбар", "Copy of the lessons")}</span>
+        <button className="btn-primary ml-auto" disabled={busy} onClick={download}>{busy ? t("Татаж байна…", "Downloading…") : t("Хуулбар татах", "Download copy")}</button>
+      </div>
+      <p className="mt-1 text-xs text-slate-600">{t("Шинэчлэхийн өмнө татаж хадгална: одоогийн текст рүү буцаах боломж үлдэнэ. Сурагчийн мэдээлэл, төлбөр, дуу бичлэг орохгүй. Сайтад юу ч өөрчлөгдөхгүй.",
+        "Download it before an update: it keeps the way back to the current texts. It has no student data, payments or recordings, and nothing on the site changes.")}</p>
+      {msg && <div className="mt-2"><Notice kind={msg.kind}>{msg.text}</Notice></div>}
+    </div>
+  );
 }
 
 export default function Content() {
@@ -35,6 +74,8 @@ export default function Content() {
     <div className="space-y-4">
       <p className="text-sm text-slate-600">{t("Ноорог хичээл сурагчдад харагдахгүй. Сурагч ашигласан хичээл, асуултыг устгах боломжгүй, харин нийтлэлээс хасаж болно.",
         "Drafts are hidden from students. Anything students have already used can't be deleted, only unpublished.")}</p>
+      <LessonCopy />
+      <ContentUpdate />
       {err && <Notice kind="error">{err}</Notice>}
       {tree.map((c) => (
         <section key={c.id} className="card">

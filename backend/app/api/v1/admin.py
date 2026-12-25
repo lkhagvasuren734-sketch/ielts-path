@@ -15,7 +15,7 @@ from app.core.errors import AppError
 from app.core.rate_limit import rate_limit
 from app.models.enums import CEFRLevel, ContentBlockType, ExerciseType, LessonType, QuestionType, Skill
 from app.services import admin as svc
-from app.services import ai_voice_phrases, audio_vault, eleven, openai_tts, settings_store, tts
+from app.services import ai_voice_phrases, audio_vault, content_copy, content_update, eleven, openai_tts, settings_store, tts
 from app.services import admin_content as cms
 from app.services import email as mail
 
@@ -275,6 +275,29 @@ class VocabCreate(VocabIn):
 @router.get("/content/tree")
 def content_tree(admin: AdminUser, db: DB) -> list[dict]:
     return cms.tree(db)
+
+
+@router.get("/content/copy")
+def content_copy_download(admin: AdminUser, db: DB) -> StreamingResponse:
+    return StreamingResponse(content_copy.stream(db), media_type="application/gzip",
+                             headers={"Content-Disposition": 'attachment; filename="ielts-path-lessons.jsonl.gz"', "Cache-Control": "private, no-store"})
+
+
+class ContentUpdateIn(BaseModel):
+    apply: bool = False
+
+
+@router.get("/content/update")
+def content_update_status(admin: AdminUser, db: DB) -> dict:
+    return content_update.status(db)
+
+
+@router.post("/content/update", status_code=202)
+def content_update_start(data: ContentUpdateIn, admin: AdminUser, db: DB) -> dict:
+    content_update.start(db, data.apply)
+    svc.audit(db, admin, "content.v5_update" if data.apply else "content.v5_check")
+    db.commit()
+    return content_update.status(db)
 
 
 @router.patch("/content/courses/{course_id}", status_code=204)

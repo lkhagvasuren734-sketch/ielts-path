@@ -8,6 +8,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from app.seed.v5_names import aligned
+
 ALLOWED = {
     "block": {"heading", "body_en", "body_mn", "data"},
     "exercise": {"instructions_en", "instructions_mn", "passage"},
@@ -35,6 +37,12 @@ def _check(entry: dict) -> None:
         raise ValueError("Option keys must stay the same: " + label(entry))
 
 
+def is_known(value, change: dict) -> bool:
+    """The reviewed old wording, the new one, or the old one as the live site stores it: another character name (v5_names.py)
+    or an earlier translation, listed under "also"."""
+    return value in (change["old"], change["new"], *change.get("also", [])) or aligned(value) == change["old"]
+
+
 def matches(row, entry: dict) -> bool:
     """True when every field still has its reviewed old wording or already has the new one.
 
@@ -43,7 +51,7 @@ def matches(row, entry: dict) -> bool:
     """
     if "generated" in entry and (row.body_en or "").split("\n")[0] == entry["generated"]:
         return True
-    return all(getattr(row, name) in (change["old"], change["new"]) for name, change in entry["changes"].items())
+    return all(is_known(getattr(row, name), change) for name, change in entry["changes"].items())
 
 
 def rewrite(row, entry: dict) -> bool:
@@ -64,7 +72,7 @@ def _candidates(lesson, entry: dict) -> list:
     if entry["kind"] == "exercise":
         return silent
     prompts = {entry["prompt"], entry["changes"].get("prompt", {}).get("new", entry["prompt"])}
-    return [q for e in silent for q in e.questions if q.prompt in prompts]
+    return [q for e in silent for q in e.questions if q.prompt in prompts or aligned(q.prompt) == entry["prompt"]]
 
 
 def apply_pilot_lessons(db, specs: list[dict] | None = None) -> tuple[int, list[str]]:

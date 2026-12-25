@@ -1275,11 +1275,17 @@
   "changes": {
    "body_en": {
     "old": "• Learn 35 key words for jobs and describing words, with their meanings and examples.\n• Meet words such as: angry, beautiful, big, brave, busy, careful.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life.",
-    "new": "Describe people and their work: My sister is a nurse. She's busy, but she's happy."
+    "new": "Describe people and their work: My sister is a nurse. She's busy, but she's happy.",
+    "also": [
+     "• Learn 34 key words for jobs and describing words, with their meanings and examples.\n• Meet words such as: angry, beautiful, big, busy, careful, clean.\n• Say each word aloud with its stress and match it with its meaning.\n• Use at least three of the words in sentences about your own life."
+    ]
    },
    "body_mn": {
     "old": "Энэ нэгжид: Үгсийн сан: Ажил, тодорхойлох үг.\nАжил, тодорхойлох үг: 35 гол үг, тайлбар, жишээ, дасгал.",
-    "new": "Хүн, ажлыг нь тодорхойлно: My sister is a nurse. She's busy, but she's happy."
+    "new": "Хүн, ажлыг нь тодорхойлно: My sister is a nurse. She's busy, but she's happy.",
+    "also": [
+     "Энэ нэгжид: Үгсийн сан: Ажил, тодорхойлох үг.\nАжил, тодорхойлох үг: 34 гол үг, тайлбар, жишээ, дасгал."
+    ]
    }
   }
  },
