@@ -457,80 +457,113 @@
     "course": "general-c1",
     "unit": "c1-ellipsis-substitution",
     "original": "'Which one do you prefer?' Ruby asked, pointing at two scarves. 'The blue one,' I said. 'I'd like to buy one too, but I can't afford to.' 'Neither can I,' she replied. 'Shall we ask Jake? He might know.' 'I think so.' We walked to the shop, where Jake was repairing a clock. 'Do you know a good place for presents?' 'I do. There is one near the station, if you don't mind walking.' 'I don't.' He smiled. 'And so do I, actually; I'll join you after lunch.' We bought a scarf and a book, and Ruby wrapped both. 'I wanted to,' she said, 'and now I have.'\n\nAt the station, the shop assistant suggested a leather wallet. 'It's lovely,' Ruby said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Ruby, and she was right. It was a good afternoon, and neither of us regretted the walk.\n\nAt the station, the shop assistant suggested a leather wallet. 'It's lovely,' Ruby said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Ruby, and she was right. It was a good afternoon, and neither of us regretted the walk.\n\nAt the station, the shop assistant suggested a leather wallet. 'It's lovely,' Anna said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Anna, and she was right. It was a good afternoon, and neither of us regretted the walk.",
-    "passage": "'Which one do you prefer?' Ruby asked, pointing at two scarves. 'The blue one,' I said. 'I'd like to buy one too, but I can't afford to.' 'Neither can I,' she replied. 'Shall we ask Jake? He might know.' 'I think so.' We walked to the shop, where Jake was repairing a clock. 'Do you know a good place for presents?' 'I do. There is one near the station, if you don't mind walking.' 'I don't.' He smiled. 'Nor do I, actually; I'll join you after lunch.' Earlier that day we had bought a scarf and a book, and Ruby had wrapped both. 'I wanted to,' she said, 'and now I have.'\n\nAt the station, the shop assistant suggested a leather wallet. 'It's lovely,' Ruby said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Ruby, and she was right. It was a good afternoon, and neither of us regretted the walk.",
+    "passage": "Mark's birthday was on Saturday, and by Friday afternoon we still hadn't found him anything. Nora had wanted to order something in August. I had said that there was plenty of time, and there had been.\n\nShe held up two scarves. 'Which one?' 'The blue one.' 'He has a blue one.' 'Then why did you ask?' 'I was hoping you'd remember.' I hadn't, and she could see that I hadn't. We tried the bookshop, where Jake was on a ladder repairing the clock and pretending not to listen. Did he know a good place for presents? He did. Would he tell us? That depended. On what? On whether we were going to ask him what Mark wanted, since Mark had told him, and we apparently hadn't thought to. We asked. A notebook, he said, a plain one, like the one he'd lost in the spring. 'He told you that?' said Nora. 'He told everyone that. He told you two at my house, twice.' Neither of us said anything. I had a clear memory of the evening, and of the food. We bought the notebook at the station, and because it seemed too small, we bought the scarf as well, the other one. On Saturday Mark unwrapped the scarf first and said that it was very kind of us. Then he opened the notebook and said nothing for a moment, which was better. 'You remembered,' he said. Nora looked at me. I looked at Nora. One of us should have told him, and I suppose that each of us thought the other would. He still thinks so.",
     "questions": [
       {
         "order": 7,
         "old": "The gift was for Jake's birthday.",
-        "new": "The recipient had recommended the shop near the station.",
+        "new": "Nora paid for both presents.",
         "key": "c",
-        "explanation": "Not Given: Jake recommends the shop, but the recipient is not identified."
+        "explanation": "Not Given. The text says 'we bought', not who paid.",
+        "previous_prompts": [
+          "The recipient had recommended the shop near the station."
+        ]
       },
       {
         "order": 8,
         "old": "They finally chose a small notebook.",
-        "new": "The speakers judge the wallet by its usefulness to the recipient, not only its appearance.",
+        "new": "The writer admits that he or she had not listened to Mark at Jake's house.",
         "key": "a",
-        "explanation": "True: Although Ruby likes its appearance, she asks whether the recipient would use it."
+        "explanation": "True. The writer remembers 'the evening' and 'the food', but not what Mark said.",
+        "previous_prompts": [
+          "The speakers judge the wallet by its usefulness to the recipient, not only its appearance."
+        ]
       },
       {
         "order": 9,
         "old": "The gift was for Ben's birthday.",
-        "new": "The notebook cost less than the leather wallet.",
+        "new": "Mark wore the scarf that evening.",
         "key": "c",
-        "explanation": "Not Given: The wallet is rejected because it might not be used; no prices are mentioned."
+        "explanation": "Not Given. He said that it was 'very kind', but we don't learn whether he wore it.",
+        "previous_prompts": [
+          "The notebook cost less than the leather wallet."
+        ]
       },
       {
         "order": 10,
         "old": "They finally chose a small notebook.",
-        "new": "Neither of the two shoppers regards the walk as wasted time.",
+        "new": "Mark never found out that they had forgotten.",
         "key": "a",
-        "explanation": "True: Neither shopper regrets the walk."
+        "explanation": "True. The story ends: 'He still thinks so', meaning that he believes they remembered.",
+        "previous_prompts": [
+          "Neither of the two shoppers regards the walk as wasted time."
+        ]
       }
+    ],
+    "previous_passages": [
+      "'Which one do you prefer?' Ruby asked, pointing at two scarves. 'The blue one,' I said. 'I'd like to buy one too, but I can't afford to.' 'Neither can I,' she replied. 'Shall we ask Jake? He might know.' 'I think so.' We walked to the shop, where Jake was repairing a clock. 'Do you know a good place for presents?' 'I do. There is one near the station, if you don't mind walking.' 'I don't.' He smiled. 'Nor do I, actually; I'll join you after lunch.' Earlier that day we had bought a scarf and a book, and Ruby had wrapped both. 'I wanted to,' she said, 'and now I have.'\n\nAt the station, the shop assistant suggested a leather wallet. 'It's lovely,' Ruby said, 'but would he use it?' 'I doubt it,' I said, 'although he might.' In the end we chose a small notebook, which is what he had been hoping for. 'I told you he would,' said Ruby, and she was right. It was a good afternoon, and neither of us regretted the walk."
     ]
   },
   {
     "course": "general-c1",
     "unit": "c1-future-in-the-past",
     "original": "In 2015, Mary was about to leave her village. She was going to study medicine in the capital, and she thought she would be back within a year. She had no idea that she would never return for good. She was to become a surgeon and, later, the head of a major hospital. Her mother had hoped she would take over the family shop, but she would later understand her daughter's choice. 'I was going to call every day,' Mary remembers, 'but my schedule was never going to allow it.' The train was just leaving when she waved from the window, unaware of what lay ahead.\n\nThe first years were hard. Mary was to share a room with three other students, and she was supposed to cover her costs by working at weekends. 'I thought I was going to give up in the first term,' she says. Instead she met a professor who was to become her mentor for the next decade. Years later she would tell younger doctors that the worst moment had been the turning point.\n\nThe first years were hard. Mary was to share a room with three other students, and she was supposed to cover her costs by working at weekends. 'I thought I was going to give up in the first term,' she says. Instead she met a professor who was to become her mentor for the next decade. Years later she would tell younger doctors that the worst moment had been the turning point.",
-    "passage": "In 2015, Mary was about to leave her village. She was going to study medicine in the capital, and she thought she would be back within a year. She had no idea that she would never return for good. She was to become a surgeon and, later, the head of a major hospital. Her mother had hoped she would take over the family shop, but she would later understand her daughter's choice. 'I was going to call every day,' Mary remembers, 'but my schedule was never going to allow it.' The train was just leaving when she waved from the window, unaware of what lay ahead.\n\nThe first years were hard. Mary was to share a room with three other students, and she was supposed to cover her costs by working at weekends. 'I thought I was going to give up in the first term,' she says. Instead she met a professor who was to become her mentor for the next decade. Years later she would tell younger doctors that the worst moment had been the turning point.",
+    "passage": "In September 2015, Mary was about to leave her village, and she was in a hurry. She was going to study medicine in the capital, she would be back by Christmas, and in six years she would open a small clinic beside her mother's shop. She had told everybody. Her mother, who had been hoping that she would take over the shop itself, said that it sounded very well planned.\n\nShe was to come home eleven times in the next ten years, never for longer than a week. Nothing dramatic prevented her. There were exams, and then there were patients, and there was always going to be more time after the next one. She shared a room with three other students and worked at weekends, and in the first winter she was on the point of giving up when a professor, who had noticed only that her handwriting was getting worse, asked whether she was eating. He was to become the person she telephoned before every difficult decision. Today she is the head of a large hospital. Journalists like to ask when she knew that she would become a surgeon, and she disappoints them. She didn't know. She was going to open a clinic. Her mother sold the shop two years ago, without mentioning it until it was done. 'I was going to tell you,' she said, 'but you were about to operate.' Mary has bought the building back. She has not decided what for.",
     "questions": [
       {
         "order": 7,
         "old": "Mary's mother opened a second shop.",
-        "new": "Mary's professor had trained abroad.",
+        "new": "Mary paid more for the building than her mother had received for it.",
         "key": "c",
-        "explanation": "Not Given: The professor's education is not described."
+        "explanation": "Not Given. We know that she 'bought the building back', but no price is mentioned.",
+        "previous_prompts": [
+          "Mary's professor had trained abroad."
+        ]
       },
       {
         "order": 8,
         "old": "Mary was to share a room with three other students.",
-        "new": "The person Mary met at university would influence her career for the next decade.",
+        "new": "Mary's mother kept the sale of the shop from her until it was too late to discuss it.",
         "key": "a",
-        "explanation": "True: He or she was to become her mentor for the next decade."
+        "explanation": "True. She sold it 'without mentioning it until it was done'.",
+        "previous_prompts": [
+          "The person Mary met at university would influence her career for the next decade."
+        ]
       }
+    ],
+    "previous_passages": [
+      "In 2015, Mary was about to leave her village. She was going to study medicine in the capital, and she thought she would be back within a year. She had no idea that she would never return for good. She was to become a surgeon and, later, the head of a major hospital. Her mother had hoped she would take over the family shop, but she would later understand her daughter's choice. 'I was going to call every day,' Mary remembers, 'but my schedule was never going to allow it.' The train was just leaving when she waved from the window, unaware of what lay ahead.\n\nThe first years were hard. Mary was to share a room with three other students, and she was supposed to cover her costs by working at weekends. 'I thought I was going to give up in the first term,' she says. Instead she met a professor who was to become her mentor for the next decade. Years later she would tell younger doctors that the worst moment had been the turning point."
     ]
   },
   {
     "course": "general-c1",
     "unit": "c1-have-get",
     "original": "Having moved to a new city, Helen soon realised that getting anything done took time. She had the locks changed, got the flat painted and had a new internet connection installed within a fortnight, but getting a bank account proved far harder. 'I got turned away twice,' she recalls, 'because I hadn't had my documents translated.' Eventually she got a colleague to help. 'You wouldn't believe how much you can get done when you know the right person,' she laughs. She has since got used to the system and now has her post redirected, her laundry collected and her bills paid automatically.\n\nNot everything has gone smoothly, however. Helen had her bag stolen on the underground, and she got no help from the transport office, which insisted that she fill in three forms. She has since had a safer bag made by a local craftsman, and she gets her friends to meet her at stations. Looking back, she believes that getting settled is as much about attitude as about paperwork.\n\nNot everything has gone smoothly, however. Helen had her bag stolen on the underground, and she got no help from the transport office, which insisted that she fill in three forms. She has since had a safer bag made by a local craftsman, and she gets her friends to meet her at stations. Looking back, she believes that getting settled is as much about attitude as about paperwork.",
-    "passage": "Having moved to a new city, Helen soon realised that getting anything done took time. She had the locks changed, got the flat painted and had a new internet connection installed within a fortnight, but getting a bank account proved far harder. 'I got turned away twice,' she recalls, 'because I hadn't had my documents translated.' Eventually she got a colleague to help. 'You wouldn't believe how much you can get done when you know the right person,' she laughs. She has since got used to the system and now has her post redirected, her laundry collected and her bills paid automatically.\n\nNot everything has gone smoothly, however. Helen had her bag stolen on the underground, and she got no help from the transport office, which insisted that she fill in three forms. She has since had a safer bag made by a local craftsman, and she gets her friends to meet her at stations. Looking back, she believes that getting settled is as much about attitude as about paperwork.",
+    "passage": "When Helen moved to a new city, she assumed that the difficult part would be finding a flat. It took her four days. Within a fortnight she had had the locks changed and the walls painted, and she was beginning to suspect that her friends had exaggerated. Then she tried to open a bank account.\n\nShe was turned away twice. The first clerk wanted her documents translated; the second, once she had had them translated, wanted to know why the translation was not dated. 'Neither of them was rude,' she says. 'That was almost worse. Everyone was sorry, and nobody could do anything.' In the end a colleague made one phone call, and the account was open by lunch. Helen was grateful, but the ease of it bothered her. If a single call was enough, what had the two refusals been for? And what happens to people who don't have a colleague to ask? She now has her bills paid automatically and rarely thinks about the bank. She does, however, keep a folder of dated translations, which she lends to anyone in her office who has just arrived. The week after she began doing so, she had her bag stolen on the underground. The transport office asked her to fill in three forms. She got them done in ten minutes. She had learned by then to ask, before writing a word, exactly what the person behind the desk would refuse to accept.",
     "questions": [
       {
         "order": 7,
         "old": "Helen plans to buy her own flat.",
-        "new": "Helen was reimbursed by her insurance provider.",
+        "new": "The two clerks worked at different branches of the same bank.",
         "key": "c",
-        "explanation": "Not Given: The theft and the transport office's response are described, but no insurer is mentioned."
+        "explanation": "Not Given. The text calls them the first and the second clerk but says nothing about where they worked.",
+        "previous_prompts": [
+          "Helen was reimbursed by her insurance provider."
+        ]
       },
       {
         "order": 8,
         "old": "Helen had a bag stolen on the underground.",
-        "new": "After the theft, Helen commissioned a bag intended to be more secure.",
+        "new": "Helen shares her experience with new arrivals in a practical way.",
         "key": "a",
-        "explanation": "True: She had a safer bag made by a local craftsman."
+        "explanation": "True. She lends her folder of dated translations 'to anyone in her office who has just arrived'.",
+        "previous_prompts": [
+          "After the theft, Helen commissioned a bag intended to be more secure."
+        ]
       }
+    ],
+    "previous_passages": [
+      "Having moved to a new city, Helen soon realised that getting anything done took time. She had the locks changed, got the flat painted and had a new internet connection installed within a fortnight, but getting a bank account proved far harder. 'I got turned away twice,' she recalls, 'because I hadn't had my documents translated.' Eventually she got a colleague to help. 'You wouldn't believe how much you can get done when you know the right person,' she laughs. She has since got used to the system and now has her post redirected, her laundry collected and her bills paid automatically.\n\nNot everything has gone smoothly, however. Helen had her bag stolen on the underground, and she got no help from the transport office, which insisted that she fill in three forms. She has since had a safer bag made by a local craftsman, and she gets her friends to meet her at stations. Looking back, she believes that getting settled is as much about attitude as about paperwork."
     ]
   },
   {
@@ -559,58 +592,82 @@
     "course": "general-c1",
     "unit": "c1-participle-clauses",
     "original": "Having missed the last bus, Ryan decided to walk. Walking along the empty road, he thought about his day. Exhausted by the long shift, he stopped to rest. Having been warned about wolves, he carried a torch. Sitting on a stone, he heard a noise. Frightened, he stood up, only to see a lost sheep, looking just as scared as he was. Laughing at himself, he led the sheep to a nearby farm. Given a bowl of hot soup by the farmer, he felt much better. Having thanked the family, he continued his journey, arriving home just before dawn.\n\nReaching the village at last, he found his family still awake. Having expected him much earlier, they had been sitting by the window, worried and unable to sleep. Surprised to see him with a sheep, his sister burst out laughing. Told the whole story, they insisted that he rest. Next morning, woken by the smell of fresh bread, Ryan decided that the walk had been worth it after all.\n\nReaching the village at last, he found his family still awake. Having expected him much earlier, they had been sitting by the window, worried and unable to sleep. Surprised to see him with a sheep, his sister burst out laughing. Told the whole story, they insisted that he rest. Next morning, woken by the smell of fresh bread, Ryan decided that the walk had been worth it after all.",
-    "passage": "Having missed the last bus, Ryan decided to walk. Walking along the empty road, he thought about his day. Exhausted by the long shift, he stopped to rest. Having been warned about wolves, he carried a torch. Sitting on a stone, he heard a noise. Frightened, he stood up, only to see a lost sheep, looking just as scared as he was. Laughing at himself, he led the sheep to a nearby farm. Given a bowl of hot soup by the farmer, he felt much better. Having thanked the family, he continued his journey with the sheep, which the farmer had asked him to bring to its owner in the village. He reached home just before dawn.\n\nReaching the village at last, he found his family still awake. Having expected him much earlier, they had been sitting by the window, worried and unable to sleep. Surprised to see him with a sheep, his sister burst out laughing. Told the whole story, they insisted that he rest. Next morning, woken by the smell of fresh bread, Ryan decided that the walk had been worth it after all.",
+    "passage": "Having missed the last bus, Ryan had two choices, and being young he took the worse one. It was eleven kilometres to his parents' village, across open country, and he had been warned about wolves by everyone he had ever met. He had a torch. Exhausted by a long shift, he had not thought to check the battery.\n\nIt lasted for about an hour. After that he walked by the sound of his own feet, stopping whenever they seemed to be answered. Hearing something breathe beside the path, he did what he had always been told to do, which was to stand completely still, and found that whatever was breathing had been given the same advice. They stood like that for some time. When the moon came out, he saw a sheep, wet, lost and looking at him with what he later described as disappointment. He could not leave it. Pushed, carried and finally followed by the animal, he reached a farm where a light was still on. The farmer, woken by the dog, asked no questions. He gave Ryan a bowl of hot soup and counted his sheep in the dark by touch, arriving twice at a number that seemed to please him. Ryan got home just before dawn. His family were awake, having sat up all night, and not having slept, they were less amused than he had expected. He told the story well, all the same. It was years before he admitted that, standing in the dark, he had spoken to the sheep first, and at length.",
     "questions": [
       {
         "order": 7,
         "old": "Ryan works as a driver.",
-        "new": "The farmer had been searching for the sheep since the previous afternoon.",
+        "new": "Ryan's parents forbade him to walk home at night after this.",
         "key": "c",
-        "explanation": "Not Given: We are not told whether the farmer had searched for the sheep."
+        "explanation": "Not Given. They were 'less amused than he had expected', but no rule is mentioned.",
+        "previous_prompts": [
+          "The farmer had been searching for the sheep since the previous afternoon."
+        ]
       },
       {
         "order": 8,
         "old": "Ryan's family were awake when he arrived.",
-        "new": "Ryan's sister found the unexpected sight of the sheep amusing.",
+        "new": "There was a part of the story that Ryan kept to himself at first.",
         "key": "a",
-        "explanation": "True: Her brother's arrival with a sheep makes her burst out laughing."
+        "explanation": "True. 'It was years before he admitted' that he had talked to the sheep.",
+        "previous_prompts": [
+          "Ryan's sister found the unexpected sight of the sheep amusing."
+        ]
       }
+    ],
+    "previous_passages": [
+      "Having missed the last bus, Ryan decided to walk. Walking along the empty road, he thought about his day. Exhausted by the long shift, he stopped to rest. Having been warned about wolves, he carried a torch. Sitting on a stone, he heard a noise. Frightened, he stood up, only to see a lost sheep, looking just as scared as he was. Laughing at himself, he led the sheep to a nearby farm. Given a bowl of hot soup by the farmer, he felt much better. Having thanked the family, he continued his journey with the sheep, which the farmer had asked him to bring to its owner in the village. He reached home just before dawn.\n\nReaching the village at last, he found his family still awake. Having expected him much earlier, they had been sitting by the window, worried and unable to sleep. Surprised to see him with a sheep, his sister burst out laughing. Told the whole story, they insisted that he rest. Next morning, woken by the smell of fresh bread, Ryan decided that the walk had been worth it after all."
     ]
   },
   {
     "course": "general-c2",
     "unit": "c2-unreal-past",
     "original": "It's high time the council did something about the river. Residents would rather it were cleaned before summer, and some behave as if the problem did not exist. Suppose the flooding of last year had happened in winter: the damage would have been far worse. If only the warnings had been taken seriously, many homes might have been saved. One resident, Mr Jake, wishes he had moved his family earlier. 'I'd rather you didn't blame the weather,' he told the officials. 'It's time we admitted that we were simply unprepared.' The council insists it acted as though every warning mattered.\n\nThe debate at the town hall grew heated. A young engineer argued that it was time residents stopped waiting for officials and organised the clean-up themselves. An older neighbour replied that he'd rather the money were spent properly than wasted on amateur efforts. Mr Jake, who had listened in silence, suggested that both sides were behaving as if the river were somebody else's problem. The meeting ended with a promise of a joint committee.\n\nThe debate at the town hall grew heated. A young engineer argued that it was time residents stopped waiting for officials and organised the clean-up themselves. An older neighbour replied that he'd rather the money were spent properly than wasted on amateur efforts. Mr Jake, who had listened in silence, suggested that both sides were behaving as if the river were somebody else's problem. The meeting ended with a promise of a joint committee.\n\nThe debate at the town hall grew heated. A young engineer argued that it was time residents stopped waiting for officials and organised the clean-up themselves. An older neighbour replied that he'd rather the money were spent properly than wasted on amateur efforts. Mr Ben, who had listened in silence, suggested that both sides were behaving as if the river were somebody else's problem. The meeting ended with a promise of a joint committee.",
-    "passage": "It's high time the council did something about the river. Residents would rather it were cleaned before summer, and some behave as if the problem did not exist. Suppose the flooding of last year had happened in winter: the damage would have been far worse. If only the warnings had been taken seriously, many homes might have been saved. One resident, Mr Jake, wishes he had moved his family earlier. 'I'd rather you didn't blame the weather,' he told the officials. 'It's time we admitted that we were simply unprepared.' The council insists it acted as though every warning mattered.\n\nThe debate at the town hall grew heated. A young engineer argued that it was time residents stopped waiting for officials and organised the clean-up themselves. An older neighbour replied that he'd rather the money were spent properly than wasted on amateur efforts. Mr Jake, who had listened in silence, suggested that both sides were behaving as if the river were somebody else's problem. The meeting ended with a promise of a joint committee.",
+    "passage": "'It's high time something was done about the river,' said the council's statement, as though the river were somebody else's. Jake Osborne, whose kitchen had been under a metre of water, read it aloud at the meeting, twice, in a friendly voice. He would rather, he said, that the officials didn't blame the weather. It had been winter weather, in winter. It was time everyone in the room admitted that they had simply not been prepared, himself included.\n\nHe had hoped, he told me later, that this would calm people. It did not. A young engineer said that if everybody was going to wait for the council, they might as well learn to swim, and proposed that residents clear the banks themselves. An older neighbour said he'd sooner the money were spent on professionals than on 'forty people with garden tools and a photographer'. They argued as if one of them had to be wrong. Suppose, somebody asked, that the flood had come at night? Nobody answered that. What struck me was how much easier it was for them all to discuss the floods that hadn't happened than the one that had. The council had been sent a warning in September. It was read out as well, towards the end, by an official who looked as if he would rather have been anywhere else. A joint committee was promised. Jake was asked to lead it, and said that he'd rather they found somebody with a dry house. He has been its chairman for a year. The banks have been cleared, by professionals and by forty people with garden tools. When I asked him whether he wished that he had moved away in time, he looked at the river for a moment. 'I wish I'd bought a higher table,' he said.",
     "questions": [
       {
         "order": 7,
         "old": "The engineer lives next to the river.",
-        "new": "The young engineer is employed by the council.",
+        "new": "The official who read out the warning lost his job.",
         "key": "c",
-        "explanation": "Not Given: The engineer advocates action from residents, but their employer is not stated."
+        "explanation": "Not Given. We know only that he looked uncomfortable.",
+        "previous_prompts": [
+          "The young engineer is employed by the council."
+        ]
       },
       {
         "order": 8,
         "old": "The meeting ended with a promise of a joint committee.",
-        "new": "The older neighbour's objection concerns whether the available money will be used effectively.",
+        "new": "Somebody at the meeting raised a possibility that nobody wanted to discuss.",
         "key": "a",
-        "explanation": "True: He contrasts spending properly with wasting money on amateur efforts."
+        "explanation": "True. When it was asked whether 'the flood had come at night', 'nobody answered that'.",
+        "previous_prompts": [
+          "The older neighbour's objection concerns whether the available money will be used effectively."
+        ]
       },
       {
         "order": 9,
         "old": "The engineer lives next to the river.",
-        "new": "The proposed joint committee will consist of six members.",
+        "new": "The council has thanked the residents publicly for their help.",
         "key": "c",
-        "explanation": "Not Given: The committee's membership and size are unspecified."
+        "explanation": "Not Given. Their work is mentioned, but no thanks are.",
+        "previous_prompts": [
+          "The proposed joint committee will consist of six members."
+        ]
       },
       {
         "order": 10,
         "old": "The meeting ended with a promise of a joint committee.",
-        "new": "Mr Jake criticises both sides for treating responsibility for the river as someone else's.",
+        "new": "The writer noticed that people avoided talking about the flood that had really happened.",
         "key": "a",
-        "explanation": "True: He says both sides behave as if the river were somebody else's problem."
+        "explanation": "True. It was 'easier' for them to discuss 'the floods that hadn't happened than the one that had'.",
+        "previous_prompts": [
+          "Mr Jake criticises both sides for treating responsibility for the river as someone else's."
+        ]
       }
+    ],
+    "previous_passages": [
+      "It's high time the council did something about the river. Residents would rather it were cleaned before summer, and some behave as if the problem did not exist. Suppose the flooding of last year had happened in winter: the damage would have been far worse. If only the warnings had been taken seriously, many homes might have been saved. One resident, Mr Jake, wishes he had moved his family earlier. 'I'd rather you didn't blame the weather,' he told the officials. 'It's time we admitted that we were simply unprepared.' The council insists it acted as though every warning mattered.\n\nThe debate at the town hall grew heated. A young engineer argued that it was time residents stopped waiting for officials and organised the clean-up themselves. An older neighbour replied that he'd rather the money were spent properly than wasted on amateur efforts. Mr Jake, who had listened in silence, suggested that both sides were behaving as if the river were somebody else's problem. The meeting ended with a promise of a joint committee."
     ]
   }
 ]

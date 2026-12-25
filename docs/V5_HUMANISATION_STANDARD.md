@@ -75,6 +75,17 @@ The remaining 21 B1 grammar units (Present Perfect was the pilot) and all 22 B2 
 - B1 is in English and Mongolian. B2 is in English only, because the app hides Mongolian from B2 upwards. The old Mongolian text stays in the database there and is not shown.
 - Six objectives that were written by hand for the first V5 pilot are unchanged.
 
+## C1 and C2 lessons
+- `v5_lessons_c1.json` and `v5_lessons_c2.json` (2,660 entries) rewrite the 32 grammar units, the 29 word units, the long readings, the speaking labs and the transfer checks. `v5_advanced_lessons.py` applies them inside `v5_apply`, after the A0 to B2 step.
+- What makes a question C1 or C2 here: the sentence needs its context, two answers look possible at first, or the student has to say what a form implies. Rare words are not the difficulty. Reading questions ask for inference, tone and the writer's attitude.
+- `v5_challenges.json` adds one exercise of five harder questions, called Challenge, to each grammar unit.
+- Every question keeps its ID, its answer key and its accepted answers. The right option used to stand first in about nine of ten grammar questions, and the app shows options in the stored order, so the options were moved and their keys moved with them.
+- Where an exercise mixes question types, a sentence with a mistake now ends with "(Correct the mistake.)". Before, nothing told the student what to do with it.
+- In the word units, a gap sentence now gives enough context and a first letter. The old ones could only be answered from a Mongolian gloss, although these levels are shown in English only.
+- The entries hold no Mongolian. When an English text is replaced, the hidden translation of the old text is emptied. Differences in hidden Mongolian never block an entry.
+- `previous_passages`, `previous_prompts` and `previous_en` in the two older files hold wording that an earlier V5 run may already have applied, so a second release run does not stop.
+- Left as they were: listening lessons, level exams, warm-ups and the c1-hedging pilot.
+
 ## Expanded A0–C2 warm-ups
 All 238 existing general-English warm-ups have been individually rewritten: A0 24, A1 38, A2 34, B1 35, B2 45, C1 34, C2 28. This includes 217 additions beyond the original 21 pilots. Advanced levels now use more demanding tasks, including ambiguity, evidential strength, register, argumentation, inference and pragmatic nuance. Each warm-up is bilingual.
 
