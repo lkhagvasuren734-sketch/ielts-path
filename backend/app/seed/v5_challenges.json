@@ -287,7 +287,8 @@
     "answer": {
      "accepted": [
       "The salaries of nurses are far lower than those of engineers.",
-      "The salaries of nurses are far lower than engineers'."
+      "The salaries of nurses are far lower than engineers'.",
+      "The salaries of nurses are far lower than engineers' salaries."
      ]
     },
     "explanation": "The sentence compares salaries with people. Those of supplies the missing plural noun."
@@ -609,9 +610,13 @@
       "not having been invited",
       "not being invited",
       "having not been invited",
+      "nobody having invited him",
+      "the fact that nobody had invited him",
       "Despite not having been invited, he gave a speech.",
       "Despite not being invited, he gave a speech.",
-      "Despite having not been invited, he gave a speech."
+      "Despite having not been invited, he gave a speech.",
+      "Despite nobody having invited him, he gave a speech.",
+      "Despite the fact that nobody had invited him, he gave a speech."
      ]
     },
     "explanation": "The subject of both parts is he, so the idea becomes passive: he had not been invited."
@@ -692,7 +697,7 @@
    },
    {
     "type": "error_correction",
-    "prompt": "Arriving late at the theatre, the doors had already been closed. (Correct the mistake.)",
+    "prompt": "Arriving late at the theatre, the doors had already been closed. (Correct the mistake. Keep the first five words and continue with 'we found that'.)",
     "answer": {
      "accepted": [
       "Arriving late at the theatre, we found that the doors had already been closed.",
@@ -1162,10 +1167,12 @@
       "didn't let us see",
       "would not let us see",
       "did not let us see",
+      "refused to let us see",
       "They wouldn't let us see the original.",
       "They didn't let us see the original.",
       "They would not let us see the original.",
-      "They did not let us see the original."
+      "They did not let us see the original.",
+      "They refused to let us see the original."
      ]
     },
     "explanation": "Let has no passive with a verb after it. The active form needs a subject and the base verb."
@@ -1565,9 +1572,13 @@
     "answer": {
      "accepted": [
       "she hasn't",
+      "hasn't",
       "she has not",
+      "has not",
       "She says that she has apologised, but she hasn't.",
-      "She says that she has apologised, but she has not."
+      "She says that she has apologised, but hasn't.",
+      "She says that she has apologised, but she has not.",
+      "She says that she has apologised, but has not."
      ]
     },
     "explanation": "The auxiliary carries the tense, and the verb is understood."
