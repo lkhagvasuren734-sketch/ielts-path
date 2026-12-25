@@ -1,0 +1,3519 @@
+[
+ {
+  "kind": "question",
+  "unit": "a1-have-got",
+  "prompt": "Do you have got a pen?",
+  "accepted": {
+   "old": [
+    "Have you got a pen? / Do you have a pen?"
+   ],
+   "new": [
+    "Have you got a pen?",
+    "Do you have a pen?"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-like-want-would-like",
+  "prompt": "I like to playing football.",
+  "accepted": {
+   "old": [
+    "I like playing football. / I like to play football."
+   ],
+   "new": [
+    "I like playing football.",
+    "I like to play football."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-like-want-would-like",
+  "prompt": "Would you like drinking tea?",
+  "accepted": {
+   "old": [
+    "Would you like some tea? / Would you like to drink tea?"
+   ],
+   "new": [
+    "Would you like some tea?",
+    "Would you like to drink tea?"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-ee-time",
+  "prompt": "It's half to four.",
+  "accepted": {
+   "old": [
+    "It's half past three. / It's quarter to four."
+   ],
+   "new": [
+    "It's half past three.",
+    "It's quarter to four."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-will-future",
+  "prompt": "I'll going to call.",
+  "accepted": {
+   "old": [
+    "I'll call. / I'm going to call."
+   ],
+   "new": [
+    "I'll call.",
+    "I'm going to call."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b1-may-might-could",
+  "prompt": "It maybe rain.",
+  "accepted": {
+   "old": [
+    "It may rain. / Maybe it will rain."
+   ],
+   "new": [
+    "It may rain.",
+    "Maybe it will rain."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b2-reporting-verbs",
+  "prompt": "He suggested me to go.",
+  "accepted": {
+   "old": [
+    "He suggested that I go. / He suggested going."
+   ],
+   "new": [
+    "He suggested that I go.",
+    "He suggested going."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b2-contrast-purpose",
+  "prompt": "Despite of the rain, we went.",
+  "accepted": {
+   "old": [
+    "Despite the rain, we went. / In spite of the rain, we went."
+   ],
+   "new": [
+    "Despite the rain, we went.",
+    "In spite of the rain, we went."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-discourse-markers",
+  "prompt": "Although it was cold, however we went out.",
+  "accepted": {
+   "old": [
+    "Although it was cold, we went out. / It was cold; however, we went out."
+   ],
+   "new": [
+    "Although it was cold, we went out.",
+    "It was cold; however, we went out."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-discourse-markers",
+  "prompt": "Due to he was ill, he stayed home.",
+  "accepted": {
+   "old": [
+    "Due to his illness, he stayed home. / Because he was ill, he stayed home."
+   ],
+   "new": [
+    "Due to his illness, he stayed home.",
+    "Because he was ill, he stayed home."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-advanced-relative-clauses",
+  "prompt": "The book on which I wrote about was long.",
+  "accepted": {
+   "old": [
+    "The book which I wrote about was long. / The book about which I wrote was long."
+   ],
+   "new": [
+    "The book which I wrote about was long.",
+    "The book about which I wrote was long."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-concession-contrast",
+  "prompt": "Despite it was raining, we went out.",
+  "accepted": {
+   "old": [
+    "Although it was raining, we went out. / Despite the rain, we went out."
+   ],
+   "new": [
+    "Although it was raining, we went out.",
+    "Despite the rain, we went out."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-reporting-verbs",
+  "prompt": "He suggested me to go.",
+  "accepted": {
+   "old": [
+    "He suggested that I (should) go. / He suggested going."
+   ],
+   "new": [
+    "He suggested that I go.",
+    "He suggested that I should go.",
+    "He suggested going."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-subjunctive",
+  "prompt": "I suggest you to apply.",
+  "accepted": {
+   "old": [
+    "I suggest that you apply. / I suggest applying."
+   ],
+   "new": [
+    "I suggest that you apply.",
+    "I suggest applying."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-permission-obligation",
+  "prompt": "You don't must wear a tie.",
+  "accepted": {
+   "old": [
+    "You don't have to wear a tie. / You mustn't wear a tie."
+   ],
+   "new": [
+    "You don't have to wear a tie.",
+    "You mustn't wear a tie."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-permission-obligation",
+  "prompt": "You needn't to come.",
+  "accepted": {
+   "old": [
+    "You needn't come. / You don't need to come."
+   ],
+   "new": [
+    "You needn't come.",
+    "You don't need to come."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c2-discourse-markers",
+  "prompt": "By the same way, …",
+  "accepted": {
+   "old": [
+    "By the same token, … / In the same way, …"
+   ],
+   "new": [
+    "By the same token, …",
+    "By the same token",
+    "In the same way, …",
+    "In the same way"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c2-discourse-markers",
+  "prompt": "Be it as it may, …",
+  "accepted": {
+   "old": [
+    "Be that as it may, …"
+   ],
+   "new": [
+    "Be that as it may, …",
+    "Be that as it may"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-past-simple-regular",
+  "prompt": "___ you ___ (like) the film?",
+  "new_prompt": "___ you like the film? Yes, I did.",
+  "accepted": {
+   "old": [
+    "Did"
+   ],
+   "new": [
+    "Did"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-past-simple-irregular",
+  "prompt": "___ you ___ (buy) a ticket?",
+  "new_prompt": "___ you buy a ticket? Yes, I did.",
+  "accepted": {
+   "old": [
+    "Did"
+   ],
+   "new": [
+    "Did"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-past-simple",
+  "prompt": "___ you ___ (finish) your homework? Yes, I did.",
+  "new_prompt": "___ you finish your homework? Yes, I did.",
+  "accepted": {
+   "old": [
+    "Did"
+   ],
+   "new": [
+    "Did"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-past-perfect",
+  "prompt": "___ they ___ (leave) before you came?",
+  "new_prompt": "___ they left before you came? Yes, they had.",
+  "accepted": {
+   "old": [
+    "Had"
+   ],
+   "new": [
+    "Had"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-second-conditional",
+  "prompt": "What ___ you ___ (do) if you won a prize?",
+  "new_prompt": "What ___ you do if you won a prize?",
+  "accepted": {
+   "old": [
+    "would"
+   ],
+   "new": [
+    "would"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b2-adjective-order-nouns",
+  "prompt": "a ___ (leather / brown / big) bag → a ___ bag",
+  "new_prompt": "leather / brown / big → a ___ bag",
+  "accepted": {
+   "old": [
+    "big brown leather"
+   ],
+   "new": [
+    "big brown leather"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b2-adjective-order-nouns",
+  "prompt": "She wore a ___ (cotton / white / new) shirt → a ___ shirt",
+  "new_prompt": "cotton / white / new → She wore a ___ shirt.",
+  "accepted": {
+   "old": [
+    "new white cotton"
+   ],
+   "new": [
+    "new white cotton"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-be-questions",
+  "prompt": "They ___ not at home.",
+  "accepted": {
+   "old": [
+    "are",
+    "aren't"
+   ],
+   "new": [
+    "are"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-possessives",
+  "prompt": "We love ___ teacher.",
+  "new_prompt": "We love ___ teacher. (we)",
+  "options": [
+   [
+    "her",
+    "her"
+   ],
+   [
+    "my",
+    "my"
+   ],
+   [
+    "our",
+    "our"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "a0-possessives",
+  "prompt": "The dog wants ___ food.",
+  "options": [
+   [
+    "his",
+    "it"
+   ],
+   [
+    "it's",
+    "it's"
+   ],
+   [
+    "its",
+    "its"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "a0-this-that-prices",
+  "prompt": "Those is expensive.",
+  "accepted": {
+   "old": [
+    "Those are expensive."
+   ],
+   "new": [
+    "Those are expensive.",
+    "That is expensive."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-possessives",
+  "prompt": "He is my friend. I like her.",
+  "accepted": {
+   "old": [
+    "He is my friend. I like him."
+   ],
+   "new": [
+    "He is my friend. I like him.",
+    "She is my friend. I like her."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-possessives",
+  "prompt": "This is Bats phone.",
+  "new_prompt": "This is Bens phone.",
+  "accepted": {
+   "old": [
+    "This is Ben's phone."
+   ],
+   "new": [
+    "This is Ben's phone."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-possessives",
+  "prompt": "This is Bats book.",
+  "new_prompt": "This is Bens book.",
+  "accepted": {
+   "old": [
+    "This is Ben's book."
+   ],
+   "new": [
+    "This is Ben's book."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-possessives",
+  "prompt": "This is ___ phone. (it belongs to Ben)",
+  "options": [
+   [
+    "Bats",
+    "Bens"
+   ],
+   [
+    "Ben",
+    "Ben"
+   ],
+   [
+    "Ben's",
+    "Ben's"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "a0-possessives",
+  "prompt": "Which is correct?",
+  "options": [
+   [
+    "Anus book",
+    "Ellas book"
+   ],
+   [
+    "Ella book's",
+    "Ella book's"
+   ],
+   [
+    "Ella's book",
+    "Ella's book"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "level-exam",
+  "prompt": "Where does the girl want to go?",
+  "options": [
+   [
+    "Choir",
+    "London"
+   ],
+   [
+    "New York",
+    "New York"
+   ],
+   [
+    "Paris",
+    "Paris"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "a0-can-like-ing",
+  "prompt": "They love ___ (swim) in summer.",
+  "accepted": {
+   "old": [
+    "swimming"
+   ],
+   "new": [
+    "swimming",
+    "to swim"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-can-like-ing",
+  "prompt": "She likes ___ (read).",
+  "accepted": {
+   "old": [
+    "reading"
+   ],
+   "new": [
+    "reading",
+    "to read"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-can-like-ing",
+  "prompt": "He loves ___ (cook).",
+  "accepted": {
+   "old": [
+    "cooking"
+   ],
+   "new": [
+    "cooking",
+    "to cook"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a0-going-to",
+  "prompt": "What is Noah going to visit?",
+  "new_prompt": "Who is Noah going to visit?",
+  "options": [
+   [
+    "a lake",
+    "his teacher"
+   ],
+   [
+    "a museum",
+    "his grandmother"
+   ],
+   [
+    "his uncle",
+    "his uncle"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "vocab-numbers_countries",
+  "prompt": "The book costs ___ thousand.  (тавь)",
+  "new_prompt": "The book costs ___ dollars.  (тавь)",
+  "accepted": {
+   "old": [
+    "fifty"
+   ],
+   "new": [
+    "fifty"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-possessives",
+  "prompt": "Saraa is ___ sister.",
+  "new_prompt": "Sarah is ___ sister.",
+  "options": [
+   [
+    "Bats",
+    "Bens"
+   ],
+   [
+    "Ben",
+    "Ben"
+   ],
+   [
+    "Ben's",
+    "Ben's"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "a1-possessives",
+  "prompt": "I have a brother. ___ name is White.",
+  "new_prompt": "I have a brother. ___ name is Ben.",
+  "accepted": {
+   "old": [
+    "His"
+   ],
+   "new": [
+    "His"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-object-pronouns",
+  "prompt": "My teacher is nice. Everybody likes ___.",
+  "accepted": {
+   "old": [
+    "her"
+   ],
+   "new": [
+    "her",
+    "him",
+    "them"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-question-words",
+  "prompt": "Make a question about the underlined word: He lives in New York. → Where ___?",
+  "new_prompt": "Make a question about the place: He lives in New York. → Where ___?",
+  "accepted": {
+   "old": [
+    "does he live",
+    "Where does he live?"
+   ],
+   "new": [
+    "does he live",
+    "Where does he live?"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-prepositions",
+  "prompt": "Complete: London is ___ Mongolia. (in the country)",
+  "new_prompt": "Complete: London is ___ England. (in the country)",
+  "accepted": {
+   "old": [
+    "in",
+    "London is in Mongolia."
+   ],
+   "new": [
+    "in",
+    "London is in England."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-like-want-would-like",
+  "prompt": "I love ___ (cook) for my family.",
+  "accepted": {
+   "old": [
+    "cooking"
+   ],
+   "new": [
+    "cooking",
+    "to cook"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-like-want-would-like",
+  "prompt": "He hates ___ (wait) for the bus.",
+  "accepted": {
+   "old": [
+    "waiting"
+   ],
+   "new": [
+    "waiting",
+    "to wait"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-like-want-would-like",
+  "prompt": "I don't like ___ (get up) early.",
+  "accepted": {
+   "old": [
+    "getting up"
+   ],
+   "new": [
+    "getting up",
+    "to get up"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-going-to",
+  "prompt": "I ___ going to study tonight.",
+  "accepted": {
+   "old": [
+    "am"
+   ],
+   "new": [
+    "am",
+    "'m"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-ee-social",
+  "prompt": "A: I'm sorry. B: That's ___.",
+  "accepted": {
+   "old": [
+    "OK"
+   ],
+   "new": [
+    "OK",
+    "okay",
+    "all right",
+    "alright",
+    "fine"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-ee-prices",
+  "prompt": "Do you ___ cards? (accept)",
+  "accepted": {
+   "old": [
+    "take"
+   ],
+   "new": [
+    "take",
+    "accept"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-ee-prices",
+  "prompt": "I want a coffee.",
+  "accepted": {
+   "old": [
+    "I'd like a coffee, please."
+   ],
+   "new": [
+    "I'd like a coffee, please.",
+    "I'd like a coffee.",
+    "I would like a coffee, please.",
+    "I would like a coffee.",
+    "Can I have a coffee, please?",
+    "Could I have a coffee, please?"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-ee-social",
+  "prompt": "I'm fine, and you are?",
+  "accepted": {
+   "old": [
+    "I'm fine, thanks. And you?"
+   ],
+   "new": [
+    "I'm fine, thanks. And you?",
+    "I'm fine, and you?",
+    "I'm fine. And you?",
+    "I'm fine, thanks, and you?"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-comparatives-superlatives",
+  "prompt": "The battery is ___ than the old model.",
+  "new_prompt": "The battery is ___ than the old model's.",
+  "accepted": {
+   "old": [
+    "bigger"
+   ],
+   "new": [
+    "bigger"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "level-exam",
+  "prompt": "It ___ in London every winter. (snow)",
+  "new_prompt": "It ___ in Mongolia every winter. (snow)",
+  "accepted": {
+   "old": [
+    "snows"
+   ],
+   "new": [
+    "snows"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-past-simple-vs-continuous",
+  "prompt": "___ I was waiting for the bus, it started to rain.",
+  "options": [
+   [
+    "During",
+    "During"
+   ],
+   [
+    "When",
+    "Until"
+   ],
+   [
+    "While",
+    "While"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "a2-past-simple-vs-continuous",
+  "prompt": "___ I was sleeping, someone stole my bike.",
+  "accepted": {
+   "old": [
+    "While"
+   ],
+   "new": [
+    "While",
+    "When",
+    "As"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-present-continuous-future",
+  "prompt": "I can't meet you. I ___ work late.",
+  "new_prompt": "I can't meet you. I ___ late tonight.",
+  "options": [
+   [
+    "'m working",
+    "'m working"
+   ],
+   [
+    "work",
+    "work"
+   ],
+   [
+    "worked",
+    "worked"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "comparatives-superlatives",
+  "prompt": "bad → worse → ___",
+  "options": [
+   [
+    "baddest",
+    "baddest"
+   ],
+   [
+    "the worst",
+    "the worst"
+   ],
+   [
+    "worst",
+    "the most bad"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "comparatives-superlatives",
+  "prompt": "Gobi is ___ than Khentii.",
+  "new_prompt": "The Gobi is ___ than Khentii.",
+  "options": [
+   [
+    "drier",
+    "drier"
+   ],
+   [
+    "dryer",
+    "driest"
+   ],
+   [
+    "more dry",
+    "more dry"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "a2-present-perfect-experience",
+  "prompt": "___ they ever visited Gobi?",
+  "new_prompt": "___ they ever visited the Gobi?",
+  "options": [
+   [
+    "Did",
+    "Did"
+   ],
+   [
+    "Has",
+    "Has"
+   ],
+   [
+    "Have",
+    "Have"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "a2-quantifiers",
+  "prompt": "There isn't ___ time left.",
+  "accepted": {
+   "old": [
+    "much"
+   ],
+   "new": [
+    "much",
+    "any"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-must-have-to",
+  "prompt": "You ___ touch that. It's dangerous.",
+  "accepted": {
+   "old": [
+    "mustn't",
+    "must not"
+   ],
+   "new": [
+    "mustn't",
+    "must not",
+    "can't",
+    "cannot",
+    "shouldn't",
+    "should not"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-indefinite-possessive-pronouns",
+  "prompt": "Is ___ (some + one) there?",
+  "new_prompt": "Is ___ (any + one) there?",
+  "accepted": {
+   "old": [
+    "anyone"
+   ],
+   "new": [
+    "anyone",
+    "anybody"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-indefinite-possessive-pronouns",
+  "prompt": "I didn't see nobody.",
+  "accepted": {
+   "old": [
+    "I didn't see anybody.",
+    "I didn't see anyone."
+   ],
+   "new": [
+    "I didn't see anybody.",
+    "I didn't see anyone.",
+    "I saw nobody.",
+    "I saw no one."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-indefinite-possessive-pronouns",
+  "prompt": "I don't know nothing.",
+  "accepted": {
+   "old": [
+    "I don't know anything."
+   ],
+   "new": [
+    "I don't know anything.",
+    "I know nothing."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-indefinite-possessive-pronouns",
+  "prompt": "This is a friend of me. It's my.",
+  "new_prompt": "This isn't your phone. It's my.",
+  "accepted": {
+   "old": [
+    "It's mine."
+   ],
+   "new": [
+    "This isn't your phone. It's mine.",
+    "It's mine."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-defining-relative-clauses",
+  "prompt": "A teacher is a person ___ teaches.",
+  "accepted": {
+   "old": [
+    "who"
+   ],
+   "new": [
+    "who",
+    "that"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-defining-relative-clauses",
+  "prompt": "A pilot is a person ___ flies a plane.",
+  "accepted": {
+   "old": [
+    "who"
+   ],
+   "new": [
+    "who",
+    "that"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-past-perfect",
+  "prompt": "He ___ see the film. He didn't like it before.",
+  "new_prompt": "He ___ seen the film before, so he didn't know the ending.",
+  "options": [
+   [
+    "didn't had",
+    "didn't had"
+   ],
+   [
+    "hadn't",
+    "hadn't"
+   ],
+   [
+    "hasn't",
+    "hasn't"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "a2-past-perfect",
+  "prompt": "After we ___ (finish), we went out.",
+  "accepted": {
+   "old": [
+    "had finished"
+   ],
+   "new": [
+    "had finished",
+    "finished"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-past-perfect",
+  "prompt": "Join: First I did my homework. Then I played. → After I ___ my homework, I played.",
+  "accepted": {
+   "old": [
+    "had done"
+   ],
+   "new": [
+    "had done",
+    "did"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-past-perfect",
+  "prompt": "When I arrived, the film started.",
+  "new_prompt": "When I arrived, the film started. (The film started first.)",
+  "accepted": {
+   "old": [
+    "When I arrived, the film had started."
+   ],
+   "new": [
+    "When I arrived, the film had started."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-second-conditional",
+  "prompt": "If she ___ (be) taller, she would play basketball.",
+  "accepted": {
+   "old": [
+    "were"
+   ],
+   "new": [
+    "were",
+    "was"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a2-present-continuous-future",
+  "prompt": "On Tuesday evening the writer is having dinner with his ___.",
+  "new_prompt": "On Tuesday evening the writer is having dinner with his or her ___.",
+  "accepted": {
+   "old": [
+    "cousins"
+   ],
+   "new": [
+    "cousins"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b1-narrative-tenses",
+  "prompt": "Join with after: He ate dinner. He went out. → After he ___ dinner, he went out.",
+  "accepted": {
+   "old": [
+    "had eaten"
+   ],
+   "new": [
+    "had eaten",
+    "ate"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b1-may-might-could",
+  "prompt": "She ___ (might / not / know) the answer.",
+  "accepted": {
+   "old": [
+    "might not know",
+    "might not"
+   ],
+   "new": [
+    "might not know"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b1-may-might-could",
+  "prompt": "He might went home.",
+  "accepted": {
+   "old": [
+    "He might have gone home."
+   ],
+   "new": [
+    "He might have gone home.",
+    "He might go home."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b1-narrative-tenses",
+  "prompt": "When I was arriving, the film started.",
+  "new_prompt": "When I was arriving, the film started. (The film started first.)",
+  "accepted": {
+   "old": [
+    "When I arrived, the film had started."
+   ],
+   "new": [
+    "When I arrived, the film had started."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b1-relative-clauses",
+  "prompt": "New York is the town ___ I grew up.",
+  "new_prompt": "New York is the city ___ I grew up.",
+  "accepted": {
+   "old": [
+    "where"
+   ],
+   "new": [
+    "where"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b1-articles-pronouns-reflexive",
+  "prompt": "The writer burnt ___ on the hot pan.",
+  "accepted": {
+   "old": [
+    "himself"
+   ],
+   "new": [
+    "himself",
+    "herself",
+    "themselves",
+    "themself",
+    "himself/herself",
+    "himself or herself"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b1-indirect-questions",
+  "prompt": "The tourist wants to send a stamp to ___.",
+  "new_prompt": "The tourist wants to post something to ___.",
+  "accepted": {
+   "old": [
+    "Canada",
+    "canada"
+   ],
+   "new": [
+    "Canada",
+    "canada"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b2-question-formation",
+  "prompt": "___ you like the food?",
+  "new_prompt": "___ you like the food last night?",
+  "options": [
+   [
+    "Didn't",
+    "Didn't"
+   ],
+   [
+    "Doesn't",
+    "Doesn't"
+   ],
+   [
+    "Don't",
+    "Don't"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "b2-question-formation",
+  "prompt": "What are you thinking ___?",
+  "accepted": {
+   "old": [
+    "about"
+   ],
+   "new": [
+    "about",
+    "of"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b2-adverb-position",
+  "prompt": "She ___ is on time.",
+  "new_prompt": "She ___ on time.",
+  "options": [
+   [
+    "always",
+    "is always"
+   ],
+   [
+    "always is",
+    "always"
+   ],
+   [
+    "is always",
+    "be always"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "b2-future-perfect-continuous",
+  "prompt": "By 2026 I will be living here for ten years.",
+  "new_prompt": "By 2030 I will be living here for ten years.",
+  "accepted": {
+   "old": [
+    "By 2026 I will have been living here for ten years."
+   ],
+   "new": [
+    "By 2030 I will have been living here for ten years."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b2-third-conditional",
+  "prompt": "She might have ___ if she had applied.",
+  "new_prompt": "She might have ___ the job if she had applied.",
+  "options": [
+   [
+    "get",
+    "get"
+   ],
+   [
+    "getting",
+    "getting"
+   ],
+   [
+    "got",
+    "got"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "b2-mixed-conditionals",
+  "prompt": "If she had been born in 1990, she is 36 now.",
+  "new_prompt": "If she had been born in 1990, she is over 30 now.",
+  "accepted": {
+   "old": [
+    "If she had been born in 1990, she would be 36 now."
+   ],
+   "new": [
+    "If she had been born in 1990, she would be over 30 now."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b2-verbs-of-the-senses",
+  "prompt": "She looks ___ she hasn't slept.",
+  "accepted": {
+   "old": [
+    "as if",
+    "as though"
+   ],
+   "new": [
+    "as if",
+    "as though",
+    "like"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "b2-articles-advanced",
+  "prompt": "He works in ___ hospital. (as a nurse)",
+  "new_prompt": "He is in ___ hospital. (as a patient)",
+  "options": [
+   [
+    "a",
+    "a"
+   ],
+   [
+    "no article",
+    "no article"
+   ],
+   [
+    "the",
+    "the"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "complex-sentences-essay",
+  "prompt": "Join with 'which': The report was long. It took me three hours to read.",
+  "accepted": {
+   "old": [
+    "The report, which was long, took me three hours to read.",
+    "The report took me three hours to read, which was long."
+   ],
+   "new": [
+    "The report, which was long, took me three hours to read."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-discourse-markers",
+  "prompt": "___ it is costly, it is worth it. (I admit)",
+  "new_prompt": "___, it is costly, but it is worth it. (I admit)",
+  "options": [
+   [
+    "Admittedly",
+    "Admittedly"
+   ],
+   [
+    "Besides",
+    "Besides"
+   ],
+   [
+    "Consequently",
+    "Consequently"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "c1-discourse-markers",
+  "prompt": "___ (Moreover / Although) the plan is cheap, it is also fast.",
+  "new_prompt": "The plan is cheap. ___ (Moreover / Although), it is also fast.",
+  "accepted": {
+   "old": [
+    "Moreover"
+   ],
+   "new": [
+    "Moreover"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-discourse-markers",
+  "prompt": "___ (However / Although), prices are high, demand is strong.",
+  "new_prompt": "___ (However / Although) prices are high, demand is strong.",
+  "accepted": {
+   "old": [
+    "Although"
+   ],
+   "new": [
+    "Although"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-pronouns-conjunctions",
+  "prompt": "He taught ___ English.",
+  "new_prompt": "He had no teacher, so he taught ___ English.",
+  "options": [
+   [
+    "him",
+    "him"
+   ],
+   [
+    "himself",
+    "himself"
+   ],
+   [
+    "his",
+    "his"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "c1-pronouns-conjunctions",
+  "prompt": "The weather in London is colder than Seoul.",
+  "accepted": {
+   "old": [
+    "The weather in London is colder than that of Seoul."
+   ],
+   "new": [
+    "The weather in London is colder than that of Seoul.",
+    "The weather in London is colder than in Seoul.",
+    "The weather in London is colder than it is in Seoul.",
+    "The weather in London is colder than Seoul's."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-pronouns-conjunctions",
+  "prompt": "The population of Seoul is larger than Tokyo.",
+  "accepted": {
+   "old": [
+    "The population of Seoul is larger than that of Tokyo."
+   ],
+   "new": [
+    "The population of Seoul is larger than that of Tokyo.",
+    "The population of Seoul is larger than Tokyo's.",
+    "The population of Seoul is larger than the population of Tokyo."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-future-in-the-past",
+  "prompt": "He was ___ to say something, but stopped.",
+  "options": [
+   [
+    "about",
+    "about"
+   ],
+   [
+    "going",
+    "just"
+   ],
+   [
+    "will",
+    "will"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "c1-future-in-the-past",
+  "prompt": "We were ___ to leave when it started snowing.",
+  "accepted": {
+   "old": [
+    "about"
+   ],
+   "new": [
+    "about",
+    "going"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-noun-clauses",
+  "prompt": "That he lied it surprised me.",
+  "accepted": {
+   "old": [
+    "The fact that he lied surprised me."
+   ],
+   "new": [
+    "The fact that he lied surprised me.",
+    "That he lied surprised me.",
+    "It surprised me that he lied."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-have-get",
+  "prompt": "Can we have a ___ about the budget?",
+  "accepted": {
+   "old": [
+    "word"
+   ],
+   "new": [
+    "word",
+    "chat",
+    "talk",
+    "discussion",
+    "conversation",
+    "meeting"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c1-advanced-relative-clauses",
+  "prompt": "What can visitors enter?",
+  "new_prompt": "Which part of the poet's house can visitors enter?",
+  "options": [
+   [
+    "the church tower",
+    "the whole house"
+   ],
+   [
+    "the garden",
+    "the garden"
+   ],
+   [
+    "the rooms",
+    "the rooms"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "c1-discourse-markers",
+  "prompt": "What does the lecturer want students to do?",
+  "options": [
+   [
+    "challenge every claim",
+    "challenge every claim"
+   ],
+   [
+    "read in advance",
+    "write an essay"
+   ],
+   [
+    "take notes silently",
+    "take notes silently"
+   ]
+  ]
+ },
+ {
+  "kind": "question",
+  "unit": "c2-advanced-conditionals",
+  "prompt": "Were I knew the answer, I'd tell you.",
+  "accepted": {
+   "old": [
+    "Did I know the answer, I'd tell you.",
+    "If I knew the answer, I'd tell you.",
+    "Were I to know the answer, I'd tell you."
+   ],
+   "new": [
+    "Were I to know the answer, I'd tell you.",
+    "If I knew the answer, I'd tell you.",
+    "Did I know the answer, I'd tell you."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c2-tense-for-distance",
+  "prompt": "___ you won the lottery — what would you do?",
+  "accepted": {
+   "old": [
+    "Suppose",
+    "Imagine"
+   ],
+   "new": [
+    "Suppose",
+    "Imagine",
+    "Supposing",
+    "What if"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c2-modal-nuance",
+  "prompt": "I could ___ believe my eyes.",
+  "accepted": {
+   "old": [
+    "hardly"
+   ],
+   "new": [
+    "hardly",
+    "scarcely",
+    "barely"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c2-advanced-passives",
+  "prompt": "She hates ___ (keep) waiting.",
+  "accepted": {
+   "old": [
+    "being kept"
+   ],
+   "new": [
+    "being kept",
+    "to be kept"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c2-advanced-passives",
+  "prompt": "I don't like to be telling what to do.",
+  "accepted": {
+   "old": [
+    "I don't like being told what to do."
+   ],
+   "new": [
+    "I don't like being told what to do.",
+    "I don't like to be told what to do."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c2-complex-noun-phrases",
+  "prompt": "The rise of prices was quick.",
+  "accepted": {
+   "old": [
+    "There was a rapid rise in prices."
+   ],
+   "new": [
+    "There was a rapid rise in prices.",
+    "The rise in prices was quick."
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "c2-unreal-past",
+  "prompt": "It's high time she ___ (learn) to drive.",
+  "accepted": {
+   "old": [
+    "learned"
+   ],
+   "new": [
+    "learned",
+    "learnt"
+   ]
+  }
+ },
+ {
+  "kind": "question",
+  "unit": "a1-ee-dates",
+  "prompt": "It's monday.",
+  "new_prompt": "It's in Monday.",
+  "accepted": {
+   "old": [
+    "It's Monday."
+   ],
+   "new": [
+    "It's on Monday."
+   ]
+  }
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-food_drink",
+  "word": "thirsty",
+  "level": "A1",
+  "old": "цангах",
+  "new": "цангасан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-animals",
+  "word": "tiger",
+  "level": "A1",
+  "old": "арслан бар",
+  "new": "бар"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home_things",
+  "word": "lamp",
+  "level": "A1",
+  "old": "чийдэн",
+  "new": "ширээний гэрэл"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-body_health",
+  "word": "cut",
+  "level": "A2",
+  "old": "зүсэгдэл",
+  "new": "зүсэгдсэн шарх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home",
+  "word": "armchair",
+  "level": "B1",
+  "old": "сандал, тохилог суудал",
+  "new": "түшлэгтэй зөөлөн сандал"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home",
+  "word": "flatmate",
+  "level": "B1",
+  "old": "хамт амьдрагч",
+  "new": "нэг байранд хамт амьдардаг хүн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-food_clothes",
+  "word": "snack",
+  "level": "B1",
+  "old": "хөнгөн зуушны хоол",
+  "new": "хөнгөн зууш"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-shopping_money",
+  "word": "afford",
+  "level": "B1",
+  "old": "багтаах, чадах",
+  "new": "мөнгө хүрэлцэх, худалдаж авч чадах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-work_money",
+  "word": "job security",
+  "level": "B2",
+  "old": "ажлын найдвартай байдал",
+  "new": "ажлын байрны баталгаа"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-work_money",
+  "word": "work ethic",
+  "level": "B2",
+  "old": "ажлын ёс зүй",
+  "new": "хөдөлмөрч хандлага"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-verbs_phrases",
+  "word": "achieve",
+  "level": "B2",
+  "old": "амжилт олох",
+  "new": "хүрэх, биелүүлэх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-personality_character",
+  "word": "cynical",
+  "level": "C1",
+  "old": "хов хор үздэг, эргэлзэгч",
+  "new": "бусдад үл итгэдэг, хар бодолтой"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-personality_character",
+  "word": "suspicious",
+  "level": "C1",
+  "old": "сэжигтэй",
+  "new": "сэжиглэсэн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-personality_character",
+  "word": "tactful",
+  "level": "C1",
+  "old": "боловсон, эелдэг",
+  "new": "эвтэйхэн, бусдын сэтгэлийг боддог"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-education_research",
+  "word": "peer review",
+  "level": "C1",
+  "old": "тэнцүү хүмүүсийн хяналт",
+  "new": "мэргэжил нэгтнүүдийн хянан шүүмж"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-law_order",
+  "word": "custody",
+  "level": "C1",
+  "old": "хоригдол, асран хамгаалах эрх",
+  "new": "цагдан хорих, асран хамгаалах эрх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-law_order",
+  "word": "liable",
+  "level": "C1",
+  "old": "хариуцлагатай",
+  "new": "хариуцлага хүлээх үүрэгтэй"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-personality_character",
+  "word": "assertive",
+  "level": "C1",
+  "old": "тууштай, өөртөө итгэлтэй",
+  "new": "өөрийн байр сууриа илэрхийлж чаддаг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-adverbs_linkers",
+  "word": "ironically",
+  "level": "C1",
+  "old": "инээдмээр",
+  "new": "хачирхалтай нь, ёгтой нь"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-feelings_relationships",
+  "word": "agitated",
+  "level": "C1",
+  "old": "дэмийрсэн, догдолсон",
+  "new": "тайван бус, сандарсан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_persuasion",
+  "word": "skeptical",
+  "level": "C1",
+  "old": "эргэлзэгч",
+  "new": "эргэлзсэн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_persuasion",
+  "word": "arguably",
+  "level": "C1",
+  "old": "маргаж болохоор",
+  "new": "гэж хэлж болохуйц"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-feelings_relationships",
+  "word": "heritage",
+  "level": "C1",
+  "old": "өв өвлөгдөл",
+  "new": "өв, өв уламжлал"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-travel_art_media",
+  "word": "browse",
+  "level": "C1",
+  "old": "үзэх, хөтлөх",
+  "new": "гүйлгэн үзэх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-politics_society",
+  "word": "ambassador",
+  "level": "C1",
+  "old": "элч",
+  "new": "элчин сайд"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_rhetoric",
+  "word": "polemic",
+  "level": "C2",
+  "old": "хурц маргаан, поле́мик",
+  "new": "хурц шүүмжлэл, полемик"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-arts_culture",
+  "word": "poignant",
+  "level": "C2",
+  "old": "сэтгэл шимширсэн",
+  "new": "сэтгэл хөдөлгөм"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-emotions_subtle",
+  "word": "sceptical",
+  "level": "C2",
+  "old": "эргэлзэгч",
+  "new": "эргэлзсэн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-emotions_subtle",
+  "word": "disconcerting",
+  "level": "C2",
+  "old": "сандаргасан",
+  "new": "сандаргам"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-food_drink_basic",
+  "word": "hungry",
+  "level": "A0",
+  "old": "өлсөх",
+  "new": "өлссөн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-jobs_routine",
+  "word": "never",
+  "level": "A0",
+  "old": "хэзээ ч үгүй",
+  "new": "хэзээ ч (үгүйсгэсэн утгатай)"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-hobbies_abilities",
+  "word": "football",
+  "level": "A0",
+  "old": "хөл бөмбөг",
+  "new": "хөлбөмбөг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-hobbies_abilities",
+  "word": "love",
+  "level": "A0",
+  "old": "их дуртай байх",
+  "new": "хайрлах, маш их дуртай байх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-time_yesterday",
+  "word": "late",
+  "level": "A0",
+  "old": "оройтож",
+  "new": "хоцорч, оройтож"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-plans_holidays",
+  "word": "rainy",
+  "level": "A0",
+  "old": "борооны",
+  "new": "бороотой"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-family_people",
+  "word": "classmate",
+  "level": "A1",
+  "old": "ангийн хүүхэд",
+  "new": "ангийн хүүхэд, ангийн найз"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-food_drink",
+  "word": "hungry",
+  "level": "A1",
+  "old": "өлсөх",
+  "new": "өлссөн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home_things",
+  "word": "bathroom",
+  "level": "A1",
+  "old": "угаалгын өрөө",
+  "new": "угаалгын өрөө, ариун цэврийн өрөө"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-transport_weather",
+  "word": "airport",
+  "level": "A1",
+  "old": "нисэх буудал",
+  "new": "нисэх онгоцны буудал"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-time_routine",
+  "word": "never",
+  "level": "A1",
+  "old": "хэзээ ч үгүй",
+  "new": "хэзээ ч (үгүйсгэсэн утгатай)"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-animals_nature",
+  "word": "creature",
+  "level": "A2",
+  "old": "амьтан, төрөл",
+  "new": "амьд амьтан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-animals_nature",
+  "word": "freezing",
+  "level": "A2",
+  "old": "хөлддөг хүйтэн",
+  "new": "тэсгим хүйтэн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-body_health",
+  "word": "appointment",
+  "level": "A2",
+  "old": "уулзах цаг",
+  "new": "урьдчилан товлосон уулзалт, цаг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-body_health",
+  "word": "cough",
+  "level": "A2",
+  "old": "ханиад, ханиалгах",
+  "new": "ханиалга"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-body_health",
+  "word": "temperature",
+  "level": "A2",
+  "old": "халуун",
+  "new": "биеийн халуун, температур"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-food_kitchen",
+  "word": "jam",
+  "level": "A2",
+  "old": "чацаргана, зөгийн мөөгтэй мураа",
+  "new": "жимсний чанамал"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home_objects",
+  "word": "step",
+  "level": "A2",
+  "old": "шатны шат",
+  "new": "шатны гишгүүр"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home_objects",
+  "word": "traffic",
+  "level": "A2",
+  "old": "түгжрэл, хөдөлгөөн",
+  "new": "замын хөдөлгөөн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-sport_leisure",
+  "word": "relax",
+  "level": "A2",
+  "old": "тайвширах",
+  "new": "тайвшрах, амрах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-places_travel",
+  "word": "departure",
+  "level": "A2",
+  "old": "явах цаг",
+  "new": "нисэх, хөдлөх цаг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-places_travel",
+  "word": "platform",
+  "level": "A2",
+  "old": "платформ",
+  "new": "галт тэрэгний буудлын тавцан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-shopping_tech_misc",
+  "word": "bargain",
+  "level": "A2",
+  "old": "хямд сайн худалдан авалт",
+  "new": "хямд, ашигтай худалдан авалт"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-people_describing",
+  "word": "unhappy",
+  "level": "A2",
+  "old": "жаргалгүй",
+  "new": "гунигтай, сэтгэл хангалуун бус"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-education",
+  "word": "degree",
+  "level": "B1",
+  "old": "зэрэг, дипломын боловсрол",
+  "new": "эрдмийн зэрэг, дээд боловсролын зэрэг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-entertainment_media",
+  "word": "episode",
+  "level": "B1",
+  "old": "цуврал, анги",
+  "new": "цувралын анги"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-entertainment_media",
+  "word": "subscribe",
+  "level": "B1",
+  "old": "захиалга авах",
+  "new": "захиалж бүртгүүлэх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-entertainment_media",
+  "word": "thriller",
+  "level": "B1",
+  "old": "цочирдуулах кино",
+  "new": "түгшүүртэй, сэтгэл догдлом зохиол, кино"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-environment",
+  "word": "volunteer",
+  "level": "B1",
+  "old": "сайн дурынхан",
+  "new": "сайн дурын ажилтан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-health",
+  "word": "fitness",
+  "level": "B1",
+  "old": "хүчин чадал, фитнесс",
+  "new": "бие бялдрын чийрэгжилт"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-health",
+  "word": "keep fit",
+  "level": "B1",
+  "old": "бие бялдараа хадгалах",
+  "new": "бие бялдраа чийрэг байлгах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-feelings_opinions",
+  "word": "bossy",
+  "level": "B1",
+  "old": "дарамтлах дуртай",
+  "new": "бусдыг захирах дуртай"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-feelings_opinions",
+  "word": "jealous",
+  "level": "B1",
+  "old": "атаа жигших",
+  "new": "атаархсан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-feelings_opinions",
+  "word": "upset",
+  "level": "B1",
+  "old": "харамссан",
+  "new": "сэтгэлээр унасан, бухимдсан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-work_jobs",
+  "word": "retirement",
+  "level": "B1",
+  "old": "тэтгэвэр",
+  "new": "тэтгэвэрт гарах, тэтгэврийн үе"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-work_jobs",
+  "word": "wage",
+  "level": "B1",
+  "old": "өдрийн цалин",
+  "new": "ажлын хөлс, цалин"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-technology",
+  "word": "artificial intelligence",
+  "level": "B1",
+  "old": "хиймэл оюун",
+  "new": "хиймэл оюун ухаан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-travel",
+  "word": "boarding pass",
+  "level": "B1",
+  "old": "сууц авах тасалбар",
+  "new": "онгоцонд суух тасалбар"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-travel",
+  "word": "delayed",
+  "level": "B1",
+  "old": "хоцорсон",
+  "new": "саатсан, хойшилсон"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-travel",
+  "word": "sightseeing",
+  "level": "B1",
+  "old": "үзвэр үйлчилгээ үзэх",
+  "new": "үзэсгэлэнт болон сонирхолтой газруудаар аялан үзэх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home",
+  "word": "dishwasher",
+  "level": "B1",
+  "old": "аяга таваг угаагч",
+  "new": "аяга таваг угаагч машин"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home",
+  "word": "pillow",
+  "level": "B1",
+  "old": "дэвсгэр, дрол",
+  "new": "толгойн дэр"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-places",
+  "word": "monument",
+  "level": "B1",
+  "old": "хөшөө дурсгал",
+  "new": "хөшөө, дурсгал"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-sport_hobbies",
+  "word": "camp",
+  "level": "B1",
+  "old": "майхантай хононо",
+  "new": "майханд байрлах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-character_emotions",
+  "word": "reluctant",
+  "level": "B2",
+  "old": "дургүйцсэн, чөлөөгүй",
+  "new": "хийх дургүй, дурамжхан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-relationships_family",
+  "word": "bond",
+  "level": "B2",
+  "old": "холбоо, бондлол",
+  "new": "дотно холбоо"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-relationships_family",
+  "word": "extended family",
+  "level": "B2",
+  "old": "өргөтгөсөн гэр бүл",
+  "new": "төрөл садан багтсан гэр бүл"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-relationships_family",
+  "word": "sympathy",
+  "level": "B2",
+  "old": "хамжих сэтгэл, өрөвдөх сэтгэл",
+  "new": "өрөвдөх, сэтгэл санаагаар дэмжих мэдрэмж"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-health_fitness",
+  "word": "junk food",
+  "level": "B2",
+  "old": "хог хүнс",
+  "new": "шим тэжээл багатай, эрүүл бус хоол"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-health_fitness",
+  "word": "nutritious",
+  "level": "B2",
+  "old": "илчлэг ихтэй, тэжээллэг",
+  "new": "шим тэжээл ихтэй"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-work_money",
+  "word": "make redundant",
+  "level": "B2",
+  "old": "ажлаас халах (нөхцөлөөс)",
+  "new": "орон тоо цомхотгож ажлаас чөлөөлөх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-technology_media",
+  "word": "go viral",
+  "level": "B2",
+  "old": "вирусан дэлгэрэх",
+  "new": "цахим орчинд маш хурдан түгэх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-entertainment_arts",
+  "word": "headliner",
+  "level": "B2",
+  "old": "гол од",
+  "new": "арга хэмжээний гол уран бүтээлч"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-entertainment_arts",
+  "word": "spotlight",
+  "level": "B2",
+  "old": "анхаарлын төвд",
+  "new": "олны анхаарал"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-travel_adventure",
+  "word": "breathtaking",
+  "level": "B2",
+  "old": "амьсгал хураам",
+  "new": "сэтгэл булаам, гайхамшигтай"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-travel_adventure",
+  "word": "bustling",
+  "level": "B2",
+  "old": "ажил хөдөлмөр ихтэй, шуугиантай",
+  "new": "хөл хөдөлгөөн ихтэй, бужигнасан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-travel_adventure",
+  "word": "secluded",
+  "level": "B2",
+  "old": "хаягдмал, нам гүм",
+  "new": "бусдаас тусгаарлагдсан, нам гүм"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-education_learning",
+  "word": "mature student",
+  "level": "B2",
+  "old": "насанд хүрсэн оюутан",
+  "new": "насанд хүрсэн хойноо их сургуульд суралцаж буй оюутан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-education_learning",
+  "word": "retrain",
+  "level": "B2",
+  "old": "дахин сургагдах",
+  "new": "шинэ мэргэжлээр дахин суралцах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-society_law",
+  "word": "jury",
+  "level": "B2",
+  "old": "тангарагтны шүүх",
+  "new": "тангарагтны бүрэлдэхүүн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-opinions_discussion",
+  "word": "opinionated",
+  "level": "B2",
+  "old": "өөрийн үзэл бодолтой",
+  "new": "үзэл бодолдоо хэт итгэлтэй"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home_lifestyle",
+  "word": "affordable",
+  "level": "B2",
+  "old": "хүртээмжтэй үнэтэй",
+  "new": "үнэ боломжийн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-home_lifestyle",
+  "word": "splash out",
+  "level": "B2",
+  "old": "цацаж үрэх",
+  "new": "их мөнгө зарцуулах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-verbs_phrases",
+  "word": "get away with",
+  "level": "B2",
+  "old": "цээрлэхгүйгээр өнгөрөх",
+  "new": "шийтгэл хүлээлгүй өнгөрөх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-verbs_phrases",
+  "word": "keep up with",
+  "level": "B2",
+  "old": "хөөцөлдөх, хурдад нийцэх",
+  "new": "ижил хурдаар явах, хоцрохгүй байх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-advertising_marketing",
+  "word": "catchy",
+  "level": "B2",
+  "old": "амархан санагддаг, сонирхол татам",
+  "new": "амархан тогтоогддог, сэтгэлд хоногшдог"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-sleep_dreams",
+  "word": "sleepwalk",
+  "level": "B2",
+  "old": "нойрмоглон алхах",
+  "new": "нойрон дундаа босож явах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-sleep_dreams",
+  "word": "snore",
+  "level": "B2",
+  "old": "хорхойтох",
+  "new": "хурхирах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-weather_climate",
+  "word": "foggy",
+  "level": "B2",
+  "old": "ухаантай, манантай",
+  "new": "манантай"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-weather_climate",
+  "word": "gust",
+  "level": "B2",
+  "old": "салхины шороо",
+  "new": "гэнэт үлээх хүчтэй салхи"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-personality_character",
+  "word": "tolerant",
+  "level": "C1",
+  "old": "хүлцэнгүй",
+  "new": "бусдын үзэл бодол, ялгаатай байдлыг хүлээн зөвшөөрдөг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-law_order",
+  "word": "convict",
+  "level": "C1",
+  "old": "ялласан тогтоох",
+  "new": "шүүхээр гэм буруутайд тооцох"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_persuasion",
+  "word": "tentative",
+  "level": "C1",
+  "old": "туршилтын, түр",
+  "new": "урьдчилсан, эцэслээгүй"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-feelings_relationships",
+  "word": "self-conscious",
+  "level": "C1",
+  "old": "ичимтгий, өөрийгөө мэдрэх",
+  "new": "бусад хүн юу гэж бодох бол гэж санаа зовсон"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-feelings_relationships",
+  "word": "sentimental",
+  "level": "C1",
+  "old": "сэтгэл хөдлөлт, дурсамжтай",
+  "new": "өнгөрсөн дурсамждаа сэтгэл хөдөлдөг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-feelings_relationships",
+  "word": "speechless",
+  "level": "C1",
+  "old": "хэлгүй болсон",
+  "new": "гайхсандаа хэлэх үггүй болсон"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-adverbs_linkers",
+  "word": "seemingly",
+  "level": "C1",
+  "old": "харагдахуйц",
+  "new": "өнгөц харахад, тийм мэт"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-adverbs_linkers",
+  "word": "whereby",
+  "level": "C1",
+  "old": "түүгээр",
+  "new": "түүний тусламжтайгаар, уг аргаар"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-abstract_ideas",
+  "word": "convoluted",
+  "level": "C2",
+  "old": "эргэлт ихтэй, төвөгтэй",
+  "new": "ойлгоход бэрх, хэт төвөгтэй"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_rhetoric",
+  "word": "ambivalent",
+  "level": "C2",
+  "old": "хоёр сэтгэлтэй",
+  "new": "эсрэг тэсрэг мэдрэмж зэрэг төрсөн"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_rhetoric",
+  "word": "contention",
+  "level": "C2",
+  "old": "мэдэгдэл, маргааны санал",
+  "new": "маргаанд дэвшүүлж буй гол санаа, байр суурь"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_rhetoric",
+  "word": "equivocate",
+  "level": "C2",
+  "old": "эргэлзүүлж хариулах",
+  "new": "тодорхой хариулт өгөхөөс бултах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_rhetoric",
+  "word": "glib",
+  "level": "C2",
+  "old": "хэт хялбар, нэг талыг барьсан",
+  "new": "уран үгтэй боловч чин сэтгэлгүй"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_rhetoric",
+  "word": "moot",
+  "level": "C2",
+  "old": "маргаж ч хэрэггүй",
+  "new": "маргаантай боловч бодит ач холбогдолгүй"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-argument_rhetoric",
+  "word": "rhetoric",
+  "level": "C2",
+  "old": "уран үг, ритори",
+  "new": "итгүүлэн үнэмшүүлэх уран илтгэх, бичих урлаг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-formal_academic_verbs",
+  "word": "galvanise",
+  "level": "C2",
+  "old": "сэргээн хөдөлгөх",
+  "new": "огцом идэвхжүүлэх, үйлдэл хийхэд зоригжуулах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-formal_academic_verbs",
+  "word": "precipitate",
+  "level": "C2",
+  "old": "түргэсгэх",
+  "new": "гэнэт бий болгох, уршигт үйл явдлыг өдөөх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-idioms_nuance",
+  "word": "a blessing in disguise",
+  "level": "C2",
+  "old": "нуугдмал сайн хэрэг",
+  "new": "эхэндээ муу мэт боловч эцэстээ сайн үр дүнд хүргэсэн зүйл"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-idioms_nuance",
+  "word": "a foregone conclusion",
+  "level": "C2",
+  "old": "өмнө нь тодорхой үр дүн",
+  "new": "үр дүн нь урьдчилан тодорхой зүйл"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-idioms_nuance",
+  "word": "beat around the bush",
+  "level": "C2",
+  "old": "эргэлдэн ярих",
+  "new": "гол асуудлыг тойруулан ярих"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-idioms_nuance",
+  "word": "bite the bullet",
+  "level": "C2",
+  "old": "хатуу шийдэх",
+  "new": "таагүй зүйлийг зориг гарган хүлээн зөвшөөрөх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-idioms_nuance",
+  "word": "cut corners",
+  "level": "C2",
+  "old": "хялбаршуулан хийх",
+  "new": "цаг, зардал хэмнэхийн тулд шаардлага, чанарыг орхигдуулах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-idioms_nuance",
+  "word": "go down in flames",
+  "level": "C2",
+  "old": "бүрэн унах",
+  "new": "бүрэн бүтэлгүйтэх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-idioms_nuance",
+  "word": "hit the nail on the head",
+  "level": "C2",
+  "old": "яг цохиж хэлэх",
+  "new": "яг голыг нь олох, оновчтой хэлэх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-idioms_nuance",
+  "word": "the tip of the iceberg",
+  "level": "C2",
+  "old": "мөсөн уулын орой",
+  "new": "том асуудлын зөвхөн ил харагдах өчүүхэн хэсэг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-society_ethics",
+  "word": "stigma",
+  "level": "C2",
+  "old": "гутамшиг, ялгаварлал",
+  "new": "нийгмийн гутаан доромжлол, ичгүүрийн шошго"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-science_innovation",
+  "word": "anomalous",
+  "level": "C2",
+  "old": "жам бус",
+  "new": "хэвийн бус, хүлээгдэж байснаас өөр"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-science_innovation",
+  "word": "empirically",
+  "level": "C2",
+  "old": "туршилтаар",
+  "new": "ажиглалт, туршилтад тулгуурлан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-economy_power",
+  "word": "remuneration",
+  "level": "C2",
+  "old": "шагнал, цалин",
+  "new": "ажлын хөлс, цалин"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-law_governance",
+  "word": "impeach",
+  "level": "C2",
+  "old": "хүлээлгэн шүүх",
+  "new": "төрийн албан тушаалтныг ноцтой зөрчилд албан ёсоор буруутгах"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-law_governance",
+  "word": "precedent",
+  "level": "C2",
+  "old": "прецедент",
+  "new": "дараагийн шийдвэрт жишиг болох өмнөх шийдвэр"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-language_communication",
+  "word": "allusion",
+  "level": "C2",
+  "old": "уялдуулан дурдах",
+  "new": "далд ишлэл, шууд бус дурдалт"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-language_communication",
+  "word": "articulate",
+  "level": "C2",
+  "old": "төгс илэрхийлдэг",
+  "new": "санаагаа тодорхой, ойлгомжтой илэрхийлдэг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-language_communication",
+  "word": "eloquent",
+  "level": "C2",
+  "old": "уран цолтой",
+  "new": "уран яруу, тодорхой илэрхийлдэг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-language_communication",
+  "word": "insinuate",
+  "level": "C2",
+  "old": "далд шанаах",
+  "new": "таагүй зүйлийг битүү утгаар хэлэх"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-language_communication",
+  "word": "verbose",
+  "level": "C2",
+  "old": "үг их",
+  "new": "хэт нуршуу, олон үгтэй"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-arts_culture",
+  "word": "canon",
+  "level": "C2",
+  "old": "сонгодог цуглуулга",
+  "new": "сонгодог хэмээн хүлээн зөвшөөрөгдсөн бүтээлүүдийн цогц"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-environment_sustainability",
+  "word": "biodiversity",
+  "level": "C2",
+  "old": "биологийн төрөл зүйл",
+  "new": "биологийн олон янз байдал"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-environment_sustainability",
+  "word": "carbon footprint",
+  "level": "C2",
+  "old": "нүүрстөрөгчийн мөр",
+  "new": "нүүрстөрөгчийн ул мөр"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-environment_sustainability",
+  "word": "deforestation",
+  "level": "C2",
+  "old": "ой хэрчилт",
+  "new": "ой мод устгах, ойн хомсдол"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-environment_sustainability",
+  "word": "depletion",
+  "level": "C2",
+  "old": "ширгэлт, багасалт",
+  "new": "нөөц шавхагдах, хомсдох"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-mind_behaviour",
+  "word": "compulsion",
+  "level": "C2",
+  "old": "дарамтлан хийх хүсэл",
+  "new": "өөрийн эрхгүй төрөх хүчтэй хүсэл"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-mind_behaviour",
+  "word": "conformity",
+  "level": "C2",
+  "old": "нийтийн хэв маягт захирагдах",
+  "new": "олонхын хэм хэмжээнд нийцэх байдал"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-mind_behaviour",
+  "word": "empathy",
+  "level": "C2",
+  "old": "өрөвдөх мэдрэмж",
+  "new": "бусдын мэдрэмжийг ойлгож, хамт мэдрэх чадвар"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-mind_behaviour",
+  "word": "impulsive",
+  "level": "C2",
+  "old": "түргэн шийдэгч",
+  "new": "бодолгүй, түргэн сэтгэлийн хөөрлөөр үйлддэг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-mind_behaviour",
+  "word": "inhibition",
+  "level": "C2",
+  "old": "сааталт, ичиж зовох байдал",
+  "new": "өөрийгөө чөлөөтэй илэрхийлэхэд саад болдог ичгүүр, түгшүүр"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-mind_behaviour",
+  "word": "introspective",
+  "level": "C2",
+  "old": "өөрийгөө судлагч",
+  "new": "өөрийн бодол, сэтгэлээ эргэцүүлэн шинждэг"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-mind_behaviour",
+  "word": "neurotic",
+  "level": "C2",
+  "old": "хэт санаа зовсон",
+  "new": "хэт түгшсэн, байнга санаа зовомтгой"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-mind_behaviour",
+  "word": "nostalgia",
+  "level": "C2",
+  "old": "өнгөрсөн рүү тэмүүлэх сэтгэл",
+  "new": "өнгөрснийг санан үгүйлэх сэтгэл"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-emotions_subtle",
+  "word": "bewildered",
+  "level": "C2",
+  "old": "гайхан эргэлзсэн",
+  "new": "учраа олохгүй сандарсан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-emotions_subtle",
+  "word": "euphoria",
+  "level": "C2",
+  "old": "баяр баясгалан",
+  "new": "маш их баяр хөөр"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-emotions_subtle",
+  "word": "exasperated",
+  "level": "C2",
+  "old": "уурлаж ядарсан",
+  "new": "маш их бухимдсан"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-adverbs_connectors",
+  "word": "ostentatiously",
+  "level": "C2",
+  "old": "сүр жавхлантай харуулан",
+  "new": "гайхуулан, бусдад харуулах гэж"
+ },
+ {
+  "kind": "gloss",
+  "unit": "vocab-adverbs_connectors",
+  "word": "paradoxically",
+  "level": "C2",
+  "old": "парадоксоор",
+  "new": "хачирхалтай нь, санасны эсрэгээр"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a0-past-simple-irregular"
+  ],
+  "find": "we came there at ten",
+  "replace": "we got there at ten"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a0-possessives"
+  ],
+  "find": "This is Bats book.",
+  "replace": "This is Bens book."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a0-possessives",
+   "a1-possessives"
+  ],
+  "find": "Bat's bag = the bag of Ben",
+  "replace": "Ben's bag = the bag of Ben"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a0-possessives",
+   "a1-possessives"
+  ],
+  "find": "Bat has a dog. His dog is big.\nTuya has a dog.",
+  "replace": "Ben has a dog. His dog is big.\nAnna has a dog."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-object-pronouns"
+  ],
+  "find": "Bat is my friend.",
+  "replace": "Ben is my friend."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a0-possessives"
+  ],
+  "find": "Zoe",
+  "replace": "Luke",
+  "within": "This is a photo of my family. My father is tall."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "level-exam"
+  ],
+  "find": "Zoe",
+  "replace": "Luke",
+  "within": "birthday. He is eleven now. His mother made a big cake"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "vocab-numbers_countries"
+  ],
+  "find": "The book costs fifty thousand.",
+  "replace": "The book costs fifty dollars.",
+  "vocabulary": true
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a0-hello-be"
+  ],
+  "find": "Би Сараан.",
+  "replace": "Би Люси."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-possessives"
+  ],
+  "find": "'Her name is Anna. His bag is blue.'",
+  "replace": "'Her name is Anna. Her bag is blue.'"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-past-simple"
+  ],
+  "find": "They left London at eight o'clock",
+  "replace": "They left Newcastle at eight o'clock"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-comparatives-superlatives"
+  ],
+  "find": "only about one and a half million live in London",
+  "replace": "only about one million live in Ottawa",
+  "within": "are very different. Tokyo is much bigger"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-comparatives-superlatives"
+  ],
+  "find": "London is the coldest capital city in the world",
+  "replace": "Ottawa is one of the coldest capital cities in the world",
+  "within": "are very different. Tokyo is much bigger"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-comparatives-superlatives"
+  ],
+  "find": "London",
+  "replace": "Ottawa",
+  "within": "are very different. Tokyo is much bigger"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-like-want-would-like"
+  ],
+  "find": "We want to visit Brighton Lake next summer.",
+  "replace": "We want to visit Brighton next summer."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-like-want-would-like"
+  ],
+  "find": "Брайтон нуур руу явахыг хүсч байна",
+  "replace": "Брайтон руу явахыг хүсэж байна"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-like-want-would-like"
+  ],
+  "find": "хүсч",
+  "replace": "хүсэж"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-past-simple"
+  ],
+  "find": "We stayed in a ger and we ate fresh fish.",
+  "replace": "We stayed in a small hotel and we ate fresh fish."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-past-simple"
+  ],
+  "find": "Бид гэрт буудаллаж, шинэ загас идсэн.",
+  "replace": "Бид жижиг зочид буудалд буудаллаж, шинэхэн загас идсэн."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-ee-requests"
+  ],
+  "find": "Мэдээж, энэ нь.",
+  "replace": "Мэдээж, май."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-this-that"
+  ],
+  "find": "миний найз Сараа.",
+  "replace": "миний найз Сара."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "level-exam"
+  ],
+  "find": "a small town called New York",
+  "replace": "a small town called Milton"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a1-comparatives-superlatives",
+   "comparatives-superlatives"
+  ],
+  "find": "not as ... as – багагүй",
+  "replace": "not as ... as – тийм их биш"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a2-as-as-too-enough"
+  ],
+  "find": "not as ... as – багагүй",
+  "replace": "not as ... as – тийм их биш"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a2-indefinite-possessive-pronouns"
+  ],
+  "find": "This is a friend of me. It's my.",
+  "replace": "This isn't your phone. It's my."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "past-simple"
+  ],
+  "find": "Did you watch the Naadam?",
+  "replace": "Did you watch Naadam?"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "a2-present-perfect-experience"
+  ],
+  "find": "нисч",
+  "replace": "нисэж"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "vocab-animals_nature"
+  ],
+  "find": "Lake Brighton is beautiful.",
+  "replace": "Lake Windermere is beautiful.",
+  "vocabulary": true
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-past-ability-permission-obligation"
+  ],
+  "find": "but they mustn't run in the corridors",
+  "replace": "but they couldn't run in the corridors"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "conditionals"
+  ],
+  "find": "spend a month at the lake",
+  "replace": "spend a month in Brighton"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-indirect-questions"
+  ],
+  "find": "Энэ хэдэн доллар болохыг хэлж өгч чадах уу?",
+  "replace": "Энэ ямар үнэтэйг хэлж өгч чадах уу?"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-indirect-questions"
+  ],
+  "find": "Тэр яагаад ийм эрт явснийг би гайхаж байна.",
+  "replace": "Тэр яагаад ийм эрт явсан юм бол."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-indirect-questions"
+  ],
+  "find": "Тэр залгасныг мэдэх үү?",
+  "replace": "Тэр залгасан эсэхийг мэдэх үү?"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-future-forms-review"
+  ],
+  "find": "6-д Баттай уулзана.",
+  "replace": "6 цагт Бентэй уулзана."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-past-perfect",
+   "b1-future-continuous"
+  ],
+  "find": "нисч",
+  "replace": "нисэж"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-past-perfect"
+  ],
+  "find": "би түүнийг танисан",
+  "replace": "би түүнийг таньсан"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-modals-deduction"
+  ],
+  "find": "'She must be to be' ✗",
+  "replace": "'She must to be at work' ✗ → She must be at work ✓"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "level-exam"
+  ],
+  "find": "The town of Sydney is preparing",
+  "replace": "The town of Millbrook is preparing"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-present-perfect-continuous"
+  ],
+  "find": "John",
+  "replace": "Owen",
+  "within": "Owen has been training for the London marathon for six month"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-state-activity-verbs"
+  ],
+  "find": "Sarah",
+  "replace": "Megan",
+  "within": "Megan works in a phone shop. She knows a lot about every mod"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b1-question-tags"
+  ],
+  "find": "Ben",
+  "replace": "Jake",
+  "within": "'It's a lovely evening, isn't it?' says Jake. 'You don't min"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-wish-if-only"
+  ],
+  "find": "Anna",
+  "replace": "Ruby",
+  "within": "Everyone has wishes. Ruby wishes she lived in a bigger flat,"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-past-modals-deduction"
+  ],
+  "find": "Ben",
+  "replace": "Jake",
+  "within": "When Fiona came home, the birthday cake had disappeared. 'It"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c1-ellipsis-substitution"
+  ],
+  "find": "Ben",
+  "replace": "Jake",
+  "within": "'Shall we ask Jake? He might know.'"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c2-unreal-past"
+  ],
+  "find": "Ben",
+  "replace": "Jake",
+  "within": "It's high time the council did something about the river. Re"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-mixed-conditionals"
+  ],
+  "find": "If she had been born in 1990, she would be 36 now.",
+  "replace": "If she had been born in 1990, she would be over 30 now."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-mixed-conditionals"
+  ],
+  "find": "she is 36 now",
+  "replace": "she is over 30 now"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-mixed-conditionals"
+  ],
+  "find": "They have a house and her mother nearby.",
+  "replace": "They have a house and his mother is nearby."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "complex-sentences-essay"
+  ],
+  "find": "has over 1.6 million people",
+  "replace": "has over eight million people"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-uncountable-quantifiers"
+  ],
+  "find": "Хүүхэд бүр ном авсан.",
+  "replace": "Хүүхэд бүр номтой. / Бүх хүүхэд номтой."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-be-used-to"
+  ],
+  "find": "Удахгүй энд хоолонд дасна.",
+  "replace": "Удахгүй эндхийн хоолонд дасна."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-be-used-to"
+  ],
+  "find": "тавьж болвол",
+  "replace": "тавьж болбол"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-twelve-tenses-review"
+  ],
+  "find": "TOPIK 3 өгсөн.",
+  "replace": "TOPIK 3-т тэнцсэн."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "b2-reporting-verbs"
+  ],
+  "find": "өөрөө төлнө гэж шаардсан",
+  "replace": "өөрөө төлнө гэж зүтгэсэн"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c1-concession-contrast"
+  ],
+  "find": "Her manager, whereas many in the industry would push for more concerts, has supported her decision.",
+  "replace": "Whereas many in the industry would push for more concerts, her manager has supported her decision."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c1-compound-possessive-nouns"
+  ],
+  "find": "no night life",
+  "replace": "no nightlife"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c1-have-get"
+  ],
+  "find": "Тэр хууран мэхлэхээсээ зайлсхийсэн.",
+  "replace": "Тэр хууран мэхэлсэн ч шийтгэлгүй өнгөрсөн."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c1-have-get"
+  ],
+  "find": "Би түүнд залгах завгүй л байсан.",
+  "replace": "Би түүнд залгаж амжаагүй л өнгөрсөн."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c1-pronouns-conjunctions"
+  ],
+  "find": "Энд ууртай нь хойдынхоос зөөлөн.",
+  "replace": "Эндхийн уур амьсгал хойд нутгийнхаас зөөлөн."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c1-pronouns-conjunctions"
+  ],
+  "find": "би гадаа гэж хэл",
+  "replace": "намайг байхгүй гэж хэл"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c1-pronouns-conjunctions"
+  ],
+  "find": "Төлбөрөө төлвөл байж болно.",
+  "replace": "Төлбөрөө төлбөл үлдэж болно."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c2-advanced-passives"
+  ],
+  "find": "Хоёр удаа татгалзсаны дараа",
+  "replace": "Хоёр удаа татгалзуулсны дараа"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c2-advanced-comparison"
+  ],
+  "find": "Өнгөрсөн өвөлтэй харьцуулахад огт хүйтэн биш.",
+  "replace": "Өнгөрсөн өвлийнх шиг хүйтэн огт биш."
+ },
+ {
+  "kind": "text",
+  "units": [
+   "c2-advanced-conditionals"
+  ],
+  "find": "Баасан гаргаас өмнө",
+  "replace": "Баасан гарагаас өмнө"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "present-simple"
+  ],
+  "find": "хуваарьаа",
+  "replace": "хуваариа"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "level-exam"
+  ],
+  "find": "яагаад таслсанаа",
+  "replace": "яагаад тасалснаа"
+ },
+ {
+  "kind": "text",
+  "units": [
+   "vocab-emotions_subtle"
+  ],
+  "find": "She spoke with poise.",
+  "replace": "She looked calm and poised.",
+  "vocabulary": true
+ },
+ {
+  "kind": "text",
+  "units": [
+   "conditionals"
+  ],
+  "find": "Zoe",
+  "replace": "Luke",
+  "within": "If I had studied harder, I would have gone to a better university"
+ }
+]
