@@ -146,9 +146,9 @@ def _shown(q: dict, value: str | None) -> str | None:
     return value
 
 
-def _diagnose(q: dict, given: str, correct: str, skill: str) -> dict | None:
+def _diagnose(q: dict, given: str, correct: str, recording: bool) -> dict | None:
     if q["type"] in ("tfng", "ynng"):
-        return (answer_diagnosis.diagnose_not_given(_shown(q, given), _shown(q, correct), skill == "listening") if given.strip()
+        return (answer_diagnosis.diagnose_not_given(_shown(q, given), _shown(q, correct), recording) if given.strip()
                 else answer_diagnosis.diagnose("", [correct]))
     if q["type"] in KEYED or q["type"] == "multi":
         return None if given.strip() else answer_diagnosis.diagnose("", [correct])
@@ -176,7 +176,7 @@ def _grade_objective(test: IeltsTest, answers: dict[str, str]) -> dict:
             ans = q.get("answer") or {}
             correct = (ans.get("key") if q["type"] in KEYED
                        else ", ".join(ans.get("keys", [])) if q["type"] == "multi" else (ans.get("accepted") or [""])[0])
-            diagnosis = None if ok else _diagnose(q, given, str(correct), test.skill)
+            diagnosis = None if ok else _diagnose(q, given, str(correct), bool(p.get("transcript")))
             kinds += [] if ok else [(diagnosis or {}).get("kind")]
             questions.append({"diagnosis": diagnosis, "n": q["n"], "part": pi, "type": q["type"], "prompt": q["prompt"], "your_answer": _shown(q, given) if given else None,
                               "correct_answer": _shown(q, str(correct)), "is_correct": ok, "explanation": q.get("explanation"),
