@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useMe } from "@/lib/me";
+import { BoroSettings } from "./Boro";
 import { errText, fmtDate, Notice, Section, useMn } from "./common";
 
 type Platform = { trial_enabled: boolean; trial_hours: number; price_mnt: number; duration_days: number };
@@ -39,6 +40,7 @@ export function PlatformSettings() {
         </Section>
         <PlanPrices />
       </form>
+      <BoroSettings />
       <EmailCheck />
     </>
   );
@@ -162,6 +164,7 @@ const ACTIONS: Record<string, [string, string]> = {
   "user.block": ["Бүртгэл хаасан", "Blocked account"], "user.unblock": ["Хаалт нээсэн", "Unblocked account"],
   "settings.update": ["Тохиргоо өөрчилсөн", "Changed settings"], "announcement.send": ["Зарлал илгээсэн", "Sent announcement"],
   "bank_transfer.confirm": ["Шилжүүлэг баталгаажуулсан", "Confirmed transfer"], "bank_transfer.reject": ["Шилжүүлэг татгалзсан", "Rejected transfer"],
+  "boro.update": ["BORO-гийн тохиргоо өөрчилсөн", "Changed BORO settings"],
   "email.test": ["Туршилтын имэйл илгээсэн", "Sent a test email"],
   "bank_settings.update": ["Дансны тохиргоо өөрчилсөн", "Changed bank account"],
   "course.update": ["Курс засварласан", "Edited course"], "module.create": ["Модуль нэмсэн", "Added module"],

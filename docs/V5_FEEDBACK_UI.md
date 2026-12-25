@@ -4,8 +4,17 @@
 - Speaking feedback from a text transcript is explicitly provisional; neither voice nor pronunciation is scored in the displayed report. Existing scores are not rewritten. Corrections and stylistic alternatives are visually distinct. No new AI provider request was made for this development work.
 - A warm-up has a clear reading layout and a keyboard-accessible Mongolian explanation toggle. Practice result explanations are visible and live regions announce results.
 - Lesson navigation clears stale responses and prevents an outdated network response from replacing the current lesson.
-- BORO is an optional bilingual, text-only study-tip companion that adapts to the lesson skill and recent submission. It is not an AI chatbot and is not enabled on level exams, IELTS simulations or listening lessons. No audio, paid API, mascot artwork, or new student-data storage is required.
+- The BORO study tip (`BoroCoach`) is an optional bilingual, text-only companion that adapts to the lesson skill and recent submission. It is not an AI chatbot and is not enabled on level exams, IELTS simulations or listening lessons. No audio, paid API, mascot artwork, or new student-data storage is required.
 - UI and backend regression tests are required on an isolated environment before release.
+
+## BORO chat helper
+The chat (`backend/app/services/boro.py`, `BoroChat.tsx`) is separate from the study tip and does call a paid AI service (Anthropic). It is off until `ANTHROPIC_API_KEY` is set in Render **and** an admin switches it on under Admin > Settings: Off, Only admins (to try it), or Members.
+
+- Limits: members only, 15 questions per student per 24 hours, and a monthly budget for the whole site ($20). All can be changed on the same page. The highest possible cost of a question is booked in `boro_messages` before it is sent, so the budget holds when many students ask at once.
+- One request per question, with no automatic retry and no server-side fallback model, because each could be billed on top of the booked cost.
+- It does not depend on `AI_PROVIDER`: writing and speaking feedback stay off.
+- BORO is hidden and refused on level exams, placement, the level test and IELTS tests. It gets the lesson text and the exercise questions, never answer keys or listening transcripts, and no name or email.
+- Prices in `PRICES` are copied from Anthropic's price list. Update them if the model or its price changes.
 
 ## Personal feedback on the student's own answer
 No AI provider is called for any of this, so it adds no running cost. It follows the "Teacher voice" section of `V5_HUMANISATION_STANDARD.md`.
