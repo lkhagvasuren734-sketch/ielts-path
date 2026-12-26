@@ -76,7 +76,7 @@ export default function DashboardPage() {
           </div>
           <div className="relative -mt-4 h-56 lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/steppe-1.webp" alt="" className="h-full w-full object-cover object-[88%_60%] max-lg:fade-top lg:object-[70%_70%]" />
+            <img src="/brand/steppe-2.webp" alt="" className="h-full w-full object-cover object-[88%_60%] max-lg:fade-top lg:object-[70%_70%]" />
           </div>
         </section>
       )}

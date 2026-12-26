@@ -100,7 +100,7 @@ export default function Landing() {
 
         <div className="relative -mt-6 h-80 lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/steppe-1.webp" width={2034} height={773} fetchPriority="high" alt={t("BORO the Pallas's cat waving beside a winding road", "Замын хажууд гараа даллаж буй BORO мануул")}
+          <img src="/brand/steppe-2.webp" width={2000} height={760} fetchPriority="high" alt={t("BORO the Pallas's cat waving beside a winding road", "Замын хажууд гараа даллаж буй BORO мануул")}
             className="h-full w-full object-cover object-[87%_100%] max-lg:fade-top lg:object-[52%_60%]" />
         </div>
       </div>
