@@ -20,9 +20,9 @@ function LessonScreen({ href, label, done = 0, total = 0, wide = false, children
   return (
     <>
       <header className="sticky top-0 z-30 flex items-center gap-3 bg-white px-4 py-3 sm:gap-5 sm:px-8 sm:py-4">
-        <Link href={href} aria-label={mn ? "Хичээлээс гарах" : "Leave the lesson"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ice-100 text-navy-800 hover:bg-ice-200"><Icon name="close" className="h-6 w-6" /></Link>
+        <Link href={href} aria-label={mn ? "Хичээлээс гарах" : "Leave the lesson"} className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-ice-100 text-navy-800 hover:bg-ice-200"><Icon name="close" className="h-6 w-6" /></Link>
         <div className="mx-auto flex max-w-4xl flex-1 gap-1.5" {...(total > 0 ? { role: "img", "aria-label": mn ? `${total} дасгалаас ${done} дууссан` : `${done} of ${total} exercises done` } : {})}>
-          {Array.from({ length: total }, (_, i) => <span key={i} className={`h-3 flex-1 rounded-full ${i < done ? "bg-navy-800" : i === done ? "bg-coral-500" : "bg-[#e1e8f1]"}`} />)}
+          {Array.from({ length: total }, (_, i) => <span key={i} className={`h-3 flex-1 rounded-xs ${i < done ? "bg-navy-800" : i === done ? "bg-coral-500" : "bg-[#e1e8f1]"}`} />)}
         </div>
         {label && <span className="hidden shrink-0 font-semibold text-navy-900 sm:inline">{label}</span>}
         <LanguageToggle compact />

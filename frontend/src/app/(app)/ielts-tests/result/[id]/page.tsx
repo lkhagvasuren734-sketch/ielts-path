@@ -84,7 +84,7 @@ export default function ResultPage() {
               <div className="flex gap-2">
                 {(["all", "wrong", "right"] as const).map((f) => (
                   <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f}
-                    className={`rounded-full border px-3 py-1 text-sm ${filter === f ? "border-navy-800 bg-navy-800 text-white" : "border-slate-300 bg-white"}`}>
+                    className={`rounded-md border px-3 py-1 text-sm ${filter === f ? "border-navy-800 bg-navy-800 text-white" : "border-slate-300 bg-white"}`}>
                     {f === "all" ? (mn ? "Бүгд" : "All") : f === "wrong" ? (mn ? "Буруу" : "Wrong") : (mn ? "Зөв" : "Correct")}
                   </button>
                 ))}

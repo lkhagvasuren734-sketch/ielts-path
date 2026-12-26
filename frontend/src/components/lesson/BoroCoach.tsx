@@ -7,7 +7,7 @@ function Boro({ happy = false, tone, title, children, live = false }: { happy?: 
   return (
     <div className="flex items-start gap-3 sm:gap-4" role={live ? "status" : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={happy ? "/brand/boro-happy-1.webp" : "/brand/boro-stern-1.webp"} alt="" width={320} height={320} className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-24 sm:w-24" />
+      <img src={happy ? "/brand/boro-happy-1.webp" : "/brand/boro-stern-1.webp"} alt="" width={320} height={320} className="h-16 w-16 shrink-0 rounded-md object-cover sm:h-24 sm:w-24" />
       <div className={`min-w-0 flex-1 rounded-3xl rounded-tl-md px-5 py-4 sm:px-6 sm:py-5 ${tone}`}>
         <p className="font-display text-lg font-bold leading-snug text-navy-900">{title}</p>
         <p className="mt-1 leading-relaxed text-[#1d3d6e]">{children}</p>

@@ -117,7 +117,7 @@ export default function Landing() {
               <div role="img" aria-label={t(`From ${LEVELS[c.from]} to ${LEVELS[c.to]}`, `${LEVELS[c.from]}-ээс ${LEVELS[c.to]} хүртэл`)} className="mt-auto grid grid-cols-6 gap-1">
                 {LEVELS.map((l, i) => {
                   const on = i >= c.from && i <= c.to;
-                  return <span key={l} className={`text-sm font-semibold ${on ? "" : "text-slate-500"}`}><span className={`mb-1.5 block h-2 rounded-full ${on ? "bg-sky-500" : "bg-[#e1e8f1]"}`} />{l}</span>;
+                  return <span key={l} className={`text-sm font-semibold ${on ? "" : "text-slate-500"}`}><span className={`mb-1.5 block h-2 rounded-xs ${on ? "bg-sky-500" : "bg-[#e1e8f1]"}`} />{l}</span>;
                 })}
               </div>
             </article>
@@ -138,7 +138,7 @@ export default function Landing() {
               {steps.map(([title, text], i) => (
                 <li key={i} className={`relative grid grid-cols-[4rem_1fr] gap-x-5 pb-9 last:pb-0 lg:block lg:pb-0 ${spot[i]}`}>
                   {i < steps.length - 1 && <span aria-hidden className="absolute -bottom-8 left-4 top-8 flex w-8 justify-center bg-road lg:hidden"><span className="border-l-2 border-dashed border-white/70" /></span>}
-                  <span className={`relative row-span-2 grid h-16 w-16 place-items-center rounded-full font-display text-2xl font-bold ${i === steps.length - 1 ? "bg-coral-500 text-[#00245a]" : "bg-white text-navy-800"}`}>{i + 1}</span>
+                  <span className={`relative row-span-2 grid h-16 w-16 place-items-center rounded-md font-display text-2xl font-bold ${i === steps.length - 1 ? "bg-coral-500 text-[#00245a]" : "bg-white text-navy-800"}`}>{i + 1}</span>
                   <h3 className="mt-1.5 text-xl font-semibold leading-tight lg:mt-6">{title}</h3>
                   <p className="mt-2 max-w-[17rem] text-ice-300">{text}</p>
                 </li>

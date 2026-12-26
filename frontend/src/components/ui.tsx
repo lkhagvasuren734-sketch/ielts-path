@@ -47,9 +47,9 @@ export function Spinner({ label }: { label?: string }) {
 export function ProgressBar({ value, color = "bg-sky-500", label }: { value: number; color?: string; label?: string }) {
   const v = Math.max(0, Math.min(100, value));
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(v)}
+    <div className="h-2 w-full overflow-hidden rounded-xs bg-slate-100" role="progressbar" aria-valuenow={Math.round(v)}
       aria-valuemin={0} aria-valuemax={100} aria-label={label}>
-      <div className={`h-full rounded-full ${color} transition-all`} style={{ width: `${v}%` }} />
+      <div className={`h-full rounded-xs ${color} transition-all`} style={{ width: `${v}%` }} />
     </div>
   );
 }
@@ -87,7 +87,7 @@ export function MemberGate({ text }: { text: string }) {
   const { t } = useI18n();
   return (
     <div className="card mx-auto max-w-lg p-6 text-center sm:p-8">
-      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sky-50 text-sky-700"><Icon name="lock" className="h-6 w-6" /></span>
+      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-sky-50 text-sky-700"><Icon name="lock" className="h-6 w-6" /></span>
       <p className="mt-3 text-lg font-semibold text-navy-900">{t("gate.title")}</p>
       <p className="mt-2 text-sm text-slate-600">{text}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-2">

@@ -103,7 +103,7 @@ export function SpeakingInput({ value, onChange, onDuration, disabled }: {
     <div className="space-y-2">
       {(supported || server) && (
         <button type="button" disabled={disabled || busy} onClick={() => (server ? (recording ? mr.current?.stop() : startServer()) : recording ? rec.current?.stop() : start())}
-          className={`btn rounded-full px-5 ${recording ? "bg-rose-600 text-white" : "bg-rose-50 text-rose-700 hover:bg-rose-100"}`}>
+          className={`btn rounded-md px-5 ${recording ? "bg-rose-600 text-white" : "bg-rose-50 text-rose-700 hover:bg-rose-100"}`}>
           <Icon name="speaking" className="h-4 w-4" /> {recording ? t("lesson.stop") : t("lesson.record")}
           {recording && <span className="h-2 w-2 animate-pulse rounded-full bg-white" />}
         </button>

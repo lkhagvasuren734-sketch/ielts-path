@@ -208,7 +208,7 @@ export function ExerciseView({ ex, onResult, bilingual = false, cd = false, oneB
           {ex.questions.map((q, i) => (
             <button key={q.id} type="button" onClick={() => go(i)} aria-current={i === at ? "step" : undefined}
               aria-label={`${lang === "mn" ? "Асуулт" : "Question"} ${i + 1} / ${ex.questions.length}`} className="flex h-8 flex-1 items-center">
-              <span className={`h-2.5 w-full rounded-full ${i === at ? "bg-coral-500" : answered(q) ? "bg-navy-800" : "bg-[#e1e8f1]"}`} />
+              <span className={`h-2.5 w-full rounded-xs ${i === at ? "bg-coral-500" : answered(q) ? "bg-navy-800" : "bg-[#e1e8f1]"}`} />
             </button>
           ))}
         </div>

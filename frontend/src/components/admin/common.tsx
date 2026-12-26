@@ -40,7 +40,7 @@ export function Notice({ kind, children }: { kind: "ok" | "error"; children: Rea
 export function Badge({ tone, children }: { tone: "green" | "amber" | "slate" | "red" | "navy"; children: ReactNode }) {
   const c = { green: "bg-sage-50 text-sage-700", amber: "bg-amber-50 text-amber-800", slate: "bg-slate-100 text-slate-700",
     red: "bg-red-50 text-red-800", navy: "bg-navy-50 text-navy-700" }[tone];
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${c}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold ${c}`}>{children}</span>;
 }
 
 export const ACCESS_LABEL: Record<string, [string, string, "green" | "amber" | "slate" | "navy"]> = {

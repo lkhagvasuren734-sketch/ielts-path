@@ -89,7 +89,7 @@ export default function PlacementResult() {
           {r.report.recommendations.map((x, i) => <li key={i} className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700">{pick(x.en, x.mn)}</li>)}
         </ul>
         <h3 className="mt-5 text-sm font-semibold text-slate-700">{mn ? "Өдөр тутмын цагийн хуваарилалт" : "How your study time is shared"}</h3>
-        <div className="mt-2 flex h-4 overflow-hidden rounded-full">
+        <div className="mt-2 flex h-4 overflow-hidden rounded-xs">
           {weights.map(([s, w], i) => (
             <div key={s} title={`${s} ${Math.round(w * 100)}%`} style={{ width: `${w * 100}%` }}
               className={["bg-amber-500", "bg-navy-700", "bg-sage-500", "bg-sky-500", "bg-navy-400", "bg-rose-400"][i % 6]} />

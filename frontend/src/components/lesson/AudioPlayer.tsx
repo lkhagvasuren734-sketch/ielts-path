@@ -123,7 +123,7 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedCho
     <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-sage-50 p-4">
       {audioUrl && <audio ref={audio} src={audioUrl} onPlay={() => setPlaying(true)} onEnded={() => setPlaying(false)} preload="auto" />}
       <button type="button" onClick={play} disabled={playing || (left !== null && left <= 0)}
-        className="btn-accent rounded-full px-5">
+        className="btn-accent rounded-md px-5">
         <Icon name="play" className="h-4 w-4" /> {playing ? "…" : t("lesson.listen")}
       </button>
       {leading && <span className="text-sm text-slate-600" role="status">{t("lesson.leadIn", { n: LEAD_IN_SECONDS })}</span>}
@@ -131,7 +131,7 @@ export function AudioPlayer({ exerciseId, audioUrl, hasScript, hasFile, speedCho
         <div className="flex items-center gap-1" role="group" aria-label="Speed">
           {[0.5, 0.75, 1].map((v) => (
             <button key={v} type="button" disabled={playing} onClick={() => setSpeed(v)}
-              className={`rounded-full border px-3 py-1 text-sm ${speed === v ? "border-navy-800 bg-navy-800 text-white" : "border-slate-300 bg-white text-slate-700"}`}>{v}x</button>
+              className={`rounded-md border px-3 py-1 text-sm ${speed === v ? "border-navy-800 bg-navy-800 text-white" : "border-slate-300 bg-white text-slate-700"}`}>{v}x</button>
           ))}
         </div>
       )}

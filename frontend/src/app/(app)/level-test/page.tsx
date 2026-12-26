@@ -31,7 +31,7 @@ function Timer({ minutes, onEnd }: { minutes: number; onEnd: () => void }) {
     const t = setInterval(() => setLeft((x) => { if (x <= 1) { clearInterval(t); setTimeout(() => end.current(), 0); return 0; } return x - 1; }), 1000);
     return () => clearInterval(t);
   }, []);
-  return <span className={`rounded-full px-3 py-1 text-sm font-semibold tabular-nums ${left < 60 ? "bg-red-100 text-red-700" : "bg-slate-100 text-slate-700"}`}>⏱ {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>;
+  return <span className={`rounded-md px-3 py-1 text-sm font-semibold tabular-nums ${left < 60 ? "bg-red-100 text-red-700" : "bg-slate-100 text-slate-700"}`}>⏱ {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>;
 }
 
 function Choice({ q, value, onChange }: { q: Q; value?: string; onChange: (v: string) => void }) {
@@ -98,7 +98,7 @@ function Clip({ item, plays, onPlay }: { item: Listening; plays: number; onPlay:
 function SkillBar({ level, idx }: { level: string; idx: number }) {
   return (
     <div className="mt-2 flex gap-1">
-      {LEVELS.map((l, i) => <span key={l} className={`h-2 flex-1 rounded-full ${i < idx ? "bg-sky-500" : "bg-slate-200"}`} title={l} />)}
+      {LEVELS.map((l, i) => <span key={l} className={`h-2 flex-1 rounded-xs ${i < idx ? "bg-sky-500" : "bg-slate-200"}`} title={l} />)}
       <span className="sr-only">{level}</span>
     </div>
   );

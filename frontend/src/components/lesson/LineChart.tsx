@@ -25,7 +25,7 @@ export function LineChart({ years, series, title }: { years: number[]; series: R
       </svg>
       <figcaption className="mt-2 flex flex-wrap gap-4 text-xs text-slate-600">
         {Object.keys(series).map((n, i) => (
-          <span key={n} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: COLORS[i % COLORS.length] }} />{n}</span>
+          <span key={n} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-xs" style={{ background: COLORS[i % COLORS.length] }} />{n}</span>
         ))}
       </figcaption>
     </figure>
@@ -78,7 +78,7 @@ export function ProcessDiagram({ steps }: { steps: string[] }) {
     <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {steps.map((s, i) => (
         <li key={i} className="flex items-start gap-3 rounded-xl bg-navy-50 p-3 text-sm text-navy-900">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-800 text-xs font-bold text-white">{i + 1}</span>
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-navy-800 text-xs font-bold text-white">{i + 1}</span>
           <span>{s}</span>
         </li>
       ))}

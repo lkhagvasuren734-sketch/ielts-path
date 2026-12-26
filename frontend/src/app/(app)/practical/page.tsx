@@ -28,8 +28,8 @@ export default function PracticalPage() {
             <>
               <div className="relative h-36">
                 <PhraseScene scene={t.scene} className="h-full w-full" />
-                {t.locked && <span className="absolute right-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-slate-600">🔒 {pick("Opens after payment", "Төлбөр төлж нээгдэнэ")}</span>}
-                {!t.locked && <span className="absolute right-2 top-2 rounded-full bg-sage-100 px-2 py-0.5 text-xs font-semibold text-sage-700">{pick("Free", "Үнэгүй")}</span>}
+                {t.locked && <span className="absolute right-2 top-2 rounded-md bg-white/90 px-2 py-0.5 text-xs font-semibold text-slate-600">🔒 {pick("Opens after payment", "Төлбөр төлж нээгдэнэ")}</span>}
+                {!t.locked && <span className="absolute right-2 top-2 rounded-md bg-sage-100 px-2 py-0.5 text-xs font-semibold text-sage-700">{pick("Free", "Үнэгүй")}</span>}
               </div>
               <div className="p-4">
                 <h3 className="font-semibold text-navy-900">{t.title}</h3>

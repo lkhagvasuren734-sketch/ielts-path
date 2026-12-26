@@ -149,7 +149,7 @@ export default function ExamResultPage() {
                 const st = SKILL_STYLE[i.skill] || SKILL_STYLE.grammar;
                 return (
                   <li key={i.key} className="flex items-center gap-3 py-2.5">
-                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${i.completed ? "bg-sage-500 text-white" : `${st.bg} ${st.color}`}`}>
+                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold ${i.completed ? "bg-sage-500 text-white" : `${st.bg} ${st.color}`}`}>
                       {i.completed ? "✓" : st.icon}
                     </span>
                     <div className="min-w-0 flex-1">

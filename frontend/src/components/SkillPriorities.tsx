@@ -43,8 +43,8 @@ export function SkillPriorities({ scores }: { scores: Record<string, number | nu
                   {r.score === null ? <span className="text-sm text-ink-soft">{mn ? "Хэмжээгүй" : "Not measured"}</span> : `${Math.round(r.score)}%`}
                 </span>
               </div>
-              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#e1e8f1]" aria-hidden>
-                <div className={`h-full rounded-full ${weak ? "bg-coral-500" : "bg-sky-500"}`} style={{ width: `${r.score ?? 0}%` }} />
+              <div className="mt-1.5 h-2 overflow-hidden rounded-xs bg-[#e1e8f1]" aria-hidden>
+                <div className={`h-full rounded-xs ${weak ? "bg-coral-500" : "bg-sky-500"}`} style={{ width: `${r.score ?? 0}%` }} />
               </div>
             </li>
           );

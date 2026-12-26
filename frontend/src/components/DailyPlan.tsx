@@ -81,7 +81,7 @@ export function DailyPlan() {
               <span aria-hidden className={`absolute left-[15px] w-1.5 ${i.completed ? "bg-navy-800" : "bg-ice-100"} ${n === 0 ? "top-1/2" : "top-0"} ${n === plan.items.length - 1 ? "bottom-1/2" : "bottom-0"}`} />
               <button type="button" onClick={() => toggle(i)} disabled={i.auto} aria-pressed={i.completed} aria-label={mn ? `${title}: дууссан гэж тэмдэглэх` : `Mark ${title} as done`}
                 title={i.auto ? (mn ? "Ахицаас автоматаар тэмдэглэгдэнэ" : "Ticks off automatically from your progress") : undefined}
-                className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full font-display font-bold ${i.completed ? "bg-navy-800 text-white" : next ? "bg-coral-500 text-[#00245a]" : "bg-ice-100 text-navy-900"} ${i.auto ? "cursor-default" : "hover:ring-4 hover:ring-ice-200"}`}>
+                className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-md font-display font-bold ${i.completed ? "bg-navy-800 text-white" : next ? "bg-coral-500 text-[#00245a]" : "bg-ice-100 text-navy-900"} ${i.auto ? "cursor-default" : "hover:ring-4 hover:ring-ice-200"}`}>
                 {i.completed ? "✓" : n + 1}
               </button>
               <Link href={i.link} className="group min-w-0 flex-1">

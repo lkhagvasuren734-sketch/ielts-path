@@ -31,7 +31,7 @@ export function XpCard({ g }: { g: Gamification }) {
         {g.badges.map((b) => (
           <li key={b.key}
             title={`${mn ? b.title_mn : b.title_en} (${b.progress}/${b.target})`}
-            className={`rounded-full px-3 py-1 text-xs font-medium ${b.earned ? "bg-ice-200 text-navy-800" : "bg-slate-100 text-slate-500"}`}>
+            className={`rounded-md px-3 py-1 text-xs font-medium ${b.earned ? "bg-ice-200 text-navy-800" : "bg-slate-100 text-slate-500"}`}>
             {b.earned ? "★ " : ""}{mn ? b.title_mn : b.title_en}
           </li>
         ))}

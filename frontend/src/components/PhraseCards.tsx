@@ -97,13 +97,13 @@ export function PhraseCards({ scene, phrases, pictures, mn = true, slug }: { slu
         role="button" tabIndex={0} aria-label="Sentence card">
         <div className="relative aspect-[4/3] w-full">
           <PhraseScene scene={scene} progress={phrases.length > 1 ? i / phrases.length : 0} pic={p.pic} pictures={pictures} className="absolute inset-0 h-full w-full" />
-          {!started && <div className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-black/55 px-5 py-2 text-base font-semibold text-white">▶ {pick("Tap to start", "Дарж эхлүүлэх")}</span></div>}
-          <span className="absolute left-3 top-3 rounded-full bg-white/85 px-2 py-0.5 text-xs font-medium text-slate-700">{i + 1} / {phrases.length}</span>
-          {i > 0 && <span className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2 text-2xl leading-8 text-slate-600">‹</span>}
-          {i < phrases.length - 1 && <span className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2 text-2xl leading-8 text-slate-600">›</span>}
+          {!started && <div className="absolute inset-0 flex items-center justify-center"><span className="rounded-md bg-black/55 px-5 py-2 text-base font-semibold text-white">▶ {pick("Tap to start", "Дарж эхлүүлэх")}</span></div>}
+          <span className="absolute left-3 top-3 rounded-md bg-white/85 px-2 py-0.5 text-xs font-medium text-slate-700">{i + 1} / {phrases.length}</span>
+          {i > 0 && <span className="absolute left-2 top-1/2 -translate-y-1/2 rounded-md bg-white/60 px-2 text-2xl leading-8 text-slate-600">‹</span>}
+          {i < phrases.length - 1 && <span className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md bg-white/60 px-2 text-2xl leading-8 text-slate-600">›</span>}
         </div>
         <div className="flex min-h-[9.5rem] flex-col items-center justify-center gap-2 border-t border-amber-900/10 bg-[#fdf3dc] px-4 py-3 text-center sm:px-5">
-          <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${p.voice === "b" ? "bg-sky-100 text-sky-800" : "bg-rose-100 text-rose-800"}`}>
+          <span className={`rounded-md px-3 py-0.5 text-xs font-semibold ${p.voice === "b" ? "bg-sky-100 text-sky-800" : "bg-rose-100 text-rose-800"}`}>
             {isQuestion ? "?" : "•"} {p.voice === "b" ? "B" : "A"}
           </span>
           <p className="text-lg font-semibold leading-snug text-slate-900 sm:text-2xl">{p.en}</p>

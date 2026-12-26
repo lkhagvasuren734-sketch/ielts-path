@@ -42,7 +42,7 @@ export default function LevelsPage() {
         {L.map((l) => (
           <section key={l.code} className={`overflow-hidden rounded-2xl border bg-white ${mine === l.code ? "border-navy-700 ring-2 ring-navy-200" : "border-slate-200"}`}>
             <div className={`${l.color} px-4 py-3 text-white`}>
-              <div className="flex items-baseline justify-between"><span className="text-2xl font-bold">{l.label ?? l.code}</span>{mine === l.code && <span className="rounded-full bg-white/25 px-2 py-0.5 text-xs">{mn ? "Таны түвшин" : "You are here"}</span>}</div>
+              <div className="flex items-baseline justify-between"><span className="text-2xl font-bold">{l.label ?? l.code}</span>{mine === l.code && <span className="rounded-md bg-white/25 px-2 py-0.5 text-xs">{mn ? "Таны түвшин" : "You are here"}</span>}</div>
               <div className="text-sm opacity-90">{mn ? l.nameMn : l.name}</div>
             </div>
             <div className="p-4">

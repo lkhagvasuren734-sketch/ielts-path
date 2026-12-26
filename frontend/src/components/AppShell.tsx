@@ -112,7 +112,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex shrink-0 items-center gap-2">
             <LanguageToggle compact />
             <button type="button" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-label={lang === "mn" ? "Бүртгэл ба бүх хуудас" : "Account and all pages"}
-              className="grid h-11 w-11 place-items-center rounded-full bg-ice-100 font-display font-bold text-navy-800">{initial}</button>
+              className="grid h-11 w-11 place-items-center rounded-md bg-ice-100 font-display font-bold text-navy-800">{initial}</button>
           </div>
         </header>
         <TrialBanner />
@@ -120,7 +120,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav ref={pills} aria-label={name(section)} className="flex gap-2 overflow-x-auto px-4 pt-4 [scrollbar-width:none] sm:px-6 lg:hidden">
             {section.pages.map((p) => (
               <Link key={p.href} href={p.href} aria-current={p === current ? "page" : undefined}
-                className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold ${p === current ? "bg-navy-800 text-white" : "bg-white text-navy-800"}`}>{t(p.key)}</Link>
+                className={`shrink-0 whitespace-nowrap rounded-md px-4 py-2.5 text-sm font-semibold ${p === current ? "bg-navy-800 text-white" : "bg-white text-navy-800"}`}>{t(p.key)}</Link>
             ))}
           </nav>
         )}
@@ -132,7 +132,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {SECTIONS.map((s) => (
           <Link key={s.en} href={s.pages[0].href} aria-current={s === section ? "page" : undefined}
             className={`flex flex-col items-center gap-0.5 py-2 text-[13px] ${s === section ? "font-semibold text-navy-800" : "font-medium text-ink-soft"}`}>
-            <span className={`rounded-full px-3 py-0.5 ${s === section ? "bg-ice-100" : ""}`}><Icon name={s.icon} className="h-6 w-6" /></span>
+            <span className={`rounded-md px-3 py-0.5 ${s === section ? "bg-ice-100" : ""}`}><Icon name={s.icon} className="h-6 w-6" /></span>
             {name(s)}
           </Link>
         ))}
@@ -144,7 +144,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={lang === "mn" ? "Бүртгэл ба бүх хуудас" : "Account and all pages"}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0"><p className="truncate font-display text-lg font-bold text-navy-900">{me?.user.full_name}</p><p className="truncate text-sm text-ink-soft">{me?.user.email}</p></div>
-              <button type="button" autoFocus onClick={() => setMenuOpen(false)} aria-label={lang === "mn" ? "Хаах" : "Close"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ice-100 text-navy-800"><Icon name="close" /></button>
+              <button type="button" autoFocus onClick={() => setMenuOpen(false)} aria-label={lang === "mn" ? "Хаах" : "Close"} className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-ice-100 text-navy-800"><Icon name="close" /></button>
             </div>
             <div className="mt-4 grid gap-2">
               {account.map((p) => (
@@ -158,7 +158,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <div className="mt-2 flex flex-wrap gap-2">
                   {s.pages.map((p) => (
                     <Link key={p.href} href={p.href} onClick={() => setMenuOpen(false)} aria-current={p === current ? "page" : undefined}
-                      className={`rounded-full px-4 py-2.5 text-sm font-medium ${p === current ? "bg-navy-800 text-white" : "bg-ice-100 text-navy-800"}`}>{t(p.key)}</Link>
+                      className={`rounded-md px-4 py-2.5 text-sm font-medium ${p === current ? "bg-navy-800 text-white" : "bg-ice-100 text-navy-800"}`}>{t(p.key)}</Link>
                   ))}
                 </div>
               </div>

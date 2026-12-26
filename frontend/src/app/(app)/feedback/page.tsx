@@ -38,7 +38,7 @@ export default function FeedbackPage() {
         <div className="flex flex-wrap gap-2">
           {CATS.map(([k, m, e]) => (
             <button key={k} type="button" onClick={() => setCategory(k)} aria-pressed={category === k}
-              className={`rounded-full border px-3 py-1 text-sm ${category === k ? "border-navy-800 bg-navy-800 text-white" : "border-slate-200"}`}>{mn ? m : e}</button>
+              className={`rounded-md border px-3 py-1 text-sm ${category === k ? "border-navy-800 bg-navy-800 text-white" : "border-slate-200"}`}>{mn ? m : e}</button>
           ))}
         </div>
         <div>

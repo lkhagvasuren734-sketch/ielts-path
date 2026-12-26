@@ -22,7 +22,7 @@ export function PasswordChecklist({ password }: { password: string }) {
       <ul className="mt-1.5 space-y-1">
         {rows.map(([ok, text]) => (
           <li key={text} className={`flex items-center gap-2 text-sm ${ok ? "text-sage-700" : "text-slate-500"}`}>
-            <span aria-hidden className={`flex h-4 w-4 items-center justify-center rounded-full border text-[10px] ${ok ? "border-sage-500 bg-sage-500 text-white" : "border-slate-300"}`}>{ok ? "✓" : ""}</span>
+            <span aria-hidden className={`flex h-4 w-4 items-center justify-center rounded-xs border text-[10px] ${ok ? "border-sage-500 bg-sage-500 text-white" : "border-slate-300"}`}>{ok ? "✓" : ""}</span>
             <span>{text}</span><span className="sr-only">{ok ? (mn ? " биелсэн" : " done") : (mn ? " биелээгүй" : " not yet")}</span>
           </li>
         ))}
