@@ -604,6 +604,10 @@ def run(create_admin: bool = False, force: bool = False) -> None:
         db.flush()
         from app.seed.v5_corrections import apply_corrections
         apply_corrections(db)
+        db.flush()
+        # Fresh installations should receive the reviewed V6 content as well.
+        from app.seed.v6_quality import apply as apply_v6_quality
+        apply_v6_quality(db, backup=False)
         if create_admin:
             ensure_admin(db)
         elif os.environ.get("ADMIN_EMAIL"):

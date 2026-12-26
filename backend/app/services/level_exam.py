@@ -51,6 +51,37 @@ def _latest(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
                      .order_by(LevelExamResult.created_at.desc()).limit(1))
 
 
+def completed_exam_review(exercises, latest: dict) -> list[dict]:
+    """Snapshot only missed grammar/reading items for a finished attempt.
+
+    No lookup of future variants, no live answer endpoint and no listening changes.
+    Store the wording and explanation as submitted so later content edits cannot
+    misrepresent a student's historical answer.
+    """
+    review = []
+    for ex in sorted(exercises, key=lambda e: e.order_index):
+        skill = _skill(ex)
+        if skill not in ("grammar", "reading"):
+            continue
+        for q in sorted(ex.questions, key=lambda item: item.order_index):
+            a = latest.get(q.id)
+            if not a or a.is_correct is not False or not grading.is_objective(q):
+                continue
+            correct = grading.display_answer(q)
+            explanation = (q.explanation_en or "").strip()
+            if not correct or not explanation:
+                continue
+            response = a.response or {}
+            key = str(response.get("key") or "").strip().lower()
+            chosen = next((str(o.get("text") or "") for o in (q.options or [])
+                           if str(o.get("key") or "").lower() == key), None) if key else None
+            given = chosen if chosen is not None else str(response.get("text") or "")
+            review.append({"question_id": str(q.id), "skill": skill, "prompt": q.prompt,
+                           "given": given[:500], "correct": correct, "explanation_en": explanation,
+                           "explanation_mn": q.explanation_mn or None})
+    return review
+
+
 def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
     """Record a result if this submission finished an attempt (every section answered since the last result)."""
     lesson = db.scalar(select(Lesson).where(Lesson.id == lesson.id).options(
@@ -136,6 +167,7 @@ def evaluate(db: Session, user: User, lesson: Lesson) -> LevelExamResult | None:
     result.plan = build_plan(db, user, course, lesson, sections, weak, passed)
     result.plan["advice"] = _advice(sections, weak)
     result.plan["variant"] = variant
+    result.plan["review"] = completed_exam_review(exercises, latest)
     db.add(result)
     for k, s in sections.items():
         db.add(StudentSkillScore(user_id=user.id, skill=Skill(k), score=Decimal(str(s["score"])), source="level_exam",
