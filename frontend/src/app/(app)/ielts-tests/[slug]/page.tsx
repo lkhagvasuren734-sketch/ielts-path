@@ -275,14 +275,14 @@ export default function IeltsTestRunner() {
       {/* ------------------------------------------------------------- header -------------------------------------------------------------- */}
       <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[var(--cd-line)] bg-[var(--cd-bar)] px-4 text-[14px]">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="rounded-[3px] bg-[#00367f] px-2 py-0.5 text-[14px] font-black tracking-wide text-white">IELTS Path</span>
+          <span className={`shrink-0 whitespace-nowrap rounded-[3px] bg-[#00367f] px-2 py-0.5 ${phase === "test" ? "max-sm:hidden" : ""} text-[14px] font-black tracking-wide text-white`}>IELTS Path</span>
           <div className="min-w-0 leading-tight">
             <div className="truncate font-semibold">{me?.user.full_name || "Test taker"}</div>
             <div className="truncate text-[12px] text-[var(--cd-muted)]">{SKILL[test.skill]} · {(mn && test.title_mn) || test.title}</div>
           </div>
         </div>
         {phase === "test" && (
-          <div className={`flex items-center gap-2 font-semibold ${timeWarn ? "text-[#d0021b]" : ""} ${flash ? "cd-flash" : ""}`} role="timer" aria-live="off">
+          <div className={`flex shrink-0 items-center gap-2 whitespace-nowrap font-semibold ${timeWarn ? "text-[#d0021b]" : ""} ${flash ? "cd-flash" : ""}`} role="timer" aria-live="off">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg>
             <span className="text-[16px]">{clockText(left)}</span>
           </div>

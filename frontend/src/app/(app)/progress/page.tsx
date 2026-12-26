@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { PageHeader, LoadError, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
+import { PageHeader, LoadError, ProgressBar, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import { WeeklyReport } from "@/components/WeeklyReport";
@@ -36,7 +36,7 @@ export default function ProgressPage() {
         <h2 className="text-lg font-semibold text-navy-900">{mn ? "Одоогийн чадварууд" : "Current skill levels"}</h2>
         {Object.entries(d.skill_scores).map(([s, v]) => (
           <div key={s}>
-            <div className="mb-1 flex justify-between text-sm"><span className={`font-medium ${SKILL_STYLE[s]?.color}`}>{t(`nav.${s}` as DictKey)}</span><span>{v === null ? "—" : `${Math.round(v)}%`}</span></div>
+            <div className="mb-1 flex justify-between text-sm"><span className="font-medium text-navy-900">{t(`nav.${s}` as DictKey)}</span><span>{v === null ? "—" : `${Math.round(v)}%`}</span></div>
             <ProgressBar value={v ?? 0} color={d.weakest_skill === s ? "bg-coral-500" : "bg-sky-500"} />
           </div>
         ))}

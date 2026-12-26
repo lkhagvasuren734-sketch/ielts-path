@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { formatDate, weekdayShort } from "@/lib/dates";
 import { useI18n, type DictKey } from "@/lib/i18n";
-import { LoadError, SKILL_STYLE, Spinner } from "./ui";
+import { LoadError, Spinner } from "./ui";
 
 type Day = { date: string; minutes: number; lessons: number; questions: number; words: number };
 type Report = {
@@ -78,7 +78,7 @@ export function WeeklyReport() {
               <ul className="space-y-1.5 text-sm">
                 {Object.entries(r.skills).map(([s, v]) => (
                   <li key={s} className="flex justify-between rounded-lg bg-slate-50 px-3 py-2">
-                    <span className={`font-medium ${SKILL_STYLE[s]?.color ?? ""}`}>{t(`nav.${s}` as DictKey)}</span>
+                    <span className="font-medium text-navy-900">{t(`nav.${s}` as DictKey)}</span>
                     <span>{v.end === null ? "—" : `${Math.round(v.end)}%`}<Delta now={v.end} before={v.start} /></span>
                   </li>
                 ))}

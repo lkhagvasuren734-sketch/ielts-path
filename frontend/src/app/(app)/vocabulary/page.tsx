@@ -97,7 +97,7 @@ export default function VocabularyPage() {
               </div>
               <button type="button" onClick={() => setPFlipped(!pFlipped)} aria-label={mn ? "Карт эргүүлэх" : "Flip card"}
                 className="card block min-h-64 w-full p-8 text-center transition hover:shadow-md">
-                <span className="chip bg-violet-50 text-violet-700">{practice[0].cefr_level} · {practice[0].part_of_speech}</span>
+                <span className="chip bg-navy-50 text-navy-700">{practice[0].cefr_level} · {practice[0].part_of_speech}</span>
                 <p className="mt-6 text-4xl font-bold text-navy-900">{practice[0].word}</p>
                 {practice[0].pronunciation_ipa && <p className="mt-1 text-slate-500">{practice[0].pronunciation_ipa}</p>}
                 {pFlipped ? (
@@ -132,7 +132,7 @@ export default function VocabularyPage() {
         <div>
           <button type="button" onClick={() => setFlipped(!flipped)} aria-label={mn ? "Карт эргүүлэх" : "Flip card"}
             className="card block min-h-64 w-full p-8 text-center transition hover:shadow-md">
-            <span className="chip bg-violet-50 text-violet-700">{card.cefr_level} · {card.part_of_speech}{card.status === "new" ? (mn ? " · шинэ" : " · new") : ""}</span>
+            <span className="chip bg-navy-50 text-navy-700">{card.cefr_level} · {card.part_of_speech}{card.status === "new" ? (mn ? " · шинэ" : " · new") : ""}</span>
             <p className="mt-6 text-4xl font-bold text-navy-900">{card.word}</p>
             {card.pronunciation_ipa && <p className="mt-1 text-slate-500">{card.pronunciation_ipa}</p>}
             {flipped ? (

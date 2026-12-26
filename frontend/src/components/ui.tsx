@@ -100,7 +100,7 @@ export function MemberGate({ text }: { text: string }) {
 
 export const SKILL_STYLE: Record<string, { color: string; bg: string; icon: string }> = {
   grammar: { color: "text-navy-700", bg: "bg-navy-50", icon: "Aa" },
-  vocabulary: { color: "text-violet-700", bg: "bg-violet-50", icon: "Ww" },
+  vocabulary: { color: "text-sky-700", bg: "bg-sky-50", icon: "Ww" },
   reading: { color: "text-sky-700", bg: "bg-sky-50", icon: "📖" },
   writing: { color: "text-amber-700", bg: "bg-amber-50", icon: "✎" },
   listening: { color: "text-sage-700", bg: "bg-sage-50", icon: "🎧" },

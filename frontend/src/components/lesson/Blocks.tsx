@@ -110,7 +110,7 @@ export function BlockView({ b }: { b: ContentBlock }) {
       return (
         <section className="card p-5">
           <h3 className="mb-3 text-lg font-semibold text-navy-900">{b.heading}</h3>
-          <div className="flex flex-wrap gap-2">{words.map((w) => <span key={w} className="chip bg-violet-50 text-violet-700">{w}</span>)}</div>
+          <div className="flex flex-wrap gap-2">{words.map((w) => <span key={w} className="chip bg-navy-50 text-navy-700">{w}</span>)}</div>
         </section>
       );
     }

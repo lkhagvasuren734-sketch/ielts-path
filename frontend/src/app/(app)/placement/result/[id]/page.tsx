@@ -92,7 +92,7 @@ export default function PlacementResult() {
         <div className="mt-2 flex h-4 overflow-hidden rounded-full">
           {weights.map(([s, w], i) => (
             <div key={s} title={`${s} ${Math.round(w * 100)}%`} style={{ width: `${w * 100}%` }}
-              className={["bg-amber-500", "bg-navy-700", "bg-sage-500", "bg-sky-500", "bg-violet-500", "bg-rose-400"][i % 6]} />
+              className={["bg-amber-500", "bg-navy-700", "bg-sage-500", "bg-sky-500", "bg-navy-400", "bg-rose-400"][i % 6]} />
           ))}
         </div>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
