@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { useI18n, type DictKey } from "@/lib/i18n";
-import { ProgressBar, SKILL_STYLE } from "./ui";
+import { ProgressBar } from "./ui";
 
 type Item = { key: string; type: "lesson" | "practice"; skill: string; lesson_id: string | null; minutes: number; title: string;
   title_mn: string; reason_en: string; reason_mn: string; link: string; auto: boolean; completed: boolean };
@@ -42,16 +42,16 @@ export function DailyPlan() {
   }
 
   return (
-    <section className="card p-5">
+    <section className="panel">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-semibold text-navy-900">{mn ? "Өнөөдрийн суралцах төлөвлөгөө" : "Today's study plan"}</h3>
-          <p className="text-sm text-slate-500">
-            {plan.completed_minutes} / {plan.total_minutes} {t("common.minutes")} · {plan.completed_items}/{plan.item_count} {mn ? "даалгавар" : "tasks"}
-            {plan.focus_skills.length > 0 && <> · {mn ? "Онцлох" : "Focus"}: {plan.focus_skills.map((s) => t(`nav.${s}` as DictKey)).join(", ")}</>}
+          <h2 className="text-2xl font-bold text-navy-900">{mn ? "Өнөөдрийн зам" : "Today's road"}</h2>
+          <p className="mt-1 text-ink-soft">
+            {plan.completed_minutes} / {plan.total_minutes} {t("common.minutes")}
+            {plan.focus_skills.length > 0 && <>. {mn ? "Онцлох" : "Focus"}: {plan.focus_skills.map((s) => t(`nav.${s}` as DictKey)).join(", ")}</>}
           </p>
         </div>
-        <button className="btn-ghost text-sm" onClick={() => setEditing(!editing)}>{mn ? "Хугацаа өөрчлөх" : "Change time"}</button>
+        <button type="button" className="btn-ghost -ml-5 text-sm sm:ml-0" aria-expanded={editing} onClick={() => setEditing(!editing)}>{mn ? "Хугацаа өөрчлөх" : "Change time"}</button>
       </div>
       {editing && (
         <div className="mt-3 rounded-xl bg-slate-50 p-3">
@@ -70,24 +70,28 @@ export function DailyPlan() {
       )}
       <div className="mt-3"><ProgressBar value={(plan.completed_minutes / Math.max(1, plan.total_minutes)) * 100} /></div>
       {plan.completed && (
-        <p className="mt-3 rounded-xl bg-sage-50 px-4 py-2 text-sm font-medium text-sage-700">{mn ? "🎉 Өнөөдрийн төлөвлөгөөгөө биелүүллээ!" : "🎉 You finished today's plan!"}</p>
+        <p className="mt-4 rounded-2xl bg-ice-200 px-5 py-3 font-semibold text-navy-900">{mn ? "Өнөөдрийн төлөвлөгөөгөө биелүүллээ!" : "You finished today's plan!"}</p>
       )}
-      <ol className="mt-4 space-y-2">
-        {plan.items.map((i) => (
-          <li key={i.key} className={`flex items-center gap-3 rounded-xl p-3 ring-1 ${i.completed ? "bg-sage-50 ring-sage-100" : "bg-white ring-slate-100"}`}>
-            <button onClick={() => toggle(i)} disabled={i.auto} aria-label={i.completed ? "done" : "mark done"}
-              title={i.auto ? (mn ? "Ахицаас автоматаар тэмдэглэгдэнэ" : "Ticks off automatically from your progress") : undefined}
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs ${i.completed ? "border-sage-500 bg-sage-500 text-white" : "border-slate-300"} ${i.auto ? "cursor-default" : ""}`}>
-              {i.completed ? "✓" : ""}
-            </button>
-            <Link href={i.link} className="min-w-0 flex-1">
-              <span className={`block truncate font-medium ${i.completed ? "text-slate-500 line-through" : "text-slate-900"}`}>{mn ? i.title_mn : i.title}</span>
-              <span className="block truncate text-xs text-slate-500">{mn ? i.reason_mn : i.reason_en}</span>
-            </Link>
-            <span className={`hidden text-xs font-medium sm:inline ${SKILL_STYLE[i.skill]?.color ?? ""}`}>{t(`nav.${i.skill}` as DictKey)}</span>
-            <span className="shrink-0 text-sm font-semibold text-slate-700">{i.minutes}′</span>
-          </li>
-        ))}
+      <ol className="mt-5">
+        {plan.items.map((i, n) => {
+          const next = i === plan.items.find((x) => !x.completed);
+          const title = mn ? i.title_mn : i.title;
+          return (
+            <li key={i.key} className="relative flex min-h-16 items-center gap-4 py-2">
+              <span aria-hidden className={`absolute left-[15px] w-1.5 ${i.completed ? "bg-navy-800" : "bg-ice-100"} ${n === 0 ? "top-1/2" : "top-0"} ${n === plan.items.length - 1 ? "bottom-1/2" : "bottom-0"}`} />
+              <button type="button" onClick={() => toggle(i)} disabled={i.auto} aria-pressed={i.completed} aria-label={mn ? `${title}: дууссан гэж тэмдэглэх` : `Mark ${title} as done`}
+                title={i.auto ? (mn ? "Ахицаас автоматаар тэмдэглэгдэнэ" : "Ticks off automatically from your progress") : undefined}
+                className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full font-display font-bold ${i.completed ? "bg-navy-800 text-white" : next ? "bg-coral-500 text-[#00245a]" : "bg-ice-100 text-navy-900"} ${i.auto ? "cursor-default" : "hover:ring-4 hover:ring-ice-200"}`}>
+                {i.completed ? "✓" : n + 1}
+              </button>
+              <Link href={i.link} className="group min-w-0 flex-1">
+                <span className={`block leading-snug group-hover:underline ${next ? "font-semibold text-navy-900" : i.completed ? "text-ink-soft" : "text-navy-900"}`}>{title}</span>
+                <span className="block text-sm leading-snug text-ink-soft">{mn ? i.reason_mn : i.reason_en}</span>
+              </Link>
+              <span className="shrink-0 whitespace-nowrap text-ink-soft">{i.completed ? (mn ? "Дууссан" : "Done") : `${i.minutes} ${t("common.minutes")}`}</span>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

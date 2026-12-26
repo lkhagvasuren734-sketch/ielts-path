@@ -92,15 +92,15 @@ export function BlockView({ b }: { b: ContentBlock }) {
     case "tip":
       return (
         <section className="rounded-[var(--radius-card)] border border-amber-200 bg-amber-soft p-5">
-          <h3 className="mb-1 text-sm font-semibold uppercase tracking-wide text-amber-800">{b.heading ?? "Tip"}</h3>
+          <h3 className="mb-1 text-lg font-semibold text-amber-900">{b.heading ?? "Tip"}</h3>
           <MnToggle en={b.body_en} mn={b.body_mn} />
         </section>
       );
     case "task_prompt":
     case "cue_card":
       return (
-        <section className="card border-l-4 border-l-navy-700 p-5">
-          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-navy-700">{b.heading}</h3>
+        <section className="rounded-[var(--radius-card)] bg-ice-200 p-5">
+          <h3 className="mb-2 text-lg font-semibold text-navy-900">{b.heading}</h3>
           <p className="whitespace-pre-line leading-relaxed text-slate-800">{b.body_en}</p>
           {b.body_mn && <p className="mt-2 text-sm text-slate-500" lang="mn">{b.body_mn}</p>}
         </section>

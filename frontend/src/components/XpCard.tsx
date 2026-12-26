@@ -13,9 +13,9 @@ export function XpCard({ g }: { g: Gamification }) {
   const { lang } = useI18n();
   const mn = lang === "mn";
   return (
-    <section className="card p-5" aria-label={mn ? "Түвшин ба тэмдэг" : "Level and badges"}>
+    <section className="panel" aria-label={mn ? "Түвшин ба тэмдэг" : "Level and badges"}>
       <div className="flex items-baseline justify-between">
-        <h3 className="font-semibold text-navy-900">{mn ? `Түвшин ${g.level}` : `Level ${g.level}`}</h3>
+        <h2 className="text-xl font-bold text-navy-900">{mn ? `Түвшин ${g.level}` : `Level ${g.level}`}</h2>
         <span className="text-sm text-slate-600">{g.xp} XP</span>
       </div>
       <div className="mt-3">
@@ -31,7 +31,7 @@ export function XpCard({ g }: { g: Gamification }) {
         {g.badges.map((b) => (
           <li key={b.key}
             title={`${mn ? b.title_mn : b.title_en} (${b.progress}/${b.target})`}
-            className={`rounded-full px-3 py-1 text-xs font-medium ${b.earned ? "bg-sage-100 text-sage-700" : "bg-slate-100 text-slate-500"}`}>
+            className={`rounded-full px-3 py-1 text-xs font-medium ${b.earned ? "bg-ice-200 text-navy-800" : "bg-slate-100 text-slate-500"}`}>
             {b.earned ? "★ " : ""}{mn ? b.title_mn : b.title_en}
           </li>
         ))}

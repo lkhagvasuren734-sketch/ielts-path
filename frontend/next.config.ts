@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/practical/:path*.webp", headers: pictures },
+      { source: "/brand/:path*.webp", headers: pictures },
       { source: "/:logo(logo.png|logo-icon.png)", headers: pictures },
     ];
   },

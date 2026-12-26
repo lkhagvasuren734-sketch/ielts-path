@@ -9,7 +9,7 @@ export function Logo({ className = "", href = "/" }: { className?: string; href?
   return (
     <Link href={href} className={`flex items-center ${className}`} aria-label="IELTS Path home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.png" alt="IELTS Path" className="h-7 w-auto max-w-full" />
+      <img src="/logo.png" alt="IELTS Path" className="h-7 w-auto max-w-full object-contain object-left" />
     </Link>
   );
 }

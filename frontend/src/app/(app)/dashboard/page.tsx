@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { DailyPlan } from "@/components/DailyPlan";
+import { LevelRoad } from "@/components/LevelRoad";
 import { SkillPriorities } from "@/components/SkillPriorities";
 import { XpCard, type Gamification } from "@/components/XpCard";
-import { Icon } from "@/components/icons";
-import { LoadError, ProgressBar, SKILL_STYLE, Spinner } from "@/components/ui";
+import { LoadError, ProgressBar, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
-import { useI18n, type DictKey } from "@/lib/i18n";
-import { levelName } from "@/lib/levels";
+import { useI18n } from "@/lib/i18n";
 import { useMe } from "@/lib/me";
 import type { LessonSummary, RepeatedMistake } from "@/lib/types";
 
@@ -28,8 +27,6 @@ type Dashboard = {
   access: { state: string; subscription_expires_at: string | null; trial_ends_at: string | null };
 };
 
-const SKILLS = ["grammar", "writing", "listening", "speaking", "reading", "vocabulary"] as const;
-
 export default function DashboardPage() {
   const { t, pick, lang } = useI18n();
   const { me } = useMe();
@@ -41,144 +38,92 @@ export default function DashboardPage() {
   if (!d || !me) return <Spinner />;
   const mn = lang === "mn";
   const firstName = me.user.full_name.split(" ")[0];
-  const goalPct = (d.today_minutes / d.daily_goal_minutes) * 100;
-  const accessLabel = { subscribed: mn ? "Идэвхтэй гишүүн" : "Active member", trial: mn ? "Үнэгүй туршилт" : "Free trial",
-    expired: mn ? "Байхгүй" : "None", admin: "Admin" }[d.access.state];
+  const left = Math.max(0, d.daily_goal_minutes - d.today_minutes);
+  const next = d.next_lesson;
+  const why = next && ({
+    extra_practice: mn ? "Энэ хичээлийг дахин давтах шаардлагатай." : "You didn't pass this one yet, so practise it again.",
+    weak_skill: mn ? "Таны сул чадварыг хөгжүүлнэ." : "Chosen to strengthen your weakest skill.",
+    next_in_course: mn ? "Сургалтын дараагийн алхам." : "The next step in your course.",
+    exam_plan: mn ? "Түвшний шалгалтын хариунаас гаргасан төлөвлөгөөний дагуу." : "From the plan built from your level exam.",
+  } as Record<string, string>)[next.reason];
 
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm text-slate-500">{mn ? "Сайн байна уу" : "Welcome back"},</p>
-        <h1 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">{firstName} 👋</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">{mn ? "Сайн байна уу" : "Welcome back"}, {firstName}</h1>
+        <p className="mt-2 text-lg text-ink-soft">
+          {left > 0 ? (mn ? `Өнөөдрийн зорилгоос ${left} минут үлдлээ.` : `${left} minutes left of today's goal.`)
+            : (mn ? "Өнөөдрийн зорилгоо биелүүллээ." : "You reached today's goal.")}
+        </p>
       </div>
 
       {d.placement_required && (
-        <div className="card flex flex-col gap-3 border-navy-200 bg-navy-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="panel flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-semibold text-navy-900">{mn ? "Түвшин тогтоох шалгалтаа өгнө үү" : "Take your placement test"}</p>
-            <p className="text-sm text-navy-700">{mn ? "Дүрэм, бичих, сонсох — ~30 минут. Үр дүнгээр таны хувийн суралцах зам гарна." : "Grammar, writing, listening — about 30 minutes. Your personal learning path is built from the results."}</p>
+            <h2 className="text-xl font-bold text-navy-900">{mn ? "Түвшин тогтоох шалгалтаа өгнө үү" : "Take your placement test"}</h2>
+            <p className="mt-1 text-ink-soft">{mn ? "Дүрэм, бичих, сонсох. Ойролцоогоор 30 минут. Үр дүнгээр таны хувийн суралцах зам гарна." : "Grammar, writing and listening, about 30 minutes. Your personal learning path is built from the results."}</p>
           </div>
-          <Link href="/level-test" className="btn-primary shrink-0">{mn ? "Эхлүүлэх" : "Start"}</Link>
+          <Link href="/level-test" className="btn-primary shrink-0 px-6 py-3 text-base">{mn ? "Эхлүүлэх" : "Start"}</Link>
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0 space-y-6">
-      {/* Next recommended lesson */}
-      {d.next_lesson && (
-        <section className="card overflow-hidden">
-          <div className="flex flex-col gap-4 bg-navy-800 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-sky-100">{mn ? "Таны дараагийн санал болгож буй хичээл" : "Your next recommended lesson"}</p>
-              <h2 className="mt-1 text-xl font-bold">{pick(d.next_lesson.title, d.next_lesson.title_mn)}</h2>
-              <p className="text-sm text-navy-200">{pick(d.next_lesson.module_title, d.next_lesson.module_title_mn)} · {d.next_lesson.estimated_minutes} {t("common.minutes")}</p>
-              <p className="mt-2 text-xs text-sky-100">{{
-                extra_practice: mn ? "Энэ хичээлийг дахин давтах шаардлагатай" : "Extra practice: you didn't pass this one yet",
-                weak_skill: mn ? "Таны сул чадварыг хөгжүүлнэ" : "Chosen to strengthen your weakest skill",
-                next_in_course: mn ? "Сургалтын дараагийн алхам" : "Next step in your course",
-                exam_plan: mn ? "Түвшний шалгалтын хариунаас гаргасан төлөвлөгөөний дагуу" : "From the plan built from your level exam",
-              }[d.next_lesson.reason] ?? ""}</p>
-            </div>
-            <Link href={`/lesson/${d.next_lesson.id}`} className="btn shrink-0 bg-white text-navy-800 hover:bg-sky-50">{t("common.continue")} →</Link>
+      {next && (
+        <section aria-label={mn ? "Дараагийн хичээл" : "Next lesson"} className="relative overflow-hidden rounded-3xl bg-ice-200 lg:min-h-80">
+          <div className="relative z-10 max-w-lg p-6 pb-0 sm:p-10 sm:pb-0 lg:pb-10">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-navy-900 sm:text-[2rem]">{pick(next.title, next.title_mn)}</h2>
+            <p className="mt-3 text-lg leading-normal text-[#1d3d6e]">{pick(next.module_title, next.module_title_mn)}, {next.estimated_minutes} {mn ? "минут" : "minutes"}. {why}</p>
+            <Link href={`/lesson/${next.id}`} className="btn-primary mt-6 px-8 py-3.5 text-lg">{t("common.continue")}</Link>
+          </div>
+          <div className="relative -mt-4 h-56 lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/steppe-1.webp" alt="" className="h-full w-full object-cover object-[88%_60%] max-lg:fade-top lg:object-[70%_70%]" />
           </div>
         </section>
       )}
 
-      <SkillPriorities />
-      <DailyPlan />
+      {/* Without a plan (it is for members) the skills take the full width */}
+      <div className="flex flex-col gap-6 lg:flex-row lg:*:min-w-0 lg:*:flex-1">
+        <DailyPlan />
+        <SkillPriorities scores={d.skill_scores} />
+      </div>
+
+      <LevelRoad level={d.current_level} band={d.target_band}
+        note={d.total_lessons > 0 ? (mn ? `${pick(d.course.title, d.course.title_mn)}: ${d.total_lessons} хичээлээс ${d.completed_lessons}-ыг дуусгасан` : `${pick(d.course.title, d.course.title_mn)}: ${d.completed_lessons} of ${d.total_lessons} lessons done`) : ""} />
 
       {(d.repeated_mistakes.length > 0 || d.reassessment_due) && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className={`grid gap-6 ${d.repeated_mistakes.length > 0 && d.reassessment_due ? "lg:grid-cols-2" : ""}`}>
           {d.repeated_mistakes.length > 0 && (
-            <Link href="/review" className="card flex items-center justify-between gap-3 border-amber-200 bg-amber-soft p-4">
-              <span><span className="block font-semibold text-amber-900">{mn ? "Давтагдсан алдаагаа засах" : "Fix your repeated mistakes"}</span>
-                <span className="text-sm text-amber-800">{d.repeated_mistakes.map((m) => pick(m.title, m.title_mn)).join(", ")}</span></span>
-              <span className="text-amber-900">→</span>
-            </Link>
+            <section className="panel flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0 flex-1 basis-56">
+                <h2 className="text-xl font-bold text-navy-900">{mn ? "Давтагдсан алдаа" : "Repeated mistakes"}</h2>
+                <p className="mt-1 text-ink-soft">{d.repeated_mistakes.map((m) => pick(m.title, m.title_mn)).join(", ")}</p>
+              </div>
+              <Link href="/review" className="btn bg-coral-100 text-base text-coral-800 hover:bg-[#ffd6cc]">{mn ? "Засах" : "Fix them"}</Link>
+            </section>
           )}
           {d.reassessment_due && (
-            <Link href="/level-test" className="card flex items-center justify-between gap-3 p-4">
-              <span><span className="block font-semibold text-navy-900">{mn ? "Дахин үнэлгээ өгөх цаг боллоо" : "Time to reassess"}</span>
-                <span className="text-sm text-slate-600">{mn ? "Шинэ үр дүнгээр таны зам шинэчлэгдэнэ." : "Your path updates with the new results."}</span></span>
-              <span>→</span>
-            </Link>
+            <section className="panel flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0 flex-1 basis-56">
+                <h2 className="text-xl font-bold text-navy-900">{mn ? "Дахин үнэлгээ өгөх цаг боллоо" : "Time to reassess"}</h2>
+                <p className="mt-1 text-ink-soft">{mn ? "Шинэ үр дүнгээр таны зам шинэчлэгдэнэ." : "Your path updates with the new results."}</p>
+              </div>
+              <Link href="/level-test" className="btn-soft text-base">{mn ? "Эхлүүлэх" : "Start"}</Link>
+            </section>
           )}
         </div>
       )}
 
-      {/* With no scores yet, the priorities card above already says so */}
-      {Object.values(d.skill_scores).some((v) => v !== null) && <section className="card p-5">
-        <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-semibold text-navy-900">{mn ? "Чадварын түвшин" : "Skill profile"}</h3>
-          {d.weakest_skill && <span className="chip bg-coral-100 text-coral-500">{mn ? "Сул тал" : "Focus"}: {t(`nav.${d.weakest_skill}` as DictKey)}</span>}
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILLS.map((s) => {
-            const v = d.skill_scores[s];
-            return (
-              <div key={s} className={`rounded-xl p-3 ${d.weakest_skill === s ? "bg-coral-100" : "bg-slate-50"}`}>
-                <div className="mb-2 flex items-center justify-between text-sm">
-                  <span className={`font-medium ${SKILL_STYLE[s].color}`}>{t(`nav.${s}` as DictKey)}</span>
-                  <span className="font-semibold text-slate-700">{v === null ? "—" : `${Math.round(v)}%`}</span>
-                </div>
-                <ProgressBar value={v ?? 0} color={d.weakest_skill === s ? "bg-coral-500" : "bg-sky-500"} />
-              </div>
-            );
-          })}
-        </div>
-      </section>}
-        </div>
-        <aside className="space-y-4">
-          <section className="card p-5">
-            <div className="flex items-center justify-between"><h3 className="font-bold text-navy-900">{mn ? "Өнөөдрийн ахиц" : "Today's progress"}</h3></div>
-            <div className="mt-4 flex items-center gap-5">
-              <svg viewBox="0 0 36 36" className="h-24 w-24 shrink-0 -rotate-90" aria-hidden>
-                <circle cx="18" cy="18" r="15.5" fill="none" stroke="#e2e8f0" strokeWidth="3.5" />
-                <circle cx="18" cy="18" r="15.5" fill="none" stroke="#1ea1ed" strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${Math.min(100, goalPct) * 0.974} 97.4`} />
-              </svg>
-              <div>
-                <p className="text-3xl font-bold text-navy-900">{Math.min(100, Math.round(goalPct))}%</p>
-                <p className="text-sm text-slate-500">{d.today_minutes} / {d.daily_goal_minutes} {t("common.minutes")}</p>
-              </div>
-            </div>
-          </section>
-      <div className="grid grid-cols-2 gap-3">
-        <Stat label={mn ? "Одоогийн түвшин" : "Current level"} value={levelName(d.current_level, lang)} />
-        <Stat label={mn ? "Зорилтот IELTS" : "Target IELTS band"} value={d.target_band ?? "—"} />
-        <Stat label={mn ? "Суралцсан өдөр дараалан" : "Learning streak"} value={`${d.streak} ${mn ? "өдөр" : d.streak === 1 ? "day" : "days"}`} icon="flame" />
-        <Stat label={mn ? "Гишүүнчлэл" : "Membership"} value={accessLabel ?? ""} href="/membership" />
-      </div>
-
-      {d.gamification && <XpCard g={d.gamification} />}
-
-      <div className="space-y-4">
-        <section className="card p-5">
-          <h3 className="font-semibold text-navy-900">{pick(d.course.title, d.course.title_mn)}</h3>
-          <p className="mt-3 text-3xl font-bold text-navy-900">{d.completed_lessons}<span className="text-base font-medium text-slate-500"> / {d.total_lessons} {mn ? "хичээл" : "lessons"}</span></p>
-          <div className="mt-3"><ProgressBar value={d.total_lessons ? (d.completed_lessons / d.total_lessons) * 100 : 0} color="bg-sky-500" /></div>
-          <p className="mt-2 text-xs text-slate-500">{d.remaining_lessons} {mn ? "хичээл үлдсэн" : "lessons remaining"}</p>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="panel">
+          <h2 className="text-xl font-bold text-navy-900">
+            {d.streak > 0 ? (mn ? `${d.streak} өдөр дараалан суралцлаа` : `${d.streak} ${d.streak === 1 ? "day" : "days"} in a row`) : (mn ? "Өнөөдөр шинэ цуваагаа эхлүүл" : "Start a new streak today")}
+          </h2>
+          <p className="mb-2 mt-4 flex justify-between text-ink-soft"><span>{mn ? "Өнөөдөр" : "Today"}</span><span>{d.today_minutes} / {d.daily_goal_minutes} {t("common.minutes")}</span></p>
+          <ProgressBar value={(d.today_minutes / Math.max(1, d.daily_goal_minutes)) * 100} label={mn ? "Өнөөдрийн ахиц" : "Today's progress"} />
+          <p className="mt-6 text-ink-soft"><strong className="font-display text-xl text-navy-900">{d.vocabulary.mastered}</strong> {mn ? "үг эзэмшсэн" : "words mastered"}, <strong className="font-display text-xl text-navy-900">{d.vocabulary.learning}</strong> {mn ? "үг сурч байна" : "in progress"}</p>
         </section>
-        <section className="card p-5">
-          <h3 className="font-semibold text-navy-900">{t("nav.vocabulary")}</h3>
-          <p className="mt-3 text-3xl font-bold text-navy-900">{d.vocabulary.mastered}<span className="text-base font-medium text-slate-500"> {mn ? "эзэмшсэн" : "mastered"}</span></p>
-          <p className="mt-2 text-xs text-slate-500">{d.vocabulary.learning} {mn ? "үг сурч байна" : "words in progress"}</p>
-        </section>
-      </div>
-
-        </aside>
+        {d.gamification && <XpCard g={d.gamification} />}
       </div>
     </div>
   );
-}
-
-function Stat({ label, value, icon, href }: { label: string; value: string; icon?: string; href?: string }) {
-  const body = (
-    <>
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="mt-1 flex items-center gap-1.5 break-words text-base font-bold leading-snug text-navy-900 sm:text-lg lg:text-base">
-        {icon && <Icon name={icon} className="h-5 w-5 text-orange-500" />}{value}
-      </p>
-    </>
-  );
-  return href ? <Link href={href} className="card p-4 hover:shadow-md">{body}</Link> : <div className="card p-4">{body}</div>;
 }
