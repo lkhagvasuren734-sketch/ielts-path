@@ -76,7 +76,7 @@ export default function CoursePage() {
       )}
       {course.level_locked && (
         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
-          {lang === "mn" ? "🔒 Энэ түвшин одоогоор хаалттай. Өмнөх түвшний шалгалтад тэнцэх эсвэл түвшин тогтоох шалгалт өгснөөр нээгдэнэ." : "🔒 This level is locked. It opens when you pass the previous level exam or the placement test."}
+          {lang === "mn" ? "🔒 Энэ түвшин одоогоор хаалттай. Өмнөх түвшний түвшин ахих шалгалтад тэнцвэл нээгдэнэ." : "🔒 This level is locked. It opens when you pass the level-up exam of the previous level."}
         </div>
       )}
 
