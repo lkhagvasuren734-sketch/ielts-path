@@ -32,7 +32,7 @@ def _grant(db, user, code, days_left, paid=29900):
 def test_six_month_plans_show_list_price_and_discount(client, seeded):
     plans = {p["code"]: p for p in client.get(f"{BILL}/plans").json()}
     a, b = plans["a1a2_6m"], plans["b2c2_6m"]
-    assert a["scopes"] == ["A0", "A1", "A2"] and a["price_mnt"] == 91200 and a["list_price_mnt"] == 114000 and a["discount_percent"] == 20 and a["duration_days"] == 180
+    assert a["scopes"] == ["A0", "A1", "A2"] and a["price_mnt"] == 95520 and a["list_price_mnt"] == 119400 and a["discount_percent"] == 20 and a["duration_days"] == 180
     assert b["price_mnt"] == 191520 and b["list_price_mnt"] == 239400 and b["scopes"] == ["B1", "B2", "C1", "C2"] and b["name_en"] == "B1-C2 · 6 months"
     assert plans["b1"]["months"] == 1 and plans["b1"]["list_price_mnt"] is None
 
@@ -50,7 +50,7 @@ def test_retired_six_month_plan_is_not_sold_but_buyers_keep_b1(client, seeded, d
     assert "a1b1_6m" not in {p["code"] for p in client.get("/api/v1/admin/plans", headers=admin).json()}
     h = auth_headers(register(client))
     assert _checkout(client, h, "a1b1_6m").status_code == 404
-    assert _checkout(client, h, "a1a2_6m").json()["amount_mnt"] == 91200
+    assert _checkout(client, h, "a1a2_6m").json()["amount_mnt"] == 95520
     user = db.scalar(select(User).where(User.email == "student@example.com"))
     _grant(db, user, "a1b1_6m", 170, paid=143520)
     assert get_access_state(db, user).covers("B1")

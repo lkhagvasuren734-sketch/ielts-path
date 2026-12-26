@@ -25,7 +25,7 @@ PLANS_WITHOUT_EXAM_LOCK = ("b2plus",)
 RETIRED_PLANS = ("a1b1_6m",)
 SIX_MONTH_DISCOUNT_PERCENT = 20
 # code -> (months, monthly list price). The plan price is list price * months, minus the discount.
-SIX_MONTH_PLANS: dict[str, tuple[int, int]] = {"a1a2_6m": (6, 19000), "b2c2_6m": (6, 39900)}
+SIX_MONTH_PLANS: dict[str, tuple[int, int]] = {"a1a2_6m": (6, 19900), "b2c2_6m": (6, 39900)}
 # One line on the payment page: what the plan includes and which level it suits.
 PLAN_INFO: dict[str, tuple[str, str]] = {
     "a1a2": ("All A0, A1 and A2 lessons and level exams. Best for beginners.",

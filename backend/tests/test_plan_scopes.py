@@ -20,8 +20,8 @@ def _grant(db, user, code):
 
 def test_public_plans_and_prices(client, seeded):
     plans = {p["code"]: p for p in client.get("/api/v1/billing/plans").json()}
-    assert {c: p["price_mnt"] for c, p in plans.items()} == {"a1a2": 19000, "b1": 29900, "b2": 29900, "c1": 39900, "c2": 39900,
-                                                              "ielts": 49900, "b2plus": 69900, "a1a2_6m": 91200, "b2c2_6m": 191520}
+    assert {c: p["price_mnt"] for c, p in plans.items()} == {"a1a2": 19900, "b1": 29900, "b2": 29900, "c1": 39900, "c2": 39900,
+                                                              "ielts": 49900, "b2plus": 69900, "a1a2_6m": 95520, "b2c2_6m": 191520}
     assert plans["b2plus"]["scopes"] == ["B1", "B2", "C1", "C2", "IELTS"]
     assert all(p["info_en"] and p["info_mn"] for p in plans.values())  # the payment page says what each plan includes
 
