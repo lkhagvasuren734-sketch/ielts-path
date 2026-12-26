@@ -119,6 +119,7 @@ export interface ExamResult extends ExamResultSummary {
   pass_rule: { overall: number; section_min: number | null; productive_min?: number | null; weights?: Record<string, number | null> };
   plan: {
     kind: "retake" | "next_level"; level: string; next_level: string | null; daily_minutes: number; weeks: number; total_minutes: number;
+    review?: { question_id: string; skill: "grammar" | "reading"; prompt: string; given: string; correct: string; explanation_en: string; explanation_mn?: string | null }[];
     summary_en: string; summary_mn: string; form_b?: { score: number; objective: number | null; speaking: number | null; status: "confirmed" | "needs_review"; min: number }; items: ExamPlanItem[]; completed_items: number; item_count: number;
   };
 }

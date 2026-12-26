@@ -113,6 +113,28 @@ export default function ExamResultPage() {
         </section>
       ))}
 
+      {(r.plan.review?.length ?? 0) > 0 && (
+        <section className="card p-5">
+          <h2 className="font-semibold text-navy-900">{mn ? "Алдаагаа ойлгоод засъя" : "Learn from your mistakes"}</h2>
+          <p className="mt-1 text-sm text-slate-600">{mn ? "Энэ удаагийн дүрэм, унших хэсгийн алдсан асуултуудаа шалга. Яагаад зөв болохыг ойлгоод дараагийн удаа өөр жишээнд хэрэглээрэй." : "Review the grammar and reading questions you missed on this attempt. Understand the reason, then apply it to a new example."}</p>
+          <details className="mt-3">
+            <summary className="cursor-pointer text-sm font-semibold text-navy-900">{mn ? "Тайлбаруудыг харах" : "Review answers"} ({r.plan.review!.length})</summary>
+            <div className="mt-3 divide-y divide-slate-100">
+              {r.plan.review!.map((item, index) => (
+                <div key={item.question_id} className="space-y-2 py-4">
+                  <p className="text-xs font-medium text-slate-500">{index + 1}. {mn ? SECTION_LABEL[item.skill][1] : SECTION_LABEL[item.skill][0]}</p>
+                  <p className="font-medium text-navy-900">{item.prompt}</p>
+                  <p className="text-sm text-rose-700">{mn ? "Таны хариулт: " : "Your answer: "}{item.given || (mn ? "Хариулаагүй" : "No answer")}</p>
+                  <p className="text-sm font-semibold text-sage-700">{mn ? "Зөв хариулт: " : "Correct answer: "}{item.correct}</p>
+                  <p className="text-sm leading-relaxed text-slate-700">{mn && item.explanation_mn ? item.explanation_mn : item.explanation_en}</p>
+                  {mn && item.explanation_mn && <p className="text-xs leading-relaxed text-slate-500">{item.explanation_en}</p>}
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
+      )}
+
       {r.weak_topics.length > 0 && (
         <section className="card p-5">
           <h2 className="font-semibold text-navy-900">{mn ? "Алдаа гаргасан дүрмүүд" : "Grammar you missed"}</h2>
